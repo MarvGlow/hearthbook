@@ -62,6 +62,7 @@ textarea {
 }
 
 .label {
+  font-family: var(--font-ui);
   font-size: var(--font-size-label);
   font-weight: 600;
   text-transform: uppercase;
@@ -113,4 +114,204 @@ textarea {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Shared building blocks (stage 1). */
+.button--danger {
+  background: var(--color-critical);
+  border-color: var(--color-critical);
+  color: var(--color-on-critical);
+}
+
+.button--ghost {
+  background: transparent;
+  border-color: transparent;
+}
+
+.button--small {
+  min-height: 36px;
+  padding: 0 var(--space-3);
+  font-size: 14px;
+}
+
+/* Touch targets stay at least 44 px, even for small-looking buttons, on coarse pointers. */
+@media (pointer: coarse) {
+  .button--small {
+    min-height: var(--touch-min);
+  }
+}
+
+.button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.input,
+.select,
+.textarea {
+  min-height: var(--touch-min);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-button);
+  border: 1px solid var(--color-line-strong);
+  background: var(--color-bg);
+  color: var(--color-text);
+  width: 100%;
+}
+
+.textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+  border-color: var(--color-accent-text);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 32px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-chip);
+  border: 1px solid var(--color-line-strong);
+  background: var(--color-raised);
+  font-size: 14px;
+}
+
+.muted {
+  color: var(--color-text-muted);
+}
+
+.small {
+  font-size: 13px;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.warning {
+  border: 1px solid var(--color-warn);
+  border-radius: var(--radius-button);
+  padding: var(--space-3);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.empty-hint {
+  color: var(--color-text-muted);
+  max-width: 60ch;
+}
+
+p {
+  margin: 0;
+}
+
+.choice {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--touch-min);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-button);
+  background: var(--color-raised);
+  cursor: pointer;
+}
+
+.choice:has(input:checked) {
+  background: var(--color-active-bg);
+  border-color: var(--color-accent-text);
+}
+
+.choice input {
+  accent-color: var(--color-accent);
+  width: 18px;
+  height: 18px;
+}
+
+
+.menu {
+  position: relative;
+}
+
+.menu > summary {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.menu > summary::-webkit-details-marker {
+  display: none;
+}
+
+.menu__items {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 4px);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  min-width: 180px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.35);
+}
+
+.menu__items .button {
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.choice-group {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.choice-group legend {
+  margin-bottom: var(--space-2);
+}
+
+.choice-group--column {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.field--inline {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.color-input {
+  width: 56px;
+  height: var(--touch-min);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-button);
+  background: var(--color-raised);
+  padding: 4px;
 }

@@ -25,6 +25,8 @@ export interface ColorTokens {
   good: string;
   warn: string;
   critical: string;
+  /** Text on a critical fill (delete buttons). */
+  onCritical: string;
   focus: string;
 }
 
@@ -45,6 +47,7 @@ export const colorTokens: Record<Theme, ColorTokens> = {
     good: '#5fa86b',
     warn: '#d9a441',
     critical: '#d0644f',
+    onCritical: '#1a0a06',
     focus: '#f0c27a',
   },
   light: {
@@ -63,6 +66,7 @@ export const colorTokens: Record<Theme, ColorTokens> = {
     good: '#3b7a46',
     warn: '#8f6510',
     critical: '#b04530',
+    onCritical: '#ffffff',
     focus: '#855610',
   },
 };

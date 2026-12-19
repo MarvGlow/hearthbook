@@ -8,15 +8,18 @@ export const APP_SETTINGS_KEY = 'app';
 export interface AppSettings {
   language: Language;
   theme: Theme;
+  /** S8/G10: warn when a campaign's last backup is older than 7 days. */
+  backupReminder: boolean;
 }
 
-export const defaultSettings: AppSettings = { language: DEFAULT_LANGUAGE, theme: DEFAULT_THEME };
+export const defaultSettings: AppSettings = { language: DEFAULT_LANGUAGE, theme: DEFAULT_THEME, backupReminder: true };
 
 interface SettingsState extends AppSettings {
   loaded: boolean;
   load: () => Promise<void>;
   setLanguage: (language: Language) => Promise<void>;
   setTheme: (theme: Theme) => Promise<void>;
+  setBackupReminder: (on: boolean) => Promise<void>;
 }
 
 /** Keeps only known values, so a damaged or outdated record never breaks start-up. */
@@ -25,6 +28,7 @@ export function sanitizeSettings(raw: unknown): AppSettings {
   return {
     language: isLanguage(value.language) ? value.language : defaultSettings.language,
     theme: isTheme(value.theme) ? value.theme : defaultSettings.theme,
+    backupReminder: typeof value.backupReminder === 'boolean' ? value.backupReminder : defaultSettings.backupReminder,
   };
 }
 
@@ -32,6 +36,10 @@ async function applyAll(settings: AppSettings): Promise<void> {
   applyTheme(settings.theme);
   document.documentElement.lang = settings.language;
   await i18n.changeLanguage(settings.language);
+}
+
+function current(state: AppSettings): AppSettings {
+  return { language: state.language, theme: state.theme, backupReminder: state.backupReminder };
 }
 
 async function persist(settings: AppSettings): Promise<void> {
@@ -55,16 +63,22 @@ export const useSettings = create<SettingsState>()((set, get) => ({
   },
 
   setLanguage: async (language) => {
-    const next = { language, theme: get().theme };
+    const next = { ...current(get()), language };
     set({ language });
     await applyAll(next);
     await persist(next);
   },
 
   setTheme: async (theme) => {
-    const next = { language: get().language, theme };
+    const next = { ...current(get()), theme };
     set({ theme });
     await applyAll(next);
+    await persist(next);
+  },
+
+  setBackupReminder: async (backupReminder) => {
+    const next = { ...current(get()), backupReminder };
+    set({ backupReminder });
     await persist(next);
   },
 }));

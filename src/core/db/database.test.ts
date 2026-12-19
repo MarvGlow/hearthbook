@@ -15,10 +15,11 @@ describe('database', () => {
     await db.delete();
   });
 
-  it('indexes entries by campaign, type, name, archived and tags', () => {
+  it('indexes entries by campaign, type, name, archived, tags and links', () => {
     const db = new HearthbookDatabase('test-indexes');
     const schema = db.entries.schema;
-    expect(schema.indexes.map((i) => i.name).sort()).toEqual(['archived', 'campaignId', 'name', 'tags', 'type']);
+    expect(schema.indexes.map((i) => i.name).sort()).toEqual(['[campaignId+archived]', 'archived', 'campaignId', 'linkIds', 'name', 'tags', 'type']);
     expect(schema.idxByName.tags?.multi).toBe(true);
+    expect(schema.idxByName.linkIds?.multi).toBe(true);
   });
 });

@@ -3,7 +3,7 @@
 Persönliches Werkzeug für Pen-and-Paper-Runden: vorbereiten, am Tisch spielen, nachbereiten – als Meister oder als Spieler.
 Installierbare Web-App (PWA), läuft offline, Daten bleiben lokal auf dem Gerät.
 
-> Status: Stufe 0 abgenommen, als Nächstes **Stufe 1 – Datenkern** (siehe `docs/ROADMAP.md`).
+> Status: **Stufe 1 – Datenkern** (siehe `docs/ROADMAP.md`).
 >
 > App: https://marvglow.github.io/hearthbook/
 
@@ -52,11 +52,24 @@ Aufbau des Codes:
 | Ordner | Inhalt |
 |---|---|
 | `src/core/db` | Dexie-Datenbank (Arbeitskopie im Browser), Dateiformat-Konstanten |
+| `src/core/model` | Kern-Typen aus `docs/DATENMODELL.md`, IDs, Bausteine |
+| `src/core/links` | Verknüpfungen: Text mit `{{link:<id>}}`, Bearbeiten als `@Name`, Vorschläge |
+| `src/core/profiles` | Laden und Prüfen der Systemprofile |
+| `src/profiles` | Mitgelieferte Profile als JSON: `dnd-2024.json`, `custom.json` („Eigenes“) |
+| `src/core/fs` | Ordnerzugriff (File System Access API, nur per Feature-Erkennung) |
 | `src/core/i18n` | Übersetzungen `de.json` (Standard) und `en.json` |
 | `src/core/theme` | Design-Tokens (Farben Hell/Dunkel), Schriften, globale Stile |
-| `src/core/settings` | App-Einstellungen (Sprache, Darstellung), gespeichert in der Datenbank |
-| `src/core/ui` | Gemeinsamer Oberflächen-Zustand (z. B. Phase) |
-| `src/features/shell` | App-Rahmen: Kopf, Phasen-Umschalter, Einstellungen, Offline-Hinweis |
+| `src/core/settings` | App-Einstellungen (Sprache, Darstellung, Sicherungs-Erinnerung) |
+| `src/core/ui` | Gemeinsamer Oberflächen-Zustand, Dialoge, Hinweise, „Gespeichert“ |
+| `src/features/start` | Startbildschirm: Kampagnen, Sicherung, Bibliotheken, Profile, Import |
+| `src/features/campaign` | Rahmen einer geöffneten Kampagne, Warnungen, Tastenkürzel |
+| `src/features/campaigns` | Kampagnen anlegen, ändern, löschen |
+| `src/features/entries` | Einträge: Liste, Detailstufen, Bausteine, @-Verknüpfungen, Archiv |
+| `src/features/library` | Bibliothek pro System, Übernehmen als Kopie oder Verweis |
+| `src/features/media` | Bilder aus dem Kampagnenordner oder dem App-Speicher, Galerie |
+| `src/features/search` | Suche (Strg+K) und „Zuletzt geöffnet“ |
+| `src/features/transfer` | Kampagnendatei, Paket (ZIP) und Bibliothek: Export und Import |
+| `src/features/shell` | Kopfzeile, Phasen-Umschalter, Einstellungen, Offline-Hinweis |
 
 ## Veröffentlichung
 

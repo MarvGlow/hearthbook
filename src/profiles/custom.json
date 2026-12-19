@@ -1,0 +1,111 @@
+{
+  "id": "custom",
+  "name": "Eigenes",
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "presets": { "modules": ["entries", "sessions", "combat", "dice"], "accent": "#6fa3c7" },
+
+  "types": [
+    {
+      "type": "player-character",
+      "label": { "de": "Spielercharakter", "en": "Player character" },
+      "cardFields": ["playerName", "classLevel"],
+      "compact": ["stats", "resources", "conditions"],
+      "full": ["stats", "resources", "conditions", "abilities", "counters", "goals"],
+      "blocks": [
+        { "key": "stats", "kind": "values", "label": { "de": "Werte", "en": "Values" } },
+        { "key": "resources", "kind": "resources", "label": { "de": "Ressourcen", "en": "Resources" } },
+        { "key": "conditions", "kind": "conditions", "label": { "de": "Zustände", "en": "Conditions" } },
+        { "key": "abilities", "kind": "abilities", "label": { "de": "Fähigkeiten", "en": "Abilities" } },
+        { "key": "counters", "kind": "counters", "label": { "de": "Zähler & Uhren", "en": "Counters & clocks" } },
+        { "key": "goals", "kind": "text", "label": { "de": "Ziele & Haken", "en": "Goals & hooks" } }
+      ]
+    },
+    {
+      "type": "person",
+      "label": { "de": "Person", "en": "Person" },
+      "cardFields": ["role"],
+      "compact": ["role", "stats"],
+      "full": ["role", "stats", "behavior"],
+      "blocks": [
+        { "key": "role", "kind": "text", "label": { "de": "Rolle", "en": "Role" } },
+        { "key": "stats", "kind": "values", "label": { "de": "Werte", "en": "Values" } },
+        { "key": "behavior", "kind": "text", "label": { "de": "Auftreten", "en": "Manner" } }
+      ]
+    },
+    {
+      "type": "place",
+      "label": { "de": "Ort", "en": "Place" },
+      "cardFields": ["region"],
+      "compact": ["region"],
+      "full": ["region", "features"],
+      "blocks": [
+        { "key": "region", "kind": "text", "label": { "de": "Lage", "en": "Location" } },
+        { "key": "features", "kind": "text", "label": { "de": "Besonderheiten", "en": "Features" } }
+      ]
+    },
+    {
+      "type": "creature",
+      "label": { "de": "Kreatur", "en": "Creature" },
+      "cardFields": [],
+      "compact": ["stats", "resources", "conditions", "abilities:2", "behavior"],
+      "full": ["stats", "resources", "conditions", "abilities", "counters", "behavior"],
+      "blocks": [
+        { "key": "stats", "kind": "values", "label": { "de": "Werte", "en": "Values" } },
+        { "key": "resources", "kind": "resources", "label": { "de": "Ressourcen", "en": "Resources" } },
+        { "key": "conditions", "kind": "conditions", "label": { "de": "Zustände", "en": "Conditions" } },
+        { "key": "abilities", "kind": "abilities", "label": { "de": "Fähigkeiten", "en": "Abilities" } },
+        { "key": "counters", "kind": "counters", "label": { "de": "Zähler & Uhren", "en": "Counters & clocks" } },
+        { "key": "behavior", "kind": "text", "label": { "de": "Verhalten", "en": "Behavior" } }
+      ]
+    },
+    {
+      "type": "item",
+      "label": { "de": "Gegenstand", "en": "Item" },
+      "cardFields": [],
+      "compact": ["stats", "abilities"],
+      "full": ["stats", "abilities", "counters"],
+      "blocks": [
+        { "key": "stats", "kind": "values", "label": { "de": "Werte", "en": "Values" } },
+        { "key": "abilities", "kind": "abilities", "label": { "de": "Eigenschaften", "en": "Properties" } },
+        { "key": "counters", "kind": "counters", "label": { "de": "Zähler & Uhren", "en": "Counters & clocks" } }
+      ]
+    },
+    {
+      "type": "clue",
+      "label": { "de": "Hinweis", "en": "Clue" },
+      "cardFields": ["where"],
+      "compact": ["where", "reveals"],
+      "full": ["where", "reveals"],
+      "blocks": [
+        { "key": "where", "kind": "text", "label": { "de": "Fundort", "en": "Found at" } },
+        { "key": "reveals", "kind": "text", "label": { "de": "Weist hin auf", "en": "Points to" } }
+      ]
+    },
+    {
+      "type": "faction",
+      "label": { "de": "Fraktion", "en": "Faction" },
+      "cardFields": ["goal"],
+      "compact": ["goal", "counters"],
+      "full": ["goal", "counters"],
+      "blocks": [
+        { "key": "goal", "kind": "text", "label": { "de": "Ziel", "en": "Goal" } },
+        { "key": "counters", "kind": "counters", "label": { "de": "Zähler & Uhren", "en": "Counters & clocks" } }
+      ]
+    },
+    {
+      "type": "note",
+      "label": { "de": "Notiz", "en": "Note" },
+      "cardFields": [],
+      "compact": [],
+      "full": [],
+      "blocks": []
+    }
+  ],
+
+  "glossary": [],
+  "lists": { "conditions": [] },
+  "turnModel": { "kind": "initiative", "label": { "de": "Initiative", "en": "Initiative" } },
+  "dice": { "quick": ["W20", "W6"], "formulaSyntax": "standard" },
+  "ruleLinks": []
+}
