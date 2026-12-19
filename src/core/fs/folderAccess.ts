@@ -121,3 +121,23 @@ export function safeName(name: string): string {
     .replace(/[. ]+$/, '');
   return cleaned || 'Kampagne';
 }
+
+/**
+ * File name for downloads: some browsers drop names with umlauts, so they are spelled out
+ * ("Nebelküste" → "Nebelkueste") and other special characters removed.
+ */
+export function downloadName(name: string): string {
+  const spelled = safeName(name)
+    .replace(/ä/g, 'ae')
+    .replace(/ö/g, 'oe')
+    .replace(/ü/g, 'ue')
+    .replace(/Ä/g, 'Ae')
+    .replace(/Ö/g, 'Oe')
+    .replace(/Ü/g, 'Ue')
+    .replace(/ß/g, 'ss')
+    .normalize('NFKD')
+    .replace(/[^\x20-\x7e]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return spelled || 'Hearthbook';
+}
