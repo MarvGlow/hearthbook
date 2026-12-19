@@ -12,7 +12,7 @@ type Sort = 'name' | 'updated';
 export function EntryList() {
   const { t, i18n } = useTranslation();
   const lt = useLocalize();
-  const { entries, libraryEntries, profile } = useCampaign();
+  const { campaign, entries, libraryEntries, profile } = useCampaign();
   const tab = useUi((s) => s.sidebarTab);
   const setTab = useUi((s) => s.setSidebarTab);
   const entryId = useUi((s) => s.entryId);
@@ -22,6 +22,17 @@ export function EntryList() {
   const [type, setType] = useState('');
   const [tags, setTags] = useState<string[]>([]);
   const [sort, setSort] = useState<Sort>('name');
+  const storageKey = `hearthbook:collapsed:${campaign.id}`;
+  const [collapsed, setCollapsed] = useState<string[]>(() => readCollapsed(storageKey));
+  const toggleGroup = (key: string) => {
+    const next = collapsed.includes(key) ? collapsed.filter((k) => k !== key) : [...collapsed, key];
+    setCollapsed(next);
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(next));
+    } catch {
+      // Private mode or full storage: the groups just won't stay collapsed after a restart.
+    }
+  };
 
   const source: KnownEntry[] = useMemo(() => {
     if (tab === 'library') return libraryEntries.filter((e) => !e.archived);
@@ -119,21 +130,42 @@ export function EntryList() {
 
       {groupKeys.map((key) => {
         const items = groups.get(key) ?? [];
+        // While filtering, every match stays visible.
+        const open = filtered || !collapsed.includes(key);
+        const label = typeLabel(profile, key, i18n.language);
         return (
-          <section key={key} className="entry-list__group" aria-label={typeLabel(profile, key, i18n.language)}>
-            <h3 className="label">
-              {typeLabel(profile, key, i18n.language)} · {items.length}
+          <section key={key} className="entry-list__group" aria-label={label}>
+            <h3 className="entry-list__heading">
+              <button
+                type="button"
+                className="entry-list__toggle label"
+                aria-expanded={open}
+                onClick={() => toggleGroup(key)}
+                disabled={filtered}
+              >
+                <span aria-hidden="true" className="entry-list__chevron">{open ? '▾' : '▸'}</span>
+                {label} · {items.length}
+              </button>
             </h3>
-            <ul className="entry-list__items">
+            {open && <ul className="entry-list__items">
               {items.map((e) => (
                 <li key={e.id}>
                   <EntryCard entry={e} hideType active={e.id === entryId} onOpen={() => openEntry(e.id)} />
                 </li>
               ))}
-            </ul>
+            </ul>}
           </section>
         );
       })}
     </div>
   );
+}
+
+function readCollapsed(key: string): string[] {
+  try {
+    const value: unknown = JSON.parse(localStorage.getItem(key) ?? '[]');
+    return Array.isArray(value) ? value.filter((v): v is string => typeof v === 'string') : [];
+  } catch {
+    return [];
+  }
 }

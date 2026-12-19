@@ -42,6 +42,7 @@ export function LinkTextField({ value, onSave, label, placeholder, multiline = t
   const [known, setKnown] = useState<LinkTarget[]>([]);
   const [mention, setMention] = useState<MentionQuery | null>(null);
   const [active, setActive] = useState(0);
+  const [navigated, setNavigated] = useState(false);
   /** Caret position to apply right after the next render (before the user can type on). */
   const pendingCaret = useRef<number | null>(null);
   const draftRef = useRef('');
@@ -60,7 +61,10 @@ export function LinkTextField({ value, onSave, label, placeholder, multiline = t
   const query = mention?.query.trim() ?? '';
   const canCreate = query.length > 0 && !targets.some((s) => s.name.toLowerCase() === query.toLowerCase());
   const optionCount = suggestions.length + (canCreate ? 1 : 0);
-  const showList = mention !== null && optionCount > 0;
+  // With no matching entry, a word followed by a space hides the list, so typing simply goes on.
+  const showList = mention !== null && optionCount > 0 && (suggestions.length > 0 || !mention.query.endsWith(' '));
+  // "Neu anlegen" is only taken with Enter after choosing it with the arrow keys (or a click).
+  const enterPicks = suggestions.length > 0 || navigated;
 
   useLayoutEffect(() => {
     const el = area.current;
@@ -94,6 +98,7 @@ export function LinkTextField({ value, onSave, label, placeholder, multiline = t
     const next = mentionAt(text, caret);
     setMention(next);
     setActive(0);
+    setNavigated(false);
   }
 
   function choose(target: LinkTarget, at?: { text: string; mention: MentionQuery; caret: number }) {
@@ -136,15 +141,17 @@ export function LinkTextField({ value, onSave, label, placeholder, multiline = t
     if (showList) {
       if (event.key === 'ArrowDown') {
         event.preventDefault();
+        setNavigated(true);
         setActive((a) => (a + 1) % optionCount);
         return;
       }
       if (event.key === 'ArrowUp') {
         event.preventDefault();
+        setNavigated(true);
         setActive((a) => (a - 1 + optionCount) % optionCount);
         return;
       }
-      if (event.key === 'Enter' || event.key === 'Tab') {
+      if ((event.key === 'Enter' || event.key === 'Tab') && enterPicks) {
         event.preventDefault();
         pick(active);
         return;
@@ -231,7 +238,7 @@ export function LinkTextField({ value, onSave, label, placeholder, multiline = t
             <li
               id={`${listId}-${suggestions.length}`}
               role="option"
-              aria-selected={active === suggestions.length}
+              aria-selected={enterPicks && active === suggestions.length}
               className="suggestions__item suggestions__item--new"
               onMouseDown={(event) => {
                 event.preventDefault();
@@ -239,6 +246,7 @@ export function LinkTextField({ value, onSave, label, placeholder, multiline = t
               }}
             >
               {t('links.createNew', { name: query })}
+              {!navigated && suggestions.length === 0 && <span className="muted small"> · {t('links.createHint')}</span>}
             </li>
           )}
         </ul>

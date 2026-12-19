@@ -235,7 +235,8 @@
     "missingLink": "deleted entry",
     "howTitle": "How it all connects",
     "howText": "An entry is created once and linked everywhere: with @ in a text, later also by pinning it to a scene and through the wrap-up.",
-    "howNew": "New names after @ become empty entries (note) that you can fill in later."
+    "howNew": "New names after @ become empty entries (note) that you can fill in later.",
+    "createHint": "↓ and Enter to create"
   },
   "blocks": {
     "addValue": "Add value",

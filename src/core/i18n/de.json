@@ -235,7 +235,8 @@
     "missingLink": "gelöschter Eintrag",
     "howTitle": "So hängt alles zusammen",
     "howText": "Ein Eintrag wird einmal angelegt und überall verknüpft: per @ im Text, später auch per Anpinnen in einer Szene und über die Nachbereitung.",
-    "howNew": "Neue Namen nach @ werden als leere Einträge (Notiz) angelegt und können später ausgefüllt werden."
+    "howNew": "Neue Namen nach @ werden als leere Einträge (Notiz) angelegt und können später ausgefüllt werden.",
+    "createHint": "↓ und Enter zum Anlegen"
   },
   "blocks": {
     "addValue": "Wert hinzufügen",
