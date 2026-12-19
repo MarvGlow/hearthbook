@@ -368,3 +368,34 @@
   flex-direction: column;
   gap: var(--space-2);
 }
+
+.entry-list__heading {
+  margin: 0;
+}
+
+.entry-list__toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+}
+
+@media (pointer: coarse) {
+  .entry-list__toggle {
+    min-height: var(--touch-min);
+  }
+}
+
+.entry-list__toggle:disabled {
+  cursor: default;
+}
+
+.entry-list__chevron {
+  width: 12px;
+}

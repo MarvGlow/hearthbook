@@ -65,7 +65,7 @@ describe('campaign', () => {
     await userEvent.click(await screen.findByText('Ausführlicher Text. Tippe @, um einen Eintrag zu verknüpfen.'));
     const field = await screen.findByRole('combobox', { name: 'Text' });
     await userEvent.type(field, 'Treffpunkt vom @Kult');
-    await userEvent.click(await screen.findByRole('option', { name: 'Neu anlegen: „Kult“' }));
+    await userEvent.click(await screen.findByRole('option', { name: /^Neu anlegen: „Kult“/ }));
     await userEvent.tab();
 
     await waitFor(async () => {
@@ -74,6 +74,33 @@ describe('campaign', () => {
       expect((await db.entries.get(inn.id))?.body.links).toEqual([cult?.id]);
     });
     expect(await screen.findByRole('button', { name: 'Kult öffnen' })).toBeInTheDocument();
+  });
+
+  it('keeps typing after an unknown @name instead of creating it on Enter', async () => {
+    const { campaign, inn } = await seed();
+    act(() => {
+      useUi.getState().openCampaign(campaign.id);
+      useUi.getState().openEntry(inn.id);
+    });
+    render(<App notice={false} />);
+    await userEvent.click(await screen.findByText('Ausführlicher Text. Tippe @, um einen Eintrag zu verknüpfen.'));
+    const field = await screen.findByRole('combobox', { name: 'Text' });
+    await userEvent.type(field, '@Merla Dorn und weiter{Enter}Zeile 2');
+    expect(field).toHaveValue('@Merla Dorn und weiter\nZeile 2');
+    await userEvent.tab();
+    await waitFor(async () => expect((await db.entries.where('name').equals('Merla Dorn und weiter').count())).toBe(0));
+  });
+
+  it('collapses a type group', async () => {
+    const { campaign } = await seed();
+    localStorage.clear();
+    act(() => useUi.getState().openCampaign(campaign.id));
+    render(<App notice={false} />);
+    const toggle = await screen.findByRole('button', { name: /Person · 1/ });
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await userEvent.click(toggle);
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByRole('button', { name: /^Merla Dorn/ })).not.toBeInTheDocument();
   });
 
   it('finds entries with Ctrl+K', async () => {
