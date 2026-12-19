@@ -1,0 +1,11 @@
+node_modules
+dist
+dev-dist
+coverage
+*.local
+.DS_Store
+# Campaign data never belongs in the repository
+*.hearthbook
+*.hearthpack
+*.hearthlib
+*.hearthchar

@@ -1,0 +1,43 @@
+{
+  "app": {
+    "name": "Hearthbook",
+    "tagline": "Vorbereiten, am Tisch spielen, nachbereiten"
+  },
+  "header": {
+    "noCampaign": "Keine Kampagne geöffnet",
+    "settings": "Einstellungen"
+  },
+  "phase": {
+    "label": "Phase",
+    "prepare": "Vorbereiten",
+    "table": "Am Tisch",
+    "recap": "Nachbereiten"
+  },
+  "phaseQuestion": {
+    "prepare": "Was plane ich?",
+    "table": "Was passiert gerade?",
+    "recap": "Was ist passiert?"
+  },
+  "layout": {
+    "sidebar": "Bereiche",
+    "content": "Inhalt",
+    "context": "Kontext",
+    "emptyHint": "Hier entsteht bald deine Kampagne. Kampagnen und Einträge kommen mit der nächsten Ausbaustufe."
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "language": "Sprache",
+    "theme": "Darstellung",
+    "themeDark": "Dunkel",
+    "themeLight": "Hell",
+    "close": "Schließen"
+  },
+  "language": {
+    "de": "Deutsch",
+    "en": "English"
+  },
+  "pwa": {
+    "offlineReady": "Hearthbook ist jetzt auch ohne Internet nutzbar.",
+    "dismiss": "Ausblenden"
+  }
+}
