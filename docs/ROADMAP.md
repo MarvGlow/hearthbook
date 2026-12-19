@@ -36,16 +36,16 @@ Umfang:
 - Suche, Liste mit Filter, Zurück/Vor, Speichern-Hinweis, Warnungen (G4–G10)
 
 **Abnahme**
-- [ ] Ich kann eine D&D-2024-Kampagne anlegen und einen Kampagnenordner wählen.
-- [ ] Ich kann eine Kreatur, eine Person, einen Ort, einen Hinweis und einen Spielercharakter anlegen; jede zeigt die Felder ihrer Vorlage.
-- [ ] Ich kann im Text mit @ verknüpfen, auch mit einem noch nicht vorhandenen Namen.
-- [ ] Nach dem Umbenennen eines Eintrags stimmen alle Verknüpfungen.
-- [ ] Ein Eintrag zeigt Karte, Kompakt und Voll sinnvoll unterschiedlich.
-- [ ] Ich kann ein Bild aus dem Ordner zuordnen; es erscheint in allen Detailstufen; fehlt die Datei, sehe ich eine Warnung.
-- [ ] Ich kann archivieren und wiederherstellen.
-- [ ] Ich kann die Kampagne als Paket exportieren, auf dem iPad importieren und dort mit Bildern ansehen.
-- [ ] Die Suche findet Einträge über Strg+K.
-- [ ] Tests für Verknüpfungen, Umbenennen und Export/Import-Rundlauf sind vorhanden und grün.
+- [x] Ich kann eine D&D-2024-Kampagne anlegen und einen Kampagnenordner wählen.
+- [x] Ich kann eine Kreatur, eine Person, einen Ort, einen Hinweis und einen Spielercharakter anlegen; jede zeigt die Felder ihrer Vorlage.
+- [x] Ich kann im Text mit @ verknüpfen, auch mit einem noch nicht vorhandenen Namen.
+- [x] Nach dem Umbenennen eines Eintrags stimmen alle Verknüpfungen.
+- [x] Ein Eintrag zeigt Karte, Kompakt und Voll sinnvoll unterschiedlich.
+- [x] Ich kann ein Bild aus dem Ordner zuordnen; es erscheint in allen Detailstufen; fehlt die Datei, sehe ich eine Warnung.
+- [x] Ich kann archivieren und wiederherstellen.
+- [x] Ich kann die Kampagne als Paket exportieren, auf dem iPad importieren und dort mit Bildern ansehen.
+- [x] Die Suche findet Einträge über Strg+K.
+- [x] Tests für Verknüpfungen, Umbenennen und Export/Import-Rundlauf sind vorhanden und grün.
 
 ---
 
