@@ -15,10 +15,10 @@ Umfang: Projekt mit Vite, React, TypeScript (strict), Linting, Vitest · PWA mit
 Anforderungen: G1, G2, G3.
 
 **Abnahme**
-- [ ] Die App ist unter der GitHub-Pages-Adresse erreichbar.
-- [ ] Sie lässt sich auf Windows (Edge) und auf dem iPad installieren und startet danach ohne Internet.
-- [ ] Sprache und Hell/Dunkel lassen sich umschalten und bleiben nach Neustart erhalten.
-- [ ] Tests laufen in GitHub Actions grün.
+- [x] Die App ist unter der GitHub-Pages-Adresse erreichbar.
+- [x] Sie lässt sich auf Windows (Edge) und auf dem iPad installieren und startet danach ohne Internet.
+- [x] Sprache und Hell/Dunkel lassen sich umschalten und bleiben nach Neustart erhalten.
+- [x] Tests laufen in GitHub Actions grün.
 
 ---
 
