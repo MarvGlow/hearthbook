@@ -38,6 +38,6 @@ describe('settings', () => {
 
   it('sanitizes missing values', () => {
     expect(sanitizeSettings(undefined)).toEqual(defaultSettings);
-    expect(sanitizeSettings({ theme: 'light' })).toEqual({ language: 'de', theme: 'light' });
+    expect(sanitizeSettings({ theme: 'light' })).toEqual({ language: 'de', theme: 'light', backupReminder: true });
   });
 });

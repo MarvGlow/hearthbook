@@ -1,0 +1,50 @@
+.dialog {
+  width: min(520px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  color: var(--color-text);
+  padding: var(--space-5);
+}
+
+.dialog--wide {
+  width: min(760px, calc(100vw - 32px));
+}
+
+.dialog::backdrop {
+  background: rgb(0 0 0 / 0.55);
+}
+
+.dialog__title {
+  margin-bottom: var(--space-4);
+  font-size: 22px;
+}
+
+.dialog__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: var(--gap-panel);
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  max-width: min(640px, calc(100vw - 32px));
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.35);
+}
+
+.toast--error {
+  border-color: var(--color-critical);
+}
