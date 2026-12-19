@@ -1,0 +1,43 @@
+{
+  "app": {
+    "name": "Hearthbook",
+    "tagline": "Prepare, play at the table, wrap up"
+  },
+  "header": {
+    "noCampaign": "No campaign open",
+    "settings": "Settings"
+  },
+  "phase": {
+    "label": "Phase",
+    "prepare": "Prepare",
+    "table": "At the table",
+    "recap": "Wrap-up"
+  },
+  "phaseQuestion": {
+    "prepare": "What am I planning?",
+    "table": "What is happening right now?",
+    "recap": "What happened?"
+  },
+  "layout": {
+    "sidebar": "Sections",
+    "content": "Content",
+    "context": "Context",
+    "emptyHint": "Your campaign will live here soon. Campaigns and entries arrive with the next stage."
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "theme": "Appearance",
+    "themeDark": "Dark",
+    "themeLight": "Light",
+    "close": "Close"
+  },
+  "language": {
+    "de": "Deutsch",
+    "en": "English"
+  },
+  "pwa": {
+    "offlineReady": "Hearthbook now works without an internet connection.",
+    "dismiss": "Dismiss"
+  }
+}
