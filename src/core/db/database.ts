@@ -38,6 +38,12 @@ export class HearthbookDatabase extends Dexie {
       settings: 'key',
       handles: 'id',
     });
+    // Stage 1: campaigns can be archived; entries are found by the ids they link to.
+    this.version(2).stores({
+      campaigns: 'id, name, profileId, role, updatedAt, archived',
+      entries: 'id, campaignId, type, name, archived, *tags, *linkIds, [campaignId+archived]',
+      media: 'id, campaignId, path',
+    });
   }
 }
 
