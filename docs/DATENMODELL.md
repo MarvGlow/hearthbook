@@ -257,6 +257,18 @@ Tabellen: `campaigns`, `entries`, `sessions`, `libraries`, `profiles`, `media` (
 
 Indizes mindestens: `entries` nach `campaignId`, `type`, `name`, `archived`, `tags` (multiEntry).
 
+## Ergänzungen in Stufe 1
+
+Felder, die beim Bauen von Stufe 1 dazugekommen sind (nichts wurde umbenannt oder entfernt):
+
+- `Campaign.archived: boolean` (S3) und `Campaign.lastOpenedAt?: string` (S1, „zuletzt geöffnet“).
+- Werte-Bausteine ohne feste Einträge im Profil (Profil „Eigenes“): jedes Item hat zusätzlich `label?: string`.
+- Kampagnendatei: `libraryEntries` – Kopien der Bibliothekseinträge, auf die die Kampagne **als Verweis** zeigt (`source.mode = 'reference'`), jeweils mit `libraryId`. So ist die Kampagne auf einem anderen Gerät vollständig. Beim Import wird ein Bibliothekseintrag nur übernommen, wenn er neuer ist als der vorhandene.
+- `PlayerCharacterMeta.goals` bleibt im Typ; die Ziele stehen in Stufe 1 im Text-Baustein `goals` der Vorlage.
+- Browser-Datenbank: Wahrheitswerte, nach denen gesucht wird (`archived`), stehen als `0/1`. In Dateien bleiben sie `true/false`.
+- Browser-Datenbank: Einträge tragen `campaignId` (Kampagne **oder** Bibliothek, zu der sie gehören) und `linkIds` (alle verknüpften IDs aus Kurzbeschreibung, Text und Meisternotiz) als Index für „Erwähnt in“.
+- Bilder ohne Ordnerzugriff (iPad) und Bilder aus Paketen liegen in der Tabelle `media` unter `<campaignId>:<Pfad>`.
+
 ## Verknüpfungen: Verhalten
 
 - **Anlegen:** `@` → Vorschläge (Name enthält Eingabe, max. 6, zuletzt benutzte zuerst) → Auswahl speichert `{{link:<id>}}` im Text und die ID in `links`.
@@ -264,4 +276,5 @@ Indizes mindestens: `entries` nach `campaignId`, `type`, `name`, `archived`, `ta
 - **Umbenennen:** nur `name` ändert sich, Texte zeigen automatisch den neuen Namen.
 - **Archivieren:** Verknüpfungen bleiben, Darstellung im Text mit Hinweis „archiviert“.
 - **Löschen:** Verknüpfungen werden zu Klartext mit dem letzten Namen.
+- **Bearbeiten:** Im Eingabefeld stehen Verknüpfungen als `@Name`. Beim Verlassen wird jedes `@Name`, das zu einem Eintrag passt, wieder zur ID (längster Name gewinnt; bei gleichen Namen die Verknüpfung, die schon dastand). Unbekannte Namen bleiben Text.
 - **„Erwähnt in“:** alle Einträge, Szenen-Pläne, Pins und Live-Notizen, deren `links` die ID enthalten.
