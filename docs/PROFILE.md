@@ -1,0 +1,186 @@
+# Systemprofile
+
+Ein Systemprofil beschreibt ein Spielsystem **als Daten**. Die App enthält keine systemspezifische Logik in der Oberfläche; sie liest das Profil.
+
+Ausnahme: kleine **Helfer** (z. B. Begegnungsrechner) sind Code-Module, die über einen Schlüssel im Profil eingeschaltet werden.
+
+## Grundsätze
+
+- Ein Profil ist eine JSON-Datei unter `src/profiles/<id>.json` (mitgeliefert) bzw. später importierbar.
+- Texte im Profil sind **eigene Formulierungen** oder stammen aus frei lizenzierten Quellen (SRD 5.1/5.2 CC-BY-4.0, ORC) mit Quellenangabe in `license`. Keine Buchtexte.
+- Profile für Systeme ohne freie Lizenz (Cthulhu, Wilderfeast) enthalten nur **Struktur** (Felder, Listen mit Namen und eigener Kurzbeschreibung). Inhalte wie Monster gibt der Nutzer selbst ein.
+- Profile entstehen in Stufe 1 (Eigenes, D&D 2024) und Stufe 5 (weitere) **gemeinsam mit dem Nutzer**, der Material wie Bögen zeigen kann.
+
+## Aufbau
+
+```ts
+interface SystemProfile {
+  id: string;                    // "dnd-2024"
+  name: string;                  // "D&D 5e (2024)"
+  version: string;               // "1.0.0"
+  formatVersion: 1;
+  license?: { text: string; url?: string };   // Quellenangabe für mitgelieferte Inhalte
+
+  presets: {                     // welche Module eine neue Kampagne dieses Systems aktiv hat
+    modules: string[];           // z. B. ["entries","sessions","combat","dice","maps","music"]
+    accent: string;              // Standard-Akzentfarbe
+  };
+
+  types: EntryTypeTemplate[];    // Vorlagen pro Eintragstyp
+  glossary: GlossaryTerm[];
+  lists: {
+    conditions: ConditionDef[];
+    actions?: ActionCardDef[];   // Handlungskarten (Spielermodus)
+  };
+  actionEconomy?: { key: string; label: string; count?: number }[];
+  turnModel: { kind: 'initiative' | 'free' | 'fixed'; valueKey?: string; label: string };
+  dice: { quick: string[]; formulaSyntax: 'standard'; pool?: PoolDiceDef };
+  ruleLinks: { label: string; urlTemplate: string }[];   // {term} wird ersetzt
+  helpers?: string[];            // z. B. ["encounter-dnd2024"]
+}
+
+interface EntryTypeTemplate {
+  type: string;                  // "creature", "player-character", "person", eigene Typen
+  label: string;
+  cardFields: string[];          // Schlüssel für Detailstufe Karte (1–2 Kennzahlen)
+  compact: string[];             // Bausteine/Schlüssel für Kompakt
+  full: string[];                // Bausteine/Schlüssel für Voll (Reihenfolge = Anzeige)
+  blocks: BlockDef[];
+}
+
+interface BlockDef {
+  key: string;                   // "abilities", "hp", "parts"
+  kind: 'values' | 'resources' | 'conditions' | 'abilities' | 'counters' | 'text';
+  label: string;
+  items?: { key: string; label: string; short?: string; format?: 'number' | 'modifier' | 'percent' | 'text' }[];
+  repeatable?: boolean;          // z. B. Teile bei Wilderfeast: beliebig viele Ressourcen
+}
+
+interface GlossaryTerm { key: string; term: string; short: string; color?: 'style' | 'skill' | 'trait' | 'condition' | 'neutral'; }
+interface ConditionDef { key: string; label: string; short: string; maxLevel?: number; }
+interface ActionCardDef { key: string; label: string; short: string; cost?: string; }
+interface PoolDiceDef { poolDie: string; actionDice: string[]; successOn: number; }
+```
+
+## Beispiel: D&D 5e (2024) – gekürzt
+
+Begriffe in der deutschen Fassung; Werte und Regeln für mitgelieferte Inhalte aus dem **SRD 5.2** (CC-BY-4.0).
+
+```json
+{
+  "id": "dnd-2024",
+  "name": "D&D 5e (2024)",
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "license": { "text": "Enthält Material aus dem System Reference Document 5.2 von Wizards of the Coast LLC, lizenziert unter CC-BY-4.0.", "url": "https://creativecommons.org/licenses/by/4.0/" },
+  "presets": { "modules": ["entries", "sessions", "combat", "dice"], "accent": "#e3a94f" },
+
+  "types": [
+    {
+      "type": "creature",
+      "label": "Kreatur",
+      "cardFields": ["cr"],
+      "compact": ["defense", "hp", "conditions", "actions:2", "behavior"],
+      "full": ["defense", "hp", "abilities", "actions", "behavior", "habitat"],
+      "blocks": [
+        { "key": "defense", "kind": "values", "label": "Kampfwerte", "items": [
+          { "key": "ac", "label": "Rüstungsklasse", "short": "RK" },
+          { "key": "init", "label": "Initiative", "short": "Ini", "format": "modifier" },
+          { "key": "speed", "label": "Bewegung", "format": "text" },
+          { "key": "cr", "label": "Herausforderungsgrad", "short": "HG", "format": "text" }
+        ] },
+        { "key": "hp", "kind": "resources", "label": "Trefferpunkte", "items": [ { "key": "hp", "label": "TP" } ] },
+        { "key": "abilities", "kind": "values", "label": "Attribute", "items": [
+          { "key": "str", "label": "Stärke", "short": "STÄ", "format": "number" },
+          { "key": "dex", "label": "Geschicklichkeit", "short": "GES", "format": "number" },
+          { "key": "con", "label": "Konstitution", "short": "KON", "format": "number" },
+          { "key": "int", "label": "Intelligenz", "short": "INT", "format": "number" },
+          { "key": "wis", "label": "Weisheit", "short": "WEI", "format": "number" },
+          { "key": "cha", "label": "Charisma", "short": "CHA", "format": "number" }
+        ] },
+        { "key": "actions", "kind": "abilities", "label": "Aktionen" },
+        { "key": "conditions", "kind": "conditions", "label": "Zustände" },
+        { "key": "behavior", "kind": "text", "label": "Verhalten" },
+        { "key": "habitat", "kind": "text", "label": "Lebensraum" }
+      ]
+    },
+    {
+      "type": "player-character",
+      "label": "Spielercharakter",
+      "cardFields": ["classLevel"],
+      "compact": ["defense", "hp", "conditions"],
+      "full": ["defense", "hp", "senses", "conditions", "goals"],
+      "blocks": [
+        { "key": "defense", "kind": "values", "label": "Kampfwerte", "items": [
+          { "key": "ac", "label": "Rüstungsklasse", "short": "RK" },
+          { "key": "init", "label": "Initiative", "short": "Ini", "format": "modifier" }
+        ] },
+        { "key": "hp", "kind": "resources", "label": "Trefferpunkte", "items": [ { "key": "hp", "label": "TP" } ] },
+        { "key": "senses", "kind": "values", "label": "Sinne", "items": [ { "key": "pp", "label": "Passive Wahrnehmung", "short": "PW" } ] },
+        { "key": "conditions", "kind": "conditions", "label": "Zustände" },
+        { "key": "goals", "kind": "text", "label": "Ziele & Haken" }
+      ]
+    }
+  ],
+
+  "glossary": [
+    { "key": "advantage", "term": "Vorteil", "short": "Zwei W20 würfeln, das höhere Ergebnis zählt.", "color": "neutral" },
+    { "key": "grappled", "term": "Gepackt", "short": "Bewegungsrate 0; endet, wenn der Packende außer Reichweite ist.", "color": "condition" }
+  ],
+
+  "lists": {
+    "conditions": [
+      { "key": "blinded", "label": "Blind", "short": "Kann nicht sehen; Angriffe gegen dich mit Vorteil, deine mit Nachteil." },
+      { "key": "exhaustion", "label": "Erschöpfung", "short": "Jede Stufe senkt W20-Würfe; Stufe 6 ist tödlich.", "maxLevel": 6 },
+      { "key": "frightened", "label": "Verängstigt", "short": "Nachteil, solange die Quelle sichtbar ist; nicht näher heran." },
+      { "key": "grappled", "label": "Gepackt", "short": "Bewegungsrate 0." },
+      { "key": "poisoned", "label": "Vergiftet", "short": "Nachteil bei Angriffen und Attributswürfen." },
+      { "key": "prone", "label": "Liegend", "short": "Nahkampfangriffe gegen dich mit Vorteil." }
+    ],
+    "actions": [
+      { "key": "attack", "label": "Angriff", "short": "Einen Waffenangriff oder waffenlosen Schlag ausführen." },
+      { "key": "dash", "label": "Spurt", "short": "Zusätzliche Bewegung in Höhe deiner Geschwindigkeit." },
+      { "key": "disengage", "label": "Rückzug", "short": "Bewegen, ohne Gelegenheitsangriffe auszulösen." },
+      { "key": "dodge", "label": "Ausweichen", "short": "Angriffe gegen dich mit Nachteil bis zu deinem nächsten Zug." },
+      { "key": "help", "label": "Helfen", "short": "Einem Verbündeten Vorteil verschaffen." },
+      { "key": "hide", "label": "Verstecken", "short": "Heimlichkeit würfeln, um unbemerkt zu bleiben." },
+      { "key": "influence", "label": "Beeinflussen", "short": "Eine Kreatur durch Worte zu etwas bewegen." },
+      { "key": "magic", "label": "Magie", "short": "Zauber wirken oder magischen Gegenstand einsetzen." },
+      { "key": "ready", "label": "Bereithalten", "short": "Eine Aktion für einen Auslöser aufheben." },
+      { "key": "search", "label": "Suchen", "short": "Mit Weisheit etwas aufspüren." },
+      { "key": "study", "label": "Studieren", "short": "Mit Intelligenz untersuchen oder Wissen abrufen." },
+      { "key": "utilize", "label": "Verwenden", "short": "Einen Gegenstand benutzen." }
+    ]
+  },
+
+  "actionEconomy": [
+    { "key": "action", "label": "Aktion" },
+    { "key": "bonus", "label": "Bonusaktion" },
+    { "key": "reaction", "label": "Reaktion" },
+    { "key": "move", "label": "Bewegung" }
+  ],
+  "turnModel": { "kind": "initiative", "label": "Initiative" },
+  "dice": { "quick": ["W20", "W12", "W10", "W8", "W6", "W4"], "formulaSyntax": "standard" },
+  "ruleLinks": [ { "label": "D&D Beyond", "urlTemplate": "https://www.dndbeyond.com/search?q={term}" } ],
+  "helpers": ["encounter-dnd2024"]
+}
+```
+
+Die Kurztexte oben sind eigene Formulierungen. Vor dem Ausliefern gegen das SRD 5.2 prüfen und die URL-Vorlage einmal testen.
+
+## Helfer
+
+| Schlüssel | Stufe | Was er tut |
+|---|---|---|
+| `encounter-dnd2024` | 3 | EP-Budget pro Charakter je Stufe (Niedrig/Mittel/Hoch) × Anzahl Charaktere; Summe der EP der Gegner; Einordnung als Balken. Tabelle aus dem SRD 5.2 übernehmen. Beispiel Stufe 3: 150 / 225 / 400 EP pro Charakter. |
+| `encounter-dnd2014` | 5 | EP-Schwellen (leicht/mittel/schwer/tödlich) und Multiplikator nach Gegneranzahl (SRD 5.1). |
+| `encounter-pf2e` | 5 | EP-Budget nach Stufenunterschied der Kreaturen zur Gruppe (ORC); Elite/Schwach verschiebt die Stufe um ±1. |
+| `feast-wilderfeast` | 5 | Vergleicht Styles, Skills und Traits eines Monsters mit einem Wilder und hebt hervor, wo das Monster mehr Stufen hat. |
+
+## Hinweise für die übrigen Profile (Stufe 5)
+
+- **D&D 2014:** wie 2024, ohne Initiative im Werteblock der Kreatur, andere Standardaktionen, eigener Begegnungsrechner.
+- **Pathfinder 2e:** Aktionskosten als Symbole (1, 2, 3 Aktionen, Reaktion, frei); Aktions-Tracker „3 Aktionen + 1 Reaktion“; Such-Link Archives of Nethys.
+- **Call of Cthulhu:** Fertigkeiten in Prozent; Ressourcen TP, Stabilität, Magiepunkte, Glück; Zugmodell `fixed` nach GE; Typ „Hinweis“ mit Status gefunden/offen; Fortschrittsuhren.
+- **Wilderfeast:** Styles (Stufen), Skills (Boni), Traits mit Kosten (z. B. „1 Erfolg“, „passiv“); Teile als wiederholbare Ressourcen mit Text „wenn gebrochen“; Werkzeug als Teil bei Wildern; Zustände mit Stufen (Wounded 1–3, Frightened n); Gruppenressource Harmonie; Zugmodell `free`; Abstand 0–4 Strides; Würfelpool aus W6 nach Style plus Aktionswürfel W8 oder W20, Erfolg ab 5. Details mit dem Nutzer und seinem Material abstimmen.
+- **Eigenes:** nur Grundtypen, Werte und Ressourcen frei benennbar, Würfel W20/W6, Zugmodell `initiative`.

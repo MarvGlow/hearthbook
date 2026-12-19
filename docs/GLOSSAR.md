@@ -1,0 +1,43 @@
+# Glossar
+
+Diese Begriffe werden überall gleich verwendet: in der Oberfläche (Deutsch), im Code (Englisch) und in der Doku.
+
+| Deutsch (Oberfläche) | Code | Bedeutung |
+|---|---|---|
+| Kampagne | `Campaign` | Eine laufende Runde mit eigenen Einträgen, Sitzungen und Medien. Gehört zu genau einem Systemprofil und einem Modus. Liegt als eine Datei im Kampagnenordner. |
+| Modus | `CampaignRole` (`gm` / `player`) | Meister oder Spieler. Wird beim Anlegen der Kampagne festgelegt. |
+| Systemprofil / Profil | `SystemProfile` | Daten, die ein Spielsystem beschreiben: Vorlagen, Glossar, Listen, Würfel, Such-Links, Zugmodell, Helfer. |
+| Bibliothek | `Library` | Einträge pro System, die in jeder Kampagne dieses Systems nutzbar sind (z. B. Kreaturen). |
+| Eintrag | `Entry` | Alles, was man anlegt: Person, Ort, Kreatur, Gegenstand, Hinweis, Fraktion, Notiz, Spielercharakter. |
+| Typ | `EntryType` | Art eines Eintrags; bestimmt die Vorlage aus dem Profil. |
+| Vorlage | `Template` | Welche Kern-Bausteine ein Typ in welcher Detailstufe zeigt. |
+| Kern-Baustein | `Block` | Werte, Ressourcen, Zustände, Fähigkeiten, Zähler & Uhren (plus Eintrag und Verknüpfung als Grundlage). |
+| Detailstufe | `DetailLevel` (`card` / `compact` / `full`) | Karte, Kompakt, Voll. |
+| Verknüpfung | `Link` | Verbindung zwischen zwei Einträgen über ID, im Text als `@Name` geschrieben. |
+| Erwähnt in | `Backlinks` | Wo ein Eintrag verknüpft, angepinnt oder in Live-Notizen genannt ist. |
+| Spielercharakter (SC) | `PlayerCharacter` | Eintragstyp für die Figuren der Spieler; speist Gruppe und Kampf-Tracker. |
+| Sitzung | `Session` | Ein Spielabend mit Szenen, Live-Notizen, Kämpfen und Nachbereitung. |
+| Szene | `Scene` | Abschnitt einer Sitzung mit Plan, angepinnten Einträgen und Musik. |
+| Plan | `ScenePlan` | Vorbereitete Stichpunkte einer Szene; am Tisch unverändert. |
+| Anpinnen | `pin` | Einen Eintrag einer Szene zuordnen, damit er am Tisch griffbereit ist. |
+| Live-Notiz | `LiveNote` | Kurze Notiz am Tisch, mit Uhrzeit und optionalen @-Verknüpfungen. Ändert keine Einträge. |
+| Situation | `SituationNote` | Freitext zur aktuellen Lage in der rechten Spalte am Tisch. |
+| Gruppe | `Party` | Alle Spielercharaktere der Kampagne. |
+| Kampf | `Encounter` (laufend: `Combat`) | Wird am Tisch gestartet und beendet; nutzt das Zugmodell des Profils. |
+| Zugmodell | `TurnModel` | `initiative`, `free` (frei mit Haken), `fixed` (Reihenfolge nach einem Wert). |
+| Kampfprotokoll | `CombatLog` | Alle Ereignisse eines Kampfes (Schaden, Zustände, Runden). |
+| Nachbereitung | `Recap` | Ansicht nach der Sitzung in sechs Abschnitten. |
+| Übernehmen / Verwerfen | `accept` / `reject` | Live-Notiz in den Verlauf eines Eintrags eintragen oder verwerfen. |
+| Verlauf | `History` | Übernommene Änderungen eines Eintrags aus Sitzungen. |
+| Meisternotiz | `GmNote` | Privater Text eines Eintrags. Kein „Geheim“-Feld: in der Meisteransicht ist alles privat. |
+| Glossar (Profil) | `Glossary` | Begriffe eines Systems mit Kurzerklärung und Farbe, im Text antippbar. |
+| Such-Link | `RuleLink` | Vorlage für eine Websuche im Regelwerk, z. B. `https://…?q={term}`. |
+| Handlungskarte | `ActionCard` | Kurzinfo zu einer Standardaktion (Spielermodus). |
+| Aktions-Tracker | `ActionEconomy` | Anklickbare Marker für den eigenen Zug (z. B. Aktion, Bonusaktion, Reaktion, Bewegung). |
+| Kampagnenordner | `CampaignFolder` | Ordner auf dem Gerät mit Kampagnendatei und `medien/`. |
+| Verweis | `MediaRef` | Relativer Pfad auf eine Datei im Kampagnenordner. |
+| Kampagnendatei | `CampaignFile` (`.hearthbook`) | JSON mit allen Daten der Kampagne, ohne Medien. |
+| Paket | `Package` (`.hearthpack`) | ZIP mit Kampagnendatei und verwendeten Medien. |
+| Spieler-Paket | `PlayerPackage` | Paket mit ausgewählten Inhalten für Spieler (Pregens, Handouts, Karten). |
+| Charakter-Karte | `CharacterCard` (`.hearthchar`) | Kleine Datei eines Spielers mit den Meister-Feldern seines Charakters. |
+| Archivieren | `archive` | Eintrag aus Listen und Suche entfernen, Verknüpfungen bleiben, wiederherstellbar. |

@@ -1,0 +1,114 @@
+# Gestaltung und Bedienung
+
+Referenz für Aussehen und Verhalten ist der Prototyp in `docs/prototyp/` (Bildschirmfotos und Quelltext). Diese Datei fasst die Regeln zusammen.
+
+## Grundhaltung
+
+- **Modernes Werkzeug**, kein Fantasy-Kitsch: keine Pergament-Texturen, keine verschnörkelten Schriften, keine Verläufe als Dekoration, keine Emojis als Symbole.
+- Stimmung entsteht über den **Akzent pro Kampagne** (Farbe, optional Überschriftenschrift), nicht über Dekoration.
+- Lesbarkeit und Tempo vor Effekten.
+
+## Farben
+
+Dunkles Design ist Standard, helles Design wählbar. Werte für Dunkel (aus dem Prototyp):
+
+| Rolle | Wert |
+|---|---|
+| Hintergrund | `#14161b` |
+| Fläche (Panel) | `#1d2028` |
+| Fläche erhöht / Knopf | `#252935` |
+| Linie | `#2e3340` / `#3a4050` |
+| Text | `#e8e9ee` |
+| Text gedämpft | `#a7adba` |
+| Überschriften | `#f3f1ea` |
+| Akzent (Standard D&D) | `#e3a94f`, Text auf Akzent `#1a1408` |
+| Spielermodus-Akzent | `#5fa86b`, Text darauf `#0d1a10` |
+| Lebensbalken | gut `#5fa86b`, mittel `#d9a441`, kritisch `#d0644f` |
+| Aktiv-Hintergrund (Auswahl) | `#3a3222` |
+
+- Kontrast mindestens 4.5:1 für Text, auch für kleine graue Beschriftungen.
+- Farben, die unterschieden werden müssen, unterscheiden sich auch in der Helligkeit.
+- Glossar-Begriffe bekommen pro Art eine Farbe aus dem Profil (z. B. Zustände, Styles, Skills), nur als Textfarbe oder dezente Unterstreichung.
+- Helles Design: dieselben Rollen, eigene Werte; in Stufe 0 festlegen.
+
+## Schrift
+
+- Oberfläche: **Inter** (400, 500, 600, 700).
+- Überschriften und Namen von Einträgen: **Source Serif 4** (600, 700).
+- Beide lokal eingebunden.
+- Grundgröße 15 px, Beschriftungen 12 px in Großbuchstaben mit leichter Sperrung, große Titel 28–40 px.
+
+## Formen und Abstände
+
+- Panels mit 12 px Radius, Knöpfe 8 px, Chips voll gerundet.
+- Abstände in Schritten von 4 px; zwischen Panels 14 px.
+- Touch-Flächen mindestens 44 px hoch (das Surface wird auch mit Finger und Stift bedient).
+
+## Bildschirmaufbau
+
+### Grundgerüst (Meister)
+
+```
+┌──────────────────────────────────────────────────────────────┐
+│ ← Kampagnen │ Kampagne · System · Sitzung │ Phase │ Suche   │  Kopf
+├──────────┬──────────────────────────────────┬────────────────┤
+│ Bereiche │ Inhalt                            │ Kontext        │
+│ Liste    │ (Eintrag, Szene, Nachbereitung)   │ (Verknüpfungen,│
+│          │                                   │  Gruppe, Kampf)│
+├──────────┴──────────────────────────────────┴────────────────┤
+│ Leiste am Tisch: Musik · Würfel                              │  nur „Am Tisch“, bleibt sichtbar
+└──────────────────────────────────────────────────────────────┘
+```
+
+- Der **Phasen-Umschalter** (Vorbereiten · Am Tisch · Nachbereiten) bestimmt, was Mitte und rechts zeigen.
+- Spalten brechen bei schmalen Fenstern um (Inhalt zuerst).
+
+### Startbildschirm
+
+Titel, Aktionen (Neue Kampagne, Paket importieren, Charakter-Karte importieren, Einstellungen), Kampagnenliste als Karten mit Farbfeld, System, Modus, Stand und „Öffnen“. Rechts: Sicherung (hervorgehoben, wenn älter als 7 Tage), Bibliotheken, Systemprofile.
+
+### Vorbereiten
+
+- Links: Reiter **Welt** (neuer Eintrag, Filter, Liste nach Typ gruppiert) und **Sitzung planen** (Szenenliste).
+- Mitte: Eintrag mit Name (direkt umbenennbar), Typ, Kennzahl, Umschalter für die Detailstufe, Bild, Text, Bausteine, Meisternotiz, Verlauf, Archivieren.
+- Rechts: Verknüpft mit, Erwähnt in, systemspezifische Helfer (z. B. Begegnungsrechner bei Kreaturen).
+
+### Am Tisch
+
+- Links: Szenen.
+- Mitte: Plan, angepinnte Einträge (antippen → Kompakt-Karte), Live-Notizen mit Eingabezeile.
+- Rechts: Gruppe und Situation; nach „Kampf starten“ der Kampf-Tracker; „Kampf beenden“ klappt ihn wieder zu.
+- Unten: Leiste mit Würfeln (später Musik), immer sichtbar.
+
+### Nachbereiten
+
+Sechs nummerierte Abschnitte: links Rückblick, Änderungen an der Welt, Ereignisse & Kämpfe; rechts Offene Fäden, Belohnung & Zeit, Für die nächste Sitzung.
+
+### Spielermodus
+
+Eine Spalte (max. ca. 620 px breit), große Flächen, Navigation unten (Charakter, Tagebuch, Personen, Würfel). Oben Ressourcen, darunter Aktions-Tracker und Handlungskarten.
+
+## Detailstufen
+
+| Stufe | Wo | Zeigt |
+|---|---|---|
+| Karte | Listen, Suche, Verknüpfungen | Bild klein, Name, Typ, 1–2 Kennzahlen |
+| Kompakt | Am Tisch, Kampf-Tracker | Bild mittel, Kurzbeschreibung, Ressourcen, Zustände, wichtigste Fähigkeiten, Verhalten, letzte Änderung |
+| Voll | Vorbereiten | alles, bearbeitbar |
+
+## Bedienregeln
+
+1. **Am Tisch höchstens zwei Klicks** für häufige Handlungen.
+2. **Direktes Bearbeiten**: Text sieht aus wie Text, zeigt beim Überfahren/Fokus einen Rahmen, speichert automatisch.
+3. **Kein Speichern-Knopf**, aber sichtbarer Hinweis „Gespeichert ✓ hh:mm“.
+4. **Rückfragen nur bei Folgen**: Archivieren zeigt, wo ein Eintrag verwendet wird; endgültiges Löschen braucht Bestätigung.
+5. **Leere Felder ausblenden** (in Karte und Kompakt); in Voll als dezente Platzhalter.
+6. **Jede Ansicht beantwortet eine Frage**: Was plane ich? Was passiert gerade? Was ist passiert?
+7. **Tastatur**: Strg+K Suche, Strg+N neuer Eintrag, Strg+S sichern, Enter Live-Notiz, Esc schließen, Alt+←/→ zurück/vor.
+8. **Bewegung sparsam**: Würfelanimation ca. 0,6 s; bei `prefers-reduced-motion` keine Animation.
+
+## Barrierefreiheit
+
+- Echte Bedienelemente (`button`, `a`, `input` mit `label`), sichtbarer Fokus.
+- Symbole ohne Text bekommen `aria-label`.
+- Bilder haben einen Alternativtext (Standard: Name des Eintrags).

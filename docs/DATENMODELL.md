@@ -1,0 +1,267 @@
+# Datenmodell
+
+Die Strukturen sind als TypeScript-Typen beschrieben. Sie sind verbindlich in der Absicht, nicht in jedem Detail: Felder dürfen ergänzt werden, wenn eine Stufe es braucht. Umbenennen oder Entfernen von Feldern nur nach Rückfrage.
+
+## Grundregeln
+
+1. **IDs statt Namen.** Jedes Objekt hat eine stabile `id` (UUID v4 oder nanoid). Verknüpfungen, Pins und Verweise speichern IDs.
+2. **Schichten trennen.** Kern-Typen kennen keine Spielbegriffe. Was „RK“, „Ausdauer“ oder „Angriff“ ist, steht im Profil.
+3. **Formatversion ab Tag 1.** Jede Datei hat `format` und `formatVersion`. Hochrüsten wird erst in Stufe 5 gebaut; bis dahin dürfen alte Versionen abgelehnt werden (mit verständlicher Meldung).
+4. **Medien sind Verweise.** In Daten steht nie ein Bild selbst (außer im internen Speicher auf Geräten ohne Ordnerzugriff).
+5. **Zeitstempel** als ISO-Strings (`createdAt`, `updatedAt`).
+
+## Ordner auf dem Gerät
+
+```
+Hearthbook/
+├─ Bibliothek/
+│  ├─ dnd-2024.hearthlib
+│  └─ wilderfeast.hearthlib
+└─ Kampagnen/
+   └─ Nebelkueste/
+      ├─ kampagne.hearthbook
+      └─ medien/
+         ├─ npc/merla.jpg
+         ├─ karten/hafen.png
+         └─ musik/taverne.mp3
+```
+
+- Auf Windows (Edge/Chrome) wählt der Nutzer den Ordner `Hearthbook` einmal; der Zugriff wird gespeichert und ggf. pro Sitzung bestätigt.
+- Ohne Ordnerzugriff (z. B. iPad) liegen importierte Medien im internen App-Speicher (OPFS oder IndexedDB) unter demselben relativen Pfad.
+
+## Kern-Typen
+
+```ts
+type Id = string;
+
+interface Campaign {
+  id: Id;
+  name: string;
+  profileId: string;            // z. B. "dnd-2024"
+  role: 'gm' | 'player';
+  accent: string;               // Akzentfarbe, z. B. "#e3a94f"
+  folderName?: string;          // Name des Kampagnenordners
+  createdAt: string; updatedAt: string;
+  lastBackupAt?: string;
+  entryIds: Id[];               // Reihenfolge/Bestand
+  sessionIds: Id[];
+  openThreads: Thread[];        // offene Fäden über Sitzungen hinweg
+  settings: { libraryIds: Id[] };
+}
+
+interface Entry {
+  id: Id;
+  type: string;                 // Grundtyp oder Profil-Typ, z. B. "creature"
+  name: string;
+  tags: string[];
+  summary: string;              // Kurzbeschreibung, darf @-Verknüpfungen enthalten
+  body: RichText;               // ausführlicher Text mit Verknüpfungen
+  gmNote: string;               // Meisternotiz
+  image?: MediaRef;             // Hauptbild
+  gallery: MediaRef[];
+  blocks: BlockValues;          // Werte der Kern-Bausteine, Schlüssel aus der Profil-Vorlage
+  history: HistoryItem[];       // Verlauf aus Sitzungen
+  status?: string;              // z. B. "geflohen", "tot", "bei Brom"
+  archived: boolean;
+  source?: { libraryId: Id; entryId: Id; mode: 'copy' | 'reference' };
+  createdAt: string; updatedAt: string;
+}
+
+// Text mit Verknüpfungen: Klartext plus Markierungen nach ID.
+// Darstellung ersetzt Markierungen durch den aktuellen Namen.
+interface RichText {
+  text: string;                 // z. B. "Kennt {{link:7f3a}} seit Jahren"
+  links: Id[];                  // alle verknüpften IDs (für "Erwähnt in")
+}
+
+interface MediaRef {
+  path: string;                 // relativ, z. B. "medien/npc/merla.jpg"
+  kind: 'image' | 'map' | 'audio' | 'pdf';
+  width?: number; height?: number;
+}
+
+interface HistoryItem {
+  sessionId: Id;
+  sceneId?: Id;
+  text: string;
+  status?: string;
+  at: string;
+}
+
+interface Thread { id: Id; text: string; done: boolean; createdInSession?: Id; }
+```
+
+### Kern-Bausteine
+
+```ts
+// Werte, die ein Eintrag zu den Bausteinen seiner Vorlage hat.
+// Schlüssel (z. B. "ac", "abilities", "parts") kommen aus der Profil-Vorlage.
+type BlockValues = Record<string, BlockValue>;
+
+type BlockValue =
+  | { kind: 'values'; items: { key: string; value: number | string }[] }                    // Werte
+  | { kind: 'resources'; items: { key: string; label?: string; current: number; max: number; brokenText?: string }[] }  // Ressourcen
+  | { kind: 'conditions'; items: { key: string; level: number }[] }                         // Zustände
+  | { kind: 'abilities'; items: { name: string; cost?: string; text: string }[] }            // Fähigkeiten
+  | { kind: 'counters'; items: { key: string; label: string; value: number; max?: number; segments?: number }[] }  // Zähler & Uhren
+  | { kind: 'text'; value: string };                                                        // freies Feld (z. B. Verhalten)
+```
+
+Beispiele:
+- D&D-Kreatur: `values` (Attribute), `resources` (TP), `abilities` (Aktionen), `text` (Verhalten).
+- Wilderfeast-Monster: `values` (Styles, Skills), `resources` (Ausdauer + je Teil eine Haltbarkeit mit `brokenText`), `abilities` (Traits mit Kosten), `text` (Verhalten).
+- Cthulhu-Ermittler: `values` (Fertigkeiten in %), `resources` (TP, Stabilität, Magiepunkte).
+
+### Spielercharakter
+
+Ein `Entry` mit `type: 'player-character'` und zusätzlich:
+
+```ts
+interface PlayerCharacterMeta {
+  playerName: string;
+  classLevel: string;           // Freitext, z. B. "Waldläuferin 3"
+  quickStats: string[];         // Schlüssel aus der Vorlage, die im Gruppen-Panel stehen
+  goals: string;
+}
+```
+
+Gespeichert als `blocks.pc` vom Typ `values` plus `playerName`, `classLevel`, `goals` am Entry (Feld `pc?: PlayerCharacterMeta`).
+
+## Sitzungen
+
+```ts
+interface Session {
+  id: Id;
+  number: number;
+  date?: string;
+  title?: string;
+  scenes: Scene[];
+  liveNotes: LiveNote[];
+  combats: CombatSummary[];
+  recap: Recap;
+}
+
+interface Scene {
+  id: Id;
+  title: string;
+  plan: RichText;
+  pinnedEntryIds: Id[];
+  musicSceneId?: Id;            // ab Stufe 7
+  playedAt?: string;
+}
+
+interface LiveNote {
+  id: Id;
+  sceneId: Id;
+  at: string;                   // Uhrzeit
+  text: RichText;               // @-Verknüpfungen als IDs
+  state: 'open' | 'accepted' | 'rejected';
+}
+
+interface CombatSummary {
+  id: Id;
+  sceneId: Id;
+  rounds: number;
+  summary: string;              // z. B. "3 Runden · 2 von 3 Gegnern besiegt"
+  log: CombatLogItem[];
+}
+
+interface CombatLogItem { round: number; combatantName: string; text: string; }
+
+interface Recap {
+  previously: string;           // "Was bisher geschah"
+  rewards: string;              // EP, Beute
+  timeText: string;             // Spielzeit / Kalenderdatum als Text
+  nextTodos: { id: Id; text: string; done: boolean }[];
+}
+```
+
+Situation am Tisch (`situationNote`) und der laufende Kampf sind **Sitzungszustand**: Sie werden gespeichert, damit nichts verloren geht, aber nicht exportiert, sobald die Sitzung abgeschlossen ist.
+
+### Laufender Kampf
+
+```ts
+interface Combat {
+  sessionId: Id; sceneId: Id;
+  turnModel: 'initiative' | 'free' | 'fixed';
+  round: number;
+  activeIndex: number;
+  combatants: Combatant[];
+  log: CombatLogItem[];
+}
+
+interface Combatant {
+  id: Id;
+  entryId?: Id;                 // SC oder Kreatur
+  name: string;                 // z. B. "Schilfkobold A"
+  order: number;                // Initiative oder Wert
+  acted?: boolean;              // für Zugmodell "free"
+  resources: { key: string; label: string; current: number; max: number; broken?: boolean }[];
+  conditions: { key: string; level: number }[];
+  extra?: Record<string, number>; // z. B. Wilderfeast { strides: 2 }
+}
+```
+
+## Dateiformate
+
+### Kampagnendatei `kampagne.hearthbook`
+
+JSON:
+
+```json
+{
+  "format": "hearthbook.campaign",
+  "formatVersion": 1,
+  "app": "Hearthbook 0.x",
+  "profile": { "id": "dnd-2024", "version": "1.0.0" },
+  "campaign": { },
+  "entries": [ ],
+  "sessions": [ ],
+  "media": [ { "path": "medien/npc/merla.jpg", "kind": "image" } ]
+}
+```
+
+### Paket `.hearthpack`
+
+ZIP mit:
+```
+manifest.json           // format "hearthbook.package", formatVersion, Art: "campaign" | "player"
+kampagne.hearthbook
+medien/…                // nur verwendete Dateien, Bilder auf max. 2048 px verkleinert, keine Audiodateien
+```
+
+Ein **Spieler-Paket** (`Art: "player"`) enthält nur ausgewählte Einträge (z. B. Pregens, Handouts, Karten) und keine Meisternotizen, keine Sitzungen, keine Live-Notizen.
+
+### Bibliothek `.hearthlib`
+
+```json
+{ "format": "hearthbook.library", "formatVersion": 1, "profile": { "id": "dnd-2024" }, "entries": [ ] }
+```
+
+### Charakter-Karte `.hearthchar`
+
+```json
+{
+  "format": "hearthbook.character",
+  "formatVersion": 1,
+  "profile": { "id": "dnd-2024" },
+  "character": { "name": "Ilva", "playerName": "Anna", "classLevel": "Waldläuferin 3", "blocks": { }, "image": null }
+}
+```
+
+Beim Import im Meistermodus: Zuordnung zu einem vorhandenen SC (Vorschlag nach Name), aktualisiert werden nur `blocks` der Meister-Felder, `classLevel` und Bild. Meisternotiz und Verlauf bleiben unangetastet.
+
+## Browser-Datenbank (Dexie)
+
+Tabellen: `campaigns`, `entries`, `sessions`, `libraries`, `profiles`, `media` (nur für Geräte ohne Ordnerzugriff), `settings`, `handles` (gespeicherter Ordnerzugriff).
+
+Indizes mindestens: `entries` nach `campaignId`, `type`, `name`, `archived`, `tags` (multiEntry).
+
+## Verknüpfungen: Verhalten
+
+- **Anlegen:** `@` → Vorschläge (Name enthält Eingabe, max. 6, zuletzt benutzte zuerst) → Auswahl speichert `{{link:<id>}}` im Text und die ID in `links`.
+- **Neu anlegen:** unbekannter Name → leerer Eintrag Typ `note`, ID sofort verwendet.
+- **Umbenennen:** nur `name` ändert sich, Texte zeigen automatisch den neuen Namen.
+- **Archivieren:** Verknüpfungen bleiben, Darstellung im Text mit Hinweis „archiviert“.
+- **Löschen:** Verknüpfungen werden zu Klartext mit dem letzten Namen.
+- **„Erwähnt in“:** alle Einträge, Szenen-Pläne, Pins und Live-Notizen, deren `links` die ID enthalten.

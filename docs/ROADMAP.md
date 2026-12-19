@@ -1,0 +1,147 @@
+# Roadmap
+
+Jede Stufe endet mit einem **Test am echten Gerät** durch den Nutzer. Erst wenn alle Abnahmekriterien abgehakt sind, beginnt die nächste Stufe. Anforderungs-IDs verweisen auf `ANFORDERUNGEN.md`.
+
+Reihenfolge: **0 Grundgerüst → 1 Datenkern → 2 Sitzungen & Am Tisch → 3 Kampf, Würfel & Glossar → 4 Spielermodus → 5 Weitere Profile & Versionierung → 6 Karten → 7 Musik → 8 Zeitleiste & Kalender**
+
+---
+
+## Stufe 0 – Grundgerüst
+
+**Ziel:** Eine leere, installierbare App mit dem richtigen Rahmen.
+
+Umfang: Projekt mit Vite, React, TypeScript (strict), Linting, Vitest · PWA mit Offline-Cache · i18n (de/en) · Farben und Schriften als Design-Tokens, Hell/Dunkel · App-Rahmen mit Kopf und Phasen-Umschalter (leer) · Dexie-Datenbank mit leeren Tabellen · GitHub Actions: Tests und Deployment auf GitHub Pages · README im Repo.
+
+Anforderungen: G1, G2, G3.
+
+**Abnahme**
+- [ ] Die App ist unter der GitHub-Pages-Adresse erreichbar.
+- [ ] Sie lässt sich auf Windows (Edge) und auf dem iPad installieren und startet danach ohne Internet.
+- [ ] Sprache und Hell/Dunkel lassen sich umschalten und bleiben nach Neustart erhalten.
+- [ ] Tests laufen in GitHub Actions grün.
+
+---
+
+## Stufe 1 – Datenkern
+
+**Ziel:** Kampagnen anlegen, Einträge schreiben und verknüpfen, Bilder einbinden, sichern und auf ein anderes Gerät bringen.
+
+Umfang:
+- Startbildschirm und Kampagnenverwaltung (S1–S8)
+- Einträge mit Typen, Vorlagen, Detailstufen, direktem Bearbeiten, Umbenennen, Archiv (E1–E13)
+- @-Verknüpfungen mit IDs, „Verknüpft mit“ und „Erwähnt in“ (V1–V5)
+- Bilder per Ordnerverweis und Galerie (M1–M5)
+- Kampagnendatei, Paket, Bibliothek: Export und Import (X1–X4, X7)
+- Profile „Eigenes“ und D&D 2024 (R1), Bausteine-Darstellung
+- Suche, Liste mit Filter, Zurück/Vor, Speichern-Hinweis, Warnungen (G4–G10)
+
+**Abnahme**
+- [ ] Ich kann eine D&D-2024-Kampagne anlegen und einen Kampagnenordner wählen.
+- [ ] Ich kann eine Kreatur, eine Person, einen Ort, einen Hinweis und einen Spielercharakter anlegen; jede zeigt die Felder ihrer Vorlage.
+- [ ] Ich kann im Text mit @ verknüpfen, auch mit einem noch nicht vorhandenen Namen.
+- [ ] Nach dem Umbenennen eines Eintrags stimmen alle Verknüpfungen.
+- [ ] Ein Eintrag zeigt Karte, Kompakt und Voll sinnvoll unterschiedlich.
+- [ ] Ich kann ein Bild aus dem Ordner zuordnen; es erscheint in allen Detailstufen; fehlt die Datei, sehe ich eine Warnung.
+- [ ] Ich kann archivieren und wiederherstellen.
+- [ ] Ich kann die Kampagne als Paket exportieren, auf dem iPad importieren und dort mit Bildern ansehen.
+- [ ] Die Suche findet Einträge über Strg+K.
+- [ ] Tests für Verknüpfungen, Umbenennen und Export/Import-Rundlauf sind vorhanden und grün.
+
+---
+
+## Stufe 2 – Sitzungen & Am Tisch
+
+**Ziel:** Eine Sitzung planen, am Tisch leiten und nachbereiten.
+
+Umfang: Sitzungen und Szenen, Plan, Anpinnen (P1–P4) · Ansicht „Am Tisch“ mit Szenen, angepinnten Einträgen, Live-Notizen, Gruppe, Situation (T1–T5, T7) · Würfel mit Formeln, Animation, Verlauf (W1, W2, W4, W5) · Nachbereitung in sechs Abschnitten mit Übernehmen/Verwerfen (N1–N7) · Verlauf in Einträgen befüllt (E10).
+
+**Abnahme**
+- [ ] Ich kann eine Sitzung mit drei Szenen planen und Einträge anpinnen.
+- [ ] Am Tisch sehe ich pro Szene Plan, angepinnte Einträge (Kompakt) und schreibe Live-Notizen mit Enter, auch mit @-Verknüpfung.
+- [ ] Rechts sehe ich die Gruppe aus den Spielercharakteren und eine Situationsnotiz.
+- [ ] Ich kann `2W6+3` würfeln; die Animation entfällt bei reduzierter Bewegung.
+- [ ] In der Nachbereitung sind die Live-Notizen nach Einträgen gruppiert; Übernehmen erscheint im Verlauf des Eintrags, Verwerfen ändert nichts.
+- [ ] Der Rückblick erscheint zu Beginn der nächsten Sitzung.
+- [ ] Ein echter Spielabend lief ohne Papiernotizen (Test durch den Nutzer).
+
+---
+
+## Stufe 3 – Kampf, Würfel & Glossar
+
+**Ziel:** Kämpfe am Tisch führen und Regeln schnell nachschlagen.
+
+Umfang: Kampf-Tracker mit Zugmodell aus dem Profil (K1–K5, K7, K8, T6) · Würfelpool/Vorteil über Profil (W3) · Glossar-Hervorhebung und Such-Links (R2, R3) · Begegnungsrechner D&D 2024 (R4) · Handlungskarten-Daten im Profil (für Stufe 4).
+
+**Abnahme**
+- [ ] „Kampf starten“ übernimmt alle SCs; ich füge zwei gleiche Kreaturen hinzu (A/B).
+- [ ] Initiative eintragen, sortieren, „Nächster Zug“, Runden zählen funktionieren.
+- [ ] Schaden, Heilung und Zustände mit Stufen sind in höchstens zwei Klicks eingetragen.
+- [ ] „Kampf beenden“ legt eine Zusammenfassung in die Sitzung, Protokoll aufklappbar.
+- [ ] Glossar-Begriffe im Text sind antippbar und zeigen Kurzinfo und Such-Link.
+- [ ] Der Begegnungsrechner ordnet eine Begegnung korrekt ein (Test gegen Beispielwerte aus dem SRD).
+
+---
+
+## Stufe 4 – Spielermodus
+
+**Ziel:** Spieler nutzen Hearthbook für ihren Charakter.
+
+Umfang: SP1–SP7 · Spieler-Paket (X5) · Charakter-Karte (X6, S4).
+
+**Abnahme**
+- [ ] Ich kann eine Spielerkampagne anlegen und einen D&D-2024-Charakter führen.
+- [ ] Der Aktions-Tracker setzt sich mit „Zug beenden“ zurück; Handlungskarten zeigen Kurzinfos.
+- [ ] Der Spielermodus ist auf einem Windows-Laptop und auf dem iPad gut bedienbar.
+- [ ] Als Meister exportiere ich ein Spieler-Paket mit einem Pregen; als Spieler importiere ich es.
+- [ ] Als Spieler exportiere ich eine Charakter-Karte; als Meister aktualisiere ich damit den SC, ohne meine Notizen zu verlieren.
+
+---
+
+## Stufe 5 – Weitere Profile & Versionierung
+
+**Ziel:** Alle geplanten Systeme nutzbar; Daten bleiben ab jetzt über Updates hinweg lesbar.
+
+Umfang: Profile D&D 2014, PF2e, Cthulhu, Wilderfeast **gemeinsam mit dem Nutzer und seinem Material** (R6) · Begegnungsrechner D&D 2014 und PF2e (R5) · Wilderfeast: Teile, Strides, Monster-Ziel, Festmahl-Vergleich (K6, R7) · Cthulhu: Hinweise, Stabilität, Uhren (R8) · Hochrüsten älterer Dateiformate (X8).
+
+**Abnahme**
+- [ ] Je System eine Testkampagne mit Kreatur bzw. Monster, SC und einem Kampf.
+- [ ] Ein Wilderfeast-Monster hat mehrere Teile mit eigener Haltbarkeit; ein gebrochenes Teil zeigt seinen anderen Text.
+- [ ] Eine Kampagnendatei aus Stufe 4 wird nach einem Formatwechsel automatisch hochgerüstet.
+
+---
+
+## Stufe 6 – Karten
+
+Umfang: KA1–KA6. Bilder und PDF-Seiten (einmalig mit pdf.js umgewandelt), Ausschnitte, Pins mit Verknüpfungen, Ebenen, Nebel.
+
+**Abnahme**
+- [ ] Eine PDF-Seite wird als Karte eingebunden; Pins verlinken auf Einträge.
+- [ ] Meister- und Spielerfassung derselben Karte über Ebenen.
+- [ ] Nebel lässt sich auf- und zudecken, mit Maus, Finger und Stift.
+- [ ] Karten kommen im Paket aufs iPad.
+
+---
+
+## Stufe 7 – Musik
+
+Umfang: MU1–MU3, P5. Musik-Szenen mit Ambiente-Schichten und Effekten aus dem Kampagnenordner (nur Windows), Überblendung, Steuerung in der Leiste am Tisch.
+
+**Abnahme**
+- [ ] Beim Szenenwechsel wechselt die Musik mit Überblendung.
+- [ ] Ambiente-Schichten lassen sich einzeln laut/leise stellen.
+
+---
+
+## Stufe 8 – Zeitleiste & Kalender
+
+Umfang: Z1, Z2.
+
+**Abnahme**
+- [ ] Übernommene Änderungen und Sitzungen erscheinen auf einer Zeitleiste.
+- [ ] Ein eigener Kalender mit eigenen Monatsnamen lässt sich anlegen.
+
+---
+
+## Später (ohne Stufe)
+
+Profil-Editor in der App · SRD-Import als Startbibliothek · optionales Zeige-Modul für einen zweiten Bildschirm · erweiterte Kalender.
