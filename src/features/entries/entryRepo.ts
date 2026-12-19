@@ -103,6 +103,8 @@ async function patchRecord(id: Id, patch: EntryPatch, now: string): Promise<void
   const record = await db.entries.get(id);
   if (!record) return;
   const next: EntryRecord = { ...record, ...patch, updatedAt: now };
+  // The link list of a text always follows its markers.
+  if (patch.body) next.body = toRichText(patch.body.text);
   next.linkIds = linkIdsOf(next);
   await db.entries.put(next);
   if (patch.name !== undefined || patch.type !== undefined) {

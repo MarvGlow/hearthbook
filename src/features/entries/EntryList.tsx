@@ -1,0 +1,139 @@
+import { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { typeLabel } from '../../core/profiles/registry';
+import { useLocalize } from '../../core/profiles/useLocalize';
+import { useUi, type SidebarTab } from '../../core/ui/store';
+import { useCampaign, type KnownEntry } from '../campaign/CampaignContext';
+import { EntryCard } from './EntryCard';
+
+type Sort = 'name' | 'updated';
+
+/** E12: entries grouped by type, filterable by name, type and tags, sortable. */
+export function EntryList() {
+  const { t, i18n } = useTranslation();
+  const lt = useLocalize();
+  const { entries, libraryEntries, profile } = useCampaign();
+  const tab = useUi((s) => s.sidebarTab);
+  const setTab = useUi((s) => s.setSidebarTab);
+  const entryId = useUi((s) => s.entryId);
+  const openEntry = useUi((s) => s.openEntry);
+  const setNewEntryOpen = useUi((s) => s.setNewEntryOpen);
+  const [filter, setFilter] = useState('');
+  const [type, setType] = useState('');
+  const [tags, setTags] = useState<string[]>([]);
+  const [sort, setSort] = useState<Sort>('name');
+
+  const source: KnownEntry[] = useMemo(() => {
+    if (tab === 'library') return libraryEntries.filter((e) => !e.archived);
+    return entries.filter((e) => (tab === 'archive' ? e.archived : !e.archived));
+  }, [tab, entries, libraryEntries]);
+
+  const allTags = useMemo(() => [...new Set(source.flatMap((e) => e.tags))].sort((a, b) => a.localeCompare(b)), [source]);
+
+  const visible = useMemo(() => {
+    const q = filter.trim().toLowerCase();
+    return source
+      .filter((e) => !q || e.name.toLowerCase().includes(q))
+      .filter((e) => !type || e.type === type)
+      .filter((e) => tags.every((tag) => e.tags.includes(tag)))
+      .sort((a, b) => (sort === 'name' ? a.name.localeCompare(b.name) : b.updatedAt.localeCompare(a.updatedAt)));
+  }, [source, filter, type, tags, sort]);
+
+  // Group in the order of the profile's types; unknown types at the end.
+  const order = (profile?.types ?? []).map((tp) => tp.type);
+  const groups = new Map<string, KnownEntry[]>();
+  for (const e of visible) groups.set(e.type, [...(groups.get(e.type) ?? []), e]);
+  const groupKeys = [...groups.keys()].sort((a, b) => {
+    const ia = order.indexOf(a);
+    const ib = order.indexOf(b);
+    return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+  });
+
+  const tabs: SidebarTab[] = ['world', 'archive', 'library'];
+  const filtered = filter.trim() !== '' || type !== '' || tags.length > 0;
+
+  return (
+    <div className="entry-list">
+      <div className="entry-list__tabs" role="group" aria-label={t('layout.sidebar')}>
+        {tabs.map((tb) => (
+          <button key={tb} type="button" className="button button--small" aria-pressed={tab === tb} onClick={() => setTab(tb)}>
+            {t(`entries.${tb}`)}
+          </button>
+        ))}
+      </div>
+      {tab === 'world' && (
+        <button type="button" className="button entry-list__new" onClick={() => setNewEntryOpen(true)} title="Strg+N">
+          {t('entries.newEntry')}
+        </button>
+      )}
+
+      <input
+        className="input"
+        type="search"
+        value={filter}
+        placeholder={t('entries.filter')}
+        aria-label={t('entries.filter')}
+        onChange={(event) => setFilter(event.target.value)}
+      />
+      <div className="entry-list__controls">
+        <select className="select" aria-label={t('entries.filterType')} value={type} onChange={(e) => setType(e.target.value)}>
+          <option value="">{t('entries.allTypes')}</option>
+          {(profile?.types ?? []).map((tp) => (
+            <option key={tp.type} value={tp.type}>
+              {lt(tp.label)}
+            </option>
+          ))}
+        </select>
+        <select className="select" aria-label={t('entries.sort')} value={sort} onChange={(e) => setSort(e.target.value as Sort)}>
+          <option value="name">{t('entries.sortName')}</option>
+          <option value="updated">{t('entries.sortUpdated')}</option>
+        </select>
+      </div>
+      {allTags.length > 0 && (
+        <div className="row" role="group" aria-label={t('entries.tagFilter')}>
+          {allTags.map((tag) => (
+            <button
+              key={tag}
+              type="button"
+              className="chip chip--toggle"
+              aria-pressed={tags.includes(tag)}
+              onClick={() => setTags((cur) => (cur.includes(tag) ? cur.filter((x) => x !== tag) : [...cur, tag]))}
+            >
+              {tag}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {visible.length === 0 && (
+        <p className="empty-hint small">
+          {filtered
+            ? t('entries.emptyFilter')
+            : tab === 'archive'
+              ? t('entries.emptyArchive')
+              : tab === 'library'
+                ? t('entries.emptyLibrary', { system: profile?.name ?? '' })
+                : t('entries.emptyWorld')}
+        </p>
+      )}
+
+      {groupKeys.map((key) => {
+        const items = groups.get(key) ?? [];
+        return (
+          <section key={key} className="entry-list__group" aria-label={typeLabel(profile, key, i18n.language)}>
+            <h3 className="label">
+              {typeLabel(profile, key, i18n.language)} · {items.length}
+            </h3>
+            <ul className="entry-list__items">
+              {items.map((e) => (
+                <li key={e.id}>
+                  <EntryCard entry={e} hideType active={e.id === entryId} onOpen={() => openEntry(e.id)} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        );
+      })}
+    </div>
+  );
+}

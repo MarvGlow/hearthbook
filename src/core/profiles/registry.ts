@@ -65,3 +65,10 @@ export function validateProfile(profile: SystemProfile): string[] {
   }
   return problems;
 }
+
+/** Label of an entry type, e.g. "Kreatur"; unknown types show their key. */
+export function typeLabel(profile: SystemProfile | undefined, type: string | undefined, language: string): string {
+  if (!type) return '';
+  const template = getTemplate(profile, type);
+  return template ? localize(template.label, language) : type;
+}

@@ -26,6 +26,40 @@
   line-height: 1.1;
 }
 
+.save-hint {
+  font-size: 13px;
+  color: var(--color-good);
+}
+
+.save-hint--error {
+  color: var(--color-critical);
+}
+
+.shell__search {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 240px;
+  background: var(--color-bg);
+  font-weight: 400;
+}
+
+.shell__sidebar,
+.shell__context {
+  align-self: start;
+}
+
+.shell__sidebar {
+  position: sticky;
+  top: var(--gap-panel);
+  max-height: calc(100dvh - 2 * var(--gap-panel));
+  overflow: auto;
+}
+
+.menu__note {
+  padding: 0 var(--space-2);
+}
+
 .phase-switcher {
   display: flex;
   flex-wrap: wrap;
@@ -37,7 +71,8 @@
   flex: 1;
   display: grid;
   gap: var(--gap-panel);
-  grid-template-columns: 240px minmax(0, 1fr) 300px;
+  grid-template-columns: 260px minmax(0, 1fr) 280px;
+  align-items: start;
   grid-template-areas: 'sidebar content context';
 }
 
@@ -46,6 +81,7 @@
 }
 .shell__content {
   grid-area: content;
+  container-type: inline-size;
 }
 .shell__context {
   grid-area: context;
@@ -56,7 +92,20 @@
   max-width: 60ch;
 }
 
+/* Medium windows (e.g. iPad landscape): links go below the entry. */
+@media (max-width: 1280px) {
+  .shell__columns {
+    grid-template-columns: 240px minmax(0, 1fr);
+    grid-template-areas: 'sidebar content' 'sidebar context';
+  }
+}
+
 @media (max-width: 1000px) {
+  .shell__sidebar {
+    position: static;
+    max-height: none;
+  }
+
   .shell__columns {
     grid-template-columns: 1fr;
     grid-template-areas: 'content' 'sidebar' 'context';
@@ -85,31 +134,13 @@
   gap: var(--space-2);
 }
 
+.settings__group--column {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
 .settings__group legend {
   margin-bottom: var(--space-2);
-}
-
-.choice {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: var(--touch-min);
-  padding: 0 var(--space-3);
-  border: 1px solid var(--color-line-strong);
-  border-radius: var(--radius-button);
-  background: var(--color-raised);
-  cursor: pointer;
-}
-
-.choice:has(input:checked) {
-  background: var(--color-active-bg);
-  border-color: var(--color-accent-text);
-}
-
-.choice input {
-  accent-color: var(--color-accent);
-  width: 18px;
-  height: 18px;
 }
 
 .settings__actions {

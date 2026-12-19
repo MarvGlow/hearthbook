@@ -1,4 +1,5 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { getRootHandle, pickDirectory, requestAccess, saveRootHandle, supportsFolderAccess } from '../../core/fs/folderAccess';
 import { useTranslation } from 'react-i18next';
 import { LANGUAGES } from '../../core/i18n';
 import { useSettings } from '../../core/settings/settingsStore';
@@ -18,6 +19,22 @@ export function SettingsDialog({ open, onClose }: Props) {
   const theme = useSettings((s) => s.theme);
   const setLanguage = useSettings((s) => s.setLanguage);
   const setTheme = useSettings((s) => s.setTheme);
+  const backupReminder = useSettings((s) => s.backupReminder);
+  const setBackupReminder = useSettings((s) => s.setBackupReminder);
+  const [rootName, setRootName] = useState<string | undefined>();
+  const canUseFolders = supportsFolderAccess();
+
+  useEffect(() => {
+    if (open) void getRootHandle().then((handle) => setRootName(handle?.name));
+  }, [open]);
+
+  async function chooseRoot() {
+    const current = await getRootHandle();
+    const handle = await pickDirectory('hearthbook-root', current);
+    if (!handle || !(await requestAccess(handle))) return;
+    await saveRootHandle(handle);
+    setRootName(handle.name);
+  }
 
   useEffect(() => {
     const dialog = ref.current;
@@ -55,6 +72,33 @@ export function SettingsDialog({ open, onClose }: Props) {
             <span>{t(themeLabelKey[th])}</span>
           </label>
         ))}
+      </fieldset>
+
+      <fieldset className="settings__group settings__group--column">
+        <legend className="label">{t('settings.folder')}</legend>
+        {canUseFolders ? (
+          <>
+            <p>{rootName ? t('settings.folderName', { name: rootName }) : t('settings.folderNone')}</p>
+            <button type="button" className="button" onClick={() => void chooseRoot()}>
+              {rootName ? t('settings.folderChange') : t('settings.folderChoose')}
+            </button>
+            <p className="muted small">{t('settings.folderHint')}</p>
+          </>
+        ) : (
+          <p className="muted small">{t('settings.folderUnsupported')}</p>
+        )}
+      </fieldset>
+
+      <fieldset className="settings__group">
+        <legend className="label">{t('settings.backupReminder')}</legend>
+        <label className="choice">
+          <input
+            type="checkbox"
+            checked={backupReminder}
+            onChange={(event) => void setBackupReminder(event.target.checked)}
+          />
+          <span>{t('settings.backupReminderOn')}</span>
+        </label>
       </fieldset>
 
       <div className="settings__actions">

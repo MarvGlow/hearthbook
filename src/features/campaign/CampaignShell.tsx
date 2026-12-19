@@ -1,0 +1,121 @@
+import { useEffect, useRef, type CSSProperties } from 'react';
+import { useTranslation } from 'react-i18next';
+import { db } from '../../core/db/database';
+import { useSettings } from '../../core/settings/settingsStore';
+import { useUi, RECENT_LIMIT } from '../../core/ui/store';
+import { markOpened } from '../campaigns/campaignRepo';
+import { EntryList } from '../entries/EntryList';
+import { EntryView } from '../entries/EntryView';
+import { LinksPanel } from '../entries/LinksPanel';
+import { NewEntryDialog } from '../entries/NewEntryDialog';
+import { SearchDialog } from '../search/SearchDialog';
+import { PhaseSwitcher } from '../shell/PhaseSwitcher';
+import { SaveHint } from '../shell/SaveHint';
+import { accentVariables } from './accent';
+import { CampaignMenu } from './CampaignMenu';
+import { useCampaign } from './CampaignContext';
+import { useCampaignShortcuts } from './useCampaignShortcuts';
+import { Warnings } from './Warnings';
+import '../shell/shell.css';
+
+interface Props {
+  onOpenSettings: () => void;
+}
+
+/** App frame of an open campaign: header, list, entry, links (docs/STYLE.md, "Grundgerüst"). */
+export function CampaignShell({ onOpenSettings }: Props) {
+  const { t } = useTranslation();
+  const { campaign, profile, byId } = useCampaign();
+  const theme = useSettings((s) => s.theme);
+  const phase = useUi((s) => s.phase);
+  const entryId = useUi((s) => s.entryId);
+  const back = useUi((s) => s.back);
+  const forward = useUi((s) => s.forward);
+  const goBack = useUi((s) => s.goBack);
+  const goForward = useUi((s) => s.goForward);
+  const closeCampaign = useUi((s) => s.closeCampaign);
+  const setSearchOpen = useUi((s) => s.setSearchOpen);
+  // Campaign whose recent list has been loaded; until then nothing is written back.
+  const recentLoadedFor = useRef<string | null>(null);
+  const recent = useUi((s) => s.recent);
+
+  useCampaignShortcuts();
+
+  // Remember when the campaign was opened (S1) and which entries were opened last (G7).
+  useEffect(() => {
+    void markOpened(campaign.id);
+    recentLoadedFor.current = null;
+    void db.settings.get(`recent:${campaign.id}`).then((record) => {
+      const ids = Array.isArray(record?.value) ? (record.value as string[]) : [];
+      const current = useUi.getState().recent;
+      useUi.getState().setRecent([...current, ...ids.filter((id) => !current.includes(id))].slice(0, RECENT_LIMIT));
+      recentLoadedFor.current = campaign.id;
+    });
+  }, [campaign.id]);
+
+  useEffect(() => {
+    if (recentLoadedFor.current === campaign.id) void db.settings.put({ key: `recent:${campaign.id}`, value: recent });
+  }, [recent, campaign.id]);
+
+  const entry = entryId ? byId.get(entryId) : undefined;
+
+  return (
+    <div className="shell" style={accentVariables(campaign.accent, theme) as CSSProperties}>
+      <header className="shell__header panel">
+        <button type="button" className="button" onClick={closeCampaign}>
+          ← {t('header.backToCampaigns')}
+        </button>
+        <div className="shell__title">
+          <span className="label">{t('header.campaignLabel', { system: profile?.name ?? campaign.profileId })}</span>
+          <h1>{campaign.name}</h1>
+          <SaveHint />
+        </div>
+        <div className="row" role="group" aria-label={t('header.back')}>
+          <button type="button" className="button button--small" onClick={goBack} disabled={back.length === 0} aria-label={t('header.back')} title={t('header.back')}>
+            ←
+          </button>
+          <button type="button" className="button button--small" onClick={goForward} disabled={forward.length === 0} aria-label={t('header.forward')} title={t('header.forward')}>
+            →
+          </button>
+        </div>
+        <PhaseSwitcher />
+        <button type="button" className="button shell__search" onClick={() => setSearchOpen(true)}>
+          <span className="label">{t('header.search')}</span>
+          <span className="muted">{t('header.searchPlaceholder')}</span>
+        </button>
+        <CampaignMenu onOpenSettings={onOpenSettings} />
+      </header>
+
+      <Warnings />
+
+      {phase === 'prepare' ? (
+        <div className="shell__columns">
+          <nav className="shell__sidebar panel" aria-label={t('layout.sidebar')}>
+            <EntryList />
+          </nav>
+          <main className="shell__content panel" aria-label={t('layout.content')}>
+            {entry ? (
+              <EntryView key={entry.id} entry={entry} />
+            ) : (
+              <div className="stack">
+                <h2>{t('phaseQuestion.prepare')}</h2>
+                <p className="empty-hint">{t('entries.noneSelected')}</p>
+              </div>
+            )}
+          </main>
+          <aside className="shell__context panel" aria-label={t('layout.context')}>
+            <LinksPanel entry={entry} />
+          </aside>
+        </div>
+      ) : (
+        <main className="shell__content panel" aria-label={t('layout.content')}>
+          <h2>{t(`phaseQuestion.${phase}`)}</h2>
+          <p className="empty-hint">{t('layout.laterStage')}</p>
+        </main>
+      )}
+
+      <SearchDialog />
+      <NewEntryDialog />
+    </div>
+  );
+}
