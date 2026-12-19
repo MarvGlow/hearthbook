@@ -39,7 +39,7 @@ export function Warnings() {
   if (!needsAccess && !showBackup) return null;
 
   return (
-    <div className="stack" role="region" aria-label={t('warnings.dismiss')}>
+    <div className="stack" role="region" aria-label={t('warnings.title')}>
       {needsAccess && folder && (
         <div className="warning" role="alert">
           <span>{t('warnings.folderAccess', { name: folder.name })}</span>

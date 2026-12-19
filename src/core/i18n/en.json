@@ -139,6 +139,7 @@
     "noFolder": "No campaign folder"
   },
   "warnings": {
+    "title": "Notices",
     "folderAccess": "Access to the campaign folder “{{name}}” is no longer granted.",
     "grantAccess": "Grant access",
     "backupOverdue": "The last backup is older than 7 days.",

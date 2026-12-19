@@ -139,6 +139,7 @@
     "noFolder": "Kein Kampagnenordner"
   },
   "warnings": {
+    "title": "Hinweise",
     "folderAccess": "Der Zugriff auf den Kampagnenordner „{{name}}“ ist nicht mehr erteilt.",
     "grantAccess": "Zugriff erteilen",
     "backupOverdue": "Die letzte Sicherung ist älter als 7 Tage.",
