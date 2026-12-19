@@ -4,7 +4,7 @@ import { linkMarker, toRichText } from '../../core/links/richText';
 import { getProfile } from '../../core/profiles/registry';
 import { resetDatabase } from '../../test/db';
 import { createCampaign } from '../campaigns/campaignRepo';
-import { createEntry, updateEntry } from '../entries/entryRepo';
+import { createEntry, deleteEntry, updateEntry } from '../entries/entryRepo';
 import { copyToLibrary, libraryIdFor, takeFromLibrary } from '../library/libraryRepo';
 import { storeMediaInternally } from '../media/mediaRepo';
 import {
@@ -153,6 +153,16 @@ describe('library', () => {
     expect(await importLibraryFile(parsed.file)).toMatchObject({ added: 1, updated: 0 });
     expect(await importLibraryFile(parsed.file)).toMatchObject({ added: 0, updated: 0 });
     expect((await buildLibraryFile('dnd-2024')).entries).toEqual(file.entries);
+  });
+
+  it('turns references into copies when the library entry is deleted', async () => {
+    const { campaign, inn } = await sampleCampaign();
+    const libraryEntry = await copyToLibrary(inn.id, 'dnd-2024');
+    const ref = await takeFromLibrary(campaign.id, libraryEntry.id, 'reference');
+    await deleteEntry(libraryEntry.id);
+    const stored = (await db.entries.get(ref.id))!;
+    expect(stored.source?.mode).toBe('copy');
+    expect(stored.body.text).toBe('Geführt von Merla Dorn.');
   });
 
   it('carries referenced library entries in the campaign file', async () => {

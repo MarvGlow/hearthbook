@@ -2,7 +2,7 @@ import { db } from '../../core/db/database';
 import type { EntryRecord } from '../../core/db/types';
 import { emptyBlocks } from '../../core/model/blocks';
 import { newId, nowIso } from '../../core/model/ids';
-import type { Entry, Id } from '../../core/model/types';
+import type { Entry, Id, PlayerCharacterMeta } from '../../core/model/types';
 import { emptyRichText, extractLinks, toRichText, unlink } from '../../core/links/richText';
 import { getTemplate } from '../../core/profiles/registry';
 import type { SystemProfile } from '../../core/profiles/types';
@@ -70,10 +70,13 @@ export function createLinkedNote(campaignId: Id, profile: SystemProfile | undefi
   return createEntry(campaignId, profile, { type: 'note', name });
 }
 
-export type EntryPatch = Partial<Omit<Entry, 'id' | 'createdAt' | 'updatedAt' | 'archived'>>;
+export type EntryPatch = Partial<Omit<Entry, 'id' | 'createdAt' | 'updatedAt' | 'archived' | 'pc'>> & {
+  pc?: Partial<PlayerCharacterMeta>;
+};
 
 /**
- * Saves changes to an entry. Changes to shared fields of a library reference go to
+ * Saves changes to an entry. `blocks` and `pc` are merged into the stored values,
+ * so a patch may name only the blocks that changed. Changes to shared fields of a library reference go to
  * the library entry (and its name and type are mirrored into every reference).
  */
 export async function updateEntry(id: Id, patch: EntryPatch): Promise<void> {
@@ -102,7 +105,13 @@ export async function updateEntry(id: Id, patch: EntryPatch): Promise<void> {
 async function patchRecord(id: Id, patch: EntryPatch, now: string): Promise<void> {
   const record = await db.entries.get(id);
   if (!record) return;
-  const next: EntryRecord = { ...record, ...patch, updatedAt: now };
+  // Blocks and player character fields are merged, so two quick edits never overwrite each other.
+  const { pc, blocks, ...rest } = patch;
+  const next: EntryRecord = { ...record, ...rest, updatedAt: now };
+  if (blocks) next.blocks = { ...record.blocks, ...blocks };
+  if (pc) {
+    next.pc = { playerName: '', classLevel: '', quickStats: [], goals: '', ...record.pc, ...pc };
+  }
   // The link list of a text always follows its markers.
   if (patch.body) next.body = toRichText(patch.body.text);
   next.linkIds = linkIdsOf(next);
@@ -160,6 +169,13 @@ export async function deleteEntry(id: Id): Promise<void> {
         };
         next.linkIds = linkIdsOf(next);
         await db.entries.put(next);
+      }
+      // References to a deleted library entry keep its values as an independent copy.
+      const refs = await db.entries.filter((e) => e.source?.mode === 'reference' && e.source.entryId === id).toArray();
+      for (const ref of refs) {
+        const shared: Partial<EntryRecord> = {};
+        for (const key of SHARED_FIELDS) Object.assign(shared, { [key]: record[key] });
+        await db.entries.put({ ...ref, ...shared, source: { libraryId: record.campaignId, entryId: id, mode: 'copy' } });
       }
       await db.entries.delete(id);
     }),

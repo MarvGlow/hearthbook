@@ -256,7 +256,7 @@ function EntryFull({ entry }: { entry: KnownEntry }) {
   const isLibrary = entry.container === 'library';
   const system = profile?.name ?? campaign.profileId;
 
-  const setBlock = (key: string, value: BlockValue) => void updateEntry(entry.id, { blocks: { ...entry.blocks, [key]: value } });
+  const setBlock = (key: string, value: BlockValue) => void updateEntry(entry.id, { blocks: { [key]: value } });
 
   return (
     <div className="entry-full">
@@ -287,7 +287,7 @@ function EntryFull({ entry }: { entry: KnownEntry }) {
                 <DraftInput
                   value={entry.pc.playerName}
                   placeholder={t('entries.playerPlaceholder')}
-                  onCommit={(playerName) => entry.pc && void updateEntry(entry.id, { pc: { ...entry.pc, playerName } })}
+                  onCommit={(playerName) => void updateEntry(entry.id, { pc: { playerName } })}
                 />
               </label>
               <label className="field">
@@ -295,7 +295,7 @@ function EntryFull({ entry }: { entry: KnownEntry }) {
                 <DraftInput
                   value={entry.pc.classLevel}
                   placeholder={t('entries.classLevelPlaceholder')}
-                  onCommit={(classLevel) => entry.pc && void updateEntry(entry.id, { pc: { ...entry.pc, classLevel } })}
+                  onCommit={(classLevel) => void updateEntry(entry.id, { pc: { classLevel } })}
                 />
               </label>
             </div>

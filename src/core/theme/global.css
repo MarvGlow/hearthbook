@@ -120,7 +120,7 @@ textarea {
 .button--danger {
   background: var(--color-critical);
   border-color: var(--color-critical);
-  color: #fff;
+  color: var(--color-on-critical);
 }
 
 .button--ghost {

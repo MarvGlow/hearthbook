@@ -20,6 +20,10 @@ describe('color tokens', () => {
       ['on-accent on accent', c.onAccent, c.accent],
       ['accent text on surface', c.accentText, c.surface],
       ['text on active', c.text, c.activeBg],
+      ['accent text on active', c.accentText, c.activeBg],
+      ['on-critical on critical', c.onCritical, c.critical],
+      ['good on surface', c.good, c.surface],
+      ['warn on surface', c.warn, c.surface],
     ];
     for (const [name, fg, bg] of pairs) {
       expect(contrastRatio(fg, bg), name).toBeGreaterThanOrEqual(4.5);

@@ -56,6 +56,10 @@
   padding: var(--space-3);
 }
 
+.banner > .button {
+  align-self: flex-start;
+}
+
 .banner--warn {
   border-color: var(--color-warn);
 }
