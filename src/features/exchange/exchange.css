@@ -1,0 +1,30 @@
+.package-pick {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-height: min(55vh, 520px);
+  overflow-y: auto;
+  padding-right: var(--space-1);
+}
+
+.package-pick__group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-button);
+}
+
+.package-pick__group legend {
+  padding: 0 var(--space-1);
+}
+
+.package-pick__all {
+  flex-basis: 100%;
+}
+
+.package-pick__count {
+  margin-right: auto;
+}

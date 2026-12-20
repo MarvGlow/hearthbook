@@ -59,16 +59,17 @@ export interface PackageResult {
   missing: string[];
 }
 
-/** X2: ZIP with the campaign file and all used images (no audio). */
+/** X2: ZIP with the campaign file (X5: a player package has kind "player") and all used images (no audio). */
 export async function buildPackage(
   file: CampaignFile,
   campaignId: Id,
   shrink: ImageShrinker = shrinkImage,
+  kind: PackageManifest['kind'] = 'campaign',
 ): Promise<PackageResult> {
   const manifest: PackageManifest = {
     format: FILE_FORMATS.package,
     formatVersion: FILE_FORMAT_VERSION,
-    kind: 'campaign',
+    kind,
     profile: { id: file.profile.id },
     campaignName: file.campaign.name,
     createdAt: new Date().toISOString(),
@@ -93,7 +94,7 @@ export async function buildPackage(
 }
 
 export type PackageParse =
-  | { ok: true; file: CampaignFile; media: Map<string, Uint8Array> }
+  | { ok: true; kind: PackageManifest['kind']; file: CampaignFile; media: Map<string, Uint8Array> }
   | { ok: false; problem: FileProblem | { code: 'notAPackage' } };
 
 export function readPackage(data: Uint8Array): PackageParse {
@@ -115,10 +116,10 @@ export function readPackage(data: Uint8Array): PackageParse {
     const bytes = entries[ref.path];
     if (bytes) media.set(ref.path, bytes);
   }
-  return { ok: true, file: parsed.file, media };
+  return { ok: true, kind: manifest.file.kind === 'player' ? 'player' : 'campaign', file: parsed.file, media };
 }
 
-function mimeOf(path: string): string {
+export function mimeOf(path: string): string {
   const ext = path.split('.').pop()?.toLowerCase();
   switch (ext) {
     case 'png':

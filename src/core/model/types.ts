@@ -31,6 +31,10 @@ export interface Campaign {
   sessionIds: Id[];
   openThreads: Thread[];
   settings: { libraryIds: Id[] };
+  /** Player campaigns (stage 4): the player's own character, an entry of type "player-character". */
+  characterId?: Id;
+  /** Player campaigns from a player package: id of the game master's campaign (to add later packages). */
+  originId?: Id;
 }
 
 /**
@@ -114,6 +118,8 @@ export interface Entry {
   archived: boolean;
   pc?: PlayerCharacterMeta;
   source?: EntrySource;
+  /** Entries from a player package: id of the entry in the game master's campaign (stage 4). */
+  originId?: Id;
   createdAt: string;
   updatedAt: string;
 }
@@ -250,6 +256,8 @@ export interface Session {
   currentSceneId?: Id;
   /** Running combat (session state, stage 3). */
   combat?: Combat;
+  /** Player campaigns (stage 4): diary of the evening, text with link markers. */
+  journal?: string;
   createdAt: string;
   updatedAt: string;
 }

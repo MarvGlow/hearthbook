@@ -1,9 +1,13 @@
 import { db } from '../../core/db/database';
 import { downloadName, getRootHandle, permissionOf, requestAccess, writeFile } from '../../core/fs/folderAccess';
 import type { Id } from '../../core/model/types';
+import { getProfile } from '../../core/profiles/registry';
 import { markBackedUp } from '../campaigns/campaignRepo';
+import { fromRecord } from '../entries/entryRepo';
 import { getCampaignFolder } from '../media/mediaRepo';
 import { buildCampaignFile, parseCampaignFile, serialize, type CampaignFile, type FileProblem } from './campaignFile';
+import { buildCharacterCard, parseCharacterCard, type CharacterCardFile } from './characterCard';
+import { buildPlayerPackageFile } from './playerPackage';
 import { buildLibraryFile, parseLibraryFile, type LibraryFile } from './libraryFile';
 import { buildPackage, CAMPAIGN_FILE_NAME, readPackage, type PackageParse } from './package';
 
@@ -54,6 +58,38 @@ export async function exportPackage(campaignId: Id): Promise<string[]> {
   return missing;
 }
 
+/** X5: exports a player package with the chosen entries as a download. Returns paths of images that could not be found. */
+export async function exportPlayerPackage(campaignId: Id, chosenIds: readonly Id[]): Promise<string[]> {
+  const folder = await getCampaignFolder(campaignId);
+  if (folder && (await permissionOf(folder)) === 'prompt') await requestAccess(folder);
+  const file = await buildPlayerPackageFile(campaignId, chosenIds);
+  const { zip, missing } = await buildPackage(file, campaignId, undefined, 'player');
+  downloadBlob(
+    new Blob([zip as BlobPart], { type: 'application/zip' }),
+    `${downloadName(file.campaign.name)}-spieler.hearthpack`,
+  );
+  return missing;
+}
+
+/** X6, player side: saves the character card into the campaign folder (Windows) or downloads it. */
+export async function exportCharacterCard(campaignId: Id, entryId: Id): Promise<SaveResult> {
+  const folder = await getCampaignFolder(campaignId);
+  const canWrite = folder ? await requestAccess(folder) : false;
+  const campaign = await db.campaigns.get(campaignId);
+  const record = await db.entries.get(entryId);
+  const profile = campaign ? getProfile(campaign.profileId) : undefined;
+  if (!record || !profile) throw new Error(`Character ${entryId} not found`);
+  const card = buildCharacterCard(fromRecord(record), profile);
+  const text = serialize(card);
+  const name = `${downloadName(record.name)}.hearthchar`;
+  if (folder && canWrite) {
+    await writeFile(folder, name, text);
+    return { kind: 'folder', folder: `${folder.name}/${name}` };
+  }
+  downloadBlob(new Blob([text], { type: 'application/json' }), name);
+  return { kind: 'download' };
+}
+
 /** X4: saves the library into "Bibliothek/<profile>.hearthlib" of the Hearthbook folder, or downloads it. */
 export async function exportLibrary(profileId: string): Promise<SaveResult> {
   const root = await getRootHandle();
@@ -71,6 +107,8 @@ export async function exportLibrary(profileId: string): Promise<SaveResult> {
 export type ImportCandidate =
   | { kind: 'campaign'; file: CampaignFile }
   | { kind: 'package'; parsed: Extract<PackageParse, { ok: true }> }
+  | { kind: 'playerPackage'; parsed: Extract<PackageParse, { ok: true }> }
+  | { kind: 'character'; file: CharacterCardFile }
   | { kind: 'library'; file: LibraryFile }
   | { kind: 'problem'; problem: FileProblem | { code: 'notAPackage' } };
 
@@ -83,7 +121,8 @@ export async function readImportFile(file: Blob): Promise<ImportCandidate> {
   const bytes = new Uint8Array(await file.arrayBuffer());
   if (isZip(bytes)) {
     const parsed = readPackage(bytes);
-    return parsed.ok ? { kind: 'package', parsed } : { kind: 'problem', problem: parsed.problem };
+    if (!parsed.ok) return { kind: 'problem', problem: parsed.problem };
+    return parsed.kind === 'player' ? { kind: 'playerPackage', parsed } : { kind: 'package', parsed };
   }
   const text = new TextDecoder().decode(bytes);
   let format: unknown;
@@ -91,6 +130,10 @@ export async function readImportFile(file: Blob): Promise<ImportCandidate> {
     format = (JSON.parse(text) as { format?: unknown }).format;
   } catch {
     return { kind: 'problem', problem: { code: 'invalidJson' } };
+  }
+  if (format === 'hearthbook.character') {
+    const parsed = parseCharacterCard(text);
+    return parsed.ok ? { kind: 'character', file: parsed.file } : { kind: 'problem', problem: parsed.problem };
   }
   if (format === 'hearthbook.library') {
     const parsed = parseLibraryFile(text);

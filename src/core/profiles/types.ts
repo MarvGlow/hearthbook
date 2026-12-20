@@ -33,6 +33,8 @@ export interface EntryTypeTemplate {
   blocks: BlockDef[];
   /** Player characters: item keys shown in the party panel (stage 2). */
   quickStats?: string[];
+  /** Player characters (stage 4): block keys a character card carries to the game master. Missing means all blocks. */
+  characterCard?: string[];
 }
 
 export interface GlossaryTerm {

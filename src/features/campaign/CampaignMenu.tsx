@@ -5,13 +5,31 @@ import { toast } from '../../core/ui/toast';
 import { updateCampaign } from '../campaigns/campaignRepo';
 import { getCampaignFolder } from '../media/mediaRepo';
 import { useMediaVersion } from '../media/useMediaUrl';
-import { exportPackage, saveCampaignFile } from '../transfer/actions';
+import { CharacterCardImportDialog } from '../exchange/CharacterCardImportDialog';
+import { PlayerPackageDialog } from '../exchange/PlayerPackageDialog';
+import { exportCharacterCard, exportPackage, readImportFile, saveCampaignFile } from '../transfer/actions';
+import type { CharacterCardFile } from '../transfer/characterCard';
+import { useProblemText } from '../start/ImportFlow';
 import { useCampaign } from './CampaignContext';
 
-/** Campaign actions: save file (X1), export package (X2), choose campaign folder, settings. */
-export function CampaignMenu({ onOpenSettings }: { onOpenSettings: () => void }) {
+interface Props {
+  onOpenSettings: () => void;
+  /** Player campaigns: choose another character (SP1). */
+  onChangeCharacter?: () => void;
+}
+
+/**
+ * Campaign actions: save file (X1), export package (X2), choose campaign folder, settings.
+ * Game master: player package (X5) and character card import (X6). Player: character card export (X6).
+ */
+export function CampaignMenu({ onOpenSettings, onChangeCharacter }: Props) {
   const { t } = useTranslation();
   const { campaign } = useCampaign();
+  const problemText = useProblemText();
+  const cardInput = useRef<HTMLInputElement>(null);
+  const [packageOpen, setPackageOpen] = useState(false);
+  const [card, setCard] = useState<CharacterCardFile | null>(null);
+  const isPlayer = campaign.role === 'player';
   const bump = useMediaVersion((s) => s.bump);
   const details = useRef<HTMLDetailsElement>(null);
   const [folderName, setFolderName] = useState<string | undefined>();
@@ -24,77 +42,160 @@ export function CampaignMenu({ onOpenSettings }: { onOpenSettings: () => void })
   const fail = (error: unknown) => toast(error instanceof Error ? error.message : String(error), 'error');
 
   return (
-    <details ref={details} className="menu">
-      <summary className="button">{t('header.campaignMenu')}</summary>
-      <div className="menu__items panel">
-        <button
-          type="button"
-          className="button button--small"
-          onClick={async () => {
-            close();
-            try {
-              const result = await saveCampaignFile(campaign.id);
-              toast(result.kind === 'folder' ? t('backup.savedToFolder', { folder: result.folder }) : t('backup.downloaded'));
-            } catch (error) {
-              fail(error);
-            }
-          }}
-        >
-          {t('backup.saveFile')}
-        </button>
-        <button
-          type="button"
-          className="button button--small"
-          onClick={async () => {
-            close();
-            try {
-              const missing = await exportPackage(campaign.id);
-              toast(missing.length ? t('backup.packageMissing', { paths: missing.join(', ') }) : t('backup.packageDone'));
-            } catch (error) {
-              fail(error);
-            }
-          }}
-        >
-          {t('backup.exportPackage')}
-        </button>
-        {supportsFolderAccess() && (
+    <>
+      <details ref={details} className="menu">
+        <summary className="button">{t('header.campaignMenu')}</summary>
+        <div className="menu__items panel">
           <button
             type="button"
             className="button button--small"
             onClick={async () => {
               close();
               try {
-                const start = (await getCampaignFolder(campaign.id)) ?? (await getRootHandle());
-                const folder = await pickDirectory('campaign-folder', start);
-                if (!folder || !(await requestAccess(folder))) return;
-                await saveHandle(campaign.id, folder);
-                await updateCampaign(campaign.id, { folderName: folder.name });
-                setFolderName(folder.name);
-                bump();
+                const result = await saveCampaignFile(campaign.id);
+                toast(result.kind === 'folder' ? t('backup.savedToFolder', { folder: result.folder }) : t('backup.downloaded'));
               } catch (error) {
                 fail(error);
               }
             }}
           >
-            {t('backup.chooseFolder')}
+            {t('backup.saveFile')}
           </button>
-        )}
-        {supportsFolderAccess() && (
-          <span className="muted small menu__note">
-            {folderName ? t('backup.folderName', { name: folderName }) : t('backup.noFolder')}
-          </span>
-        )}
-        <button
-          type="button"
-          className="button button--small"
-          onClick={() => {
-            close();
-            onOpenSettings();
-          }}
-        >
-          {t('header.settings')}
-        </button>
-      </div>
-    </details>
+          <button
+            type="button"
+            className="button button--small"
+            onClick={async () => {
+              close();
+              try {
+                const missing = await exportPackage(campaign.id);
+                toast(missing.length ? t('backup.packageMissing', { paths: missing.join(', ') }) : t('backup.packageDone'));
+              } catch (error) {
+                fail(error);
+              }
+            }}
+          >
+            {t('backup.exportPackage')}
+          </button>
+          {!isPlayer && (
+            <button
+              type="button"
+              className="button button--small"
+              onClick={() => {
+                close();
+                setPackageOpen(true);
+              }}
+            >
+              {t('playerPackage.menu')}
+            </button>
+          )}
+          {!isPlayer && (
+            <button
+              type="button"
+              className="button button--small"
+              onClick={() => {
+                close();
+                cardInput.current?.click();
+              }}
+            >
+              {t('start.importCharacter')}
+            </button>
+          )}
+          {isPlayer && campaign.characterId && (
+            <button
+              type="button"
+              className="button button--small"
+              onClick={async () => {
+                close();
+                try {
+                  const result = await exportCharacterCard(campaign.id, campaign.characterId as string);
+                  toast(
+                    result.kind === 'folder'
+                      ? t('characterCard.savedToFolder', { path: result.folder })
+                      : t('characterCard.downloaded'),
+                  );
+                } catch (error) {
+                  fail(error);
+                }
+              }}
+            >
+              {t('characterCard.export')}
+            </button>
+          )}
+          {isPlayer && onChangeCharacter && (
+            <button
+              type="button"
+              className="button button--small"
+              onClick={() => {
+                close();
+                onChangeCharacter();
+              }}
+            >
+              {t('player.changeCharacter')}
+            </button>
+          )}
+          {supportsFolderAccess() && (
+            <button
+              type="button"
+              className="button button--small"
+              onClick={async () => {
+                close();
+                try {
+                  const start = (await getCampaignFolder(campaign.id)) ?? (await getRootHandle());
+                  const folder = await pickDirectory('campaign-folder', start);
+                  if (!folder || !(await requestAccess(folder))) return;
+                  await saveHandle(campaign.id, folder);
+                  await updateCampaign(campaign.id, { folderName: folder.name });
+                  setFolderName(folder.name);
+                  bump();
+                } catch (error) {
+                  fail(error);
+                }
+              }}
+            >
+              {t('backup.chooseFolder')}
+            </button>
+          )}
+          {supportsFolderAccess() && (
+            <span className="muted small menu__note">
+              {folderName ? t('backup.folderName', { name: folderName }) : t('backup.noFolder')}
+            </span>
+          )}
+          <button
+            type="button"
+            className="button button--small"
+            onClick={() => {
+              close();
+              onOpenSettings();
+            }}
+          >
+            {t('header.settings')}
+          </button>
+        </div>
+      </details>
+      {!isPlayer && (
+        <>
+          <input
+            ref={cardInput}
+            type="file"
+            className="visually-hidden"
+            tabIndex={-1}
+            aria-label={t('characterCard.chooseHint')}
+            accept=".hearthchar,.json"
+            onChange={async (event) => {
+              const file = event.target.files?.[0];
+              event.target.value = '';
+              if (!file) return;
+              const candidate = await readImportFile(file);
+              if (candidate.kind === 'problem') toast(problemText(candidate.problem), 'error');
+              else if (candidate.kind !== 'character') toast(t('characterCard.notACard'), 'error');
+              else if (candidate.file.profile.id !== campaign.profileId) toast(t('characterCard.otherSystem'), 'error');
+              else setCard(candidate.file);
+            }}
+          />
+          <PlayerPackageDialog open={packageOpen} onClose={() => setPackageOpen(false)} />
+          <CharacterCardImportDialog card={card} campaignId={campaign.id} onClose={() => setCard(null)} />
+        </>
+      )}
+    </>
   );
 }

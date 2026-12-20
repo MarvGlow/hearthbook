@@ -33,8 +33,9 @@ function prefersReducedMotion(): boolean {
 /**
  * T5, W1–W5: bar at the bottom of "Am Tisch" with quick dice, formulas, the last rolls and,
  * if the profile defines them, advantage/disadvantage and a dice pool.
+ * `inline`: inside a panel instead of fixed at the bottom (player mode, SP6).
  */
-export function DiceBar() {
+export function DiceBar({ inline = false }: { inline?: boolean } = {}) {
   const { t, i18n } = useTranslation();
   const { profile } = useCampaign();
   const rolls = useUi((s) => s.rolls);
@@ -107,7 +108,7 @@ export function DiceBar() {
   };
 
   return (
-    <section className="dice-bar panel" aria-label={t('dice.bar')}>
+    <section className={inline ? 'dice-bar dice-bar--inline' : 'dice-bar panel'} aria-label={t('dice.bar')}>
       <div className="row dice-bar__quick" role="group" aria-label={t('dice.quick')}>
         {quick.map((die) => (
           <button key={die} type="button" className="button" onClick={() => rollFormula(die)}>

@@ -59,6 +59,9 @@ export function validateProfile(profile: SystemProfile): string[] {
         (PC_FIELDS as readonly string[]).includes(key) || itemKeys.has(key) || blockKeys.has(key);
       if (!known) problems.push(`${template.type}: unknown card field ${key}`);
     }
+    for (const key of template.characterCard ?? []) {
+      if (!blockKeys.has(key)) problems.push(`${template.type}: unknown character card block ${key}`);
+    }
     for (const key of template.quickStats ?? []) {
       if (!itemKeys.has(key)) problems.push(`${template.type}: unknown quick stat ${key}`);
     }

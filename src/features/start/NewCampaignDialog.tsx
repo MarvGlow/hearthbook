@@ -13,7 +13,9 @@ import type { CampaignRole, Id } from '../../core/model/types';
 import { BUNDLED_PROFILES, getProfile } from '../../core/profiles/registry';
 import { Dialog } from '../../core/ui/Dialog';
 import { toast } from '../../core/ui/toast';
+import { playerAccent } from '../../core/theme/tokens';
 import { createCampaign } from '../campaigns/campaignRepo';
+import { createCharacter } from '../player/playerRepo';
 
 interface Props {
   open: boolean;
@@ -39,7 +41,9 @@ function NewCampaignForm({ onClose, onCreated }: Omit<Props, 'open'>) {
   const [profileId, setProfileId] = useState(BUNDLED_PROFILES[0]?.id ?? 'custom');
   const [role, setRole] = useState<CampaignRole>('gm');
   const [customAccent, setCustomAccent] = useState<string | null>(null);
-  const accent = customAccent ?? getProfile(profileId)?.presets.accent ?? '#e3a94f';
+  const [characterName, setCharacterName] = useState('');
+  // Player campaigns get the player mode accent (docs/STYLE.md) unless one is picked.
+  const accent = customAccent ?? (role === 'player' ? playerAccent.accent : (getProfile(profileId)?.presets.accent ?? '#e3a94f'));
   const [root, setRoot] = useState<FileSystemDirectoryHandle | undefined>();
   const [folderChoice, setFolderChoice] = useState<FolderChoice>('later');
   const [picked, setPicked] = useState<FileSystemDirectoryHandle | undefined>();
@@ -76,6 +80,8 @@ function NewCampaignForm({ onClose, onCreated }: Omit<Props, 'open'>) {
       }
       const campaign = await createCampaign({ name: trimmed, profileId, role, accent, folderName: folder?.name });
       if (folder) await saveHandle(campaign.id, folder);
+      // SP1: the player's own character, with the sheet from the profile template.
+      if (role === 'player' && characterName.trim()) await createCharacter(campaign.id, getProfile(profileId), characterName.trim());
       onCreated(campaign.id);
     } catch (error) {
       toast(error instanceof Error ? error.message : String(error), 'error');
@@ -123,7 +129,17 @@ function NewCampaignForm({ onClose, onCreated }: Omit<Props, 'open'>) {
             </label>
           ))}
         </fieldset>
-        {role === 'player' && <p className="muted small">{t('newCampaign.playerLater')}</p>}
+        {role === 'player' && (
+          <label className="field">
+            <span className="label">{t('newCampaign.characterName')}</span>
+            <input
+              className="input"
+              value={characterName}
+              placeholder={t('newCampaign.characterNameHint')}
+              onChange={(e) => setCharacterName(e.target.value)}
+            />
+          </label>
+        )}
 
         <label className="field field--inline">
           <span className="label">{t('newCampaign.accent')}</span>

@@ -71,6 +71,14 @@ interface PoolDiceDef { poolDie: string; actionDice: string[]; successOn: number
 - **Zugmodell (K2):** `turnModel.kind` `initiative` (einmal eintragen, sortieren), `free` (Haken „hat gehandelt“, „Neue Runde“ löscht sie) oder `fixed` (Reihenfolge nach dem Wert `turnModel.valueKey` aus dem Eintrag).
 - **Helfer:** `encounter-dnd2024` erscheint rechts beim Planen einer Szene und bei einer angepinnten Kreatur. Er liest `cr` bzw. `xp` aus den Werten der Kreatur und die Stufe aus „Klasse & Stufe“ der Spielercharaktere.
 
+### Ergänzungen in Stufe 4
+
+- **Aktions-Tracker (SP3):** `actionEconomy` liefert die Marker; `count` wiederholt einen Marker (PF2e: Aktion × 3). Ohne `actionEconomy` erscheint kein Tracker.
+- **Handlungskarten (SP4):** `lists.actions`; Antippen zeigt `short`, optional `cost`, und die Such-Links (`ruleLinks`, Begriff in der Sprache der Quelle).
+- **Charakter-Karte (X6):** `characterCard` in der Vorlage `player-character` nennt die Bausteine, die eine Charakter-Karte zum Meister trägt. Fehlt die Liste, sind es alle Bausteine.
+- **Inventar (SP5):** Baustein `inventory` (Zähler) in der Vorlage `player-character` von D&D 2024 und „Eigenes“.
+- **Spielerbogen:** Oben stehen alle Ressourcen-Bausteine der Vorlage mit +/−, die Werte-Bausteine aus `compact` als Schnellwerte und der Zustände-Baustein; darunter der ganze Bogen aus `full`.
+
 ## Beispiel: D&D 5e (2024) – gekürzt
 
 Begriffe in der deutschen Fassung; Werte und Regeln für mitgelieferte Inhalte aus dem **SRD 5.2** (CC-BY-4.0).
