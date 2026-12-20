@@ -291,3 +291,16 @@ Felder, die beim Bauen von Stufe 2 dazugekommen sind (nichts wurde umbenannt ode
 - **Gruppierung in der Nachbereitung:** Eine Live-Notiz gehört zu dem Eintrag, den sie **zuerst** verknüpft. „Übernehmen“ schreibt in den Verlauf dieses Eintrags. Notizen ohne Verknüpfung stehen unter „Setting & Sonstiges“ und werden beim Übernehmen nur als erledigt markiert.
 - Offene Fäden liegen weiter an der Kampagne (`Campaign.openThreads`), mit `createdInSession`.
 - Browser-Datenbank: Sitzungen stehen als ganze Objekte in der Tabelle `sessions` (mit `campaignId`).
+
+## Ergänzungen in Stufe 3
+
+Felder, die beim Bauen von Stufe 3 dazugekommen sind (nichts wurde umbenannt oder entfernt):
+
+- `Session.combat?: Combat` – der laufende Kampf. Er ist Sitzungszustand wie die Situation: In der Kampagnendatei bleibt er nur bei der **neuesten** Sitzung erhalten. „Kampf beenden“ schreibt eine `CombatSummary` (mit Protokoll) nach `Session.combats` und entfernt `combat`.
+- `Combat` hat zusätzlich `id` (wird zur ID der Zusammenfassung) und `startedAt`. `sessionId` entfällt, weil der Kampf in der Sitzung liegt.
+- `Combatant.side: 'party' | 'foe'` – Gruppe oder Gegner; „x von y Gegnern besiegt“ zählt nur Gegner. `Combatant.order` ist optional, solange noch keine Initiative eingetragen ist.
+- `Combatant.resources[].key` ist `<Baustein>.<Item>` (z. B. `hp.hp`), damit mehrere Ressourcen-Bausteine (z. B. Teile) eindeutig bleiben.
+- Besiegt bzw. „am Boden“ gilt ein Kämpfer, wenn seine erste Ressource mit Maximum (z. B. TP) bei 0 steht. Besiegte Gegner werden bei „Nächster Zug“ übersprungen.
+- Laufende Werte werden nie in Einträge zurückgeschrieben (K8). Kreaturen starten mit vollen Ressourcen, Spielercharaktere mit dem aktuellen Wert aus dem Eintrag (oder dem Maximum, wenn keiner eingetragen ist).
+- `Scene.foeCounts?: Record<Id, number>` – wie viele einer angepinnten Kreatur zur Begegnung gehören (Begegnungsrechner). Fehlt ein Wert, zählt 1.
+- `RollResult.mode` (Vorteil/Nachteil) und `RollResult.pool` (Würfelpool) – nur im Würfelverlauf der laufenden Sitzung, nicht in Dateien.

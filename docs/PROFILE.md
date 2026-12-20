@@ -34,8 +34,8 @@ interface SystemProfile {
   };
   actionEconomy?: { key: string; label: string; count?: number }[];
   turnModel: { kind: 'initiative' | 'free' | 'fixed'; valueKey?: string; label: string };
-  dice: { quick: string[]; formulaSyntax: 'standard'; pool?: PoolDiceDef };
-  ruleLinks: { label: string; urlTemplate: string }[];   // {term} wird ersetzt
+  dice: { quick: string[]; formulaSyntax: 'standard'; pool?: PoolDiceDef; advantage?: { die: string } };
+  ruleLinks: { label: string; urlTemplate: string; language?: string }[];   // {term} wird ersetzt
   helpers?: string[];            // z. B. ["encounter-dnd2024"]
 }
 
@@ -61,6 +61,15 @@ interface ConditionDef { key: string; label: string; short: string; maxLevel?: n
 interface ActionCardDef { key: string; label: string; short: string; cost?: string; }
 interface PoolDiceDef { poolDie: string; actionDice: string[]; successOn: number; }
 ```
+
+### Ergänzungen in Stufe 3
+
+- **Glossar im Text (R2):** hervorgehoben werden die Begriffe aus `glossary` **und** die Namen aus `lists.conditions` (Farbe `condition`). Gleicher Schlüssel oder Name: der Glossar-Eintrag gewinnt. Erkannt werden ganze Wörter, Groß-/Kleinschreibung egal, längster Begriff zuerst.
+- **Such-Links (R3):** `ruleLinks[].language` sagt, in welcher Sprache die Quelle sucht (D&D Beyond: `en`). Der Begriff wird dann in dieser Sprache eingesetzt (z. B. „Vergiftet“ → `Poisoned`).
+- **Vorteil/Nachteil (W3):** `dice.advantage.die` (z. B. `"W20"`) schaltet in der Würfelleiste „Vorteil“/„Nachteil“ ein. Es gilt für den nächsten Wurf mit genau einem solchen Würfel.
+- **Würfelpool (W3):** `dice.pool` zeigt in der Würfelleiste einen Pool: Anzahl `poolDie` plus wahlweise einer der `actionDice`; jeder Würfel ab `successOn` ist ein Erfolg. Noch kein mitgeliefertes Profil nutzt ihn (Wilderfeast folgt in Stufe 5).
+- **Zugmodell (K2):** `turnModel.kind` `initiative` (einmal eintragen, sortieren), `free` (Haken „hat gehandelt“, „Neue Runde“ löscht sie) oder `fixed` (Reihenfolge nach dem Wert `turnModel.valueKey` aus dem Eintrag).
+- **Helfer:** `encounter-dnd2024` erscheint rechts beim Planen einer Szene und bei einer angepinnten Kreatur. Er liest `cr` bzw. `xp` aus den Werten der Kreatur und die Stufe aus „Klasse & Stufe“ der Spielercharaktere.
 
 ## Beispiel: D&D 5e (2024) – gekürzt
 
