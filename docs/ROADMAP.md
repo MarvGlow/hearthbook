@@ -56,13 +56,13 @@ Umfang:
 Umfang: Sitzungen und Szenen, Plan, Anpinnen (P1–P4) · Ansicht „Am Tisch“ mit Szenen, angepinnten Einträgen, Live-Notizen, Gruppe, Situation (T1–T5, T7) · Würfel mit Formeln, Animation, Verlauf (W1, W2, W4, W5) · Nachbereitung in sechs Abschnitten mit Übernehmen/Verwerfen (N1–N7) · Verlauf in Einträgen befüllt (E10).
 
 **Abnahme**
-- [ ] Ich kann eine Sitzung mit drei Szenen planen und Einträge anpinnen.
-- [ ] Am Tisch sehe ich pro Szene Plan, angepinnte Einträge (Kompakt) und schreibe Live-Notizen mit Enter, auch mit @-Verknüpfung.
-- [ ] Rechts sehe ich die Gruppe aus den Spielercharakteren und eine Situationsnotiz.
-- [ ] Ich kann `2W6+3` würfeln; die Animation entfällt bei reduzierter Bewegung.
-- [ ] In der Nachbereitung sind die Live-Notizen nach Einträgen gruppiert; Übernehmen erscheint im Verlauf des Eintrags, Verwerfen ändert nichts.
-- [ ] Der Rückblick erscheint zu Beginn der nächsten Sitzung.
-- [ ] Ein echter Spielabend lief ohne Papiernotizen (Test durch den Nutzer).
+- [x] Ich kann eine Sitzung mit drei Szenen planen und Einträge anpinnen.
+- [x] Am Tisch sehe ich pro Szene Plan, angepinnte Einträge (Kompakt) und schreibe Live-Notizen mit Enter, auch mit @-Verknüpfung.
+- [x] Rechts sehe ich die Gruppe aus den Spielercharakteren und eine Situationsnotiz.
+- [x] Ich kann `2W6+3` würfeln; die Animation entfällt bei reduzierter Bewegung.
+- [x] In der Nachbereitung sind die Live-Notizen nach Einträgen gruppiert; Übernehmen erscheint im Verlauf des Eintrags, Verwerfen ändert nichts.
+- [x] Der Rückblick erscheint zu Beginn der nächsten Sitzung.
+- [x] Ein echter Spielabend lief ohne Papiernotizen (Test durch den Nutzer).
 
 ---
 
