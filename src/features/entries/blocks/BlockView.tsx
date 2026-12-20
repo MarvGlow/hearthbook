@@ -3,6 +3,7 @@ import { formatModifier, isBlockEmpty } from '../../../core/model/blocks';
 import type { BlockValue } from '../../../core/model/types';
 import type { BlockDef, ConditionDef } from '../../../core/profiles/types';
 import { useLocalize } from '../../../core/profiles/useLocalize';
+import { GlossaryText } from '../../glossary/GlossaryText';
 import './blocks.css';
 
 interface Props {
@@ -81,7 +82,11 @@ export function BlockView({ def, value, conditions, limit }: Props) {
             <p key={index} className="block-view__ability">
               <strong>{item.name}</strong>
               {item.cost ? <span className="muted"> ({item.cost})</span> : null}
-              {item.text ? <>. {item.text}</> : null}
+              {item.text ? (
+                <>
+                  . <GlossaryText text={item.text} />
+                </>
+              ) : null}
             </p>
           ))}
           {rest > 0 && <p className="muted small">{t('blocks.moreItems', { count: rest })}</p>}
@@ -103,7 +108,9 @@ export function BlockView({ def, value, conditions, limit }: Props) {
       return (
         <div className="block-view">
           <p className="label">{label}</p>
-          <p className="block-view__text">{value.value}</p>
+          <p className="block-view__text">
+            <GlossaryText text={value.value} />
+          </p>
         </div>
       );
   }
