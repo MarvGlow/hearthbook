@@ -9,6 +9,7 @@ import { DraftInput } from '../entries/blocks/DraftInput';
 import { EntryCard } from '../entries/EntryCard';
 import { LinkText } from '../entries/LinkText';
 import { LinkTextField } from '../entries/LinkTextField';
+import { SceneHelpers } from '../helpers/registry';
 import { EntryPicker } from './EntryPicker';
 import {
   addScene,
@@ -291,10 +292,13 @@ export function SessionContext() {
   const { t } = useTranslation();
   const session = useCurrentSession();
   const previous = usePreviousSession(session);
+  const planSceneId = useUi((s) => s.planSceneId);
   if (!session) return null;
   const todos = previous?.recap.nextTodos ?? [];
+  const scene = session.scenes.find((s) => s.id === planSceneId) ?? session.scenes[0];
   return (
     <div className="stack">
+      {scene && <SceneHelpers session={session} scene={scene} />}
       <section className="stack" aria-labelledby="prev-recap">
         <h2 id="prev-recap" className="label">
           {t('recap.previously')}

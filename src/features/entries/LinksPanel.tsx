@@ -3,6 +3,7 @@ import { useUi } from '../../core/ui/store';
 import type { KnownEntry } from '../campaign/CampaignContext';
 import { plainText } from '../../core/links/richText';
 import { useCampaign } from '../campaign/CampaignContext';
+import { SceneHelpers } from '../helpers/registry';
 import { useBacklinks, useOutgoingLinks, useSessionMentions } from './useBacklinks';
 
 /** V4: right column with "Verknüpft mit" and "Erwähnt in". */
@@ -12,7 +13,7 @@ export function LinksPanel({ entry }: { entry: KnownEntry | undefined }) {
   const outgoing = useOutgoingLinks(entry);
   const backlinks = useBacklinks(entry?.id ?? '');
   const mentions = useSessionMentions(entry?.id ?? '');
-  const { byId } = useCampaign();
+  const { byId, sessions } = useCampaign();
 
   if (!entry) {
     return (
@@ -25,6 +26,15 @@ export function LinksPanel({ entry }: { entry: KnownEntry | undefined }) {
       </section>
     );
   }
+
+  // Helpers such as the encounter calculator: for a creature, the newest scene it is pinned to.
+  const encounter =
+    entry.type !== 'creature'
+      ? undefined
+      : [...sessions]
+          .reverse()
+          .flatMap((session) => [...session.scenes].reverse().map((scene) => ({ session, scene })))
+          .find(({ scene }) => scene.pinnedEntryIds.includes(entry.id));
 
   return (
     <div className="stack">
@@ -93,6 +103,7 @@ export function LinksPanel({ entry }: { entry: KnownEntry | undefined }) {
           </ul>
         )}
       </section>
+      {encounter && <SceneHelpers session={encounter.session} scene={encounter.scene} />}
     </div>
   );
 }
