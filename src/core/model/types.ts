@@ -151,6 +151,8 @@ export interface Scene {
   musicSceneId?: Id;
   /** First time the scene was opened at the table. */
   playedAt?: string;
+  /** Stage 3: how many of each pinned creature the encounter has (encounter helper). Missing means 1. */
+  foeCounts?: Record<Id, number>;
 }
 
 export type LiveNoteState = 'open' | 'accepted' | 'rejected';
@@ -170,13 +172,53 @@ export interface CombatLogItem {
   text: string;
 }
 
-/** Filled by the combat tracker in stage 3. */
+/** Written by "Kampf beenden" (K7). */
 export interface CombatSummary {
   id: Id;
   sceneId: Id;
   rounds: number;
   summary: string;
   log: CombatLogItem[];
+}
+
+export type TurnModelKind = 'initiative' | 'free' | 'fixed';
+
+export interface CombatantResource {
+  key: string;
+  label: string;
+  current: number;
+  max: number;
+  broken?: boolean;
+}
+
+/** One fighter in a running combat. Running values never go back into the entry (K8). */
+export interface Combatant {
+  id: Id;
+  /** Player character or creature the combatant comes from. */
+  entryId?: Id;
+  /** e.g. "Schilfkobold A" */
+  name: string;
+  side: 'party' | 'foe';
+  /** Initiative or the profile value (turn model "fixed"); undefined until entered. */
+  order?: number;
+  /** Turn model "free": has acted this round. */
+  acted?: boolean;
+  resources: CombatantResource[];
+  conditions: { key: string; level: number }[];
+  extra?: Record<string, number>;
+}
+
+/** The running combat at the table (session state, K1–K8). */
+export interface Combat {
+  id: Id;
+  sceneId: Id;
+  turnModel: TurnModelKind;
+  round: number;
+  /** Index of the combatant whose turn it is (turn models "initiative" and "fixed"). */
+  activeIndex: number;
+  combatants: Combatant[];
+  log: CombatLogItem[];
+  startedAt: string;
 }
 
 export interface Todo {
@@ -206,6 +248,8 @@ export interface Session {
   /** Session state at the table (not exported once a newer session exists). */
   situationNote?: string;
   currentSceneId?: Id;
+  /** Running combat (session state, stage 3). */
+  combat?: Combat;
   createdAt: string;
   updatedAt: string;
 }

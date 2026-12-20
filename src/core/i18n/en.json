@@ -292,7 +292,8 @@
     "noRecent": "Nothing opened yet.",
     "noResults": "Nothing found.",
     "library": "Library",
-    "results": "Results"
+    "results": "Results",
+    "ruleSearch": "Search the rules for “{{query}}” ({{label}})"
   },
   "settings": {
     "title": "Settings",
@@ -392,7 +393,20 @@
     "invalid": "Not a valid formula. Example: 2d6+3 or d20+5",
     "history_one": "{{count}} roll",
     "history_other": "Last {{count}} rolls",
-    "historyLabel": "Last rolls"
+    "historyLabel": "Last rolls",
+    "modeGroup": "Next {{die}} roll",
+    "advantage": "Advantage",
+    "disadvantage": "Disadvantage",
+    "withAdvantage": "with advantage",
+    "withDisadvantage": "with disadvantage",
+    "pool": "Dice pool",
+    "poolCount": "Number of {{die}}",
+    "actionDie": "Action die",
+    "noActionDie": "none",
+    "rollPool": "Roll pool",
+    "successes_one": "{{count}} success",
+    "successes_other": "{{count}} successes",
+    "successOn": "Success on {{value}}+"
   },
   "recap": {
     "noSession": "There is no session to recap yet.",
@@ -433,5 +447,100 @@
     "addTodo": "New task",
     "addTodoPlaceholder": "Another task …",
     "removeItem": "Remove “{{text}}”"
+  },
+  "combat": {
+    "start": "Start combat",
+    "startHint": "Takes in every player character. Add opponents afterwards.",
+    "tracker": "Combat",
+    "title": "Combat · Round {{round}}",
+    "nextTurn": "Next turn",
+    "newRound": "New round",
+    "sort": "Sort",
+    "sortLabel": "Sort by {{label}}",
+    "orderLabel": "{{label}} of {{name}}",
+    "hint": {
+      "initiative": "Enter {{label}} once and sort, then use “Next turn”.",
+      "free": "Free order: tick who has acted this round.",
+      "fixed": "Fixed order by {{label}}."
+    },
+    "acted": "{{name}} has acted",
+    "actingNow": "acting",
+    "defeated": "defeated",
+    "down": "down",
+    "select": "Select {{name}}",
+    "empty": "No combatants yet.",
+    "addFoes": "Add opponents",
+    "addPinned": "Add {{name}}",
+    "searchLabel": "Search combatant",
+    "searchPlaceholder": "Search creature or person …",
+    "selected": "Selected · {{name}}",
+    "amount": "Amount for {{name}}",
+    "amountPlaceholder": "Amount",
+    "damage": "Damage",
+    "heal": "Healing",
+    "resourceChoice": "Resource",
+    "current": "{{label}} current",
+    "max": "{{label}} maximum",
+    "noResources": "No resources in the entry.",
+    "conditions": "Conditions",
+    "addCondition": "Add condition …",
+    "addConditionLabel": "Add a condition to {{name}}",
+    "levelUp": "{{label}} one level up",
+    "levelDown": "{{label}} one level down",
+    "removeCondition": "End {{label}}",
+    "remove": "Remove from combat",
+    "end": "End combat",
+    "endHint": "The summary with the log goes to the session review.",
+    "logShow_one": "Combat log ({{count}} item)",
+    "logShow_other": "Combat log ({{count}} items)",
+    "log": {
+      "round": "Round {{round}} begins",
+      "damage": "{{amount}} damage ({{label}} {{from}} → {{to}})",
+      "heal": "{{amount}} healing ({{label}} {{from}} → {{to}})",
+      "defeated": "defeated",
+      "down": "drops to 0",
+      "condition": "{{label}}",
+      "conditionLevel": "{{label}} {{level}}",
+      "conditionEnds": "{{label}} ends"
+    },
+    "summary": {
+      "in": "Combat in “{{scene}}”",
+      "rounds_one": "{{count}} round",
+      "rounds_other": "{{count}} rounds",
+      "foes_one": "{{defeated}} of {{count}} opponent defeated",
+      "foes_other": "{{defeated}} of {{count}} opponents defeated"
+    }
+  },
+  "glossary": {
+    "open": "Quick info on {{term}}",
+    "search": "Search the rules",
+    "searchAt": "Search the rules ({{label}})",
+    "close": "Close quick info"
+  },
+  "encounter": {
+    "title": "Encounter · {{scene}}",
+    "noFoes": "Pin creatures with a CR or XP to this scene and Hearthbook rates the encounter.",
+    "count": "Number of {{name}}",
+    "less": "Decrease number of {{name}}",
+    "more": "Increase number of {{name}}",
+    "each": "{{xp}} XP each",
+    "noXp": "no CR/XP entered",
+    "total": "{{xp}} XP",
+    "party": "Party",
+    "characters": "Characters",
+    "level": "Level",
+    "partyHint": "Taken from the player characters (number in “class & level”).",
+    "budget": "XP budget: Low {{low}} · Moderate {{moderate}} · High {{high}}",
+    "low": "Low",
+    "moderate": "Moderate",
+    "high": "High",
+    "rating": {
+      "none": "No opponents with XP yet.",
+      "low": "Low: fits the budget of a low encounter.",
+      "moderate": "Moderate: between low and moderate.",
+      "high": "High: between moderate and high.",
+      "above": "Above high: more than the budget of a high encounter, very dangerous."
+    },
+    "source": "XP budget from the SRD 5.2 (CC-BY-4.0)."
   }
 }

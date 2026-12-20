@@ -83,3 +83,11 @@
     animation: none;
   }
 }
+
+.dice-bar__pool-count {
+  width: 4.5em;
+}
+
+.dice-bar__pool {
+  align-items: center;
+}

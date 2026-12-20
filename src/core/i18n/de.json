@@ -292,7 +292,8 @@
     "noRecent": "Noch nichts geöffnet.",
     "noResults": "Nichts gefunden.",
     "library": "Bibliothek",
-    "results": "Ergebnisse"
+    "results": "Ergebnisse",
+    "ruleSearch": "„{{query}}“ im Regelwerk suchen ({{label}})"
   },
   "settings": {
     "title": "Einstellungen",
@@ -392,7 +393,20 @@
     "invalid": "Keine gültige Formel. Beispiel: 2W6+3 oder W20+5",
     "history_one": "{{count}} Wurf",
     "history_other": "Letzte {{count}} Würfe",
-    "historyLabel": "Letzte Würfe"
+    "historyLabel": "Letzte Würfe",
+    "modeGroup": "Nächster {{die}}-Wurf",
+    "advantage": "Vorteil",
+    "disadvantage": "Nachteil",
+    "withAdvantage": "mit Vorteil",
+    "withDisadvantage": "mit Nachteil",
+    "pool": "Würfelpool",
+    "poolCount": "Anzahl {{die}}",
+    "actionDie": "Aktionswürfel",
+    "noActionDie": "ohne",
+    "rollPool": "Pool würfeln",
+    "successes_one": "{{count}} Erfolg",
+    "successes_other": "{{count}} Erfolge",
+    "successOn": "Erfolg ab {{value}}"
   },
   "recap": {
     "noSession": "Es gibt noch keine Sitzung zum Nachbereiten.",
@@ -433,5 +447,100 @@
     "addTodo": "Neue Aufgabe",
     "addTodoPlaceholder": "Weitere Aufgabe …",
     "removeItem": "„{{text}}“ entfernen"
+  },
+  "combat": {
+    "start": "Kampf starten",
+    "startHint": "Übernimmt alle Spielercharaktere. Gegner fügst du danach hinzu.",
+    "tracker": "Kampf",
+    "title": "Kampf · Runde {{round}}",
+    "nextTurn": "Nächster Zug",
+    "newRound": "Neue Runde",
+    "sort": "Sortieren",
+    "sortLabel": "Nach {{label}} sortieren",
+    "orderLabel": "{{label}} von {{name}}",
+    "hint": {
+      "initiative": "{{label}} einmal eintragen und sortieren, dann „Nächster Zug“.",
+      "free": "Freie Reihenfolge: hake ab, wer in dieser Runde gehandelt hat.",
+      "fixed": "Feste Reihenfolge nach {{label}}."
+    },
+    "acted": "{{name}} hat gehandelt",
+    "actingNow": "am Zug",
+    "defeated": "besiegt",
+    "down": "am Boden",
+    "select": "{{name}} auswählen",
+    "empty": "Noch keine Kämpfer.",
+    "addFoes": "Gegner hinzufügen",
+    "addPinned": "{{name}} hinzufügen",
+    "searchLabel": "Kämpfer suchen",
+    "searchPlaceholder": "Kreatur oder Person suchen …",
+    "selected": "Ausgewählt · {{name}}",
+    "amount": "Betrag für {{name}}",
+    "amountPlaceholder": "Betrag",
+    "damage": "Schaden",
+    "heal": "Heilung",
+    "resourceChoice": "Ressource",
+    "current": "{{label}} aktuell",
+    "max": "{{label}} maximal",
+    "noResources": "Keine Ressourcen im Eintrag.",
+    "conditions": "Zustände",
+    "addCondition": "Zustand hinzufügen …",
+    "addConditionLabel": "Zustand für {{name}} hinzufügen",
+    "levelUp": "{{label}} eine Stufe höher",
+    "levelDown": "{{label}} eine Stufe niedriger",
+    "removeCondition": "{{label}} beenden",
+    "remove": "Aus dem Kampf nehmen",
+    "end": "Kampf beenden",
+    "endHint": "Die Zusammenfassung mit Protokoll landet in der Nachbereitung.",
+    "logShow_one": "Kampfprotokoll ({{count}} Eintrag)",
+    "logShow_other": "Kampfprotokoll ({{count}} Einträge)",
+    "log": {
+      "round": "Runde {{round}} beginnt",
+      "damage": "{{amount}} Schaden ({{label}} {{from}} → {{to}})",
+      "heal": "{{amount}} Heilung ({{label}} {{from}} → {{to}})",
+      "defeated": "besiegt",
+      "down": "fällt auf 0",
+      "condition": "{{label}}",
+      "conditionLevel": "{{label}} {{level}}",
+      "conditionEnds": "{{label}} endet"
+    },
+    "summary": {
+      "in": "Kampf in „{{scene}}“",
+      "rounds_one": "{{count}} Runde",
+      "rounds_other": "{{count}} Runden",
+      "foes_one": "{{defeated}} von {{count}} Gegner besiegt",
+      "foes_other": "{{defeated}} von {{count}} Gegnern besiegt"
+    }
+  },
+  "glossary": {
+    "open": "Kurzinfo zu {{term}}",
+    "search": "Im Regelwerk suchen",
+    "searchAt": "Im Regelwerk suchen ({{label}})",
+    "close": "Kurzinfo schließen"
+  },
+  "encounter": {
+    "title": "Begegnung · {{scene}}",
+    "noFoes": "Pinne Kreaturen mit HG oder EP an diese Szene, dann ordnet Hearthbook die Begegnung ein.",
+    "count": "Anzahl {{name}}",
+    "less": "Anzahl {{name}} verringern",
+    "more": "Anzahl {{name}} erhöhen",
+    "each": "je {{xp}} EP",
+    "noXp": "kein HG/EP eingetragen",
+    "total": "{{xp}} EP",
+    "party": "Gruppe",
+    "characters": "Charaktere",
+    "level": "Stufe",
+    "partyHint": "Vorgabe aus den Spielercharakteren (Zahl in „Klasse & Stufe“).",
+    "budget": "Budget in EP: Niedrig {{low}} · Mittel {{moderate}} · Hoch {{high}}",
+    "low": "Niedrig",
+    "moderate": "Mittel",
+    "high": "Hoch",
+    "rating": {
+      "none": "Noch keine Gegner mit EP.",
+      "low": "Niedrig: passt ins Budget einer niedrigen Begegnung.",
+      "moderate": "Mittel: liegt zwischen Niedrig und Mittel.",
+      "high": "Hoch: liegt zwischen Mittel und Hoch.",
+      "above": "Über Hoch: mehr als das Budget einer hohen Begegnung, sehr gefährlich."
+    },
+    "source": "EP-Budget nach dem SRD 5.2 (CC-BY-4.0)."
   }
 }

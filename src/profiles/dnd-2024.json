@@ -152,7 +152,17 @@
 
   "glossary": [
     { "key": "advantage", "term": { "de": "Vorteil", "en": "Advantage" }, "short": { "de": "Zwei W20 würfeln, das höhere Ergebnis zählt.", "en": "Roll two d20s and use the higher result." }, "color": "neutral" },
-    { "key": "disadvantage", "term": { "de": "Nachteil", "en": "Disadvantage" }, "short": { "de": "Zwei W20 würfeln, das niedrigere Ergebnis zählt.", "en": "Roll two d20s and use the lower result." }, "color": "neutral" }
+    { "key": "disadvantage", "term": { "de": "Nachteil", "en": "Disadvantage" }, "short": { "de": "Zwei W20 würfeln, das niedrigere Ergebnis zählt.", "en": "Roll two d20s and use the lower result." }, "color": "neutral" },
+    { "key": "saving-throw", "term": { "de": "Rettungswurf", "en": "Saving Throw" }, "short": { "de": "W20 plus Attributsmodifikator (und Übungsbonus, falls geübt), um einer Gefahr zu entgehen.", "en": "d20 plus ability modifier (and proficiency bonus if proficient) to avoid a danger." }, "color": "neutral" },
+    { "key": "death-saving-throw", "term": { "de": "Todesrettungswurf", "en": "Death Saving Throw" }, "short": { "de": "Bei 0 TP zu Beginn des eigenen Zuges W20: ab 10 ein Erfolg. Drei Erfolge stabilisieren, drei Fehlschläge sind tödlich.", "en": "At 0 HP, roll a d20 at the start of your turn: 10 or more is a success. Three successes stabilize you, three failures are deadly." }, "color": "neutral" },
+    { "key": "concentration", "term": { "de": "Konzentration", "en": "Concentration" }, "short": { "de": "Manche Zauber wirken nur, solange man sich konzentriert. Schaden verlangt einen Konstitutions-Rettungswurf, sonst endet der Zauber.", "en": "Some spells last only while you concentrate. Taking damage calls for a Constitution saving throw or the spell ends." }, "color": "neutral" },
+    { "key": "opportunity-attack", "term": { "de": "Gelegenheitsangriff", "en": "Opportunity Attack" }, "short": { "de": "Reaktion: ein Nahkampfangriff, wenn ein sichtbarer Gegner die eigene Reichweite verlässt.", "en": "Reaction: a melee attack when a visible enemy leaves your reach." }, "color": "neutral" },
+    { "key": "critical-hit", "term": { "de": "Kritischer Treffer", "en": "Critical Hit" }, "short": { "de": "Eine 20 auf dem W20 beim Angriff trifft immer; die Schadenswürfel werden doppelt gewürfelt.", "en": "A 20 on the d20 of an attack always hits; the damage dice are rolled twice." }, "color": "neutral" },
+    { "key": "difficult-terrain", "term": { "de": "Schwieriges Gelände", "en": "Difficult Terrain" }, "short": { "de": "Jeder Meter Bewegung kostet einen Meter zusätzlich.", "en": "Every foot of movement costs one extra foot." }, "color": "neutral" },
+    { "key": "cover", "term": { "de": "Deckung", "en": "Cover" }, "short": { "de": "Halbe Deckung: +2 auf RK und Geschicklichkeitsrettungswürfe, Dreivierteldeckung: +5, volle Deckung: kein direktes Ziel.", "en": "Half cover: +2 to AC and Dexterity saving throws, three-quarters cover: +5, total cover: can't be targeted directly." }, "color": "neutral" },
+    { "key": "heroic-inspiration", "term": { "de": "Heldenhafte Inspiration", "en": "Heroic Inspiration" }, "short": { "de": "Einmal einlösbar, um einen eigenen W20-Wurf zu wiederholen.", "en": "Spend it once to reroll one of your d20 rolls." }, "color": "neutral" },
+    { "key": "proficiency-bonus", "term": { "de": "Übungsbonus", "en": "Proficiency Bonus" }, "short": { "de": "Bonus, der mit der Stufe steigt; kommt auf Würfe, in denen man geübt ist.", "en": "Bonus that grows with level; added to rolls you are proficient in." }, "color": "neutral" },
+    { "key": "bonus-action", "term": { "de": "Bonusaktion", "en": "Bonus Action" }, "short": { "de": "Eine kurze zusätzliche Handlung im eigenen Zug, nur wenn eine Fähigkeit sie erlaubt.", "en": "A short extra action on your turn, only if a feature allows it." }, "color": "neutral" }
   ],
 
   "lists": {
@@ -196,7 +206,7 @@
     { "key": "move", "label": { "de": "Bewegung", "en": "Movement" } }
   ],
   "turnModel": { "kind": "initiative", "label": { "de": "Initiative", "en": "Initiative" } },
-  "dice": { "quick": ["W20", "W12", "W10", "W8", "W6", "W4"], "formulaSyntax": "standard" },
-  "ruleLinks": [{ "label": "D&D Beyond", "urlTemplate": "https://www.dndbeyond.com/search?q={term}" }],
+  "dice": { "quick": ["W20", "W12", "W10", "W8", "W6", "W4"], "formulaSyntax": "standard", "advantage": { "die": "W20" } },
+  "ruleLinks": [{ "label": "D&D Beyond", "urlTemplate": "https://www.dndbeyond.com/search?q={term}", "language": "en" }],
   "helpers": ["encounter-dnd2024"]
 }

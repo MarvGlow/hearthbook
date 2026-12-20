@@ -62,6 +62,20 @@ export interface PoolDiceDef {
   successOn: number;
 }
 
+/** W3: roll the die twice and keep the higher (advantage) or lower (disadvantage) result. */
+export interface AdvantageDef {
+  /** Die it applies to, e.g. "W20". */
+  die: string;
+}
+
+export interface RuleLinkDef {
+  label: string;
+  /** "{term}" is replaced by the search term. */
+  urlTemplate: string;
+  /** Language the rule source is written in; the term is looked up in that language. */
+  language?: string;
+}
+
 export interface SystemProfile {
   id: string;
   name: string;
@@ -73,8 +87,9 @@ export interface SystemProfile {
   glossary: GlossaryTerm[];
   lists: { conditions: ConditionDef[]; actions?: ActionCardDef[] };
   actionEconomy?: { key: string; label: LocalizedText; count?: number }[];
+  /** valueKey: item key of a values block the order comes from (turn model "fixed"). */
   turnModel: { kind: 'initiative' | 'free' | 'fixed'; valueKey?: string; label: LocalizedText };
-  dice: { quick: string[]; formulaSyntax: 'standard'; pool?: PoolDiceDef };
-  ruleLinks: { label: string; urlTemplate: string }[];
+  dice: { quick: string[]; formulaSyntax: 'standard'; pool?: PoolDiceDef; advantage?: AdvantageDef };
+  ruleLinks: RuleLinkDef[];
   helpers?: string[];
 }

@@ -1,5 +1,17 @@
 import { describe, expect, it } from 'vitest';
-import { cryptoDie, describeRoll, formatFormula, localizeDie, parseFormula, range, roll } from './dice';
+import {
+  canApplyAdvantage,
+  cryptoDie,
+  describeRoll,
+  dieSides,
+  formatFormula,
+  localizeDie,
+  parseFormula,
+  range,
+  roll,
+  rollPool,
+  rollTerms,
+} from './dice';
 
 /** Die that returns the given results in order. */
 function fixed(...results: number[]) {
@@ -64,5 +76,47 @@ describe('dice formulas', () => {
       expect(value).toBeGreaterThanOrEqual(1);
       expect(value).toBeLessThanOrEqual(6);
     }
+  });
+});
+
+describe('advantage and disadvantage (W3)', () => {
+  const terms = parseFormula('W20+5')!;
+
+  it('only applies to a single die of the profile', () => {
+    expect(dieSides('W20')).toBe(20);
+    expect(dieSides('2W6')).toBeUndefined();
+    expect(canApplyAdvantage(terms, 20)).toBe(true);
+    expect(canApplyAdvantage(parseFormula('2W20')!, 20)).toBe(false);
+    expect(canApplyAdvantage(parseFormula('W20+W4')!, 20)).toBe(false);
+    expect(canApplyAdvantage(parseFormula('W6+2')!, 20)).toBe(false);
+  });
+
+  it('keeps the higher die with advantage and shows the other one', () => {
+    const result = rollTerms('W20+5', terms, fixed(4, 17), 'advantage');
+    expect(result.total).toBe(22);
+    expect(result.mode).toBe('advantage');
+    expect(describeRoll(result)).toBe('[17, (4)] + 5');
+  });
+
+  it('keeps the lower die with disadvantage', () => {
+    const result = rollTerms('W20+5', terms, fixed(4, 17), 'disadvantage');
+    expect(result.total).toBe(9);
+    expect(describeRoll(result)).toBe('[4, (17)] + 5');
+  });
+});
+
+describe('dice pool (W3)', () => {
+  it('counts every die at or above the success value, the action die included', () => {
+    const result = rollPool(4, 6, 5, 8, fixed(6, 2, 5, 1, 7));
+    expect(result.total).toBe(3);
+    expect(result.pool).toEqual({ successOn: 5, poolRolls: [6, 2, 5, 1], poolSides: 6, actionRoll: 7, actionSides: 8 });
+    expect(result.formula).toBe('4W6+W8');
+    expect(describeRoll(result)).toBe('[6, 2, 5, 1] + [7]');
+  });
+
+  it('works without an action die', () => {
+    const result = rollPool(2, 6, 5, undefined, fixed(5, 4));
+    expect(result.total).toBe(1);
+    expect(result.pool?.actionRoll).toBeUndefined();
   });
 });

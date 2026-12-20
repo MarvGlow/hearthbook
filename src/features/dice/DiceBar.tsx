@@ -1,6 +1,19 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { cryptoDie, describeRoll, formatFormula, localizeDie, parseFormula, range, rollTerms, type RollResult } from '../../core/dice/dice';
+import {
+  canApplyAdvantage,
+  cryptoDie,
+  describeRoll,
+  dieSides,
+  formatFormula,
+  localizeDie,
+  parseFormula,
+  range,
+  rollPool,
+  rollTerms,
+  type AdvantageMode,
+  type RollResult,
+} from '../../core/dice/dice';
 import { useUi } from '../../core/ui/store';
 import { useCampaign } from '../campaign/CampaignContext';
 import './dice.css';
@@ -17,7 +30,10 @@ function prefersReducedMotion(): boolean {
   return typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-/** T5, W1, W2, W4, W5: bar at the bottom of "Am Tisch" with quick dice, formulas and the last rolls. */
+/**
+ * T5, W1–W5: bar at the bottom of "Am Tisch" with quick dice, formulas, the last rolls and,
+ * if the profile defines them, advantage/disadvantage and a dice pool.
+ */
 export function DiceBar() {
   const { t, i18n } = useTranslation();
   const { profile } = useCampaign();
@@ -31,6 +47,14 @@ export function DiceBar() {
   const [historyOpen, setHistoryOpen] = useState(false);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
   const quick = profile?.dice.quick ?? ['W20', 'W6'];
+  const advantageDie = profile?.dice.advantage?.die;
+  const advantageSides = advantageDie ? dieSides(advantageDie) : undefined;
+  const pool = profile?.dice.pool;
+  const [mode, setMode] = useState<AdvantageMode | null>(null);
+  const [poolCount, setPoolCount] = useState('3');
+  const [actionDie, setActionDie] = useState(pool?.actionDice[0] ?? '');
+  const poolCountId = useId();
+  const actionDieId = useId();
   const last = rolls[0];
 
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
@@ -38,16 +62,31 @@ export function DiceBar() {
   function rollFormula(text: string): boolean {
     const terms = parseFormula(text);
     if (!terms) return false;
-    const result: RollResult = rollTerms(formatFormula(terms, i18n.language), terms, cryptoDie);
+    const useMode = mode && advantageSides && canApplyAdvantage(terms, advantageSides) ? mode : undefined;
+    const result: RollResult = rollTerms(formatFormula(terms, i18n.language), terms, cryptoDie, useMode);
+    if (useMode) setMode(null);
+    const { min, max } = range(terms);
+    present(result, min, max);
+    return true;
+  }
+
+  function rollThePool() {
+    if (!pool) return;
+    const poolSides = dieSides(pool.poolDie) ?? 6;
+    const count = Math.max(1, Number.parseInt(poolCount, 10) || 1);
+    const result = rollPool(count, poolSides, pool.successOn, actionDie ? dieSides(actionDie) : undefined, cryptoDie);
+    present(result, 0, count + (actionDie ? 1 : 0));
+  }
+
+  function present(result: RollResult, min: number, max: number) {
     timers.current.forEach(clearTimeout);
     timers.current = [];
     if (prefersReducedMotion()) {
       setRolling(null);
       addRoll(result);
-      return true;
+      return;
     }
     // Short animation (about 0.6 s): random numbers in the formula's range, then the result.
-    const { min, max } = range(terms);
     setRolling(scramble(min, max));
     for (let at = FRAME_MS; at < ANIMATION_MS; at += FRAME_MS) {
       timers.current.push(setTimeout(() => setRolling(scramble(min, max)), at));
@@ -58,8 +97,14 @@ export function DiceBar() {
         addRoll(result);
       }, ANIMATION_MS),
     );
-    return true;
   }
+
+  const describe = (r: RollResult) => {
+    const parts = [describeRoll(r)];
+    if (r.mode) parts.push(t(r.mode === 'advantage' ? 'dice.withAdvantage' : 'dice.withDisadvantage'));
+    if (r.pool) parts.push(t('dice.successes', { count: r.total }));
+    return parts.join(' · ');
+  };
 
   return (
     <section className="dice-bar panel" aria-label={t('dice.bar')}>
@@ -70,6 +115,65 @@ export function DiceBar() {
           </button>
         ))}
       </div>
+      {advantageDie && (
+        <div className="row dice-bar__mode" role="group" aria-label={t('dice.modeGroup', { die: localizeDie(advantageDie, i18n.language) })}>
+          {(['advantage', 'disadvantage'] as const).map((m) => (
+            <button
+              key={m}
+              type="button"
+              className="button button--small"
+              aria-pressed={mode === m}
+              onClick={() => setMode((current) => (current === m ? null : m))}
+            >
+              {t(`dice.${m}`)}
+            </button>
+          ))}
+        </div>
+      )}
+      {pool && (
+        <form
+          className="row dice-bar__pool"
+          aria-label={t('dice.pool')}
+          onSubmit={(event) => {
+            event.preventDefault();
+            rollThePool();
+          }}
+        >
+          <label className="visually-hidden" htmlFor={poolCountId}>
+            {t('dice.poolCount', { die: localizeDie(pool.poolDie, i18n.language) })}
+          </label>
+          <input
+            id={poolCountId}
+            className="input dice-bar__pool-count"
+            type="number"
+            inputMode="numeric"
+            min={1}
+            max={20}
+            value={poolCount}
+            onChange={(event) => setPoolCount(event.target.value)}
+          />
+          <span aria-hidden="true">× {localizeDie(pool.poolDie, i18n.language)}</span>
+          {pool.actionDice.length > 0 && (
+            <>
+              <label className="visually-hidden" htmlFor={actionDieId}>
+                {t('dice.actionDie')}
+              </label>
+              <select id={actionDieId} className="select" value={actionDie} onChange={(event) => setActionDie(event.target.value)}>
+                {pool.actionDice.map((d) => (
+                  <option key={d} value={d}>
+                    + {localizeDie(d, i18n.language)}
+                  </option>
+                ))}
+                <option value="">{t('dice.noActionDie')}</option>
+              </select>
+            </>
+          )}
+          <button type="submit" className="button">
+            {t('dice.rollPool')}
+          </button>
+          <span className="muted small">{t('dice.successOn', { value: pool.successOn })}</span>
+        </form>
+      )}
       <form
         className="dice-bar__formula"
         onSubmit={(event) => {
@@ -109,7 +213,7 @@ export function DiceBar() {
             <span className="dice-bar__total">{last.total}</span>
             <span className="small">
               <span className="dice-bar__formula-text">{localizeDie(last.formula, i18n.language)}</span>{' '}
-              <span className="muted">{describeRoll(last)}</span>
+              <span className="muted">{describe(last)}</span>
             </span>
           </>
         ) : (
@@ -136,7 +240,7 @@ export function DiceBar() {
               {rolls.map((r, index) => (
                 <li key={`${r.at}-${index}`}>
                   <strong>{r.total}</strong> <span className="small">{localizeDie(r.formula, i18n.language)}</span>{' '}
-                  <span className="muted small">{describeRoll(r)}</span>
+                  <span className="muted small">{describe(r)}</span>
                 </li>
               ))}
             </ol>
