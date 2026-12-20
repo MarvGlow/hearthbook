@@ -95,7 +95,7 @@ export const useUi = create<UiState>()((set, get) => ({
   planSceneId: null,
   setPlanSceneId: (planSceneId) => set({ planSceneId }),
   prepareView: 'world',
-  setPrepareView: (prepareView) => set({ prepareView }),
+  setPrepareView: (prepareView) => set({ prepareView, peekId: null }),
 
   peekId: null,
   closePeek: () => set({ peekId: null }),
@@ -107,9 +107,10 @@ export const useUi = create<UiState>()((set, get) => ({
   back: [],
   forward: [],
   openEntry: (id) => {
-    const { entryId, back, recent, phase } = get();
-    // At the table and in the recap an entry opens in detail level "compact", next to what is going on.
-    if (phase !== 'prepare') {
+    const { entryId, back, recent, phase, prepareView } = get();
+    // At the table, in the recap and while planning a session an entry opens in detail level "compact",
+    // next to what is going on (no switch to the world).
+    if (phase !== 'prepare' || prepareView === 'session') {
       set({ peekId: id, recent: [id, ...recent.filter((r) => r !== id)].slice(0, RECENT_LIMIT) });
       return;
     }
