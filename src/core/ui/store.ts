@@ -84,7 +84,7 @@ const campaignReset = {
 
 export const useUi = create<UiState>()((set, get) => ({
   phase: 'prepare',
-  setPhase: (phase) => set({ phase }),
+  setPhase: (phase) => set({ phase, peekId: null }),
 
   campaignId: null,
   openCampaign: (id) => set({ ...campaignReset, campaignId: id }),

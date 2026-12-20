@@ -160,3 +160,41 @@
 .shell__context.panel .stack + .stack {
   margin-top: var(--space-4);
 }
+
+/* Medium windows (e.g. iPad landscape): scenes in a row on top, party and situation stay beside the scene. */
+@media (max-width: 1280px) and (min-width: 1001px) {
+  .shell__columns.table {
+    grid-template-columns: minmax(0, 1fr) 280px;
+    grid-template-areas: 'sidebar sidebar' 'content context';
+  }
+
+  .table .shell__sidebar {
+    position: static;
+    max-height: none;
+  }
+
+  .table .scene-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .table .scene-list__open {
+    width: auto;
+  }
+}
+
+/* Narrow windows (iPad portrait): scenes as a row on top, then the scene, then party and situation. */
+@media (max-width: 1000px) {
+  .shell__columns.table {
+    grid-template-areas: 'sidebar' 'content' 'context';
+  }
+
+  .table .scene-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .table .scene-list__open {
+    width: auto;
+  }
+}
