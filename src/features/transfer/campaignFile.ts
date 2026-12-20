@@ -65,15 +65,15 @@ export async function buildCampaignFile(campaignId: Id): Promise<CampaignFile> {
 }
 
 /**
- * Sessions as they go into a file, by number. Situation and current scene are session state at the
- * table: they are only kept for the newest session (DATENMODELL.md, "Sitzungen").
+ * Sessions as they go into a file, by number. Situation, current scene and a running combat are
+ * session state at the table: they are only kept for the newest session (DATENMODELL.md, "Sitzungen").
  */
 export function sessionsForFile(records: SessionRecord[]): Session[] {
   const sorted = [...records].sort((a, b) => a.number - b.number);
   return sorted.map((record, index) => {
     const { campaignId: _campaign, ...session } = record;
     if (index === sorted.length - 1) return session;
-    const { situationNote: _situation, currentSceneId: _scene, ...closed } = session;
+    const { situationNote: _situation, currentSceneId: _scene, combat: _combat, ...closed } = session;
     return closed;
   });
 }

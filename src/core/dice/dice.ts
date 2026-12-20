@@ -55,14 +55,32 @@ export interface DiceRollPart {
   term: FormulaTerm;
   /** Single dice results; empty for a constant. */
   rolls: number[];
+  /** Advantage/disadvantage: the die that was rolled as well but does not count. */
+  dropped?: number[];
   subtotal: number;
+}
+
+/** W3: roll the die twice, keep the higher (advantage) or the lower (disadvantage) result. */
+export type AdvantageMode = 'advantage' | 'disadvantage';
+
+export interface PoolOutcome {
+  successOn: number;
+  /** Results of the pool dice (e.g. W6). */
+  poolRolls: number[];
+  poolSides: number;
+  /** Result of the action die (e.g. W8), if one was rolled. */
+  actionRoll?: number;
+  actionSides?: number;
 }
 
 export interface RollResult {
   formula: string;
   parts: DiceRollPart[];
+  /** Sum, or the number of successes for a pool. */
   total: number;
   at: string;
+  mode?: AdvantageMode;
+  pool?: PoolOutcome;
 }
 
 /** A random whole number from 1 to `sides`; injectable for tests. */
@@ -80,13 +98,74 @@ export const cryptoDie: DieRoller = (sides) => {
   return (value % sides) + 1;
 };
 
-export function rollTerms(formula: string, terms: FormulaTerm[], die: DieRoller = cryptoDie): RollResult {
+/** Sides of a die written like "W20" or "d20"; undefined if it is not a single die. */
+export function dieSides(die: string): number | undefined {
+  const terms = parseFormula(die);
+  const first = terms?.[0];
+  return terms?.length === 1 && first?.kind === 'dice' && first.count === 1 ? first.sides : undefined;
+}
+
+/**
+ * True if advantage/disadvantage can apply: the formula has exactly one single die
+ * with the profile's sides (e.g. "W20+5", not "2W20").
+ */
+export function canApplyAdvantage(terms: FormulaTerm[], sides: number): boolean {
+  const dice = terms.filter((t) => t.kind === 'dice');
+  return dice.length === 1 && dice[0]?.kind === 'dice' && dice[0].count === 1 && dice[0].sides === sides;
+}
+
+export function rollTerms(
+  formula: string,
+  terms: FormulaTerm[],
+  die: DieRoller = cryptoDie,
+  mode?: AdvantageMode,
+): RollResult {
+  const twice = mode !== undefined && terms.filter((t) => t.kind === 'dice').length === 1;
   const parts = terms.map((term): DiceRollPart => {
     if (term.kind === 'constant') return { term, rolls: [], subtotal: term.sign * term.value };
+    if (twice && term.count === 1) {
+      const a = die(term.sides);
+      const b = die(term.sides);
+      const kept = mode === 'advantage' ? Math.max(a, b) : Math.min(a, b);
+      const dropped = kept === a ? b : a;
+      return { term, rolls: [kept], dropped: [dropped], subtotal: term.sign * kept };
+    }
     const rolls = Array.from({ length: term.count }, () => die(term.sides));
     return { term, rolls, subtotal: term.sign * rolls.reduce((a, b) => a + b, 0) };
   });
-  return { formula, parts, total: parts.reduce((a, p) => a + p.subtotal, 0), at: new Date().toISOString() };
+  return {
+    formula,
+    parts,
+    total: parts.reduce((a, p) => a + p.subtotal, 0),
+    at: new Date().toISOString(),
+    ...(twice && mode ? { mode } : {}),
+  };
+}
+
+/**
+ * W3: a dice pool (e.g. Wilderfeast): `count` pool dice plus an optional action die;
+ * every die showing `successOn` or more is a success. The total is the number of successes.
+ */
+export function rollPool(
+  count: number,
+  poolSides: number,
+  successOn: number,
+  actionSides?: number,
+  die: DieRoller = cryptoDie,
+): RollResult {
+  const n = Math.max(0, Math.min(MAX_DICE, Math.floor(count)));
+  const poolRolls = Array.from({ length: n }, () => die(poolSides));
+  const actionRoll = actionSides ? die(actionSides) : undefined;
+  const all = actionRoll === undefined ? poolRolls : [...poolRolls, actionRoll];
+  const successes = all.filter((r) => r >= successOn).length;
+  const pool: PoolOutcome = {
+    successOn,
+    poolRolls,
+    poolSides,
+    ...(actionRoll !== undefined && actionSides ? { actionRoll, actionSides } : {}),
+  };
+  const formula = `${n}W${poolSides}${actionSides ? `+W${actionSides}` : ''}`;
+  return { formula, parts: [], total: successes, at: new Date().toISOString(), pool };
 }
 
 /** Parses and rolls; null if the formula is not valid. */
@@ -112,12 +191,18 @@ export function localizeDie(formula: string, language: string): string {
   return terms ? formatFormula(terms, language) : formula;
 }
 
-/** "[4, 2] + 3" — the single dice of a roll, for the result line. */
+/** "[4, 2] + 3" — the single dice of a roll, for the result line. A dropped die stands in parentheses: "[17, (4)] + 5". */
 export function describeRoll(result: RollResult): string {
+  if (result.pool) {
+    const { poolRolls, actionRoll } = result.pool;
+    return `[${poolRolls.join(', ')}]${actionRoll !== undefined ? ` + [${actionRoll}]` : ''}`;
+  }
   return result.parts
     .map((p, i) => {
       const sign = p.term.sign < 0 ? '− ' : i > 0 ? '+ ' : '';
-      return p.term.kind === 'dice' ? `${sign}[${p.rolls.join(', ')}]` : `${sign}${p.term.value}`;
+      if (p.term.kind !== 'dice') return `${sign}${p.term.value}`;
+      const dropped = (p.dropped ?? []).map((d) => `(${d})`);
+      return `${sign}[${[...p.rolls.map(String), ...dropped].join(', ')}]`;
     })
     .join(' ');
 }

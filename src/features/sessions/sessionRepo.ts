@@ -128,6 +128,19 @@ export function unpinEntry(sessionId: Id, sceneId: Id, entryId: Id): Promise<voi
   });
 }
 
+/** How many of a pinned creature the encounter of a scene has (encounter helper, stage 3). */
+export function setFoeCount(sessionId: Id, sceneId: Id, entryId: Id, count: number): Promise<void> {
+  return mutateSession(sessionId, (s) => {
+    const scene = sceneOf(s, sceneId);
+    const n = Math.max(0, Math.min(99, Math.floor(count)));
+    // 1 is the default and is not stored.
+    const counts = Object.fromEntries(Object.entries(scene.foeCounts ?? {}).filter(([id]) => id !== entryId));
+    if (n !== 1) counts[entryId] = n;
+    if (Object.keys(counts).length) scene.foeCounts = counts;
+    else delete scene.foeCounts;
+  });
+}
+
 // --- At the table (T1, T2) ---
 
 /** Switches the scene at the table; the first visit marks the scene as played (N4). */

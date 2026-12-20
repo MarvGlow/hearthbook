@@ -1,5 +1,6 @@
 import { useId, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { glossaryTerms, ruleLinkUrl } from '../../core/profiles/glossary';
 import { typeLabel } from '../../core/profiles/registry';
 import { Dialog } from '../../core/ui/Dialog';
 import { useUi } from '../../core/ui/store';
@@ -97,6 +98,20 @@ function SearchPanel({ onClose }: { onClose: () => void }) {
             </li>
           ))}
         </ul>
+      )}
+      {query.trim() && profile && profile.ruleLinks.length > 0 && (
+        <div className="row">
+          {profile.ruleLinks.map((link) => {
+            // R3: a glossary term is looked up in the language of the rule source.
+            const term = glossaryTerms(profile, i18n.language).find((g) => g.term.toLowerCase() === query.trim().toLowerCase());
+            const searchTerm = term ? term.termIn(link.language ?? i18n.language) : query.trim();
+            return (
+              <a key={link.urlTemplate} className="button button--small" href={ruleLinkUrl(link, searchTerm)} target="_blank" rel="noopener noreferrer">
+                {t('search.ruleSearch', { query: query.trim(), label: link.label })} ↗
+              </a>
+            );
+          })}
+        </div>
       )}
     </>
   );

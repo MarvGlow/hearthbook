@@ -1,0 +1,57 @@
+/* R2: glossary terms are text with a dotted underline; the color only tells the kind of term. */
+.glossary-term {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: help;
+  text-decoration: underline dotted;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.glossary-term:hover {
+  text-decoration-style: solid;
+}
+
+.glossary-term--condition {
+  color: var(--color-warn);
+}
+
+.glossary-term--style {
+  color: var(--color-good);
+}
+
+.glossary-term--skill {
+  color: var(--color-accent-text);
+}
+
+.glossary-term--trait {
+  color: var(--color-critical);
+}
+
+.glossary-pop {
+  position: fixed;
+  z-index: 50;
+  width: min(300px, calc(100vw - 16px));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 35%);
+  text-align: left;
+  font-weight: 400;
+}
+
+.glossary-pop__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.glossary-pop__term {
+  font-size: 16px;
+}

@@ -2,8 +2,9 @@ import { useTranslation } from 'react-i18next';
 import { segments } from '../../core/links/richText';
 import { useUi } from '../../core/ui/store';
 import { useCampaign } from '../campaign/CampaignContext';
+import { GlossaryText } from '../glossary/GlossaryText';
 
-/** Shows text with links: the stored id is resolved to the current name (V3, V5). */
+/** Shows text with links: the stored id is resolved to the current name (V3, V5). Glossary terms are highlighted (R2). */
 export function LinkText({ text }: { text: string }) {
   const { t } = useTranslation();
   const { byId } = useCampaign();
@@ -12,7 +13,13 @@ export function LinkText({ text }: { text: string }) {
   return (
     <>
       {segments(text).map((segment, index) => {
-        if (segment.kind === 'text') return <span key={index}>{segment.value}</span>;
+        if (segment.kind === 'text') {
+          return (
+            <span key={index}>
+              <GlossaryText text={segment.value} />
+            </span>
+          );
+        }
         const target = byId.get(segment.id);
         if (!target) {
           return (
