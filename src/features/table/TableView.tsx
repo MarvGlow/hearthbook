@@ -12,6 +12,7 @@ import { DraftTextarea } from '../entries/blocks/DraftTextarea';
 import { EntryCompact } from '../entries/EntryView';
 import { LinkText } from '../entries/LinkText';
 import { MentionInput, type MentionInputHandle } from '../entries/MentionInput';
+import { CombatTracker, StartCombatButton } from '../combat/CombatTracker';
 import { MediaImage } from '../media/MediaImage';
 import { SessionSelect } from '../sessions/SessionPlanner';
 import { addLiveNote, createSession, deleteLiveNote, setCurrentScene, updateSession } from '../sessions/sessionRepo';
@@ -54,7 +55,7 @@ export function TableView() {
   const scene = session.scenes.find((s) => s.id === session.currentSceneId) ?? session.scenes[0];
 
   return (
-    <div className="shell__columns table">
+    <div className={`shell__columns table${session.combat ? ' table--combat' : ''}`}>
       <nav className="shell__sidebar panel" aria-label={t('table.scenes')}>
         <SceneNav session={session} current={scene} />
       </nav>
@@ -62,8 +63,18 @@ export function TableView() {
         <SceneMain session={session} scene={scene} />
       </main>
       <aside className="shell__context panel" aria-label={t('layout.context')}>
-        <PartyPanel />
-        <Situation session={session} />
+        {session.combat ? (
+          <>
+            <CombatTracker session={session} combat={session.combat} scene={session.scenes.find((s) => s.id === session.combat?.sceneId) ?? scene} />
+            <Situation session={session} />
+          </>
+        ) : (
+          <>
+            <PartyPanel />
+            <Situation session={session} />
+            <StartCombatButton session={session} scene={scene} />
+          </>
+        )}
       </aside>
     </div>
   );

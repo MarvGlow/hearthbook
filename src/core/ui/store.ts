@@ -36,6 +36,10 @@ interface UiState {
   peekId: Id | null;
   closePeek: () => void;
 
+  /** Combatant selected in the combat tracker (K3). */
+  combatantId: Id | null;
+  setCombatantId: (id: Id | null) => void;
+
   /** Last dice rolls, newest first (W5). */
   rolls: RollResult[];
   addRoll: (result: RollResult) => void;
@@ -71,6 +75,7 @@ const campaignReset = {
   planSceneId: null,
   prepareView: 'world' as PrepareView,
   peekId: null,
+  combatantId: null,
   rolls: [],
   entryId: null,
   back: [],
@@ -99,6 +104,9 @@ export const useUi = create<UiState>()((set, get) => ({
 
   peekId: null,
   closePeek: () => set({ peekId: null }),
+
+  combatantId: null,
+  setCombatantId: (combatantId) => set({ combatantId }),
 
   rolls: [],
   addRoll: (result) => set({ rolls: [result, ...get().rolls].slice(0, DICE_HISTORY_LIMIT) }),

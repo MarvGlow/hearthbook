@@ -161,11 +161,22 @@
   margin-top: var(--space-4);
 }
 
+/* During a combat the right column is wider, so names and hit points fit (T6). */
+@media (min-width: 1281px) {
+  .shell__columns.table--combat {
+    grid-template-columns: 240px minmax(0, 1fr) 340px;
+  }
+}
+
 /* Medium windows (e.g. iPad landscape): scenes in a row on top, party and situation stay beside the scene. */
 @media (max-width: 1280px) and (min-width: 1001px) {
   .shell__columns.table {
     grid-template-columns: minmax(0, 1fr) 280px;
     grid-template-areas: 'sidebar sidebar' 'content context';
+  }
+
+  .shell__columns.table--combat {
+    grid-template-columns: minmax(0, 1fr) 340px;
   }
 
   .table .shell__sidebar {

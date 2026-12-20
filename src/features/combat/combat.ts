@@ -1,0 +1,302 @@
+import { blockValueFor } from '../../core/model/blocks';
+import { newId, nowIso } from '../../core/model/ids';
+import type { Combat, Combatant, CombatantResource, CombatSummary, Entry, Id } from '../../core/model/types';
+import { getTemplate } from '../../core/profiles/registry';
+import type { LocalizedText, SystemProfile } from '../../core/profiles/types';
+
+/**
+ * Combat tracker logic (K1–K8, T6). Pure functions: each returns a new combat and never touches
+ * entries, so running values are not written back (K8). Texts for the log come from `t`.
+ */
+export type Translate = (key: string, options?: Record<string, unknown>) => string;
+export type Localize = (text: LocalizedText | undefined) => string;
+
+type CombatEntry = Pick<Entry, 'id' | 'name' | 'type' | 'blocks'>;
+
+function toNumber(value: number | string | undefined): number | undefined {
+  if (value === undefined || String(value).trim() === '') return undefined;
+  const n = Number(String(value).replace('−', '-').replace(',', '.'));
+  return Number.isFinite(n) ? n : undefined;
+}
+
+/** Raw value of an item of a values block, e.g. "cr" → "1/4". */
+export function entryItemValue(
+  entry: Pick<Entry, 'type' | 'blocks'>,
+  profile: SystemProfile | undefined,
+  key: string,
+): number | string | undefined {
+  const template = getTemplate(profile, entry.type);
+  for (const def of template?.blocks ?? []) {
+    if (def.kind !== 'values') continue;
+    const value = blockValueFor(entry.blocks, def);
+    if (value.kind !== 'values') continue;
+    const item = value.items.find((i) => i.key === key);
+    if (item) return item.value;
+  }
+  return undefined;
+}
+
+/** Number value of an item of a values block (e.g. "dex" for turn model "fixed"). */
+export function entryValue(entry: CombatEntry, profile: SystemProfile | undefined, key: string): number | undefined {
+  return toNumber(entryItemValue(entry, profile, key));
+}
+
+/** Resources and conditions of an entry as a combatant starts with them (K3). */
+export function buildCombatant(
+  entry: CombatEntry,
+  profile: SystemProfile | undefined,
+  side: Combatant['side'],
+  lt: Localize,
+): Combatant {
+  const template = getTemplate(profile, entry.type);
+  const resources: CombatantResource[] = [];
+  const conditions: Combatant['conditions'] = [];
+  for (const def of template?.blocks ?? []) {
+    const value = blockValueFor(entry.blocks, def);
+    if (value.kind === 'resources') {
+      for (const item of value.items) {
+        const itemDef = def.items?.find((i) => i.key === item.key);
+        const label = itemDef ? lt(itemDef.short ?? itemDef.label) : (item.label ?? item.key);
+        // A creature starts unhurt; a player character keeps its current value, if one is entered.
+        const current = side === 'foe' || item.current <= 0 ? item.max : item.current;
+        resources.push({ key: `${def.key}.${item.key}`, label, current: Math.min(current, item.max || current), max: item.max });
+      }
+    } else if (value.kind === 'conditions') {
+      for (const item of value.items) {
+        if (!conditions.some((c) => c.key === item.key)) conditions.push({ key: item.key, level: item.level || 1 });
+      }
+    }
+  }
+  const combatant: Combatant = { id: newId(), entryId: entry.id, name: entry.name, side, resources, conditions };
+  const valueKey = profile?.turnModel.valueKey;
+  if (profile?.turnModel.kind === 'fixed' && valueKey) {
+    const order = entryValue(entry, profile, valueKey);
+    if (order !== undefined) combatant.order = order;
+  }
+  return combatant;
+}
+
+/** K1: a new combat with every player character of the party. */
+export function startCombat(sceneId: Id, party: CombatEntry[], profile: SystemProfile | undefined, lt: Localize): Combat {
+  const combat: Combat = {
+    id: newId(),
+    sceneId,
+    turnModel: profile?.turnModel.kind ?? 'initiative',
+    round: 1,
+    activeIndex: 0,
+    combatants: party.map((pc) => buildCombatant(pc, profile, 'party', lt)),
+    log: [],
+    startedAt: nowIso(),
+  };
+  return combat.turnModel === 'fixed' ? sortCombatants(combat) : combat;
+}
+
+/** "A", "B", …, "Z", "AA", "AB", … */
+export function letter(index: number): string {
+  let n = index;
+  let out = '';
+  do {
+    out = String.fromCharCode(65 + (n % 26)) + out;
+    n = Math.floor(n / 26) - 1;
+  } while (n >= 0);
+  return out;
+}
+
+/**
+ * K1: adds a creature (or any entry). The same entry added more than once gets letters:
+ * "Schilfkobold A", "Schilfkobold B"; the first one is renamed when the second arrives.
+ */
+export function addCombatant(
+  combat: Combat,
+  entry: CombatEntry,
+  profile: SystemProfile | undefined,
+  lt: Localize,
+  side: Combatant['side'] = entry.type === 'player-character' ? 'party' : 'foe',
+): Combat {
+  const same = combat.combatants.filter((c) => c.entryId === entry.id);
+  const added = buildCombatant(entry, profile, side, lt);
+  let combatants = combat.combatants;
+  if (same.length > 0) {
+    combatants = combatants.map((c) => (c.entryId === entry.id && c.name === entry.name ? { ...c, name: `${entry.name} ${letter(0)}` } : c));
+    const used = new Set(combatants.filter((c) => c.entryId === entry.id).map((c) => c.name));
+    let index = 0;
+    while (used.has(`${entry.name} ${letter(index)}`)) index += 1;
+    added.name = `${entry.name} ${letter(index)}`;
+  }
+  const next = { ...combat, combatants: [...combatants, added] };
+  return combat.turnModel === 'fixed' ? sortCombatants(next) : next;
+}
+
+export function removeCombatant(combat: Combat, id: Id): Combat {
+  const index = combat.combatants.findIndex((c) => c.id === id);
+  if (index < 0) return combat;
+  const combatants = combat.combatants.filter((c) => c.id !== id);
+  let activeIndex = combat.activeIndex;
+  if (index < activeIndex) activeIndex -= 1;
+  if (activeIndex >= combatants.length) activeIndex = 0;
+  return { ...combat, combatants, activeIndex };
+}
+
+function update(combat: Combat, id: Id, change: (c: Combatant) => Combatant): Combat {
+  return { ...combat, combatants: combat.combatants.map((c) => (c.id === id ? change(c) : c)) };
+}
+
+function log(combat: Combat, combatant: Combatant | undefined, text: string): Combat {
+  return { ...combat, log: [...combat.log, { round: combat.round, combatantName: combatant?.name ?? '', text }] };
+}
+
+/** K2: enter the initiative (or another order value) once. */
+export function setOrder(combat: Combat, id: Id, order: number | undefined): Combat {
+  return update(combat, id, (c) => {
+    const next = { ...c };
+    if (order === undefined || !Number.isFinite(order)) delete next.order;
+    else next.order = order;
+    return next;
+  });
+}
+
+/**
+ * K2: highest value first; without a value last. Before the first turn the top one is at the turn;
+ * later the combatant whose turn it is keeps it.
+ */
+export function sortCombatants(combat: Combat): Combat {
+  const begun = combat.round > 1 || combat.activeIndex > 0;
+  const activeId = begun ? combat.combatants[combat.activeIndex]?.id : undefined;
+  const combatants = combat.combatants
+    .map((c, index) => ({ c, index }))
+    .sort((a, b) => {
+      const oa = a.c.order ?? Number.NEGATIVE_INFINITY;
+      const ob = b.c.order ?? Number.NEGATIVE_INFINITY;
+      if (oa !== ob) return ob - oa;
+      return a.index - b.index;
+    })
+    .map(({ c }) => c);
+  const activeIndex = Math.max(0, combatants.findIndex((c) => c.id === activeId));
+  return { ...combat, combatants, activeIndex };
+}
+
+/** First resource with a maximum (e.g. hit points) is at zero. */
+export function isDefeated(combatant: Combatant): boolean {
+  const main = combatant.resources.find((r) => r.max > 0);
+  return main !== undefined && main.current <= 0;
+}
+
+/**
+ * K5: next turn. Defeated creatures are skipped; after the last one a new round begins.
+ * Turn model "free": starts a new round and clears every "hat gehandelt".
+ */
+export function nextTurn(combat: Combat, t: Translate): Combat {
+  if (combat.combatants.length === 0) return combat;
+  if (combat.turnModel === 'free') {
+    const round = combat.round + 1;
+    const next = { ...combat, round, combatants: combat.combatants.map((c) => ({ ...c, acted: false })) };
+    return log(next, undefined, t('combat.log.round', { round }));
+  }
+  const count = combat.combatants.length;
+  let index = combat.activeIndex;
+  let round = combat.round;
+  for (let step = 0; step < count; step += 1) {
+    index += 1;
+    if (index >= count) {
+      index = 0;
+      round += 1;
+    }
+    const candidate = combat.combatants[index];
+    if (candidate && !(candidate.side === 'foe' && isDefeated(candidate))) break;
+  }
+  let next: Combat = { ...combat, activeIndex: index, round };
+  if (round !== combat.round) next = log(next, undefined, t('combat.log.round', { round }));
+  return next;
+}
+
+/** Turn model "free": tick "hat gehandelt". */
+export function setActed(combat: Combat, id: Id, acted: boolean): Combat {
+  return update(combat, id, (c) => ({ ...c, acted }));
+}
+
+/**
+ * K4: damage (negative amount) or healing (positive) on a resource, kept between 0 and its maximum.
+ * Without a maximum the value only stops at 0.
+ */
+export function changeResource(combat: Combat, id: Id, key: string, amount: number, t: Translate): Combat {
+  const combatant = combat.combatants.find((c) => c.id === id);
+  const resource = combatant?.resources.find((r) => r.key === key);
+  if (!combatant || !resource || !Number.isFinite(amount) || amount === 0) return combat;
+  const ceiling = resource.max > 0 ? resource.max : Number.POSITIVE_INFINITY;
+  const current = Math.max(0, Math.min(ceiling, resource.current + amount));
+  const changed: Combatant = {
+    ...combatant,
+    resources: combatant.resources.map((r) => (r.key === key ? { ...r, current } : r)),
+  };
+  let next = update(combat, id, () => changed);
+  const values = { label: resource.label, amount: Math.abs(amount), from: resource.current, to: current };
+  next = log(next, combatant, t(amount < 0 ? 'combat.log.damage' : 'combat.log.heal', values));
+  if (!isDefeated(combatant) && isDefeated(changed)) {
+    next = log(next, combatant, t(combatant.side === 'foe' ? 'combat.log.defeated' : 'combat.log.down'));
+  }
+  return next;
+}
+
+/** Direct correction of current and maximum (e.g. a creature without hit points in its entry). */
+export function setResource(combat: Combat, id: Id, key: string, patch: { current?: number; max?: number }): Combat {
+  return update(combat, id, (c) => ({
+    ...c,
+    resources: c.resources.map((r) => {
+      if (r.key !== key) return r;
+      const max = patch.max !== undefined ? Math.max(0, Math.floor(patch.max)) : r.max;
+      const current = patch.current !== undefined ? Math.max(0, Math.floor(patch.current)) : r.current;
+      return { ...r, max, current: max > 0 ? Math.min(current, max) : current };
+    }),
+  }));
+}
+
+/** K4: condition on (level 1) or off. */
+export function toggleCondition(combat: Combat, id: Id, key: string, label: string, t: Translate): Combat {
+  const combatant = combat.combatants.find((c) => c.id === id);
+  if (!combatant) return combat;
+  const has = combatant.conditions.some((c) => c.key === key);
+  return setConditionLevel(combat, id, key, has ? 0 : 1, label, t);
+}
+
+/** Sets the level of a condition; 0 removes it. Stops at the profile's maximum level. */
+export function setConditionLevel(
+  combat: Combat,
+  id: Id,
+  key: string,
+  level: number,
+  label: string,
+  t: Translate,
+  maxLevel?: number,
+): Combat {
+  const combatant = combat.combatants.find((c) => c.id === id);
+  if (!combatant) return combat;
+  const target = Math.max(0, Math.min(maxLevel ?? Number.POSITIVE_INFINITY, Math.floor(level)));
+  const existing = combatant.conditions.find((c) => c.key === key);
+  if ((existing?.level ?? 0) === target) return combat;
+  const conditions =
+    target === 0
+      ? combatant.conditions.filter((c) => c.key !== key)
+      : existing
+        ? combatant.conditions.map((c) => (c.key === key ? { ...c, level: target } : c))
+        : [...combatant.conditions, { key, level: target }];
+  const next = update(combat, id, (c) => ({ ...c, conditions }));
+  const text =
+    target === 0
+      ? t('combat.log.conditionEnds', { label })
+      : maxLevel
+        ? t('combat.log.conditionLevel', { label, level: target })
+        : t('combat.log.condition', { label });
+  return log(next, combatant, text);
+}
+
+/** K7: "Kampf beenden" writes a short summary with the log into the session. */
+export function summarize(combat: Combat, sceneTitle: string, t: Translate): CombatSummary {
+  const foes = combat.combatants.filter((c) => c.side === 'foe');
+  const defeated = foes.filter(isDefeated).length;
+  const parts = [
+    t('combat.summary.rounds', { count: combat.round }),
+    t('combat.summary.foes', { defeated, count: foes.length }),
+  ];
+  const summary = sceneTitle ? `${t('combat.summary.in', { scene: sceneTitle })} · ${parts.join(' · ')}` : parts.join(' · ');
+  return { id: combat.id, sceneId: combat.sceneId, rounds: combat.round, summary, log: combat.log };
+}
