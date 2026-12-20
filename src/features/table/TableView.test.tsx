@@ -124,4 +124,21 @@ describe('at the table', () => {
     const entry = await db.entries.get(merla.id);
     expect(entry?.history.map((h) => h.status)).toEqual(['geflohen']);
   });
+
+  it('planning: a link opens a preview beside the plan, without switching to the world', async () => {
+    const { campaign } = await seed();
+    act(() => {
+      useUi.getState().openCampaign(campaign.id);
+      useUi.getState().setPrepareView('session');
+      useUi.getState().setPlanSceneId(null);
+    });
+    render(<App notice={false} />);
+    await userEvent.click(await screen.findByRole('button', { name: '1. Gasthaus Zum Treibholz' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Merla Dorn öffnen' }));
+    const preview = await screen.findByRole('complementary', { name: 'Vorschau' });
+    expect(within(preview).getByText('Wirtin, nervös.')).toBeInTheDocument();
+    expect(useUi.getState().prepareView).toBe('session');
+    await userEvent.click(within(preview).getByRole('button', { name: 'Schließen' }));
+    expect(screen.queryByRole('complementary', { name: 'Vorschau' })).not.toBeInTheDocument();
+  });
 });

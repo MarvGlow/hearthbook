@@ -359,7 +359,8 @@
     "deleteSceneMessage": "„{{name}}“ wird mit Plan und Pins gelöscht. Live-Notizen aus dieser Szene bleiben in der Nachbereitung.",
     "noPrevious": "Kein Rückblick aus der letzten Sitzung.",
     "todosFromLast": "Aufgaben aus der letzten Nachbereitung",
-    "noTodos": "Keine Aufgaben aus der letzten Sitzung."
+    "noTodos": "Keine Aufgaben aus der letzten Sitzung.",
+    "previewLabel": "Vorschau"
   },
   "table": {
     "noSession": "Es gibt noch keine Sitzung. Plane zuerst eine Sitzung mit Szenen.",
@@ -368,7 +369,7 @@
     "scenesOf": "Szenen · Sitzung {{number}}",
     "noScenes": "Diese Sitzung hat noch keine Szenen. Lege sie unter „Vorbereiten · Sitzung planen“ an.",
     "previously": "Was bisher geschah · aus Sitzung {{number}}",
-    "openFull": "In Vorbereiten öffnen",
+    "openFull": "Voll öffnen",
     "liveNotes": "Live-Notizen · was tatsächlich passiert",
     "liveNoteLabel": "Live-Notiz",
     "liveNotePlaceholder": "Eine Zeile, Enter zum Notieren … (@ verknüpft)",

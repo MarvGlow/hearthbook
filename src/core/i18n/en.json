@@ -359,7 +359,8 @@
     "deleteSceneMessage": "“{{name}}” will be deleted with its plan and pins. Live notes from this scene stay in the recap.",
     "noPrevious": "No recap from the last session.",
     "todosFromLast": "Tasks from the last recap",
-    "noTodos": "No tasks from the last session."
+    "noTodos": "No tasks from the last session.",
+    "previewLabel": "Preview"
   },
   "table": {
     "noSession": "There is no session yet. Plan a session with scenes first.",
@@ -368,7 +369,7 @@
     "scenesOf": "Scenes · session {{number}}",
     "noScenes": "This session has no scenes yet. Create them under “Prepare · Plan session”.",
     "previously": "Previously · from session {{number}}",
-    "openFull": "Open in Prepare",
+    "openFull": "Open in full",
     "liveNotes": "Live notes · what actually happens",
     "liveNoteLabel": "Live note",
     "liveNotePlaceholder": "One line, Enter to note … (@ links)",

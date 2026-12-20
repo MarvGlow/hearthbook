@@ -13,6 +13,7 @@ import { PhaseSwitcher } from '../shell/PhaseSwitcher';
 import { SaveHint } from '../shell/SaveHint';
 import { DiceBar } from '../dice/DiceBar';
 import { RecapView } from '../recap/RecapView';
+import { EntryDrawer } from '../sessions/EntryDrawer';
 import { SessionContext, SessionPlanner, SessionSidebar } from '../sessions/SessionPlanner';
 import { useCurrentSession } from '../sessions/useSession';
 import { TableView } from '../table/TableView';
@@ -129,6 +130,7 @@ export function CampaignShell({ onOpenSettings }: Props) {
           </aside>
         </div>
       )}
+      {phase === 'prepare' && prepareView === 'session' && <EntryDrawer />}
       {phase === 'table' && (
         <>
           <TableView />

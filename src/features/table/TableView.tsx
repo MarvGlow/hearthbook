@@ -179,8 +179,8 @@ export function EntryPeek({ entry }: { entry: KnownEntry }) {
             className="button button--small"
             onClick={() => {
               const ui = useUi.getState();
-              ui.closePeek();
               ui.setPhase('prepare');
+              ui.setPrepareView('world');
               ui.openEntry(entry.id);
             }}
           >
