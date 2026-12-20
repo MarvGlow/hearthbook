@@ -204,7 +204,7 @@ function Banners({ entry }: { entry: KnownEntry }) {
 }
 
 /** Detail level "compact" (I6): medium image, summary, resources, conditions, main abilities, behavior, last change. */
-function EntryCompact({ entry }: { entry: Entry }) {
+export function EntryCompact({ entry }: { entry: Entry }) {
   const { t, i18n } = useTranslation();
   const { campaign, profile } = useCampaign();
   const template = getTemplate(profile, entry.type);
@@ -232,9 +232,15 @@ function EntryCompact({ entry }: { entry: Entry }) {
         if (!def) return null;
         return <BlockView key={raw} def={def} value={blockValueFor(entry.blocks, def)} conditions={conditions} limit={limit} />;
       })}
+      {entry.status && (
+        <p>
+          <span className="label">{t('entries.status')}</span> <span className="chip">{entry.status}</span>
+        </p>
+      )}
       {last && (
         <p className="entry-compact__last">
-          {last.text} <span className="muted small">· {relativeTime(last.at, i18n.language)}</span>
+          <span className="label">{t('entries.lastChange')}</span> <LinkText text={last.text} />{' '}
+          <span className="muted small">· {relativeTime(last.at, i18n.language)}</span>
         </p>
       )}
       {!entry.summary.trim() && !entry.image && !last && (template?.compact ?? []).every((raw) => {
@@ -248,7 +254,7 @@ function EntryCompact({ entry }: { entry: Entry }) {
 /** Detail level "full" (I6): everything, editable in place (E3). */
 function EntryFull({ entry }: { entry: KnownEntry }) {
   const { t, i18n } = useTranslation();
-  const { campaign, profile } = useCampaign();
+  const { campaign, profile, sessions } = useCampaign();
   const template = getTemplate(profile, entry.type);
   const conditions = profile?.lists.conditions ?? [];
   const [archiving, setArchiving] = useState(false);
@@ -299,6 +305,16 @@ function EntryFull({ entry }: { entry: KnownEntry }) {
                 />
               </label>
             </div>
+          )}
+          {!isLibrary && (
+            <label className="field">
+              <span className="label">{t('entries.status')}</span>
+              <DraftInput
+                value={entry.status ?? ''}
+                placeholder={t('entries.statusPlaceholder')}
+                onCommit={(status) => void updateEntry(entry.id, { status: status.trim() || undefined })}
+              />
+            </label>
           )}
           <TagEditor tags={entry.tags} onChange={(tags) => void updateEntry(entry.id, { tags })} />
         </div>
@@ -365,13 +381,19 @@ function EntryFull({ entry }: { entry: KnownEntry }) {
             <p className="muted small">{t('entries.historyEmpty')}</p>
           ) : (
             <ul className="entry-full__history">
-              {entry.history.map((item, index) => (
-                <li key={index}>
-                  {item.text}
-                  {item.status && <span className="chip">{item.status}</span>}{' '}
-                  <span className="muted small">{relativeTime(item.at, i18n.language)}</span>
-                </li>
-              ))}
+              {entry.history.map((item, index) => {
+                const number = sessions.find((x) => x.id === item.sessionId)?.number;
+                return (
+                  <li key={index}>
+                    <LinkText text={item.text} />
+                    {item.status && <span className="chip">{item.status}</span>}{' '}
+                    <span className="muted small">
+                      {number !== undefined ? `${t('sessions.sessionN', { number })} · ` : ''}
+                      {relativeTime(item.at, i18n.language)}
+                    </span>
+                  </li>
+                );
+              })}
             </ul>
           )}
         </section>

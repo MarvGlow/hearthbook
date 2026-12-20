@@ -55,9 +55,12 @@ export interface MediaRef {
 export interface HistoryItem {
   sessionId: Id;
   sceneId?: Id;
+  /** Text with link markers, taken over from a live note. */
   text: string;
   status?: string;
   at: string;
+  /** Live note this item was taken from (stage 2), so taking it over can be undone. */
+  liveNoteId?: Id;
 }
 
 export type BlockValue =
@@ -137,3 +140,72 @@ export type EntryBaseType = (typeof ENTRY_BASE_TYPES)[number];
 
 export const DETAIL_LEVELS = ['card', 'compact', 'full'] as const;
 export type DetailLevel = (typeof DETAIL_LEVELS)[number];
+
+/** A plan of a scene: prepared, unchanged at the table (A1). */
+export interface Scene {
+  id: Id;
+  title: string;
+  plan: RichText;
+  pinnedEntryIds: Id[];
+  /** Stage 7. */
+  musicSceneId?: Id;
+  /** First time the scene was opened at the table. */
+  playedAt?: string;
+}
+
+export type LiveNoteState = 'open' | 'accepted' | 'rejected';
+
+/** Short note at the table; never changes entries by itself (A2). */
+export interface LiveNote {
+  id: Id;
+  sceneId: Id;
+  at: string;
+  text: RichText;
+  state: LiveNoteState;
+}
+
+export interface CombatLogItem {
+  round: number;
+  combatantName: string;
+  text: string;
+}
+
+/** Filled by the combat tracker in stage 3. */
+export interface CombatSummary {
+  id: Id;
+  sceneId: Id;
+  rounds: number;
+  summary: string;
+  log: CombatLogItem[];
+}
+
+export interface Todo {
+  id: Id;
+  text: string;
+  done: boolean;
+}
+
+export interface Recap {
+  /** "Was bisher geschah": shown at the start of the next session. */
+  previously: string;
+  rewards: string;
+  timeText: string;
+  nextTodos: Todo[];
+}
+
+export interface Session {
+  id: Id;
+  number: number;
+  /** Day of play, "YYYY-MM-DD". */
+  date?: string;
+  title?: string;
+  scenes: Scene[];
+  liveNotes: LiveNote[];
+  combats: CombatSummary[];
+  recap: Recap;
+  /** Session state at the table (not exported once a newer session exists). */
+  situationNote?: string;
+  currentSceneId?: Id;
+  createdAt: string;
+  updatedAt: string;
+}

@@ -278,3 +278,16 @@ Felder, die beim Bauen von Stufe 1 dazugekommen sind (nichts wurde umbenannt ode
 - **Löschen:** Verknüpfungen werden zu Klartext mit dem letzten Namen.
 - **Bearbeiten:** Im Eingabefeld stehen Verknüpfungen als `@Name`. Beim Verlassen wird jedes `@Name`, das zu einem Eintrag passt, wieder zur ID (längster Name gewinnt; bei gleichen Namen die Verknüpfung, die schon dastand). Unbekannte Namen bleiben Text.
 - **„Erwähnt in“:** alle Einträge, Szenen-Pläne, Pins und Live-Notizen, deren `links` die ID enthalten.
+
+## Ergänzungen in Stufe 2
+
+Felder, die beim Bauen von Stufe 2 dazugekommen sind (nichts wurde umbenannt oder entfernt):
+
+- `Session.situationNote?` und `Session.currentSceneId?` (Situation und aktuelle Szene am Tisch). Beides ist Sitzungszustand: In der Kampagnendatei bleibt es nur bei der **neuesten** Sitzung erhalten; ältere Sitzungen gelten als abgeschlossen.
+- `Session.createdAt` / `Session.updatedAt`.
+- `Recap.nextTodos` hat den Typ `Todo` (`{ id, text, done }`).
+- `HistoryItem.liveNoteId?`: aus welcher Live-Notiz ein Verlaufseintrag stammt. So lässt sich „Übernehmen“ rückgängig machen; ein dabei gesetzter Status fällt auf den letzten Status im Verlauf zurück.
+- `HistoryItem.text` enthält Verknüpfungen als Markierungen (wie die Live-Notiz), angezeigt mit aktuellem Namen.
+- **Gruppierung in der Nachbereitung:** Eine Live-Notiz gehört zu dem Eintrag, den sie **zuerst** verknüpft. „Übernehmen“ schreibt in den Verlauf dieses Eintrags. Notizen ohne Verknüpfung stehen unter „Setting & Sonstiges“ und werden beim Übernehmen nur als erledigt markiert.
+- Offene Fäden liegen weiter an der Kampagne (`Campaign.openThreads`), mit `createdInSession`.
+- Browser-Datenbank: Sitzungen stehen als ganze Objekte in der Tabelle `sessions` (mit `campaignId`).

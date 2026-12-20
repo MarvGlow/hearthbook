@@ -1,0 +1,200 @@
+.table-scene__title {
+  font-size: var(--font-size-title);
+}
+
+.table-scene__plan {
+  font-size: 16px;
+}
+
+.table-recap {
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-button);
+  padding: var(--space-3);
+}
+
+.table-recap summary {
+  cursor: pointer;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+}
+
+.entry-peek {
+  border: 1px solid var(--color-accent-text);
+  border-radius: var(--radius-panel);
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.entry-peek__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.entry-peek__name {
+  font-size: 22px;
+}
+
+.live-notes {
+  border-top: 1px solid var(--color-line);
+  padding-top: var(--space-4);
+}
+
+.live-notes__entry {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+}
+
+.live-notes__input {
+  flex: 1;
+  min-width: 0;
+}
+
+.live-notes__input .editable__input {
+  resize: none;
+  overflow: hidden;
+  white-space: nowrap;
+  height: var(--touch-min);
+}
+
+.live-notes__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.live-notes__item {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding: var(--space-1) 0;
+}
+
+.live-notes__time {
+  font-variant-numeric: tabular-nums;
+  flex: none;
+}
+
+.live-notes__text {
+  flex: 1;
+}
+
+.party {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.party__member {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  text-align: left;
+  padding: var(--space-3);
+  border-radius: var(--radius-button);
+  border: 1px solid var(--color-line);
+  background: var(--color-raised);
+  cursor: pointer;
+  min-height: var(--touch-min);
+}
+
+.party__member:hover {
+  border-color: var(--color-accent-text);
+}
+
+.party__initial {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-button);
+  background: var(--color-active-bg);
+  color: var(--color-accent-text);
+  font-weight: 700;
+}
+
+.party__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.party__line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.party__name {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--color-heading);
+}
+
+.party__player {
+  margin-left: auto;
+}
+
+.party__note {
+  color: var(--color-accent-text);
+}
+
+.shell__context.panel .stack + .stack {
+  margin-top: var(--space-4);
+}
+
+/* Medium windows (e.g. iPad landscape): scenes in a row on top, party and situation stay beside the scene. */
+@media (max-width: 1280px) and (min-width: 1001px) {
+  .shell__columns.table {
+    grid-template-columns: minmax(0, 1fr) 280px;
+    grid-template-areas: 'sidebar sidebar' 'content context';
+  }
+
+  .table .shell__sidebar {
+    position: static;
+    max-height: none;
+  }
+
+  .table .scene-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .table .scene-list__open {
+    width: auto;
+  }
+}
+
+/* Narrow windows (iPad portrait): scenes as a row on top, then the scene, then party and situation. */
+@media (max-width: 1000px) {
+  .shell__columns.table {
+    grid-template-areas: 'sidebar' 'content' 'context';
+  }
+
+  .table .scene-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .table .scene-list__open {
+    width: auto;
+  }
+}
