@@ -11,6 +11,10 @@ export type SidebarTab = 'world' | 'archive' | 'library';
 /** Left side in "Vorbereiten": the world (entries) or the session plan. */
 export type PrepareView = 'world' | 'session';
 
+/** Player mode (SP7): the views of the navigation at the bottom. */
+export const PLAYER_TABS = ['character', 'journal', 'people', 'dice'] as const;
+export type PlayerTab = (typeof PLAYER_TABS)[number];
+
 const HISTORY_LIMIT = 50;
 export const RECENT_LIMIT = 12;
 
@@ -53,6 +57,11 @@ interface UiState {
   goForward: () => void;
   /** Drops an entry from the history, e.g. after deleting it. */
   forgetEntry: (id: Id) => void;
+  /** Closes the open entry and its back/forward history (player mode). */
+  closeEntry: () => void;
+
+  playerTab: PlayerTab;
+  setPlayerTab: (tab: PlayerTab) => void;
 
   /** Recently opened entries of the open campaign, newest first (G7, @ suggestions). */
   recent: Id[];
@@ -85,6 +94,7 @@ const campaignReset = {
   sidebarTab: 'world' as SidebarTab,
   searchOpen: false,
   newEntryOpen: false,
+  playerTab: 'character' as PlayerTab,
 };
 
 export const useUi = create<UiState>()((set, get) => ({
@@ -156,6 +166,11 @@ export const useUi = create<UiState>()((set, get) => ({
       recent: recent.filter((r) => r !== id),
     });
   },
+
+  closeEntry: () => set({ entryId: null, back: [], forward: [] }),
+
+  playerTab: 'character',
+  setPlayerTab: (playerTab) => set({ playerTab, entryId: null, back: [], forward: [] }),
 
   recent: [],
   setRecent: (ids) => set({ recent: ids }),

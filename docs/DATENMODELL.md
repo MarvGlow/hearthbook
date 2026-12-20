@@ -304,3 +304,45 @@ Felder, die beim Bauen von Stufe 3 dazugekommen sind (nichts wurde umbenannt ode
 - Laufende Werte werden nie in Einträge zurückgeschrieben (K8). Kreaturen starten mit vollen Ressourcen, Spielercharaktere mit dem aktuellen Wert aus dem Eintrag (oder dem Maximum, wenn keiner eingetragen ist).
 - `Scene.foeCounts?: Record<Id, number>` – wie viele einer angepinnten Kreatur zur Begegnung gehören (Begegnungsrechner). Fehlt ein Wert, zählt 1.
 - `RollResult.mode` (Vorteil/Nachteil) und `RollResult.pool` (Würfelpool) – nur im Würfelverlauf der laufenden Sitzung, nicht in Dateien.
+
+## Ergänzungen in Stufe 4
+
+Felder, die beim Bauen von Stufe 4 dazugekommen sind (nichts wurde umbenannt oder entfernt):
+
+- `Campaign.characterId?` – in Spielerkampagnen der eigene Charakter (ein Eintrag vom Typ `player-character`). Fehlt er, fragt die App beim Öffnen „Welchen Charakter spielst du?“.
+- `Campaign.originId?` – Spielerkampagnen aus einem Spieler-Paket: ID der Meisterkampagne. Ein späteres Spieler-Paket derselben Meisterkampagne kann so in die vorhandene Spielerkampagne übernommen werden.
+- `Entry.originId?` – Einträge aus einem Spieler-Paket: ID des Eintrags in der Meisterkampagne. Die Charakter-Karte trägt sie mit, damit der Meister den richtigen SC vorgeschlagen bekommt.
+- `Session.journal?` – Spielerkampagnen: Tagebuch eines Spielabends (Text mit Verknüpfungs-Markierungen). Ein Spielabend ist eine Sitzung der Spielerkampagne.
+- Quests der Spielerkampagne sind die offenen Fäden (`Campaign.openThreads`).
+- „Meine Vermutungen“ zu Personen stehen im privaten Feld `Entry.gmNote` (in der Spielerkampagne ist der Spieler der Besitzer; das Feld heißt dort anders).
+- Inventar ist ein Baustein `inventory` (Zähler) in der Vorlage „Spielercharakter“.
+- Aktions-Tracker: nur auf dem Gerät, in `settings` unter `turn:<campaignId>` (Liste verbrauchter Marker). Nicht in Dateien.
+
+### Spieler-Paket (`Art: "player"`)
+
+- Enthält nur die vom Meister gewählten Einträge, jeweils mit **neuer ID** und `originId`. Verknüpfungen zu nicht gewählten Einträgen werden zu Klartext mit dem Namen.
+- Ohne Meisternotiz, Verlauf, Status, Sitzungen, Live-Notizen, offene Fäden und Bibliotheksbezüge (Bibliotheksverweise kommen als normale Einträge mit).
+- Die Kampagne darin hat `role: "player"`, eine neue ID und `originId` = Meisterkampagne.
+- Import beim Spieler: als neue Spielerkampagne oder – wenn es schon eine aus derselben Meisterkampagne gibt – hinein übernehmen. Dabei bekommen vorhandene Einträge (gleiche `originId`) Name, Typ, Tags, Texte, Bilder und Bausteine neu; Vermutungen, Tagebuch, Quests und der eigene Charakter bleiben.
+
+### Charakter-Karte
+
+```json
+{
+  "format": "hearthbook.character",
+  "formatVersion": 1,
+  "app": "Hearthbook 0.1",
+  "profile": { "id": "dnd-2024", "version": "1.0.0" },
+  "character": {
+    "originId": "…",
+    "name": "Ilva", "playerName": "Anna", "classLevel": "Waldläuferin 3",
+    "blocks": { },
+    "image": { "path": "medien/sc/ilva.jpg", "kind": "image" },
+    "exportedAt": "…"
+  }
+}
+```
+
+- `blocks` enthält die Bausteine aus `characterCard` der Profil-Vorlage (D&D 2024: Kampfwerte, TP, Sinne, Attribute, Zustände, Merkmale – nicht Inventar und Ziele).
+- Import beim Meister: Vorschlag nach `originId`, sonst nach Name. Die App zeigt, welche Felder sich unterscheiden (Klasse & Stufe, einzelne Bausteine, Bild); jedes lässt sich abwählen. Meisternotiz, Verlauf, Text, Status und Tags bleiben immer unverändert. Das Bild ist nur ein Verweis: Es wird nur angeboten, wenn die Datei im Kampagnenordner des Meisters liegt.
+- Ohne passenden SC kann die Karte als neuer Spielercharakter angelegt werden.

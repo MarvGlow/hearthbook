@@ -5,8 +5,11 @@ import { toast } from '../../core/ui/toast';
 import { saveCampaignFile } from '../transfer/actions';
 import { useCampaign } from './CampaignContext';
 
-/** G8: Ctrl+K search, Ctrl+N new entry, Ctrl+S save campaign file, Alt+←/→ back/forward. */
-export function useCampaignShortcuts(): void {
+/**
+ * G8: Ctrl+K search, Ctrl+N new entry, Ctrl+S save campaign file, Alt+←/→ back/forward.
+ * Player mode has no search and no new-entry dialog: there only Ctrl+S and Alt+←/→ apply.
+ */
+export function useCampaignShortcuts(mode: 'gm' | 'player' = 'gm'): void {
   const { t } = useTranslation();
   const { campaign } = useCampaign();
 
@@ -15,10 +18,10 @@ export function useCampaignShortcuts(): void {
       const ui = useUi.getState();
       const mod = event.ctrlKey || event.metaKey;
       const key = event.key.toLowerCase();
-      if (mod && !event.altKey && key === 'k') {
+      if (mode === 'gm' && mod && !event.altKey && key === 'k') {
         event.preventDefault();
         ui.setSearchOpen(true);
-      } else if (mod && !event.altKey && key === 'n') {
+      } else if (mode === 'gm' && mod && !event.altKey && key === 'n') {
         // Edge/Chrome keep Ctrl+N for a new window in some setups; inside the installed app it reaches us.
         event.preventDefault();
         ui.setNewEntryOpen(true);
@@ -39,5 +42,5 @@ export function useCampaignShortcuts(): void {
     }
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [campaign.id, t]);
+  }, [campaign.id, t, mode]);
 }

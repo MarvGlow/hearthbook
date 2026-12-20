@@ -91,3 +91,20 @@
 .dice-bar__pool {
   align-items: center;
 }
+
+/* Player mode (SP6): the dice sit in a panel of the single column, not at the bottom of the screen. */
+.dice-bar--inline {
+  position: static;
+  padding: 0;
+  box-shadow: none;
+}
+
+.dice-bar--inline .dice-bar__quick .button {
+  min-width: 64px;
+}
+
+.dice-bar--inline .dice-bar__list {
+  bottom: auto;
+  top: calc(100% + 8px);
+  z-index: 6;
+}
