@@ -11,6 +11,11 @@ import { NewEntryDialog } from '../entries/NewEntryDialog';
 import { SearchDialog } from '../search/SearchDialog';
 import { PhaseSwitcher } from '../shell/PhaseSwitcher';
 import { SaveHint } from '../shell/SaveHint';
+import { DiceBar } from '../dice/DiceBar';
+import { RecapView } from '../recap/RecapView';
+import { SessionContext, SessionPlanner, SessionSidebar } from '../sessions/SessionPlanner';
+import { useCurrentSession } from '../sessions/useSession';
+import { TableView } from '../table/TableView';
 import { accentVariables } from './accent';
 import { CampaignMenu } from './CampaignMenu';
 import { useCampaign } from './CampaignContext';
@@ -38,6 +43,9 @@ export function CampaignShell({ onOpenSettings }: Props) {
   // Campaign whose recent list has been loaded; until then nothing is written back.
   const recentLoadedFor = useRef<string | null>(null);
   const recent = useUi((s) => s.recent);
+  const prepareView = useUi((s) => s.prepareView);
+  const setPrepareView = useUi((s) => s.setPrepareView);
+  const session = useCurrentSession();
 
   useCampaignShortcuts();
 
@@ -66,7 +74,10 @@ export function CampaignShell({ onOpenSettings }: Props) {
           ← {t('header.backToCampaigns')}
         </button>
         <div className="shell__title">
-          <span className="label">{t('header.campaignLabel', { system: profile?.name ?? campaign.profileId })}</span>
+          <span className="label">
+            {t('header.campaignLabel', { system: profile?.name ?? campaign.profileId })}
+            {session && phase !== 'prepare' ? ` · ${t('sessions.sessionN', { number: session.number })}` : ''}
+          </span>
           <h1>{campaign.name}</h1>
           <SaveHint />
         </div>
@@ -88,13 +99,23 @@ export function CampaignShell({ onOpenSettings }: Props) {
 
       <Warnings />
 
-      {phase === 'prepare' ? (
+      {phase === 'prepare' && (
         <div className="shell__columns">
           <nav className="shell__sidebar panel" aria-label={t('layout.sidebar')}>
-            <EntryList />
+            <div className="prepare-switch" role="group" aria-label={t('sessions.prepareSwitch')}>
+              <button type="button" className="button button--small" aria-pressed={prepareView === 'world'} onClick={() => setPrepareView('world')}>
+                {t('sessions.world')}
+              </button>
+              <button type="button" className="button button--small" aria-pressed={prepareView === 'session'} onClick={() => setPrepareView('session')}>
+                {t('sessions.planSession')}
+              </button>
+            </div>
+            {prepareView === 'world' ? <EntryList /> : <SessionSidebar />}
           </nav>
           <main className="shell__content panel" aria-label={t('layout.content')}>
-            {entry ? (
+            {prepareView === 'session' ? (
+              <SessionPlanner />
+            ) : entry ? (
               <EntryView key={entry.id} entry={entry} />
             ) : (
               <div className="stack">
@@ -104,15 +125,17 @@ export function CampaignShell({ onOpenSettings }: Props) {
             )}
           </main>
           <aside className="shell__context panel" aria-label={t('layout.context')}>
-            <LinksPanel entry={entry} />
+            {prepareView === 'session' ? <SessionContext /> : <LinksPanel entry={entry} />}
           </aside>
         </div>
-      ) : (
-        <main className="shell__content panel" aria-label={t('layout.content')}>
-          <h2>{t(`phaseQuestion.${phase}`)}</h2>
-          <p className="empty-hint">{t('layout.laterStage')}</p>
-        </main>
       )}
+      {phase === 'table' && (
+        <>
+          <TableView />
+          <DiceBar />
+        </>
+      )}
+      {phase === 'recap' && <RecapView />}
 
       <SearchDialog />
       <NewEntryDialog />

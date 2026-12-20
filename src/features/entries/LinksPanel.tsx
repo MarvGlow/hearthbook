@@ -1,7 +1,9 @@
 import { useTranslation } from 'react-i18next';
 import { useUi } from '../../core/ui/store';
 import type { KnownEntry } from '../campaign/CampaignContext';
-import { useBacklinks, useOutgoingLinks } from './useBacklinks';
+import { plainText } from '../../core/links/richText';
+import { useCampaign } from '../campaign/CampaignContext';
+import { useBacklinks, useOutgoingLinks, useSessionMentions } from './useBacklinks';
 
 /** V4: right column with "Verknüpft mit" and "Erwähnt in". */
 export function LinksPanel({ entry }: { entry: KnownEntry | undefined }) {
@@ -9,6 +11,8 @@ export function LinksPanel({ entry }: { entry: KnownEntry | undefined }) {
   const openEntry = useUi((s) => s.openEntry);
   const outgoing = useOutgoingLinks(entry);
   const backlinks = useBacklinks(entry?.id ?? '');
+  const mentions = useSessionMentions(entry?.id ?? '');
+  const { byId } = useCampaign();
 
   if (!entry) {
     return (
@@ -49,7 +53,7 @@ export function LinksPanel({ entry }: { entry: KnownEntry | undefined }) {
         <h2 id="mentioned-title" className="label">
           {t('links.mentionedIn')}
         </h2>
-        {backlinks.length === 0 ? (
+        {backlinks.length === 0 && mentions.length === 0 ? (
           <p className="muted small">{t('links.noBacklinks')}</p>
         ) : (
           <ul className="plain-list">
@@ -60,6 +64,32 @@ export function LinksPanel({ entry }: { entry: KnownEntry | undefined }) {
                 </button>
               </li>
             ))}
+            {mentions.map((m, index) => {
+              const where = {
+                number: m.session.number,
+                scene: m.scene?.title ?? t('sessions.untitledScene'),
+              };
+              const label =
+                m.kind === 'note'
+                  ? t('links.noteMention', { ...where, text: plainText(m.text ?? '', (id) => byId.get(id)?.name) })
+                  : t(m.kind === 'pin' ? 'links.pinMention' : 'links.planMention', where);
+              return (
+                <li key={`${m.session.id}-${m.kind}-${index}`}>
+                  <button
+                    type="button"
+                    className="link"
+                    onClick={() => {
+                      const ui = useUi.getState();
+                      ui.setSessionId(m.session.id);
+                      if (m.scene) ui.setPlanSceneId(m.scene.id);
+                      ui.setPrepareView('session');
+                    }}
+                  >
+                    {label}
+                  </button>
+                </li>
+              );
+            })}
           </ul>
         )}
       </section>

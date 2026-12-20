@@ -1,0 +1,85 @@
+.dice-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  padding-bottom: max(var(--space-3), env(safe-area-inset-bottom));
+  box-shadow: 0 -6px 20px rgb(0 0 0 / 0.25);
+}
+
+.dice-bar__formula {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.dice-bar__formula .input {
+  width: 9.5em;
+  font-variant-numeric: tabular-nums;
+}
+
+.dice-bar__result {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 10em;
+  margin-right: auto;
+}
+
+.dice-bar__total {
+  font-family: var(--font-heading);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1;
+  min-width: 2ch;
+  text-align: center;
+  color: var(--color-accent-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.dice-bar__total--rolling {
+  color: var(--color-text-muted);
+  animation: dice-shake 120ms linear infinite;
+}
+
+@keyframes dice-shake {
+  0% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+  100% {
+    transform: rotate(-6deg);
+  }
+}
+
+.dice-bar__error {
+  color: var(--color-critical);
+}
+
+.dice-bar__history {
+  position: relative;
+}
+
+.dice-bar__list {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  min-width: 240px;
+  margin: 0;
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dice-bar__total--rolling {
+    animation: none;
+  }
+}
