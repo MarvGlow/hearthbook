@@ -4,7 +4,7 @@
  * - booleans that are indexed are stored as 0/1 (IndexedDB cannot index booleans);
  * - entries carry the id of their container (campaign or library) and the ids they link to.
  */
-import type { Campaign, Entry, Id, Library, MediaKind } from '../model/types';
+import type { Campaign, Entry, Id, Library, MediaKind, Session } from '../model/types';
 
 export type { Id };
 
@@ -20,10 +20,8 @@ export interface EntryRecord extends Omit<Entry, 'archived'> {
   linkIds: Id[];
 }
 
-export interface SessionRecord {
-  id: Id;
+export interface SessionRecord extends Session {
   campaignId: Id;
-  number: number;
 }
 
 export type LibraryRecord = Library;

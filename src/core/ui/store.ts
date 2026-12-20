@@ -1,10 +1,15 @@
 import { create } from 'zustand';
+import type { RollResult } from '../dice/dice';
+import { DICE_HISTORY_LIMIT } from '../dice/dice';
 import type { DetailLevel, Id } from '../model/types';
 
 export const PHASES = ['prepare', 'table', 'recap'] as const;
 export type Phase = (typeof PHASES)[number];
 
 export type SidebarTab = 'world' | 'archive' | 'library';
+
+/** Left side in "Vorbereiten": the world (entries) or the session plan. */
+export type PrepareView = 'world' | 'session';
 
 const HISTORY_LIMIT = 50;
 export const RECENT_LIMIT = 12;
@@ -17,6 +22,23 @@ interface UiState {
   campaignId: Id | null;
   openCampaign: (id: Id) => void;
   closeCampaign: () => void;
+
+  /** Session shown at the table, in planning and in the recap; null means the newest one. */
+  sessionId: Id | null;
+  setSessionId: (id: Id | null) => void;
+  /** Scene being planned in "Vorbereiten". */
+  planSceneId: Id | null;
+  setPlanSceneId: (id: Id | null) => void;
+  prepareView: PrepareView;
+  setPrepareView: (view: PrepareView) => void;
+
+  /** Entry shown in detail level "compact" at the table and in the recap (T1, T7). */
+  peekId: Id | null;
+  closePeek: () => void;
+
+  /** Last dice rolls, newest first (W5). */
+  rolls: RollResult[];
+  addRoll: (result: RollResult) => void;
 
   /** Entry in the middle column, with back/forward history (G6). */
   entryId: Id | null;
@@ -45,6 +67,11 @@ interface UiState {
 }
 
 const campaignReset = {
+  sessionId: null,
+  planSceneId: null,
+  prepareView: 'world' as PrepareView,
+  peekId: null,
+  rolls: [],
   entryId: null,
   back: [],
   forward: [],
@@ -63,13 +90,35 @@ export const useUi = create<UiState>()((set, get) => ({
   openCampaign: (id) => set({ ...campaignReset, campaignId: id }),
   closeCampaign: () => set({ ...campaignReset, campaignId: null }),
 
+  sessionId: null,
+  setSessionId: (sessionId) => set({ sessionId, planSceneId: null }),
+  planSceneId: null,
+  setPlanSceneId: (planSceneId) => set({ planSceneId }),
+  prepareView: 'world',
+  setPrepareView: (prepareView) => set({ prepareView }),
+
+  peekId: null,
+  closePeek: () => set({ peekId: null }),
+
+  rolls: [],
+  addRoll: (result) => set({ rolls: [result, ...get().rolls].slice(0, DICE_HISTORY_LIMIT) }),
+
   entryId: null,
   back: [],
   forward: [],
   openEntry: (id) => {
-    const { entryId, back, recent } = get();
-    if (id === entryId) return;
+    const { entryId, back, recent, phase } = get();
+    // At the table and in the recap an entry opens in detail level "compact", next to what is going on.
+    if (phase !== 'prepare') {
+      set({ peekId: id, recent: [id, ...recent.filter((r) => r !== id)].slice(0, RECENT_LIMIT) });
+      return;
+    }
+    if (id === entryId) {
+      set({ prepareView: 'world' });
+      return;
+    }
     set({
+      prepareView: 'world',
       entryId: id,
       back: entryId ? [...back, entryId].slice(-HISTORY_LIMIT) : back,
       forward: [],
@@ -80,17 +129,18 @@ export const useUi = create<UiState>()((set, get) => ({
     const { entryId, back, forward } = get();
     const previous = back.at(-1);
     if (!previous) return;
-    set({ entryId: previous, back: back.slice(0, -1), forward: entryId ? [entryId, ...forward] : forward });
+    set({ prepareView: 'world', entryId: previous, back: back.slice(0, -1), forward: entryId ? [entryId, ...forward] : forward });
   },
   goForward: () => {
     const { entryId, back, forward } = get();
     const next = forward[0];
     if (!next) return;
-    set({ entryId: next, forward: forward.slice(1), back: entryId ? [...back, entryId] : back });
+    set({ prepareView: 'world', entryId: next, forward: forward.slice(1), back: entryId ? [...back, entryId] : back });
   },
   forgetEntry: (id) => {
     const { entryId, back, forward, recent } = get();
     set({
+      peekId: get().peekId === id ? null : get().peekId,
       entryId: entryId === id ? null : entryId,
       back: back.filter((b) => b !== id),
       forward: forward.filter((f) => f !== id),

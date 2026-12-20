@@ -399,3 +399,7 @@
 .entry-list__chevron {
   width: 12px;
 }
+
+.mention-input {
+  position: relative;
+}

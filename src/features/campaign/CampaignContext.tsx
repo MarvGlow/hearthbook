@@ -1,7 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
 import { db } from '../../core/db/database';
-import type { CampaignRecord, EntryRecord } from '../../core/db/types';
+import type { CampaignRecord, EntryRecord, SessionRecord } from '../../core/db/types';
 import type { Entry, Id } from '../../core/model/types';
 import { getProfile } from '../../core/profiles/registry';
 import type { SystemProfile } from '../../core/profiles/types';
@@ -22,6 +22,8 @@ export interface CampaignData {
   libraryEntries: KnownEntry[];
   /** Campaign and library entries by id. */
   byId: Map<Id, KnownEntry>;
+  /** Sessions of the campaign, by number. */
+  sessions: SessionRecord[];
 }
 
 const CampaignContext = createContext<CampaignData | null>(null);
@@ -30,6 +32,7 @@ export function buildCampaignData(
   campaign: CampaignRecord,
   campaignRecords: EntryRecord[],
   libraryRecords: EntryRecord[],
+  sessions: SessionRecord[] = [],
 ): CampaignData {
   const libraryById = new Map(libraryRecords.map((r) => [r.id, r]));
   const entries: KnownEntry[] = campaignRecords.map((r) => ({
@@ -47,6 +50,7 @@ export function buildCampaignData(
     entries,
     libraryEntries,
     byId,
+    sessions: [...sessions].sort((a, b) => a.number - b.number),
   };
 }
 
@@ -59,9 +63,13 @@ export function CampaignProvider({ campaignId, children, fallback }: { campaignI
     async (): Promise<EntryRecord[]> => (libraryId ? db.entries.where('campaignId').equals(libraryId).toArray() : []),
     [libraryId],
   );
+  const sessions = useLiveQuery(() => db.sessions.where('campaignId').equals(campaignId).toArray(), [campaignId]);
   const data = useMemo(
-    () => (campaign && records && libraryRecords ? buildCampaignData(campaign, records, libraryRecords) : null),
-    [campaign, records, libraryRecords],
+    () =>
+      campaign && records && libraryRecords && sessions
+        ? buildCampaignData(campaign, records, libraryRecords, sessions)
+        : null,
+    [campaign, records, libraryRecords, sessions],
   );
   if (!data) return <>{fallback ?? null}</>;
   return <CampaignContext.Provider value={data}>{children}</CampaignContext.Provider>;
