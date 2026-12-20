@@ -73,12 +73,12 @@ Umfang: Sitzungen und Szenen, Plan, Anpinnen (P1–P4) · Ansicht „Am Tisch“
 Umfang: Kampf-Tracker mit Zugmodell aus dem Profil (K1–K5, K7, K8, T6) · Würfelpool/Vorteil über Profil (W3) · Glossar-Hervorhebung und Such-Links (R2, R3) · Begegnungsrechner D&D 2024 (R4) · Handlungskarten-Daten im Profil (für Stufe 4).
 
 **Abnahme**
-- [ ] „Kampf starten“ übernimmt alle SCs; ich füge zwei gleiche Kreaturen hinzu (A/B).
-- [ ] Initiative eintragen, sortieren, „Nächster Zug“, Runden zählen funktionieren.
-- [ ] Schaden, Heilung und Zustände mit Stufen sind in höchstens zwei Klicks eingetragen.
-- [ ] „Kampf beenden“ legt eine Zusammenfassung in die Sitzung, Protokoll aufklappbar.
-- [ ] Glossar-Begriffe im Text sind antippbar und zeigen Kurzinfo und Such-Link.
-- [ ] Der Begegnungsrechner ordnet eine Begegnung korrekt ein (Test gegen Beispielwerte aus dem SRD).
+- [x] „Kampf starten“ übernimmt alle SCs; ich füge zwei gleiche Kreaturen hinzu (A/B).
+- [x] Initiative eintragen, sortieren, „Nächster Zug“, Runden zählen funktionieren.
+- [x] Schaden, Heilung und Zustände mit Stufen sind in höchstens zwei Klicks eingetragen.
+- [x] „Kampf beenden“ legt eine Zusammenfassung in die Sitzung, Protokoll aufklappbar.
+- [x] Glossar-Begriffe im Text sind antippbar und zeigen Kurzinfo und Such-Link.
+- [x] Der Begegnungsrechner ordnet eine Begegnung korrekt ein (Test gegen Beispielwerte aus dem SRD).
 
 ---
 
