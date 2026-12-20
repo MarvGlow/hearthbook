@@ -11,13 +11,15 @@
       "label": { "de": "Spielercharakter", "en": "Player character" },
       "cardFields": ["playerName", "classLevel"],
       "compact": ["stats", "resources", "conditions"],
-      "full": ["stats", "resources", "conditions", "abilities", "counters", "goals"],
+      "full": ["stats", "resources", "conditions", "abilities", "counters", "inventory", "goals"],
+      "characterCard": ["stats", "resources", "conditions", "abilities", "counters"],
       "blocks": [
         { "key": "stats", "kind": "values", "label": { "de": "Werte", "en": "Values" } },
         { "key": "resources", "kind": "resources", "label": { "de": "Ressourcen", "en": "Resources" } },
         { "key": "conditions", "kind": "conditions", "label": { "de": "Zustände", "en": "Conditions" } },
         { "key": "abilities", "kind": "abilities", "label": { "de": "Fähigkeiten", "en": "Abilities" } },
         { "key": "counters", "kind": "counters", "label": { "de": "Zähler & Uhren", "en": "Counters & clocks" } },
+        { "key": "inventory", "kind": "counters", "label": { "de": "Inventar", "en": "Inventory" } },
         { "key": "goals", "kind": "text", "label": { "de": "Ziele & Haken", "en": "Goals & hooks" } }
       ]
     },

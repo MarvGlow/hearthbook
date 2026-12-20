@@ -124,9 +124,7 @@ export function StartScreen({ onOpenSettings }: Props) {
             {t('start.newCampaign')}
           </button>
           <ImportButton onImported={(id: Id) => openCampaign(id)} />
-          <button type="button" className="button" onClick={() => toast(t('start.importCharacterLater'))}>
-            {t('start.importCharacter')}
-          </button>
+          <ImportButton variant="character" onImported={(id: Id) => openCampaign(id)} />
           <button type="button" className="button" onClick={onOpenSettings}>
             {t('header.settings')}
           </button>

@@ -7,8 +7,12 @@ import { campaignExists, importCampaignFile, type FileProblem, type ImportMode }
 import { importLibraryFile } from '../transfer/libraryFile';
 import { importPackage } from '../transfer/package';
 import { readImportFile, type ImportCandidate } from '../transfer/actions';
+import type { CharacterCardFile } from '../transfer/characterCard';
+import { importPlayerPackageAsNew, mergePlayerPackage, playerCampaignsFor } from '../transfer/playerPackage';
+import { CharacterCardImportDialog } from '../exchange/CharacterCardImportDialog';
 
 type Pending = Extract<ImportCandidate, { kind: 'campaign' | 'package' }>;
+type PendingPlayer = { parsed: Extract<ImportCandidate, { kind: 'playerPackage' }>['parsed']; targets: { id: Id; name: string }[] };
 
 export function useProblemText() {
   const { t } = useTranslation();
@@ -28,14 +32,35 @@ export function useProblemText() {
 interface Props {
   onImported: (campaignId: Id) => void;
   className?: string;
+  /** "character": the start screen's own button for character cards (S4). */
+  variant?: 'any' | 'character';
 }
 
-/** S4: one button for campaign files, packages and library files. */
-export function ImportButton({ onImported, className }: Props) {
+/** S4: one button for campaign files, packages (also player packages), library files and character cards. */
+export function ImportButton({ onImported, className, variant = 'any' }: Props) {
   const { t } = useTranslation();
   const input = useRef<HTMLInputElement>(null);
   const problemText = useProblemText();
   const [pending, setPending] = useState<Pending | null>(null);
+  const [pendingPlayer, setPendingPlayer] = useState<PendingPlayer | null>(null);
+  const [card, setCard] = useState<CharacterCardFile | null>(null);
+
+  async function runPlayer(parsed: PendingPlayer['parsed'], targetId?: Id) {
+    setPendingPlayer(null);
+    try {
+      if (targetId) {
+        const result = await mergePlayerPackage(parsed, targetId);
+        toast(t('playerPackage.merged', { added: result.added, updated: result.updated }));
+        onImported(targetId);
+      } else {
+        const id = await importPlayerPackageAsNew(parsed);
+        toast(t('playerPackage.imported', { name: parsed.file.campaign.name }));
+        onImported(id);
+      }
+    } catch (error) {
+      toast(error instanceof Error ? error.message : String(error), 'error');
+    }
+  }
 
   async function run(candidate: Pending, mode: ImportMode) {
     setPending(null);
@@ -58,6 +83,15 @@ export function ImportButton({ onImported, className }: Props) {
       case 'problem':
         toast(problemText(candidate.problem), 'error');
         return;
+      case 'character':
+        setCard(candidate.file);
+        return;
+      case 'playerPackage': {
+        const targets = await playerCampaignsFor(candidate.parsed.file.campaign.originId);
+        if (targets.length > 0) setPendingPlayer({ parsed: candidate.parsed, targets });
+        else await runPlayer(candidate.parsed);
+        return;
+      }
       case 'library': {
         const result = await importLibraryFile(candidate.file);
         toast(t('import.doneLibrary', { added: result.added, updated: result.updated }));
@@ -80,15 +114,15 @@ export function ImportButton({ onImported, className }: Props) {
   return (
     <>
       <button type="button" className={className ?? 'button'} onClick={() => input.current?.click()}>
-        {t('start.import')}
+        {variant === 'character' ? t('start.importCharacter') : t('start.import')}
       </button>
       <input
         ref={input}
         type="file"
         className="visually-hidden"
         tabIndex={-1}
-        aria-label={t('import.chooseHint')}
-        accept=".hearthbook,.hearthpack,.hearthlib,.json,.zip"
+        aria-label={variant === 'character' ? t('characterCard.chooseHint') : t('import.chooseHint')}
+        accept={variant === 'character' ? '.hearthchar,.json' : '.hearthbook,.hearthpack,.hearthlib,.hearthchar,.json,.zip'}
         onChange={(event) => {
           const file = event.target.files?.[0];
           event.target.value = '';
@@ -115,6 +149,37 @@ export function ImportButton({ onImported, className }: Props) {
       >
         <p>{t('import.existsMessage', { name: pendingName })}</p>
       </Dialog>
+      <Dialog
+        open={pendingPlayer !== null}
+        onClose={() => setPendingPlayer(null)}
+        title={t('playerPackage.importTitle')}
+        actions={
+          <>
+            <button type="button" className="button" onClick={() => setPendingPlayer(null)}>
+              {t('common.cancel')}
+            </button>
+            <button type="button" className="button" onClick={() => pendingPlayer && void runPlayer(pendingPlayer.parsed)}>
+              {t('playerPackage.asNew')}
+            </button>
+          </>
+        }
+      >
+        <p>{t('playerPackage.importMessage', { name: pendingPlayer?.parsed.file.campaign.name ?? '' })}</p>
+        <div className="stack">
+          {pendingPlayer?.targets.map((target) => (
+            <button
+              key={target.id}
+              type="button"
+              className="button button--primary"
+              onClick={() => void runPlayer(pendingPlayer.parsed, target.id)}
+            >
+              {t('playerPackage.mergeInto', { name: target.name })}
+            </button>
+          ))}
+        </div>
+        <p className="muted small">{t('playerPackage.mergeHint')}</p>
+      </Dialog>
+      <CharacterCardImportDialog card={card} onClose={() => setCard(null)} onDone={onImported} />
     </>
   );
 }

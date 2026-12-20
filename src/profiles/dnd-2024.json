@@ -18,8 +18,9 @@
       "label": { "de": "Spielercharakter", "en": "Player character" },
       "cardFields": ["playerName", "classLevel"],
       "compact": ["defense", "hp", "senses", "conditions"],
-      "full": ["defense", "hp", "senses", "abilities", "conditions", "features", "goals"],
+      "full": ["defense", "hp", "senses", "abilities", "conditions", "features", "inventory", "goals"],
       "quickStats": ["ac", "hp", "pp"],
+      "characterCard": ["defense", "hp", "senses", "abilities", "conditions", "features"],
       "blocks": [
         { "key": "defense", "kind": "values", "label": { "de": "Kampfwerte", "en": "Combat" }, "items": [
           { "key": "ac", "label": { "de": "Rüstungsklasse", "en": "Armor Class" }, "short": { "de": "RK", "en": "AC" }, "format": "number" },
@@ -42,6 +43,7 @@
         ] },
         { "key": "conditions", "kind": "conditions", "label": { "de": "Zustände", "en": "Conditions" } },
         { "key": "features", "kind": "abilities", "label": { "de": "Merkmale", "en": "Features" } },
+        { "key": "inventory", "kind": "counters", "label": { "de": "Inventar", "en": "Inventory" } },
         { "key": "goals", "kind": "text", "label": { "de": "Ziele & Haken", "en": "Goals & hooks" } }
       ]
     },
