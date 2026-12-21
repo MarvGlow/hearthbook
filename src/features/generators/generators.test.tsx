@@ -11,7 +11,7 @@ import { useUi } from '../../core/ui/store';
 import { resetDatabase } from '../../test/db';
 import { createCampaign } from '../campaigns/campaignRepo';
 import { libraryIdFor } from '../library/libraryRepo';
-import { addScene, createSession, updateRecap } from '../sessions/sessionRepo';
+import { addScene, createSession, setCurrentScene, updateRecap } from '../sessions/sessionRepo';
 import { buildCampaignFile, importCampaignFile, parseCampaignFile, serialize } from '../transfer/campaignFile';
 import { buildLibraryFile, importLibraryFile } from '../transfer/libraryFile';
 import { addReward, createItem, createPerson } from './generatorRepo';
@@ -129,6 +129,8 @@ describe('dialog', () => {
     const campaign = await createCampaign({ name: 'K', profileId: 'dnd-2024', role: 'gm' });
     const session = await createSession(campaign.id);
     await addScene(session.id, 'Höhle');
+    const second = await addScene(session.id, 'Schatzkammer');
+    await setCurrentScene(session.id, second.id);
     act(() => {
       useUi.getState().openCampaign(campaign.id);
       useUi.getState().setPhase('table');
@@ -146,6 +148,17 @@ describe('dialog', () => {
     expect(within(dialog).getByRole('button', { name: 'In Sitzung 1 eingetragen ✓' })).toBeDisabled();
     await waitFor(async () => expect((await db.sessions.get(session.id))!.recap.rewards).toMatch(/GM; /));
     expect(useUi.getState().rolls[0]).toMatchObject({ formula: 'Beute' });
+
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Als Notiz in die Szene' }));
+    expect(within(dialog).getByRole('button', { name: 'In der Szene notiert ✓' })).toBeDisabled();
+    await waitFor(async () => expect((await db.sessions.get(session.id))!.liveNotes).toHaveLength(1));
+    const stored = (await db.sessions.get(session.id))!;
+    expect(stored.liveNotes[0]).toMatchObject({ sceneId: second.id, state: 'open' });
+    expect(stored.liveNotes[0]!.text.text).toBe(`Beute: ${stored.recap.rewards}`);
+
+    // Only at the table there is a current scene to write into.
+    act(() => useUi.getState().setPhase('prepare'));
+    expect(within(dialog).queryByRole('button', { name: /notiert|Als Notiz/ })).not.toBeInTheDocument();
   });
 
   it('makes, fills, rolls and copies an own table', async () => {

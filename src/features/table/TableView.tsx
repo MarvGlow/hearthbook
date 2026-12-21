@@ -17,7 +17,7 @@ import { CombatTracker, StartCombatButton } from '../combat/CombatTracker';
 import { MediaImage } from '../media/MediaImage';
 import { SessionSelect } from '../sessions/SessionPlanner';
 import { addLiveNote, createSession, deleteLiveNote, setCurrentScene, updateSession } from '../sessions/sessionRepo';
-import { useCurrentSession, usePreviousSession } from '../sessions/useSession';
+import { currentSceneOf, useCurrentSession, usePreviousSession } from '../sessions/useSession';
 import { quickStatTexts } from './quickStats';
 import './table.css';
 
@@ -53,7 +53,7 @@ export function TableView() {
     );
   }
 
-  const scene = session.scenes.find((s) => s.id === session.currentSceneId) ?? session.scenes[0];
+  const scene = currentSceneOf(session);
 
   return (
     <div className={`shell__columns table${session.combat ? ' table--combat' : ''}`}>

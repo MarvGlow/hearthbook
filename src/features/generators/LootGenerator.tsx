@@ -7,6 +7,7 @@ import { rollTable } from '../../core/tables/tables';
 import { useCampaign } from '../campaign/CampaignContext';
 import { EntryCreated, type CreatedEntry } from './EntryCreated';
 import { createItem } from './generatorRepo';
+import { NoteButton } from './NoteButton';
 import { RewardButton } from './RewardButton';
 import { recordRoll, useTables } from './useTables';
 
@@ -16,6 +17,7 @@ export interface LootState {
   /** Items made from a line, by line id. */
   created: Record<number, CreatedEntry>;
   rewarded: boolean;
+  noted: boolean;
 }
 
 interface Props {
@@ -35,7 +37,7 @@ export function LootGenerator({ def, state, onChange }: Props) {
 
   function roll() {
     const lines = rollLoot(def, variant, context);
-    onChange({ variant, lines, created: {}, rewarded: false });
+    onChange({ variant, lines, created: {}, rewarded: false, noted: false });
     recordRoll(t('generators.tab.loot'), lines.map((l) => l.text).join('; ') || t('generators.lootEmpty'));
   }
 
@@ -46,6 +48,7 @@ export function LootGenerator({ def, state, onChange }: Props) {
       lines: next ? state.lines.map((l) => (l.id === id ? next : l)) : state.lines.filter((l) => l.id !== id),
       created: Object.fromEntries(Object.entries(state.created).filter(([key]) => Number(key) !== id)),
       rewarded: false,
+      noted: false,
     });
   }
 
@@ -127,6 +130,12 @@ export function LootGenerator({ def, state, onChange }: Props) {
           </ul>
           {state.lines.length > 0 && (
             <div className="row">
+              <NoteButton
+                title={t('generators.tab.loot')}
+                text={state.lines.map((l) => l.text).join('; ')}
+                done={state.noted}
+                onDone={() => onChange({ ...state, noted: true })}
+              />
               <RewardButton
                 text={state.lines.map((l) => l.text).join('; ')}
                 done={state.rewarded}
