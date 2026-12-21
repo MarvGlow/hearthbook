@@ -80,7 +80,7 @@ export function CampaignShell({ onOpenSettings }: Props) {
             {t('header.campaignLabel', { system: profile?.name ?? campaign.profileId })}
             {session && phase !== 'prepare' ? ` · ${t('sessions.sessionN', { number: session.number })}` : ''}
           </span>
-          <h1>{campaign.name}</h1>
+          <h1 title={campaign.name}>{campaign.name}</h1>
           <SaveHint />
         </div>
         <div className="row" role="group" aria-label={t('header.back')}>
@@ -92,9 +92,9 @@ export function CampaignShell({ onOpenSettings }: Props) {
           </button>
         </div>
         <PhaseSwitcher />
-        <button type="button" className="button shell__search" onClick={() => setSearchOpen(true)}>
+        <button type="button" className="button shell__search" title={t('header.searchPlaceholder')} onClick={() => setSearchOpen(true)}>
           <span className="label">{t('header.search')}</span>
-          <span className="muted">{t('header.searchPlaceholder')}</span>
+          <span className="muted shell__search-hint">{t('header.searchPlaceholder')}</span>
         </button>
         <CampaignMenu onOpenSettings={onOpenSettings} />
       </header>

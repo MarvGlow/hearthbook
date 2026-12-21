@@ -61,6 +61,7 @@ Dunkles Design ist Standard, helles Design wählbar. Werte für Dunkel (aus dem 
 ```
 
 - Der **Phasen-Umschalter** (Vorbereiten · Am Tisch · Nachbereiten) bestimmt, was Mitte und rechts zeigen.
+- Die Kopfleiste bleibt ab 1100 px Breite in einer Zeile; lange Kampagnennamen werden gekürzt, nicht die Knöpfe umgebrochen.
 - Spalten brechen bei schmalen Fenstern um (Inhalt zuerst).
 
 ### Startbildschirm
@@ -78,7 +79,7 @@ Titel, Aktionen (Neue Kampagne, Paket importieren, Charakter-Karte importieren, 
 - Links: Szenen.
 - Mitte: Plan, angepinnte Einträge (antippen → Kompakt-Karte), Live-Notizen mit Eingabezeile.
 - Rechts: Gruppe und Situation; nach „Kampf starten“ der Kampf-Tracker; „Kampf beenden“ klappt ihn wieder zu.
-- Unten: Leiste mit Würfeln (später Musik), immer sichtbar.
+- Unten: Leiste mit Würfeln (später Musik), immer sichtbar. Auf Tablet und Laptop eine einzige Zeile: Würfel, Formel, Ergebnis, Verlauf, Generatoren.
 
 ### Nachbereiten
 
