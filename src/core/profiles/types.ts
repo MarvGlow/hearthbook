@@ -10,6 +10,8 @@ export interface BlockItemDef {
   label: LocalizedText;
   short?: LocalizedText;
   format?: ItemFormat;
+  /** Short info shown on hover; for derived values the calculation, e.g. "GE-Mod + Übung". */
+  hint?: LocalizedText;
 }
 
 export interface BlockDef {
@@ -19,6 +21,8 @@ export interface BlockDef {
   /** Fixed items. Without items, the user names the items freely (profile "Eigenes"). */
   items?: BlockItemDef[];
   repeatable?: boolean;
+  /** Text of the add button, e.g. "Technik hinzufügen" instead of the generic "Fähigkeit hinzufügen". */
+  addLabel?: LocalizedText;
   /** Resources (stage 5, Wilderfeast parts): each item has a text that shows once it is broken (at 0). */
   brokenText?: boolean;
   /** Resources (stage 5): false keeps the block out of the combat tracker (e.g. spell slots, hit dice). */

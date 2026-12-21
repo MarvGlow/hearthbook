@@ -118,3 +118,11 @@
   color: var(--color-critical);
   font-weight: 700;
 }
+
+/* Feast comparison in its dialog: groups side by side when there is room. */
+.feast__groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--space-4);
+  align-items: start;
+}

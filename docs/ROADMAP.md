@@ -121,6 +121,8 @@ Umfang: ZG1–ZG5. Zufallstabellen als Daten (aus dem Profil, eigene in Kampagne
 - [ ] Je System lässt sich ein NPC würfeln und als neue Person anlegen.
 - [ ] Eine eigene Zufallstabelle lässt sich anlegen, würfeln und in die Bibliothek kopieren.
 
+**Ideenquellen (nur Anregung, keine Inhalte übernehmen):** NPC- und Kreaturen-Ideen wie bei https://www.dnddeutsch.de/vorgefertigte-charaktere/, Schatzgenerator wie bei https://www.dnddeutsch.de/schatzgenerator/. Die Seiten sind kostenlos, ihre Lizenz erlaubt aber nicht automatisch die Übernahme ins öffentliche Repository. Deutsche Tabellen für D&D 2014 kommen aus dem SRD 5.1 (Creative-Commons-Fassung, https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1_DE.pdf), sonst sind sie erfunden.
+
 ---
 
 ## Stufe 7 – Karten
@@ -176,4 +178,4 @@ Umfang: Z1, Z2.
 
 ## Später (ohne Stufe)
 
-Profil-Editor in der App · SRD-Import als Startbibliothek · optionales Zeige-Modul für einen zweiten Bildschirm · erweiterte Kalender.
+Profil-Editor in der App · SRD-Import als Startbibliothek · Icons für Zustände, Effekte und Eigenschaften (Details unter „Später“ in `ENTSCHEIDUNGEN.md`) · optionales Zeige-Modul für einen zweiten Bildschirm · erweiterte Kalender.

@@ -1,7 +1,7 @@
 {
   "id": "pf2e",
   "name": "Pathfinder 2e",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "license": {
     "text": {
@@ -44,10 +44,31 @@
           "kind": "values",
           "label": {"de": "Kampfwerte", "en": "Combat"},
           "items": [
-            {"key": "ac", "label": {"de": "Rüstungsklasse", "en": "Armor Class"}, "short": {"de": "RK", "en": "AC"}, "format": "number"},
-            {"key": "perception", "label": {"de": "Wahrnehmung", "en": "Perception"}, "short": {"de": "Wahrn.", "en": "Perc."}, "format": "modifier"},
+            {
+              "key": "ac",
+              "label": {"de": "Rüstungsklasse", "en": "Armor Class"},
+              "short": {"de": "RK", "en": "AC"},
+              "format": "number",
+              "hint": {
+                "de": "10 + GE-Mod (bis zur Grenze der Rüstung) + Übung + Rüstung (Übung: geübt = Stufe + 2, Experte + 4, Meister + 6, Legende + 8)",
+                "en": "10 + DEX mod (up to armor cap) + proficiency + armor (proficiency: trained = level + 2, expert + 4, master + 6, legendary + 8)"
+              }
+            },
+            {
+              "key": "perception",
+              "label": {"de": "Wahrnehmung", "en": "Perception"},
+              "short": {"de": "Wahrn.", "en": "Perc."},
+              "format": "modifier",
+              "hint": {"de": "WE-Mod + Übung", "en": "WIS mod + proficiency"}
+            },
             {"key": "speed", "label": {"de": "Bewegungsrate", "en": "Speed"}, "format": "text"},
-            {"key": "classDc", "label": {"de": "Klassen-SG", "en": "Class DC"}, "short": {"de": "Kl.-SG", "en": "Class DC"}, "format": "number"}
+            {
+              "key": "classDc",
+              "label": {"de": "Klassen-SG", "en": "Class DC"},
+              "short": {"de": "Kl.-SG", "en": "Class DC"},
+              "format": "number",
+              "hint": {"de": "10 + Mod des Schlüsselattributs + Übung", "en": "10 + key attribute mod + proficiency"}
+            }
           ]
         },
         {
@@ -55,9 +76,27 @@
           "kind": "values",
           "label": {"de": "Rettungswürfe", "en": "Saving Throws"},
           "items": [
-            {"key": "fort", "label": {"de": "Zähigkeit", "en": "Fortitude"}, "short": {"de": "ZÄH", "en": "FORT"}, "format": "modifier"},
-            {"key": "ref", "label": {"de": "Reflex", "en": "Reflex"}, "short": {"de": "REF", "en": "REF"}, "format": "modifier"},
-            {"key": "will", "label": {"de": "Willen", "en": "Will"}, "short": {"de": "WIL", "en": "WILL"}, "format": "modifier"}
+            {
+              "key": "fort",
+              "label": {"de": "Zähigkeit", "en": "Fortitude"},
+              "short": {"de": "ZÄH", "en": "FORT"},
+              "format": "modifier",
+              "hint": {"de": "KO-Mod + Übung", "en": "CON mod + proficiency"}
+            },
+            {
+              "key": "ref",
+              "label": {"de": "Reflex", "en": "Reflex"},
+              "short": {"de": "REF", "en": "REF"},
+              "format": "modifier",
+              "hint": {"de": "GE-Mod + Übung", "en": "DEX mod + proficiency"}
+            },
+            {
+              "key": "will",
+              "label": {"de": "Willen", "en": "Will"},
+              "short": {"de": "WIL", "en": "WILL"},
+              "format": "modifier",
+              "hint": {"de": "WE-Mod + Übung", "en": "WIS mod + proficiency"}
+            }
           ]
         },
         {
@@ -65,7 +104,12 @@
           "kind": "resources",
           "label": {"de": "Trefferpunkte", "en": "Hit Points"},
           "items": [
-            {"key": "hp", "label": {"de": "Trefferpunkte", "en": "Hit Points"}, "short": {"de": "TP", "en": "HP"}},
+            {
+              "key": "hp",
+              "label": {"de": "Trefferpunkte", "en": "Hit Points"},
+              "short": {"de": "TP", "en": "HP"},
+              "hint": {"de": "TP der Abstammung + (TP der Klasse + KO-Mod) × Stufe", "en": "ancestry HP + (class HP + CON mod) × level"}
+            },
             {"key": "temp", "label": {"de": "Temporäre Trefferpunkte", "en": "Temporary Hit Points"}, "short": {"de": "Temp. TP", "en": "Temp HP"}}
           ]
         },
@@ -101,22 +145,102 @@
           "kind": "values",
           "label": {"de": "Fertigkeiten", "en": "Skills"},
           "items": [
-            {"key": "acrobatics", "label": {"de": "Akrobatik", "en": "Acrobatics"}, "format": "modifier"},
-            {"key": "arcana", "label": {"de": "Arkane Künste", "en": "Arcana"}, "format": "modifier"},
-            {"key": "athletics", "label": {"de": "Athletik", "en": "Athletics"}, "format": "modifier"},
-            {"key": "crafting", "label": {"de": "Handwerk", "en": "Crafting"}, "format": "modifier"},
-            {"key": "deception", "label": {"de": "Täuschung", "en": "Deception"}, "format": "modifier"},
-            {"key": "diplomacy", "label": {"de": "Diplomatie", "en": "Diplomacy"}, "format": "modifier"},
-            {"key": "intimidation", "label": {"de": "Einschüchtern", "en": "Intimidation"}, "format": "modifier"},
-            {"key": "medicine", "label": {"de": "Medizin", "en": "Medicine"}, "format": "modifier"},
-            {"key": "nature", "label": {"de": "Natur", "en": "Nature"}, "format": "modifier"},
-            {"key": "occultism", "label": {"de": "Okkultismus", "en": "Occultism"}, "format": "modifier"},
-            {"key": "performance", "label": {"de": "Darbietung", "en": "Performance"}, "format": "modifier"},
-            {"key": "religion", "label": {"de": "Religion", "en": "Religion"}, "format": "modifier"},
-            {"key": "society", "label": {"de": "Gesellschaft", "en": "Society"}, "format": "modifier"},
-            {"key": "stealth", "label": {"de": "Heimlichkeit", "en": "Stealth"}, "format": "modifier"},
-            {"key": "survival", "label": {"de": "Überleben", "en": "Survival"}, "format": "modifier"},
-            {"key": "thievery", "label": {"de": "Diebeskunst", "en": "Thievery"}, "format": "modifier"},
+            {
+              "key": "acrobatics",
+              "label": {"de": "Akrobatik", "en": "Acrobatics"},
+              "format": "modifier",
+              "hint": {"de": "GE-Mod + Übung", "en": "DEX mod + proficiency"}
+            },
+            {
+              "key": "arcana",
+              "label": {"de": "Arkane Künste", "en": "Arcana"},
+              "format": "modifier",
+              "hint": {"de": "IN-Mod + Übung", "en": "INT mod + proficiency"}
+            },
+            {
+              "key": "athletics",
+              "label": {"de": "Athletik", "en": "Athletics"},
+              "format": "modifier",
+              "hint": {"de": "ST-Mod + Übung", "en": "STR mod + proficiency"}
+            },
+            {
+              "key": "crafting",
+              "label": {"de": "Handwerk", "en": "Crafting"},
+              "format": "modifier",
+              "hint": {"de": "IN-Mod + Übung", "en": "INT mod + proficiency"}
+            },
+            {
+              "key": "deception",
+              "label": {"de": "Täuschung", "en": "Deception"},
+              "format": "modifier",
+              "hint": {"de": "CH-Mod + Übung", "en": "CHA mod + proficiency"}
+            },
+            {
+              "key": "diplomacy",
+              "label": {"de": "Diplomatie", "en": "Diplomacy"},
+              "format": "modifier",
+              "hint": {"de": "CH-Mod + Übung", "en": "CHA mod + proficiency"}
+            },
+            {
+              "key": "intimidation",
+              "label": {"de": "Einschüchtern", "en": "Intimidation"},
+              "format": "modifier",
+              "hint": {"de": "CH-Mod + Übung", "en": "CHA mod + proficiency"}
+            },
+            {
+              "key": "medicine",
+              "label": {"de": "Medizin", "en": "Medicine"},
+              "format": "modifier",
+              "hint": {"de": "WE-Mod + Übung", "en": "WIS mod + proficiency"}
+            },
+            {
+              "key": "nature",
+              "label": {"de": "Natur", "en": "Nature"},
+              "format": "modifier",
+              "hint": {"de": "WE-Mod + Übung", "en": "WIS mod + proficiency"}
+            },
+            {
+              "key": "occultism",
+              "label": {"de": "Okkultismus", "en": "Occultism"},
+              "format": "modifier",
+              "hint": {"de": "IN-Mod + Übung", "en": "INT mod + proficiency"}
+            },
+            {
+              "key": "performance",
+              "label": {"de": "Darbietung", "en": "Performance"},
+              "format": "modifier",
+              "hint": {"de": "CH-Mod + Übung", "en": "CHA mod + proficiency"}
+            },
+            {
+              "key": "religion",
+              "label": {"de": "Religion", "en": "Religion"},
+              "format": "modifier",
+              "hint": {"de": "WE-Mod + Übung", "en": "WIS mod + proficiency"}
+            },
+            {
+              "key": "society",
+              "label": {"de": "Gesellschaft", "en": "Society"},
+              "format": "modifier",
+              "hint": {"de": "IN-Mod + Übung", "en": "INT mod + proficiency"}
+            },
+            {
+              "key": "stealth",
+              "label": {"de": "Heimlichkeit", "en": "Stealth"},
+              "format": "modifier",
+              "hint": {"de": "GE-Mod + Übung", "en": "DEX mod + proficiency"}
+            },
+            {
+              "key": "survival",
+              "label": {"de": "Überleben", "en": "Survival"},
+              "format": "modifier",
+              "hint": {"de": "WE-Mod + Übung", "en": "WIS mod + proficiency"}
+            },
+            {
+              "key": "thievery",
+              "label": {"de": "Diebeskunst", "en": "Thievery"},
+              "format": "modifier",
+              "hint": {"de": "GE-Mod + Übung", "en": "DEX mod + proficiency"}
+            },
             {"key": "lore", "label": {"de": "Wissen (Sachgebiet)", "en": "Lore (topic)"}, "format": "text"}
           ]
         },
@@ -128,12 +252,19 @@
           "label": {"de": "Zauberwirken", "en": "Spellcasting"},
           "items": [
             {"key": "tradition", "label": {"de": "Tradition", "en": "Tradition"}, "format": "text"},
-            {"key": "spellDc", "label": {"de": "Zauber-SG", "en": "Spell DC"}, "short": {"de": "SG", "en": "DC"}, "format": "number"},
+            {
+              "key": "spellDc",
+              "label": {"de": "Zauber-SG", "en": "Spell DC"},
+              "short": {"de": "SG", "en": "DC"},
+              "format": "number",
+              "hint": {"de": "10 + Mod des Zauberattributs + Übung", "en": "10 + spellcasting attribute mod + proficiency"}
+            },
             {
               "key": "spellAttack",
               "label": {"de": "Zauberangriff", "en": "Spell Attack"},
               "short": {"de": "Angriff", "en": "Attack"},
-              "format": "modifier"
+              "format": "modifier",
+              "hint": {"de": "Mod des Zauberattributs + Übung", "en": "spellcasting attribute mod + proficiency"}
             }
           ]
         },

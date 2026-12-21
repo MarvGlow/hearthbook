@@ -1,6 +1,7 @@
 import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Scene } from '../../core/model/types';
+import { Dialog } from '../../core/ui/Dialog';
 import { useCampaign, type KnownEntry } from '../campaign/CampaignContext';
 import { compareFeast } from './feast';
 import type { SceneHelperProps } from './registry';
@@ -15,6 +16,7 @@ export function FeastWilderfeast({ scene }: SceneHelperProps) {
   const wilders = entries.filter((e) => e.type === 'player-character' && !e.archived).sort((a, b) => a.name.localeCompare(b.name));
   const [monsterId, setMonsterId] = useState<string>('');
   const [wilderId, setWilderId] = useState<string>('');
+  const [open, setOpen] = useState(false);
   const monster = monsters.find((m) => m.id === monsterId) ?? monsters[0];
   const wilder = wilders.find((w) => w.id === wilderId) ?? wilders[0];
 
@@ -26,7 +28,22 @@ export function FeastWilderfeast({ scene }: SceneHelperProps) {
       {!monster || !wilder ? (
         <p className="muted small">{t('feast.empty')}</p>
       ) : (
-        <>
+        <button type="button" className="button button--small" onClick={() => setOpen(true)}>
+          {t('feast.open')}
+        </button>
+      )}
+      {monster && wilder && (
+        <Dialog
+          open={open}
+          onClose={() => setOpen(false)}
+          title={t('feast.title')}
+          wide
+          actions={
+            <button type="button" className="button" onClick={() => setOpen(false)}>
+              {t('common.close')}
+            </button>
+          }
+        >
           <div className="encounter__party">
             <label className="encounter__field">
               <span className="small muted">{t('feast.monster')}</span>
@@ -50,7 +67,7 @@ export function FeastWilderfeast({ scene }: SceneHelperProps) {
             </label>
           </div>
           <FeastTable monster={monster} wilder={wilder} language={i18n.language} />
-        </>
+        </Dialog>
       )}
     </section>
   );
@@ -70,30 +87,32 @@ function FeastTable({ monster, wilder, language }: { monster: KnownEntry; wilder
   if (result.groups.length === 0 && result.monsterOnlyTraits.length === 0) return <p className="muted small">{t('feast.nothing')}</p>;
   return (
     <>
-      {result.groups.map((group) => (
-        <table key={group.key} className="feast">
-          <caption className="label">{group.label}</caption>
-          <thead>
-            <tr>
-              <th scope="col">{t('feast.name')}</th>
-              <th scope="col">{monster.name}</th>
-              <th scope="col">{wilder.name}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {group.rows.map((row) => (
-              <tr key={row.name} className={row.monsterAhead ? 'feast__ahead' : undefined}>
-                <th scope="row">{row.name}</th>
-                <td>
-                  {show(row.monster)}
-                  {row.monsterAhead && <span className="visually-hidden"> {t('feast.ahead')}</span>}
-                </td>
-                <td>{show(row.wilder)}</td>
+      <div className="feast__groups">
+        {result.groups.map((group) => (
+          <table key={group.key} className="feast">
+            <caption className="label">{group.label}</caption>
+            <thead>
+              <tr>
+                <th scope="col">{t('feast.name')}</th>
+                <th scope="col">{monster.name}</th>
+                <th scope="col">{wilder.name}</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-      ))}
+            </thead>
+            <tbody>
+              {group.rows.map((row) => (
+                <tr key={row.name} className={row.monsterAhead ? 'feast__ahead' : undefined}>
+                  <th scope="row">{row.name}</th>
+                  <td>
+                    {show(row.monster)}
+                    {row.monsterAhead && <span className="visually-hidden"> {t('feast.ahead')}</span>}
+                  </td>
+                  <td>{show(row.wilder)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        ))}
+      </div>
       {result.monsterOnlyTraits.length > 0 && (
         <p className="small">
           <span className="label">{t('feast.onlyMonster')}</span> {result.monsterOnlyTraits.join(', ')}

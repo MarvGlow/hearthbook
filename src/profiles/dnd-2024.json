@@ -1,7 +1,7 @@
 {
   "id": "dnd-2024",
   "name": "D&D 5e (2024)",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "formatVersion": 1,
   "license": {
     "text": {
@@ -46,10 +46,31 @@
           "kind": "values",
           "label": {"de": "Kampfwerte", "en": "Combat"},
           "items": [
-            {"key": "ac", "label": {"de": "Rüstungsklasse", "en": "Armor Class"}, "short": {"de": "RK", "en": "AC"}, "format": "number"},
-            {"key": "init", "label": {"de": "Initiative", "en": "Initiative"}, "short": {"de": "Ini", "en": "Init"}, "format": "modifier"},
+            {
+              "key": "ac",
+              "label": {"de": "Rüstungsklasse", "en": "Armor Class"},
+              "short": {"de": "RK", "en": "AC"},
+              "format": "number",
+              "hint": {"de": "ohne Rüstung: 10 + GES-Mod", "en": "unarmored: 10 + DEX mod"}
+            },
+            {
+              "key": "init",
+              "label": {"de": "Initiative", "en": "Initiative"},
+              "short": {"de": "Ini", "en": "Init"},
+              "format": "modifier",
+              "hint": {"de": "GES-Mod", "en": "DEX mod"}
+            },
             {"key": "speed", "label": {"de": "Bewegung", "en": "Speed"}, "format": "text"},
-            {"key": "prof", "label": {"de": "Übungsbonus", "en": "Proficiency Bonus"}, "short": {"de": "ÜB", "en": "PB"}, "format": "modifier"}
+            {
+              "key": "prof",
+              "label": {"de": "Übungsbonus", "en": "Proficiency Bonus"},
+              "short": {"de": "ÜB", "en": "PB"},
+              "format": "modifier",
+              "hint": {
+                "de": "nach Stufe: 1–4 +2 · 5–8 +3 · 9–12 +4 · 13–16 +5 · 17–20 +6",
+                "en": "by level: 1–4 +2 · 5–8 +3 · 9–12 +4 · 13–16 +5 · 17–20 +6"
+              }
+            }
           ]
         },
         {
@@ -57,7 +78,15 @@
           "kind": "resources",
           "label": {"de": "Trefferpunkte", "en": "Hit Points"},
           "items": [
-            {"key": "hp", "label": {"de": "Trefferpunkte", "en": "Hit Points"}, "short": {"de": "TP", "en": "HP"}},
+            {
+              "key": "hp",
+              "label": {"de": "Trefferpunkte", "en": "Hit Points"},
+              "short": {"de": "TP", "en": "HP"},
+              "hint": {
+                "de": "Stufe 1: höchster Wurf des Trefferwürfels + KON-Mod; je weitere Stufe: Wurf oder Durchschnitt + KON-Mod",
+                "en": "level 1: max hit die + CON mod; each further level: roll or average + CON mod"
+              }
+            },
             {"key": "temp", "label": {"de": "Temporäre Trefferpunkte", "en": "Temporary Hit Points"}, "short": {"de": "Temp. TP", "en": "Temp HP"}}
           ]
         },
@@ -89,7 +118,13 @@
           "kind": "values",
           "label": {"de": "Sinne", "en": "Senses"},
           "items": [
-            {"key": "pp", "label": {"de": "Passive Wahrnehmung", "en": "Passive Perception"}, "short": {"de": "PW", "en": "PP"}, "format": "number"}
+            {
+              "key": "pp",
+              "label": {"de": "Passive Wahrnehmung", "en": "Passive Perception"},
+              "short": {"de": "PW", "en": "PP"},
+              "format": "number",
+              "hint": {"de": "10 + Wahrnehmung (WEI-Mod + ÜB, falls geübt)", "en": "10 + Perception (WIS mod + PB if proficient)"}
+            }
           ]
         },
         {
@@ -97,12 +132,48 @@
           "kind": "values",
           "label": {"de": "Attribute", "en": "Abilities"},
           "items": [
-            {"key": "str", "label": {"de": "Stärke", "en": "Strength"}, "short": {"de": "STÄ", "en": "STR"}, "format": "number"},
-            {"key": "dex", "label": {"de": "Geschicklichkeit", "en": "Dexterity"}, "short": {"de": "GES", "en": "DEX"}, "format": "number"},
-            {"key": "con", "label": {"de": "Konstitution", "en": "Constitution"}, "short": {"de": "KON", "en": "CON"}, "format": "number"},
-            {"key": "int", "label": {"de": "Intelligenz", "en": "Intelligence"}, "short": {"de": "INT", "en": "INT"}, "format": "number"},
-            {"key": "wis", "label": {"de": "Weisheit", "en": "Wisdom"}, "short": {"de": "WEI", "en": "WIS"}, "format": "number"},
-            {"key": "cha", "label": {"de": "Charisma", "en": "Charisma"}, "short": {"de": "CHA", "en": "CHA"}, "format": "number"}
+            {
+              "key": "str",
+              "label": {"de": "Stärke", "en": "Strength"},
+              "short": {"de": "STÄ", "en": "STR"},
+              "format": "number",
+              "hint": {"de": "Modifikator = (Wert − 10) ÷ 2, abgerundet", "en": "Modifier = (score − 10) ÷ 2, rounded down"}
+            },
+            {
+              "key": "dex",
+              "label": {"de": "Geschicklichkeit", "en": "Dexterity"},
+              "short": {"de": "GES", "en": "DEX"},
+              "format": "number",
+              "hint": {"de": "Modifikator = (Wert − 10) ÷ 2, abgerundet", "en": "Modifier = (score − 10) ÷ 2, rounded down"}
+            },
+            {
+              "key": "con",
+              "label": {"de": "Konstitution", "en": "Constitution"},
+              "short": {"de": "KON", "en": "CON"},
+              "format": "number",
+              "hint": {"de": "Modifikator = (Wert − 10) ÷ 2, abgerundet", "en": "Modifier = (score − 10) ÷ 2, rounded down"}
+            },
+            {
+              "key": "int",
+              "label": {"de": "Intelligenz", "en": "Intelligence"},
+              "short": {"de": "INT", "en": "INT"},
+              "format": "number",
+              "hint": {"de": "Modifikator = (Wert − 10) ÷ 2, abgerundet", "en": "Modifier = (score − 10) ÷ 2, rounded down"}
+            },
+            {
+              "key": "wis",
+              "label": {"de": "Weisheit", "en": "Wisdom"},
+              "short": {"de": "WEI", "en": "WIS"},
+              "format": "number",
+              "hint": {"de": "Modifikator = (Wert − 10) ÷ 2, abgerundet", "en": "Modifier = (score − 10) ÷ 2, rounded down"}
+            },
+            {
+              "key": "cha",
+              "label": {"de": "Charisma", "en": "Charisma"},
+              "short": {"de": "CHA", "en": "CHA"},
+              "format": "number",
+              "hint": {"de": "Modifikator = (Wert − 10) ÷ 2, abgerundet", "en": "Modifier = (score − 10) ÷ 2, rounded down"}
+            }
           ]
         },
         {
@@ -110,12 +181,48 @@
           "kind": "values",
           "label": {"de": "Rettungswürfe", "en": "Saving Throws"},
           "items": [
-            {"key": "saveStr", "label": {"de": "Stärke", "en": "Strength"}, "short": {"de": "STÄ", "en": "STR"}, "format": "modifier"},
-            {"key": "saveDex", "label": {"de": "Geschicklichkeit", "en": "Dexterity"}, "short": {"de": "GES", "en": "DEX"}, "format": "modifier"},
-            {"key": "saveCon", "label": {"de": "Konstitution", "en": "Constitution"}, "short": {"de": "KON", "en": "CON"}, "format": "modifier"},
-            {"key": "saveInt", "label": {"de": "Intelligenz", "en": "Intelligence"}, "short": {"de": "INT", "en": "INT"}, "format": "modifier"},
-            {"key": "saveWis", "label": {"de": "Weisheit", "en": "Wisdom"}, "short": {"de": "WEI", "en": "WIS"}, "format": "modifier"},
-            {"key": "saveCha", "label": {"de": "Charisma", "en": "Charisma"}, "short": {"de": "CHA", "en": "CHA"}, "format": "modifier"}
+            {
+              "key": "saveStr",
+              "label": {"de": "Stärke", "en": "Strength"},
+              "short": {"de": "STÄ", "en": "STR"},
+              "format": "modifier",
+              "hint": {"de": "Attribut-Mod + ÜB, falls geübt", "en": "ability mod + PB if proficient"}
+            },
+            {
+              "key": "saveDex",
+              "label": {"de": "Geschicklichkeit", "en": "Dexterity"},
+              "short": {"de": "GES", "en": "DEX"},
+              "format": "modifier",
+              "hint": {"de": "Attribut-Mod + ÜB, falls geübt", "en": "ability mod + PB if proficient"}
+            },
+            {
+              "key": "saveCon",
+              "label": {"de": "Konstitution", "en": "Constitution"},
+              "short": {"de": "KON", "en": "CON"},
+              "format": "modifier",
+              "hint": {"de": "Attribut-Mod + ÜB, falls geübt", "en": "ability mod + PB if proficient"}
+            },
+            {
+              "key": "saveInt",
+              "label": {"de": "Intelligenz", "en": "Intelligence"},
+              "short": {"de": "INT", "en": "INT"},
+              "format": "modifier",
+              "hint": {"de": "Attribut-Mod + ÜB, falls geübt", "en": "ability mod + PB if proficient"}
+            },
+            {
+              "key": "saveWis",
+              "label": {"de": "Weisheit", "en": "Wisdom"},
+              "short": {"de": "WEI", "en": "WIS"},
+              "format": "modifier",
+              "hint": {"de": "Attribut-Mod + ÜB, falls geübt", "en": "ability mod + PB if proficient"}
+            },
+            {
+              "key": "saveCha",
+              "label": {"de": "Charisma", "en": "Charisma"},
+              "short": {"de": "CHA", "en": "CHA"},
+              "format": "modifier",
+              "hint": {"de": "Attribut-Mod + ÜB, falls geübt", "en": "ability mod + PB if proficient"}
+            }
           ]
         },
         {
@@ -123,24 +230,114 @@
           "kind": "values",
           "label": {"de": "Fertigkeiten", "en": "Skills"},
           "items": [
-            {"key": "acrobatics", "label": {"de": "Akrobatik", "en": "Acrobatics"}, "format": "modifier"},
-            {"key": "animalHandling", "label": {"de": "Mit Tieren umgehen", "en": "Animal Handling"}, "format": "modifier"},
-            {"key": "arcana", "label": {"de": "Arkane Kunde", "en": "Arcana"}, "format": "modifier"},
-            {"key": "athletics", "label": {"de": "Athletik", "en": "Athletics"}, "format": "modifier"},
-            {"key": "deception", "label": {"de": "Täuschen", "en": "Deception"}, "format": "modifier"},
-            {"key": "history", "label": {"de": "Geschichte", "en": "History"}, "format": "modifier"},
-            {"key": "insight", "label": {"de": "Motiv erkennen", "en": "Insight"}, "format": "modifier"},
-            {"key": "intimidation", "label": {"de": "Einschüchtern", "en": "Intimidation"}, "format": "modifier"},
-            {"key": "investigation", "label": {"de": "Nachforschungen", "en": "Investigation"}, "format": "modifier"},
-            {"key": "medicine", "label": {"de": "Heilkunde", "en": "Medicine"}, "format": "modifier"},
-            {"key": "nature", "label": {"de": "Naturkunde", "en": "Nature"}, "format": "modifier"},
-            {"key": "perception", "label": {"de": "Wahrnehmung", "en": "Perception"}, "format": "modifier"},
-            {"key": "performance", "label": {"de": "Auftreten", "en": "Performance"}, "format": "modifier"},
-            {"key": "persuasion", "label": {"de": "Überzeugen", "en": "Persuasion"}, "format": "modifier"},
-            {"key": "religion", "label": {"de": "Religion", "en": "Religion"}, "format": "modifier"},
-            {"key": "sleightOfHand", "label": {"de": "Fingerfertigkeit", "en": "Sleight of Hand"}, "format": "modifier"},
-            {"key": "stealth", "label": {"de": "Heimlichkeit", "en": "Stealth"}, "format": "modifier"},
-            {"key": "survival", "label": {"de": "Überlebenskunst", "en": "Survival"}, "format": "modifier"}
+            {
+              "key": "acrobatics",
+              "label": {"de": "Akrobatik", "en": "Acrobatics"},
+              "format": "modifier",
+              "hint": {"de": "GES-Mod + ÜB, falls geübt (doppelt bei Expertise)", "en": "DEX mod + PB if proficient (double with expertise)"}
+            },
+            {
+              "key": "animalHandling",
+              "label": {"de": "Mit Tieren umgehen", "en": "Animal Handling"},
+              "format": "modifier",
+              "hint": {"de": "WEI-Mod + ÜB, falls geübt (doppelt bei Expertise)", "en": "WIS mod + PB if proficient (double with expertise)"}
+            },
+            {
+              "key": "arcana",
+              "label": {"de": "Arkane Kunde", "en": "Arcana"},
+              "format": "modifier",
+              "hint": {"de": "INT-Mod + ÜB, falls geübt (doppelt bei Expertise)", "en": "INT mod + PB if proficient (double with expertise)"}
+            },
+            {
+              "key": "athletics",
+              "label": {"de": "Athletik", "en": "Athletics"},
+              "format": "modifier",
+              "hint": {"de": "STÄ-Mod + ÜB, falls geübt (doppelt bei Expertise)", "en": "STR mod + PB if proficient (double with expertise)"}
+            },
+            {
+              "key": "deception",
+              "label": {"de": "Täuschen", "en": "Deception"},
+              "format": "modifier",
+              "hint": {"de": "CHA-Mod + ÜB, falls geübt (doppelt bei Expertise)", "en": "CHA mod + PB if proficient (double with expertise)"}
+            },
+            {
+              "key": "history",
+              "label": {"de": "Geschichte", "en": "History"},
+              "format": "modifier",
+              "hint": {"de": "INT-Mod + ÜB, falls geübt (doppelt bei Expertise)", "en": "INT mod + PB if proficient (double with expertise)"}
+            },
+            {
+              "key": "insight",
+              "label": {"de": "Motiv erkennen", "en": "Insight"},
+              "format": "modifier",
+              "hint": {"de": "WEI-Mod + ÜB, falls geübt (doppelt bei Expertise)", "en": "WIS mod + PB if proficient (double with expertise)"}
+            },
+            {
+              "key": "intimidation",
+              "label": {"de": "Einschüchtern", "en": "Intimidation"},
+              "format": "modifier",
+              "hint": {"de": "CHA-Mod + ÜB, falls geübt (doppelt bei Expertise)", "en": "CHA mod + PB if proficient (double with expertise)"}
+            },
+            {
+              "key": "investigation",
+              "label": {"de": "Nachforschungen", "en": "Investigation"},
+              "format": "modifier",
+              "hint": {"de": "INT-Mod + ÜB, falls geübt (doppelt bei Expertise)", "en": "INT mod + PB if proficient (double with expertise)"}
+            },
+            {
+              "key": "medicine",
+              "label": {"de": "Heilkunde", "en": "Medicine"},
+              "format": "modifier",
+              "hint": {"de": "WEI-Mod + ÜB, falls geübt (doppelt bei Expertise)", "en": "WIS mod + PB if proficient (double with expertise)"}
+            },
+            {
+              "key": "nature",
+              "label": {"de": "Naturkunde", "en": "Nature"},
+              "format": "modifier",
+              "hint": {"de": "INT-Mod + ÜB, falls geübt (doppelt bei Expertise)", "en": "INT mod + PB if proficient (double with expertise)"}
+            },
+            {
+              "key": "perception",
+              "label": {"de": "Wahrnehmung", "en": "Perception"},
+              "format": "modifier",
+              "hint": {"de": "WEI-Mod + ÜB, falls geübt (doppelt bei Expertise)", "en": "WIS mod + PB if proficient (double with expertise)"}
+            },
+            {
+              "key": "performance",
+              "label": {"de": "Auftreten", "en": "Performance"},
+              "format": "modifier",
+              "hint": {"de": "CHA-Mod + ÜB, falls geübt (doppelt bei Expertise)", "en": "CHA mod + PB if proficient (double with expertise)"}
+            },
+            {
+              "key": "persuasion",
+              "label": {"de": "Überzeugen", "en": "Persuasion"},
+              "format": "modifier",
+              "hint": {"de": "CHA-Mod + ÜB, falls geübt (doppelt bei Expertise)", "en": "CHA mod + PB if proficient (double with expertise)"}
+            },
+            {
+              "key": "religion",
+              "label": {"de": "Religion", "en": "Religion"},
+              "format": "modifier",
+              "hint": {"de": "INT-Mod + ÜB, falls geübt (doppelt bei Expertise)", "en": "INT mod + PB if proficient (double with expertise)"}
+            },
+            {
+              "key": "sleightOfHand",
+              "label": {"de": "Fingerfertigkeit", "en": "Sleight of Hand"},
+              "format": "modifier",
+              "hint": {"de": "GES-Mod + ÜB, falls geübt (doppelt bei Expertise)", "en": "DEX mod + PB if proficient (double with expertise)"}
+            },
+            {
+              "key": "stealth",
+              "label": {"de": "Heimlichkeit", "en": "Stealth"},
+              "format": "modifier",
+              "hint": {"de": "GES-Mod + ÜB, falls geübt (doppelt bei Expertise)", "en": "DEX mod + PB if proficient (double with expertise)"}
+            },
+            {
+              "key": "survival",
+              "label": {"de": "Überlebenskunst", "en": "Survival"},
+              "format": "modifier",
+              "hint": {"de": "WEI-Mod + ÜB, falls geübt (doppelt bei Expertise)", "en": "WIS mod + PB if proficient (double with expertise)"}
+            }
           ]
         },
         {"key": "conditions", "kind": "conditions", "label": {"de": "Zustände", "en": "Conditions"}},
@@ -151,12 +348,19 @@
           "label": {"de": "Zauberwirken", "en": "Spellcasting"},
           "items": [
             {"key": "spellAbility", "label": {"de": "Zauberattribut", "en": "Spellcasting Ability"}, "format": "text"},
-            {"key": "spellDc", "label": {"de": "Zauberrettungswurf-SG", "en": "Spell Save DC"}, "short": {"de": "SG", "en": "DC"}, "format": "number"},
+            {
+              "key": "spellDc",
+              "label": {"de": "Zauberrettungswurf-SG", "en": "Spell Save DC"},
+              "short": {"de": "SG", "en": "DC"},
+              "format": "number",
+              "hint": {"de": "8 + ÜB + Mod des Zauberattributs", "en": "8 + PB + spellcasting ability mod"}
+            },
             {
               "key": "spellAttack",
               "label": {"de": "Zauberangriffsbonus", "en": "Spell Attack Bonus"},
               "short": {"de": "Angriff", "en": "Attack"},
-              "format": "modifier"
+              "format": "modifier",
+              "hint": {"de": "ÜB + Mod des Zauberattributs", "en": "PB + spellcasting ability mod"}
             }
           ]
         },
@@ -272,12 +476,48 @@
           "kind": "values",
           "label": {"de": "Attribute", "en": "Abilities"},
           "items": [
-            {"key": "str", "label": {"de": "Stärke", "en": "Strength"}, "short": {"de": "STÄ", "en": "STR"}, "format": "number"},
-            {"key": "dex", "label": {"de": "Geschicklichkeit", "en": "Dexterity"}, "short": {"de": "GES", "en": "DEX"}, "format": "number"},
-            {"key": "con", "label": {"de": "Konstitution", "en": "Constitution"}, "short": {"de": "KON", "en": "CON"}, "format": "number"},
-            {"key": "int", "label": {"de": "Intelligenz", "en": "Intelligence"}, "short": {"de": "INT", "en": "INT"}, "format": "number"},
-            {"key": "wis", "label": {"de": "Weisheit", "en": "Wisdom"}, "short": {"de": "WEI", "en": "WIS"}, "format": "number"},
-            {"key": "cha", "label": {"de": "Charisma", "en": "Charisma"}, "short": {"de": "CHA", "en": "CHA"}, "format": "number"}
+            {
+              "key": "str",
+              "label": {"de": "Stärke", "en": "Strength"},
+              "short": {"de": "STÄ", "en": "STR"},
+              "format": "number",
+              "hint": {"de": "Modifikator = (Wert − 10) ÷ 2, abgerundet", "en": "Modifier = (score − 10) ÷ 2, rounded down"}
+            },
+            {
+              "key": "dex",
+              "label": {"de": "Geschicklichkeit", "en": "Dexterity"},
+              "short": {"de": "GES", "en": "DEX"},
+              "format": "number",
+              "hint": {"de": "Modifikator = (Wert − 10) ÷ 2, abgerundet", "en": "Modifier = (score − 10) ÷ 2, rounded down"}
+            },
+            {
+              "key": "con",
+              "label": {"de": "Konstitution", "en": "Constitution"},
+              "short": {"de": "KON", "en": "CON"},
+              "format": "number",
+              "hint": {"de": "Modifikator = (Wert − 10) ÷ 2, abgerundet", "en": "Modifier = (score − 10) ÷ 2, rounded down"}
+            },
+            {
+              "key": "int",
+              "label": {"de": "Intelligenz", "en": "Intelligence"},
+              "short": {"de": "INT", "en": "INT"},
+              "format": "number",
+              "hint": {"de": "Modifikator = (Wert − 10) ÷ 2, abgerundet", "en": "Modifier = (score − 10) ÷ 2, rounded down"}
+            },
+            {
+              "key": "wis",
+              "label": {"de": "Weisheit", "en": "Wisdom"},
+              "short": {"de": "WEI", "en": "WIS"},
+              "format": "number",
+              "hint": {"de": "Modifikator = (Wert − 10) ÷ 2, abgerundet", "en": "Modifier = (score − 10) ÷ 2, rounded down"}
+            },
+            {
+              "key": "cha",
+              "label": {"de": "Charisma", "en": "Charisma"},
+              "short": {"de": "CHA", "en": "CHA"},
+              "format": "number",
+              "hint": {"de": "Modifikator = (Wert − 10) ÷ 2, abgerundet", "en": "Modifier = (score − 10) ÷ 2, rounded down"}
+            }
           ]
         },
         {

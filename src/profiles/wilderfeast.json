@@ -1,7 +1,7 @@
 {
   "id": "wilderfeast",
   "name": "Wilderfeast",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "formatVersion": 1,
   "license": {
     "text": {
@@ -46,12 +46,18 @@
           "key": "tools",
           "kind": "resources",
           "label": {"de": "Werkzeug (Beständigkeit)", "en": "Tool (durability)"},
+          "addLabel": {"de": "Werkzeug hinzufügen", "en": "Add tool"},
           "repeatable": true,
           "itemText": true,
           "brokenText": true,
           "sharesDamage": true
         },
-        {"key": "techniques", "kind": "abilities", "label": {"de": "Techniken", "en": "Techniques"}},
+        {
+          "key": "techniques",
+          "kind": "abilities",
+          "label": {"de": "Techniken", "en": "Techniques"},
+          "addLabel": {"de": "Technik hinzufügen", "en": "Add technique"}
+        },
         {
           "key": "styles",
           "kind": "values",
@@ -82,7 +88,12 @@
             {"key": "traversal", "label": {"de": "Durchquerung", "en": "Traversal"}, "format": "modifier"}
           ]
         },
-        {"key": "traits", "kind": "abilities", "label": {"de": "Eigenschaften", "en": "Traits"}},
+        {
+          "key": "traits",
+          "kind": "abilities",
+          "label": {"de": "Eigenschaften", "en": "Traits"},
+          "addLabel": {"de": "Eigenschaft hinzufügen", "en": "Add trait"}
+        },
         {"key": "conditions", "kind": "conditions", "label": {"de": "Zustände", "en": "Conditions"}},
         {
           "key": "identity",
@@ -104,7 +115,12 @@
             {"key": "spice", "label": {"de": "Gewürz", "en": "Spice"}, "format": "text"}
           ]
         },
-        {"key": "pantry", "kind": "counters", "label": {"de": "Speisekammer", "en": "Pantry"}},
+        {
+          "key": "pantry",
+          "kind": "counters",
+          "label": {"de": "Speisekammer", "en": "Pantry"},
+          "addLabel": {"de": "Zutat hinzufügen", "en": "Add ingredient"}
+        },
         {
           "key": "upbringing",
           "kind": "text",
@@ -164,6 +180,7 @@
           "key": "parts",
           "kind": "resources",
           "label": {"de": "Segmente (Beständigkeit)", "en": "Parts (durability)"},
+          "addLabel": {"de": "Segment hinzufügen", "en": "Add part"},
           "repeatable": true,
           "itemText": true,
           "brokenText": true,
@@ -199,8 +216,18 @@
             {"key": "traversal", "label": {"de": "Durchquerung", "en": "Traversal"}, "format": "modifier"}
           ]
         },
-        {"key": "traits", "kind": "abilities", "label": {"de": "Eigenschaften", "en": "Traits"}},
-        {"key": "combatOptions", "kind": "abilities", "label": {"de": "Kampfoptionen", "en": "Combat options"}},
+        {
+          "key": "traits",
+          "kind": "abilities",
+          "label": {"de": "Eigenschaften", "en": "Traits"},
+          "addLabel": {"de": "Eigenschaft hinzufügen", "en": "Add trait"}
+        },
+        {
+          "key": "combatOptions",
+          "kind": "abilities",
+          "label": {"de": "Kampfoptionen", "en": "Combat options"},
+          "addLabel": {"de": "Kampfoption hinzufügen", "en": "Add combat option"}
+        },
         {"key": "conditions", "kind": "conditions", "label": {"de": "Zustände", "en": "Conditions"}},
         {"key": "behavior", "kind": "text", "label": {"de": "Verhalten & Zielwahl", "en": "Behavior & targeting"}},
         {"key": "habitat", "kind": "text", "label": {"de": "Lebensraum", "en": "Habitat"}}
