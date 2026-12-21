@@ -78,3 +78,11 @@ export function backupOverdue(campaign: Pick<CampaignRecord, 'lastBackupAt' | 'c
   const days = (now.getTime() - new Date(reference).getTime()) / 86_400_000;
   return days > BACKUP_WARNING_DAYS;
 }
+
+/** Stage 5: sets a party resource (e.g. Harmonie) between 0 and its maximum. */
+export async function setPartyResource(id: Id, key: string, value: number, max: number): Promise<void> {
+  const record = await db.campaigns.get(id);
+  if (!record) return;
+  const next = Math.max(0, Math.min(max, Math.round(value)));
+  await updateCampaign(id, { partyResources: { ...record.partyResources, [key]: next } });
+}

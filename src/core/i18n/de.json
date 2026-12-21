@@ -268,7 +268,8 @@
     "moreItems": "+ {{count}} weitere",
     "brokenText": "Wenn gebrochen",
     "broken": "gebrochen",
-    "clock": "Uhr"
+    "clock": "Uhr",
+    "itemText": "Beschreibung"
   },
   "media": {
     "image": "Bild",
@@ -410,7 +411,8 @@
     "rollPool": "Pool würfeln",
     "successes_one": "{{count}} Erfolg",
     "successes_other": "{{count}} Erfolge",
-    "successOn": "Erfolg ab {{value}}"
+    "successOn": "Erfolg ab {{value}}",
+    "replacingDie": "{{die}} statt eines {{pool}}"
   },
   "recap": {
     "noSession": "Es gibt noch keine Sitzung zum Nachbereiten.",
@@ -712,5 +714,10 @@
     "onlyMonster": "Nur das Monster hat:",
     "nothing": "Monster und Wilder haben noch keine Styles oder Skills mit gleichem Namen.",
     "hint": "Rot: Hier hat das Monster mehr Stufen. Freie Werte werden über den gleichen Namen verglichen."
+  },
+  "party": {
+    "resources": "Gruppenressourcen",
+    "less": "{{label}} senken",
+    "more": "{{label}} erhöhen"
   }
 }

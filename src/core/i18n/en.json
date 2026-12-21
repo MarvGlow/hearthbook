@@ -268,7 +268,8 @@
     "moreItems": "+ {{count}} more",
     "brokenText": "When broken",
     "broken": "broken",
-    "clock": "Clock"
+    "clock": "Clock",
+    "itemText": "Description"
   },
   "media": {
     "image": "Image",
@@ -410,7 +411,8 @@
     "rollPool": "Roll pool",
     "successes_one": "{{count}} success",
     "successes_other": "{{count}} successes",
-    "successOn": "Success on {{value}}+"
+    "successOn": "Success on {{value}}+",
+    "replacingDie": "{{die}} instead of one {{pool}}"
   },
   "recap": {
     "noSession": "There is no session to recap yet.",
@@ -712,5 +714,10 @@
     "onlyMonster": "Only the monster has:",
     "nothing": "Monster and Wilder have no styles or skills with the same name yet.",
     "hint": "Red: the monster has more levels here. Free values are matched by the same name."
+  },
+  "party": {
+    "resources": "Party resources",
+    "less": "Lower {{label}}",
+    "more": "Raise {{label}}"
   }
 }

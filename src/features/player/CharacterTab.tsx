@@ -12,7 +12,9 @@ import { BlockView } from '../entries/blocks/BlockView';
 import { DraftInput } from '../entries/blocks/DraftInput';
 import { renameEntry, updateEntry } from '../entries/entryRepo';
 import { LinkTextField } from '../entries/LinkTextField';
+import { useClassLevelLabel } from '../entries/useClassLevelLabel';
 import { ImageField } from '../media/ImageField';
+import { PartyResources } from '../party/PartyResources';
 import { ActionCards } from './ActionCards';
 import { ActionTracker } from './ActionTracker';
 import { changeCharacterResource, resourceBlocks } from './playerRepo';
@@ -41,6 +43,7 @@ export function CharacterTab({ character }: { character: KnownEntry }) {
             ))}
           </div>
         )}
+        <PartyResources />
         {conditionsDef && (
           <BlockEditor
             def={conditionsDef}
@@ -176,6 +179,7 @@ function CharacterSheet({ character, skip }: { character: KnownEntry; skip?: str
   const { campaign, profile } = useCampaign();
   const template = getTemplate(profile, character.type);
   const conditions = profile?.lists.conditions ?? [];
+  const classLevel = useClassLevelLabel(profile);
   const setBlock = (key: string, value: BlockValue) => void updateEntry(character.id, { blocks: { [key]: value } });
 
   return (
@@ -189,10 +193,10 @@ function CharacterSheet({ character, skip }: { character: KnownEntry; skip?: str
           <DraftInput value={character.name} onCommit={(name) => void renameEntry(character.id, name)} />
         </label>
         <label className="field">
-          <span className="label">{t('entries.classLevel')}</span>
+          <span className="label">{classLevel.label}</span>
           <DraftInput
             value={character.pc?.classLevel ?? ''}
-            placeholder={t('entries.classLevelPlaceholder')}
+            placeholder={classLevel.placeholder}
             onCommit={(classLevel) => void updateEntry(character.id, { pc: { classLevel } })}
           />
         </label>
