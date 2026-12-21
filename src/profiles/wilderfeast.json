@@ -397,9 +397,24 @@
       },
       {
         "key": "brace",
-        "label": {"de": "Abwehren", "en": "Brace"},
+        "label": {"de": "Verteidigen", "en": "Brace"},
         "short": {"de": "Bis zu deinem nächsten Zug halbierst du jeden Schaden.", "en": "Until your next turn, halve all damage you take."},
         "cost": "2"
+      },
+      {
+        "key": "eat",
+        "label": {"de": "Essen", "en": "Eat"},
+        "short": {"de": "Einen Snack aus der Speisekammer essen.", "en": "Eat a snack from your pantry."},
+        "cost": "1"
+      },
+      {
+        "key": "improvise",
+        "label": {"de": "Improvisieren", "en": "Improvise"},
+        "short": {
+          "de": "Etwas tun, das keine andere Option abdeckt; die Spielleitung legt Kosten und Probe fest.",
+          "en": "Do something no other option covers; the GM sets cost and test."
+        },
+        "cost": "variabel"
       },
       {
         "key": "move",
@@ -423,12 +438,6 @@
         "key": "taunt",
         "label": {"de": "Provozieren", "en": "Taunt"},
         "short": {"de": "Innerhalb eines Schritts wirst du zum Ziel des Monsters.", "en": "Within 1 stride you become the monster's target."},
-        "cost": "1"
-      },
-      {
-        "key": "eat",
-        "label": {"de": "Essen", "en": "Eat"},
-        "short": {"de": "Einen Snack aus der Speisekammer essen.", "en": "Eat a snack from your pantry."},
         "cost": "1"
       },
       {
