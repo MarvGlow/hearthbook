@@ -712,8 +712,9 @@
     "name": "Value",
     "ahead": "(monster higher)",
     "onlyMonster": "Only the monster has:",
-    "nothing": "Monster and Wilder have no styles or skills with the same name yet.",
-    "hint": "Red: the monster has more levels here. Free values are matched by the same name."
+    "nothing": "Monster and Wilder have no styles or skills filled in yet.",
+    "hint": "Red: the monster has more levels here. Values neither side has filled in are left out.",
+    "open": "Open comparison"
   },
   "party": {
     "resources": "Party resources",

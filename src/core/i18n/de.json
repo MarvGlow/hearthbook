@@ -706,14 +706,15 @@
   },
   "feast": {
     "title": "Festmahl-Vergleich",
-    "empty": "Pinne ein Monster an diese Szene und lege einen Wilder an, dann vergleicht Hearthbook beide.",
+    "empty": "Pinne ein Monster an diese Szene und lege einen Weiderer an, dann vergleicht Hearthbook beide.",
     "monster": "Monster",
-    "wilder": "Wilder",
+    "wilder": "Weiderer",
     "name": "Wert",
     "ahead": "(Monster höher)",
     "onlyMonster": "Nur das Monster hat:",
-    "nothing": "Monster und Wilder haben noch keine Styles oder Skills mit gleichem Namen.",
-    "hint": "Rot: Hier hat das Monster mehr Stufen. Freie Werte werden über den gleichen Namen verglichen."
+    "nothing": "Monster und Weiderer haben noch keine Stile oder Fertigkeiten eingetragen.",
+    "hint": "Rot: Hier hat das Monster mehr Stufen. Werte ohne Eintrag auf beiden Seiten werden weggelassen.",
+    "open": "Vergleich öffnen"
   },
   "party": {
     "resources": "Gruppenressourcen",
