@@ -82,4 +82,7 @@ Alles, was in der Planung festgelegt wurde. Gestrichenes bleibt gestrichen, bis 
 - Import der SRD-Inhalte als Startbibliothek.
 - Optionales Zeige-Modul für einen zweiten Bildschirm.
 - Erweiterte Kalender (eigene Monate, Mondphasen).
-- Icons für Zustände, Effekte und Eigenschaften, damit man sie am Tisch schneller findet (Anregung: Zustands-Tracker von dnddeutsch.de; Icons selbst gestaltet oder frei lizenziert).
+- Icons für Zustände, Effekte und Eigenschaften, damit man sie am Tisch schneller findet. Anregung: Zustands-Tracker von dnddeutsch.de (https://www.dnddeutsch.de/track/), dort:
+  - Zustände als Kacheln mit Icon und Name zum An- und Ausschalten; Erschöpfung als Stufenreihe; dazu Umgebung (Licht) und Inspiration.
+  - Darunter die Auswirkungen aller aktiven Zustände, gebündelt nach Bereichen (Würfe, Aktionen, Bewegung, Schaden und Resistenzen, Angriffe gegen dich, Sonstiges); Vorteil und Nachteil farbig und mit Icon.
+  - Für Hearthbook: Icons selbst gestalten oder frei lizenzierte nutzen; Gestaltung, Icons und Texte der Seite nicht übernehmen. Die gebündelten Auswirkungen nur als Kurztexte aus dem Profil zusammenstellen, ohne Berechnung (keine Regel-Engine, X3).

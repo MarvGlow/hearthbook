@@ -178,4 +178,4 @@ Umfang: Z1, Z2.
 
 ## Später (ohne Stufe)
 
-Profil-Editor in der App · SRD-Import als Startbibliothek · Icons für Zustände, Effekte und Eigenschaften (schneller finden am Tisch; Anregung: Zustands-Tracker https://www.dnddeutsch.de/track/, Icons selbst gestaltet oder frei lizenziert) · optionales Zeige-Modul für einen zweiten Bildschirm · erweiterte Kalender.
+Profil-Editor in der App · SRD-Import als Startbibliothek · Icons für Zustände, Effekte und Eigenschaften (Details unter „Später“ in `ENTSCHEIDUNGEN.md`) · optionales Zeige-Modul für einen zweiten Bildschirm · erweiterte Kalender.
