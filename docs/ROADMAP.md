@@ -114,12 +114,12 @@ Umfang: Profile D&D 2014, PF2e, Cthulhu, Wilderfeast **gemeinsam mit dem Nutzer 
 
 **Ziel:** Beute und Nichtspielercharaktere auf Knopfdruck, passend zum System.
 
-Umfang: ZG1–ZG5. Stand: gebaut, Test am Gerät durch den Nutzer steht aus. Zufallstabellen als Daten (aus dem Profil, eigene in Kampagne oder Bibliothek) · Loot-Generator · NPC-Generator · Inhalte nur, wo die Lizenz es erlaubt (SRD 5.1/5.2, ORC), sonst eigene erfundene Tabellen.
+Umfang: ZG1–ZG5. Zufallstabellen als Daten (aus dem Profil, eigene in Kampagne oder Bibliothek) · Loot-Generator · NPC-Generator · Inhalte nur, wo die Lizenz es erlaubt (SRD 5.1/5.2, ORC), sonst eigene erfundene Tabellen.
 
 **Abnahme**
-- [ ] Je System lässt sich Beute würfeln; das Ergebnis landet in der Nachbereitung (Belohnung) oder als neuer Gegenstand.
-- [ ] Je System lässt sich ein NPC würfeln und als neue Person anlegen.
-- [ ] Eine eigene Zufallstabelle lässt sich anlegen, würfeln und in die Bibliothek kopieren.
+- [x] Je System lässt sich Beute würfeln; das Ergebnis landet in der Nachbereitung (Belohnung) oder als neuer Gegenstand.
+- [x] Je System lässt sich ein NPC würfeln und als neue Person anlegen.
+- [x] Eine eigene Zufallstabelle lässt sich anlegen, würfeln und in die Bibliothek kopieren.
 
 **Ideenquellen (nur Anregung, keine Inhalte übernehmen):** NPC- und Kreaturen-Ideen wie bei https://www.dnddeutsch.de/vorgefertigte-charaktere/, Schatzgenerator wie bei https://www.dnddeutsch.de/schatzgenerator/. Die Seiten sind kostenlos, ihre Lizenz erlaubt aber nicht automatisch die Übernahme ins öffentliche Repository. Deutsche Tabellen für D&D 2014 kommen aus dem SRD 5.1 (Creative-Commons-Fassung, https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1_DE.pdf), sonst sind sie erfunden.
 
