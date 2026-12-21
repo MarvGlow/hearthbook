@@ -524,7 +524,8 @@
     "targetShort": "Target: {{name}}",
     "noTarget": "No target",
     "extraDown": "Decrease {{label}}",
-    "extraUp": "Increase {{label}}"
+    "extraUp": "Increase {{label}}",
+    "targetedBy": "Targeted by {{names}}"
   },
   "glossary": {
     "open": "Quick info on {{term}}",

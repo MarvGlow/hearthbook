@@ -235,11 +235,18 @@ export function isDefeated(combatant: Combatant): boolean {
  * K5: next turn. Defeated creatures are skipped; after the last one a new round begins.
  * Turn model "free": starts a new round and clears every "hat gehandelt".
  */
+/** A monster picks its target each round: a new round clears all targets. */
+function withoutTarget(c: Combatant): Combatant {
+  if (c.targetId === undefined) return c;
+  const { targetId: _target, ...rest } = c;
+  return rest;
+}
+
 export function nextTurn(combat: Combat, t: Translate): Combat {
   if (combat.combatants.length === 0) return combat;
   if (combat.turnModel === 'free') {
     const round = combat.round + 1;
-    const next = { ...combat, round, combatants: combat.combatants.map((c) => ({ ...c, acted: false })) };
+    const next = { ...combat, round, combatants: combat.combatants.map((c) => withoutTarget({ ...c, acted: false })) };
     return log(next, undefined, t('combat.log.round', { round }));
   }
   const count = combat.combatants.length;
@@ -255,7 +262,10 @@ export function nextTurn(combat: Combat, t: Translate): Combat {
     if (candidate && !(candidate.side === 'foe' && isDefeated(candidate))) break;
   }
   let next: Combat = { ...combat, activeIndex: index, round };
-  if (round !== combat.round) next = log(next, undefined, t('combat.log.round', { round }));
+  if (round !== combat.round) {
+    next = { ...next, combatants: next.combatants.map(withoutTarget) };
+    next = log(next, undefined, t('combat.log.round', { round }));
+  }
   return next;
 }
 

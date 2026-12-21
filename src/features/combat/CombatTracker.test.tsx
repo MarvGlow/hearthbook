@@ -143,6 +143,18 @@ describe('combat at the table (stage 3)', () => {
     expect(await db.entries.get(kobold.id)).toEqual(entryBefore);
   });
 
+  it('a second tap on the selected combatant hides its details', async () => {
+    await openTable();
+    await userEvent.click(screen.getByRole('button', { name: 'Kampf starten' }));
+    const tracker = await screen.findByRole('region', { name: 'Kampf · Runde 1' });
+    await userEvent.click(within(tracker).getByRole('button', { name: 'Ilva auswählen' }));
+    expect(within(tracker).getByRole('spinbutton', { name: 'Betrag für Ilva' })).toBeInTheDocument();
+    await userEvent.click(within(tracker).getByRole('button', { name: 'Ilva auswählen' }));
+    expect(within(tracker).queryByRole('spinbutton', { name: 'Betrag für Ilva' })).not.toBeInTheDocument();
+    await userEvent.click(within(tracker).getByRole('button', { name: 'Ilva auswählen' }));
+    expect(within(tracker).getByRole('spinbutton', { name: 'Betrag für Ilva' })).toBeInTheDocument();
+  });
+
   it('shows the combat summary with a log that opens in the recap', async () => {
     await openTable();
     await userEvent.click(screen.getByRole('button', { name: 'Kampf starten' }));

@@ -26,6 +26,7 @@ import {
   startCombat,
   type Translate,
 } from './combat';
+import { CombatHelpers } from '../helpers/registry';
 import { changeCombat, endCombat, saveCombat } from './combatRepo';
 import './combat.css';
 
@@ -76,11 +77,25 @@ export function CombatTracker({ session, combat, scene }: { session: SessionReco
   const [focusId, setFocusId] = useState<string | null>(null);
   const turnLabel = lt(profile?.turnModel.label) || t('combat.sort');
   const active = combat.turnModel === 'free' ? undefined : combat.combatants[combat.activeIndex];
-  const selected = combat.combatants.find((c) => c.id === selectedId) ?? active;
+  /** A second tap on the selected combatant hides its details (and the entry next to it). */
+  const [hidden, setHidden] = useState(false);
+  const closePeek = useUi((s) => s.closePeek);
+  const selected = hidden ? undefined : (combat.combatants.find((c) => c.id === selectedId) ?? active);
 
   const change = (fn: (c: Combat) => Combat) => void changeCombat(session.id, fn);
 
+  function toggle(combatant: Combatant) {
+    if (selected?.id === combatant.id) {
+      setHidden(true);
+      setFocusId(null);
+      closePeek();
+      return;
+    }
+    select(combatant, true);
+  }
+
   function select(combatant: Combatant, withFocus: boolean) {
+    setHidden(false);
     setFocusId(withFocus ? combatant.id : null);
     setCombatantId(combatant.id);
     // K3: the selection shows the entry in detail level "compact" in the middle.
@@ -129,7 +144,7 @@ export function CombatTracker({ session, combat, scene }: { session: SessionReco
               turnLabel={turnLabel}
               isActive={active?.id === c.id}
               isSelected={selected?.id === c.id}
-              onSelect={() => select(c, true)}
+              onSelect={() => toggle(c)}
               onOrder={(value) => change((x) => setOrder(x, c.id, value))}
               onActed={(acted) => change((x) => setActed(x, c.id, acted))}
             />
@@ -205,7 +220,19 @@ export function CombatTracker({ session, combat, scene }: { session: SessionReco
         {t('combat.end')}
       </button>
       <p className="muted small">{t('combat.endHint')}</p>
+      {scene && <CombatHelpers session={session} scene={scene} />}
     </section>
+  );
+}
+
+/** Crosshair marking a combatant a monster has picked as its target. */
+function TargetIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" strokeWidth="2" />
+      <circle cx="12" cy="12" r="2.5" fill="currentColor" />
+      <path d="M12 1v5M12 18v5M1 12h5M18 12h5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+    </svg>
   );
 }
 
@@ -228,6 +255,8 @@ function CombatantRow({ combatant: c, combat, turnLabel, isActive, isSelected, o
   const defeated = isDefeated(c);
   const extras = combatExtras(profile, c.side).map((x) => `${lt(x.label)} ${c.extra?.[x.key] ?? x.min}`);
   const target = c.targetId ? combat.combatants.find((x) => x.id === c.targetId) : undefined;
+  // Foes that have this combatant in their sights this round.
+  const hunters = combat.combatants.filter((x) => x.targetId === c.id);
   const broken = c.resources.filter((r) => r.part && isBroken(r)).map((r) => t('combat.partBroken', { label: r.label }));
   const ratio = main && main.max > 0 ? main.current / main.max : 1;
   const defs = new Map((profile?.lists.conditions ?? []).map((d) => [d.key, d]));
@@ -266,6 +295,12 @@ function CombatantRow({ combatant: c, combat, turnLabel, isActive, isSelected, o
       <button type="button" className="combatant__select" aria-pressed={isSelected} aria-label={t('combat.select', { name: c.name })} onClick={onSelect}>
         <span className="combatant__line">
           <span className="combatant__name">{c.name}</span>
+          {hunters.length > 0 && (
+            <span className="combatant__target" title={t('combat.targetedBy', { names: hunters.map((h) => h.name).join(', ') })}>
+              <TargetIcon />
+              <span className="visually-hidden">{t('combat.targetedBy', { names: hunters.map((h) => h.name).join(', ') })}</span>
+            </span>
+          )}
           {main && (
             <span className="small combatant__hp">
               {main.max > 0 ? `${main.current} / ${main.max}` : main.current} {main.label}
@@ -459,7 +494,11 @@ function SelectedCombatant({ combatant: c, combat, wantFocus, onFocused, onChang
           <select
             className="select"
             value={c.targetId ?? ''}
-            onChange={(event) => onChange((y) => setTarget(y, c.id, event.target.value || undefined, tr))}
+            onChange={(event) => {
+              // Read the value now: the controlled select resets before the change is saved.
+              const targetId = event.target.value || undefined;
+              onChange((y) => setTarget(y, c.id, targetId, tr));
+            }}
           >
             <option value="">{t('combat.noTarget')}</option>
             {targets.map((x) => (
