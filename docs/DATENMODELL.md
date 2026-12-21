@@ -358,3 +358,5 @@ Felder, die beim Bauen von Stufe 5 dazugekommen sind (nichts wurde umbenannt ode
 - `Combatant.extra` wird genutzt (z. B. `{ strides: 2 }`), dazu `Combatant.targetId?` (Ziel eines Monsters).
 - `Scene.foeAdjustments?: Record<Id, -1 | 1>` – Elite (+1) oder Schwach (−1) für den PF2e-Begegnungsrechner. Beim Import als Kopie werden `foeCounts` und `foeAdjustments` mit den neuen IDs umgeschrieben.
 - Hinweis-Status (Cthulhu) steht im vorhandenen Feld `Entry.status`.
+- Ressourcen-Items können `text?` tragen (Beschreibung eines Werkzeugs oder Segments, solange es heil ist). `CombatantResource.sharesDamage?` gibt Schaden an einem Teil an die Haupt-Ressource weiter.
+- `Campaign.partyResources?: Record<string, number>` – Gruppenwerte nach Schlüssel aus dem Profil (z. B. `{ harmony: 2 }`). Fehlt der Wert, gilt der Startwert bzw. das Maximum aus dem Profil.
