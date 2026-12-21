@@ -1,12 +1,12 @@
 {
   "id": "cthulhu",
-  "name": "Call of Cthulhu (7. Ed.)",
+  "name": "Call of Cthulhu",
   "version": "1.0.0",
   "formatVersion": 1,
   "license": {
     "text": {
-      "de": "Nur Struktur und Begriffe für Call of Cthulhu (Chaosium Inc.). Kurzbeschreibungen in eigenen Worten, keine Regeltexte; Werte und Monster trägst du selbst ein. Hearthbook ist kein Produkt von Chaosium.",
-      "en": "Structure and terms only for Call of Cthulhu (Chaosium Inc.). Short descriptions in our own words, no rule texts; you enter values and monsters yourself. Hearthbook is not a Chaosium product."
+      "de": "Nur Struktur und Begriffe für Call of Cthulhu, 7. Edition (Chaosium Inc.). Kurzbeschreibungen in eigenen Worten, keine Regeltexte; Werte und Monster trägst du selbst ein. Hearthbook ist kein Produkt von Chaosium.",
+      "en": "Structure and terms only for Call of Cthulhu, 7th edition (Chaosium Inc.). Short descriptions in our own words, no rule texts; you enter values and monsters yourself. Hearthbook is not a Chaosium product."
     }
   },
   "presets": {"modules": ["entries", "sessions", "combat", "dice"], "accent": "#4f9a8a"},

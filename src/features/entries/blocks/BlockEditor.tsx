@@ -39,9 +39,11 @@ function BlockBody({ def, value, conditions, onChange }: Props) {
       const fullLabels = new Map((def.items ?? []).map((i) => [i.key, lt(i.label)]));
       const set = (index: number, patch: Partial<(typeof value.items)[number]>) =>
         onChange({ ...value, items: value.items.map((item, i) => (i === index ? { ...item, ...patch } : item)) });
+      // Short names (STÄ, RK) fit on tiles; long ones (skills) go into a list of name and value.
+      const longNames = [...labels.values()].some((name) => name.length > 7);
       return (
         <>
-          <div className={free ? 'block__rows' : 'block__tiles'}>
+          <div className={free ? 'block__rows' : longNames ? 'block__tiles block__tiles--list' : 'block__tiles'}>
             {value.items.map((item, index) =>
               free || !labels.has(item.key) ? (
                 <div key={item.key} className="block__row">
