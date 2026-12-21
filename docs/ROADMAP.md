@@ -89,11 +89,11 @@ Umfang: Kampf-Tracker mit Zugmodell aus dem Profil (K1–K5, K7, K8, T6) · Wür
 Umfang: SP1–SP7 · Spieler-Paket (X5) · Charakter-Karte (X6, S4).
 
 **Abnahme**
-- [ ] Ich kann eine Spielerkampagne anlegen und einen D&D-2024-Charakter führen.
-- [ ] Der Aktions-Tracker setzt sich mit „Zug beenden“ zurück; Handlungskarten zeigen Kurzinfos.
-- [ ] Der Spielermodus ist auf einem Windows-Laptop und auf dem iPad gut bedienbar.
-- [ ] Als Meister exportiere ich ein Spieler-Paket mit einem Pregen; als Spieler importiere ich es.
-- [ ] Als Spieler exportiere ich eine Charakter-Karte; als Meister aktualisiere ich damit den SC, ohne meine Notizen zu verlieren.
+- [x] Ich kann eine Spielerkampagne anlegen und einen D&D-2024-Charakter führen.
+- [x] Der Aktions-Tracker setzt sich mit „Zug beenden“ zurück; Handlungskarten zeigen Kurzinfos.
+- [x] Der Spielermodus ist auf einem Windows-Laptop und auf dem iPad gut bedienbar.
+- [x] Als Meister exportiere ich ein Spieler-Paket mit einem Pregen; als Spieler importiere ich es.
+- [x] Als Spieler exportiere ich eine Charakter-Karte; als Meister aktualisiere ich damit den SC, ohne meine Notizen zu verlieren.
 
 ---
 
