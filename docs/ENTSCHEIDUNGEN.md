@@ -82,3 +82,4 @@ Alles, was in der Planung festgelegt wurde. Gestrichenes bleibt gestrichen, bis 
 - Import der SRD-Inhalte als Startbibliothek.
 - Optionales Zeige-Modul für einen zweiten Bildschirm.
 - Erweiterte Kalender (eigene Monate, Mondphasen).
+- Icons für Zustände, Effekte und Eigenschaften, damit man sie am Tisch schneller findet (Anregung: Zustands-Tracker von dnddeutsch.de; Icons selbst gestaltet oder frei lizenziert).
