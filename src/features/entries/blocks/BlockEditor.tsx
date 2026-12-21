@@ -129,6 +129,14 @@ function BlockBody({ def, value, conditions, onChange }: Props) {
                       onClick={() => onChange({ ...value, items: value.items.filter((_, i) => i !== index) })}
                     />
                   )}
+                  {def.itemText && (
+                    <DraftTextarea
+                      value={item.text ?? ''}
+                      label={`${name || t('blocks.label')}: ${t('blocks.itemText')}`}
+                      placeholder={t('blocks.itemText')}
+                      onCommit={(v) => set(index, { text: v.trim() ? v : undefined })}
+                    />
+                  )}
                   {def.brokenText && (
                     <DraftTextarea
                       value={item.brokenText ?? ''}

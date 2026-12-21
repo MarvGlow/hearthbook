@@ -193,3 +193,9 @@
 .block__tiles--list .block__tile-input {
   border-color: var(--color-line);
 }
+
+.block__item-text {
+  margin: 0;
+  padding-left: var(--space-2);
+  border-left: 3px solid var(--color-line-strong);
+}

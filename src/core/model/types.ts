@@ -35,6 +35,8 @@ export interface Campaign {
   characterId?: Id;
   /** Player campaigns from a player package: id of the game master's campaign (to add later packages). */
   originId?: Id;
+  /** Stage 5: current values of the profile's party resources (Wilderfeast: Harmonie), by key. */
+  partyResources?: Record<string, number>;
 }
 
 /**
@@ -71,7 +73,8 @@ export type BlockValue =
   | { kind: 'values'; items: { key: string; label?: string; value: number | string }[] }
   | {
       kind: 'resources';
-      items: { key: string; label?: string; current: number; max: number; brokenText?: string }[];
+      /** text (stage 5): description of a part while it is not broken. */
+      items: { key: string; label?: string; current: number; max: number; text?: string; brokenText?: string }[];
     }
   | { kind: 'conditions'; items: { key: string; level: number }[] }
   | { kind: 'abilities'; items: { name: string; cost?: string; text: string }[] }
@@ -200,6 +203,8 @@ export interface CombatantResource {
   /** Stage 5 (Wilderfeast parts): the resource is a part; its text shows once it is broken. */
   part?: boolean;
   brokenText?: string;
+  /** Stage 5: damage to this resource also costs the same amount of the main resource (part damage → stamina). */
+  sharesDamage?: boolean;
 }
 
 /** One fighter in a running combat. Running values never go back into the entry (K8). */

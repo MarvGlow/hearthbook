@@ -72,6 +72,7 @@ export function buildCombatant(
           resource.part = true;
           if (item.brokenText?.trim()) resource.brokenText = item.brokenText;
         }
+        if (def.sharesDamage) resource.sharesDamage = true;
         resources.push(resource);
       }
     } else if (value.kind === 'conditions') {
@@ -273,13 +274,23 @@ export function changeResource(combat: Combat, id: Id, key: string, amount: numb
   if (!combatant || !resource || !Number.isFinite(amount) || amount === 0) return combat;
   const ceiling = resource.max > 0 ? resource.max : Number.POSITIVE_INFINITY;
   const current = Math.max(0, Math.min(ceiling, resource.current + amount));
+  // Part damage (Wilderfeast): the main resource loses the same amount, even if the part is already broken.
+  const main = amount < 0 && resource.sharesDamage ? mainResource(combatant) : undefined;
+  const linked = main && main.key !== key ? main : undefined;
+  const mainCurrent = linked ? Math.max(0, linked.current + amount) : undefined;
   const changed: Combatant = {
     ...combatant,
-    resources: combatant.resources.map((r) => (r.key === key ? { ...r, current } : r)),
+    resources: combatant.resources.map((r) =>
+      r.key === key ? { ...r, current } : linked && r.key === linked.key ? { ...r, current: mainCurrent ?? r.current } : r,
+    ),
   };
   let next = update(combat, id, () => changed);
   const values = { label: resource.label, amount: Math.abs(amount), from: resource.current, to: current };
   next = log(next, combatant, t(amount < 0 ? 'combat.log.damage' : 'combat.log.heal', values));
+  if (linked && mainCurrent !== undefined) {
+    const shared = { label: linked.label, amount: Math.abs(amount), from: linked.current, to: mainCurrent };
+    next = log(next, combatant, t('combat.log.damage', shared));
+  }
   if (resource.part && !isBroken(resource) && current <= 0 && resource.max > 0) {
     next = log(next, combatant, t('combat.log.broken', { label: resource.label }));
   }

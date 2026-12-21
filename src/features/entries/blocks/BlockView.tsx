@@ -43,7 +43,12 @@ export function BlockView({ def, value, conditions, limit }: Props) {
       );
     case 'resources': {
       const shown = value.items.filter((i) => i.max !== 0 || i.current !== 0);
-      const broken = def.brokenText ? shown.filter((i) => isBroken(i) && i.brokenText?.trim()) : [];
+      // A broken part shows its "if broken" text instead of its description.
+      const texts = shown.flatMap((i) => {
+        const brokenNow = !!def.brokenText && isBroken(i);
+        const text = brokenNow ? i.brokenText : def.itemText ? i.text : undefined;
+        return text?.trim() ? [{ item: i, brokenNow, text }] : [];
+      });
       return (
         <>
           <div className="row" aria-label={label}>
@@ -58,12 +63,13 @@ export function BlockView({ def, value, conditions, limit }: Props) {
               );
             })}
           </div>
-          {broken.map((item) => (
-            <p key={item.key} className="block__broken small">
+          {texts.map(({ item, brokenNow, text }) => (
+            <p key={item.key} className={`small ${brokenNow ? 'block__broken' : 'block__item-text'}`}>
               <strong>
-                {itemDefs.get(item.key) ? lt(itemDefs.get(item.key)?.label) : (item.label ?? item.key)} · {t('blocks.broken')}:
+                {itemDefs.get(item.key) ? lt(itemDefs.get(item.key)?.label) : (item.label ?? item.key)}
+                {brokenNow ? ` · ${t('blocks.broken')}` : ''}:
               </strong>{' '}
-              <GlossaryText text={item.brokenText ?? ''} />
+              <GlossaryText text={text} />
             </p>
           ))}
         </>

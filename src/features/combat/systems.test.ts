@@ -57,7 +57,7 @@ describe('combat with the stage 5 profiles', () => {
     combat = addCombatant(combat, monster, wf, lt);
     const m = combat.combatants[1]!;
     expect(m.resources.map((r) => [r.label, r.current, r.max, !!r.part])).toEqual([
-      ['Ausdauer', 12, 12, false],
+      ['Kondition', 12, 12, false],
       ['Panzer', 3, 3, true],
       ['Zunge', 2, 2, true],
     ]);
@@ -69,6 +69,22 @@ describe('combat with the stage 5 profiles', () => {
     expect(isDefeated(combat.combatants[1]!)).toBe(false);
     combat = changeResource(combat, m.id, 'stamina.stamina', -12, t);
     expect(isDefeated(combat.combatants[1]!)).toBe(true);
+  });
+
+  it('Wilderfeast: damage to a part also lowers stamina, healing a part does not', () => {
+    const wf = getProfile('wilderfeast')!;
+    let combat = startCombat('scene', [wilder], wf, lt);
+    combat = addCombatant(combat, { ...monster, blocks: { ...monster.blocks, stamina: { kind: 'resources', items: [{ key: 'stamina', current: 12, max: 12 }] } } }, wf, lt);
+    const id = combat.combatants[1]!.id;
+    const stamina = () => combat.combatants[1]!.resources.find((r) => r.key === 'stamina.stamina')!.current;
+    combat = changeResource(combat, id, 'parts.p2', -1, t);
+    expect(stamina()).toBe(11);
+    combat = changeResource(combat, id, 'parts.p2', -2, t);
+    expect(stamina()).toBe(9);
+    combat = changeResource(combat, id, 'parts.p2', -1, t);
+    expect(stamina()).toBe(8);
+    combat = changeResource(combat, id, 'parts.p2', 2, t);
+    expect(stamina()).toBe(8);
   });
 
   it('Wilderfeast: strides 0–4 for Wilders, a target for the monster, free turn model (K6)', () => {
