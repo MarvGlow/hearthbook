@@ -71,7 +71,10 @@ export function compareFeast(
       row.wilder = toNumber(item.value);
       rows.set(norm(name), row);
     }
-    const list = [...rows.values()].map((row) => ({ ...row, monsterAhead: (row.monster ?? 0) > (row.wilder ?? 0) }));
+    // Fixed items neither side has filled in say nothing at the table.
+    const list = [...rows.values()]
+      .filter((row) => row.monster !== undefined || row.wilder !== undefined)
+      .map((row) => ({ ...row, monsterAhead: (row.monster ?? 0) > (row.wilder ?? 0) }));
     if (list.length) groups.push({ key: mDef.key, label: localize(mDef.label, language), rows: list });
   }
   const traitNames = (entry: FeastEntry) =>
