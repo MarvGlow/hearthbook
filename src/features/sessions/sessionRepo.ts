@@ -141,6 +141,18 @@ export function setFoeCount(sessionId: Id, sceneId: Id, entryId: Id, count: numb
   });
 }
 
+/** Encounter helper PF2e: a pinned creature counts as elite (+1), weak (−1) or normal (0). */
+export function setFoeAdjustment(sessionId: Id, sceneId: Id, entryId: Id, adjustment: -1 | 0 | 1): Promise<void> {
+  return mutateSession(sessionId, (s) => {
+    const scene = sceneOf(s, sceneId);
+    const rest = Object.fromEntries(Object.entries(scene.foeAdjustments ?? {}).filter(([id]) => id !== entryId));
+    const next: Record<Id, -1 | 1> = rest as Record<Id, -1 | 1>;
+    if (adjustment !== 0) next[entryId] = adjustment;
+    if (Object.keys(next).length) scene.foeAdjustments = next;
+    else delete scene.foeAdjustments;
+  });
+}
+
 // --- At the table (T1, T2) ---
 
 /** Switches the scene at the table; the first visit marks the scene as played (N4). */

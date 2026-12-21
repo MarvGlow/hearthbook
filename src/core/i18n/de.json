@@ -663,5 +663,43 @@
     "suspicionsPlaceholder": "Was vermutest du? Wem traust du? (@ verknüpft)",
     "archivedBanner": "Dieser Eintrag ist archiviert und erscheint in keiner Liste.",
     "archiveMessage": "„{{name}}“ verschwindet aus deinen Listen. Unten unter „Archiviert“ kannst du ihn wiederherstellen."
+  },
+  "encounter2014": {
+    "adjusted": "{{xp}} angepasste EP",
+    "multiplier": "({{xp}} EP × {{factor}} für {{count}} Gegner)",
+    "thresholds": "Schwellen in EP: Leicht {{easy}} · Mittel {{medium}} · Schwer {{hard}} · Tödlich {{deadly}}",
+    "rating": {
+      "none": "Noch keine Gegner mit EP.",
+      "trivial": "Trivial: unter der Schwelle für Leicht.",
+      "easy": "Leicht.",
+      "medium": "Mittel.",
+      "hard": "Schwer.",
+      "deadly": "Tödlich: erreicht die Schwelle für Tödlich."
+    },
+    "source": "EP-Schwellen und Multiplikator nach den Begegnungsregeln von D&D 5e (2014); EP je HG wie im SRD 5.1 (CC-BY-4.0)."
+  },
+  "encounterPf2e": {
+    "noFoes": "Pinne Kreaturen mit Stufe an diese Szene, dann ordnet Hearthbook die Begegnung ein.",
+    "noLevel": "keine Stufe eingetragen",
+    "each": "Stufe {{level}} · je {{xp}} EP",
+    "tooStrong": "Stufe {{level}}: mehr als 4 Stufen über der Gruppe",
+    "adjustment": "Anpassung {{name}}",
+    "adjust": {
+      "weak": "Schwach",
+      "normal": "Normal",
+      "elite": "Elite"
+    },
+    "partyLevel": "Gruppenstufe {{level}}",
+    "budget": "Budget in EP: Trivial {{trivial}} · Gering {{low}} · Mittel {{moderate}} · Ernst {{severe}} · Extrem {{extreme}}",
+    "rating": {
+      "none": "Noch keine Gegner mit Stufe.",
+      "trivial": "Trivial.",
+      "low": "Gering.",
+      "moderate": "Mittel.",
+      "severe": "Ernst.",
+      "extreme": "Extrem: an der Grenze dessen, was die Gruppe schaffen kann.",
+      "above": "Über Extrem: sehr wahrscheinlich tödlich."
+    },
+    "source": "EP nach den Begegnungsregeln von Pathfinder 2e (Spielmechanik unter der ORC-Lizenz)."
   }
 }

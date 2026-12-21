@@ -159,6 +159,8 @@ export interface Scene {
   playedAt?: string;
   /** Stage 3: how many of each pinned creature the encounter has (encounter helper). Missing means 1. */
   foeCounts?: Record<Id, number>;
+  /** Stage 5 (encounter-pf2e): elite (+1) or weak (−1) creatures of the encounter. Missing means normal. */
+  foeAdjustments?: Record<Id, -1 | 1>;
 }
 
 export type LiveNoteState = 'open' | 'accepted' | 'rejected';

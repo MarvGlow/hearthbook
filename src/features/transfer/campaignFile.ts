@@ -161,6 +161,10 @@ function normalizeSession(session: Session): Session {
   };
 }
 
+function remapKeys<T>(record: Record<Id, T>, map: (id: Id) => Id): Record<Id, T> {
+  return Object.fromEntries(Object.entries(record).map(([id, value]) => [map(id), value]));
+}
+
 /** Rewrites entry and session ids inside sessions (for "import as copy"). */
 export function remapSessions(sessions: Session[], entryMap: ReadonlyMap<Id, Id>): { sessions: Session[]; map: Map<Id, Id> } {
   const map = new Map<Id, Id>();
@@ -175,6 +179,8 @@ export function remapSessions(sessions: Session[], entryMap: ReadonlyMap<Id, Id>
         ...scene,
         plan: toRichText(remapLinks(scene.plan.text, entryMap)),
         pinnedEntryIds: scene.pinnedEntryIds.map(entryId),
+        ...(scene.foeCounts ? { foeCounts: remapKeys(scene.foeCounts, entryId) } : {}),
+        ...(scene.foeAdjustments ? { foeAdjustments: remapKeys(scene.foeAdjustments, entryId) } : {}),
       })),
       liveNotes: s.liveNotes.map((note) => ({ ...note, text: toRichText(remapLinks(note.text.text, entryMap)) })),
       recap: { ...s.recap, nextTodos: s.recap.nextTodos.map((todo) => ({ ...todo, text: remapLinks(todo.text, entryMap) })) },

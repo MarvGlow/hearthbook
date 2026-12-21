@@ -663,5 +663,43 @@
     "suspicionsPlaceholder": "What do you suspect? Whom do you trust? (@ links)",
     "archivedBanner": "This entry is archived and shows up in no list.",
     "archiveMessage": "“{{name}}” disappears from your lists. You can restore it below under “Archived”."
+  },
+  "encounter2014": {
+    "adjusted": "{{xp}} adjusted XP",
+    "multiplier": "({{xp}} XP × {{factor}} for {{count}} opponents)",
+    "thresholds": "Thresholds in XP: Easy {{easy}} · Medium {{medium}} · Hard {{hard}} · Deadly {{deadly}}",
+    "rating": {
+      "none": "No opponents with XP yet.",
+      "trivial": "Trivial: below the easy threshold.",
+      "easy": "Easy.",
+      "medium": "Medium.",
+      "hard": "Hard.",
+      "deadly": "Deadly: reaches the deadly threshold."
+    },
+    "source": "XP thresholds and multiplier from the D&D 5e (2014) encounter rules; XP by CR as in the SRD 5.1 (CC-BY-4.0)."
+  },
+  "encounterPf2e": {
+    "noFoes": "Pin creatures with a level to this scene and Hearthbook rates the encounter.",
+    "noLevel": "no level entered",
+    "each": "level {{level}} · {{xp}} XP each",
+    "tooStrong": "level {{level}}: more than 4 levels above the party",
+    "adjustment": "Adjustment {{name}}",
+    "adjust": {
+      "weak": "Weak",
+      "normal": "Normal",
+      "elite": "Elite"
+    },
+    "partyLevel": "party level {{level}}",
+    "budget": "Budget in XP: Trivial {{trivial}} · Low {{low}} · Moderate {{moderate}} · Severe {{severe}} · Extreme {{extreme}}",
+    "rating": {
+      "none": "No opponents with a level yet.",
+      "trivial": "Trivial.",
+      "low": "Low.",
+      "moderate": "Moderate.",
+      "severe": "Severe.",
+      "extreme": "Extreme: at the limit of what the party can handle.",
+      "above": "Above extreme: very likely deadly."
+    },
+    "source": "XP from the Pathfinder 2e encounter rules (game mechanics under the ORC License)."
   }
 }

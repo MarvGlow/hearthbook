@@ -2,7 +2,9 @@ import type { ComponentType } from 'react';
 import type { SessionRecord } from '../../core/db/types';
 import type { Scene } from '../../core/model/types';
 import { useCampaign } from '../campaign/CampaignContext';
+import { EncounterDnd2014 } from './EncounterDnd2014';
 import { EncounterDnd2024 } from './EncounterDnd2024';
+import { EncounterPf2e } from './EncounterPf2e';
 
 export interface SceneHelperProps {
   session: SessionRecord;
@@ -15,6 +17,8 @@ export interface SceneHelperProps {
  */
 export const SCENE_HELPERS: Readonly<Record<string, ComponentType<SceneHelperProps>>> = {
   'encounter-dnd2024': EncounterDnd2024,
+  'encounter-dnd2014': EncounterDnd2014,
+  'encounter-pf2e': EncounterPf2e,
 };
 
 /** Every helper of the campaign's profile for a scene, e.g. the encounter calculator. */
