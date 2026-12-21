@@ -343,6 +343,6 @@ Felder, die beim Bauen von Stufe 4 dazugekommen sind (nichts wurde umbenannt ode
 }
 ```
 
-- `blocks` enthält die Bausteine aus `characterCard` der Profil-Vorlage (D&D 2024: Kampfwerte, TP, Sinne, Attribute, Zustände, Merkmale – nicht Inventar und Ziele).
+- `blocks` enthält den **ganzen Charakterbogen** (alle Bausteine der Vorlage, auch Inventar und Ziele), damit eine Karte einen spielbaren Charakter beschreibt. Ein Profil kann das mit `characterCard` einschränken; die mitgelieferten Profile tun das nicht.
 - Import beim Meister: Vorschlag nach `originId`, sonst nach Name. Die App zeigt, welche Felder sich unterscheiden (Klasse & Stufe, einzelne Bausteine, Bild); jedes lässt sich abwählen. Meisternotiz, Verlauf, Text, Status und Tags bleiben immer unverändert. Das Bild ist nur ein Verweis: Es wird nur angeboten, wenn die Datei im Kampagnenordner des Meisters liegt.
 - Ohne passenden SC kann die Karte als neuer Spielercharakter angelegt werden.

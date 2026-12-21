@@ -20,7 +20,6 @@
       "compact": ["defense", "hp", "senses", "conditions"],
       "full": ["defense", "hp", "senses", "abilities", "conditions", "features", "inventory", "goals"],
       "quickStats": ["ac", "hp", "pp"],
-      "characterCard": ["defense", "hp", "senses", "abilities", "conditions", "features"],
       "blocks": [
         { "key": "defense", "kind": "values", "label": { "de": "Kampfwerte", "en": "Combat" }, "items": [
           { "key": "ac", "label": { "de": "Rüstungsklasse", "en": "Armor Class" }, "short": { "de": "RK", "en": "AC" }, "format": "number" },
