@@ -1,7 +1,7 @@
 {
   "id": "cthulhu",
   "name": "Call of Cthulhu",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "formatVersion": 1,
   "license": {
     "text": {
@@ -59,14 +59,62 @@
           "kind": "values",
           "label": {"de": "Eigenschaften", "en": "Characteristics"},
           "items": [
-            {"key": "str", "label": {"de": "Stärke", "en": "Strength"}, "short": {"de": "ST", "en": "STR"}, "format": "number"},
-            {"key": "con", "label": {"de": "Konstitution", "en": "Constitution"}, "short": {"de": "KO", "en": "CON"}, "format": "number"},
-            {"key": "siz", "label": {"de": "Größe", "en": "Size"}, "short": {"de": "GR", "en": "SIZ"}, "format": "number"},
-            {"key": "dex", "label": {"de": "Geschicklichkeit", "en": "Dexterity"}, "short": {"de": "GE", "en": "DEX"}, "format": "number"},
-            {"key": "app", "label": {"de": "Erscheinung", "en": "Appearance"}, "short": {"de": "ER", "en": "APP"}, "format": "number"},
-            {"key": "int", "label": {"de": "Intelligenz", "en": "Intelligence"}, "short": {"de": "IN", "en": "INT"}, "format": "number"},
-            {"key": "pow", "label": {"de": "Mana", "en": "Power"}, "short": {"de": "MA", "en": "POW"}, "format": "number"},
-            {"key": "edu", "label": {"de": "Bildung", "en": "Education"}, "short": {"de": "BI", "en": "EDU"}, "format": "number"}
+            {
+              "key": "str",
+              "label": {"de": "Stärke", "en": "Strength"},
+              "short": {"de": "ST", "en": "STR"},
+              "format": "number",
+              "hint": {"de": "½ für schwierige, ⅕ für extreme Proben", "en": "½ for hard, ⅕ for extreme rolls"}
+            },
+            {
+              "key": "con",
+              "label": {"de": "Konstitution", "en": "Constitution"},
+              "short": {"de": "KO", "en": "CON"},
+              "format": "number",
+              "hint": {"de": "½ für schwierige, ⅕ für extreme Proben", "en": "½ for hard, ⅕ for extreme rolls"}
+            },
+            {
+              "key": "siz",
+              "label": {"de": "Größe", "en": "Size"},
+              "short": {"de": "GR", "en": "SIZ"},
+              "format": "number",
+              "hint": {"de": "½ für schwierige, ⅕ für extreme Proben", "en": "½ for hard, ⅕ for extreme rolls"}
+            },
+            {
+              "key": "dex",
+              "label": {"de": "Geschicklichkeit", "en": "Dexterity"},
+              "short": {"de": "GE", "en": "DEX"},
+              "format": "number",
+              "hint": {"de": "½ für schwierige, ⅕ für extreme Proben", "en": "½ for hard, ⅕ for extreme rolls"}
+            },
+            {
+              "key": "app",
+              "label": {"de": "Erscheinung", "en": "Appearance"},
+              "short": {"de": "ER", "en": "APP"},
+              "format": "number",
+              "hint": {"de": "½ für schwierige, ⅕ für extreme Proben", "en": "½ for hard, ⅕ for extreme rolls"}
+            },
+            {
+              "key": "int",
+              "label": {"de": "Intelligenz", "en": "Intelligence"},
+              "short": {"de": "IN", "en": "INT"},
+              "format": "number",
+              "hint": {"de": "½ für schwierige, ⅕ für extreme Proben", "en": "½ for hard, ⅕ for extreme rolls"}
+            },
+            {
+              "key": "pow",
+              "label": {"de": "Mana", "en": "Power"},
+              "short": {"de": "MA", "en": "POW"},
+              "format": "number",
+              "hint": {"de": "½ für schwierige, ⅕ für extreme Proben", "en": "½ for hard, ⅕ for extreme rolls"}
+            },
+            {
+              "key": "edu",
+              "label": {"de": "Bildung", "en": "Education"},
+              "short": {"de": "BI", "en": "EDU"},
+              "format": "number",
+              "hint": {"de": "½ für schwierige, ⅕ für extreme Proben", "en": "½ for hard, ⅕ for extreme rolls"}
+            }
           ]
         },
         {
@@ -74,25 +122,68 @@
           "kind": "values",
           "label": {"de": "Abgeleitete Werte", "en": "Derived values"},
           "items": [
-            {"key": "move", "label": {"de": "Bewegungsweite", "en": "Move Rate"}, "short": {"de": "BW", "en": "MOV"}, "format": "number"},
-            {"key": "build", "label": {"de": "Statur", "en": "Build"}, "short": {"de": "Statur", "en": "Build"}, "format": "text"},
-            {"key": "db", "label": {"de": "Schadensbonus", "en": "Damage Bonus"}, "short": {"de": "SB", "en": "DB"}, "format": "text"}
+            {
+              "key": "move",
+              "label": {"de": "Bewegungsweite", "en": "Move Rate"},
+              "short": {"de": "BW", "en": "MOV"},
+              "format": "number",
+              "hint": {
+                "de": "8; 7, wenn GE und ST kleiner als GR; 9, wenn beide größer",
+                "en": "8; 7 if DEX and STR are below SIZ; 9 if both are above"
+              }
+            },
+            {
+              "key": "build",
+              "label": {"de": "Statur", "en": "Build"},
+              "short": {"de": "Statur", "en": "Build"},
+              "format": "text",
+              "hint": {"de": "aus ST + GR (Tabelle)", "en": "from STR + SIZ (table)"}
+            },
+            {
+              "key": "db",
+              "label": {"de": "Schadensbonus", "en": "Damage Bonus"},
+              "short": {"de": "SB", "en": "DB"},
+              "format": "text",
+              "hint": {"de": "aus ST + GR (Tabelle)", "en": "from STR + SIZ (table)"}
+            }
           ]
         },
         {
           "key": "hp",
           "kind": "resources",
           "label": {"de": "Trefferpunkte", "en": "Hit Points"},
-          "items": [{"key": "hp", "label": {"de": "Trefferpunkte", "en": "Hit Points"}, "short": {"de": "TP", "en": "HP"}}]
+          "items": [
+            {
+              "key": "hp",
+              "label": {"de": "Trefferpunkte", "en": "Hit Points"},
+              "short": {"de": "TP", "en": "HP"},
+              "hint": {"de": "(KO + GR) ÷ 10, abgerundet", "en": "(CON + SIZ) ÷ 10, rounded down"}
+            }
+          ]
         },
         {
           "key": "sanity",
           "kind": "resources",
           "label": {"de": "Stabilität, Magie & Glück", "en": "Sanity, magic & luck"},
           "items": [
-            {"key": "san", "label": {"de": "Stabilität", "en": "Sanity"}, "short": {"de": "STA", "en": "SAN"}},
-            {"key": "mp", "label": {"de": "Magiepunkte", "en": "Magic Points"}, "short": {"de": "MP", "en": "MP"}},
-            {"key": "luck", "label": {"de": "Glück", "en": "Luck"}, "short": {"de": "Glück", "en": "Luck"}}
+            {
+              "key": "san",
+              "label": {"de": "Stabilität", "en": "Sanity"},
+              "short": {"de": "STA", "en": "SAN"},
+              "hint": {"de": "Start: MA", "en": "start: POW"}
+            },
+            {
+              "key": "mp",
+              "label": {"de": "Magiepunkte", "en": "Magic Points"},
+              "short": {"de": "MP", "en": "MP"},
+              "hint": {"de": "MA ÷ 5", "en": "POW ÷ 5"}
+            },
+            {
+              "key": "luck",
+              "label": {"de": "Glück", "en": "Luck"},
+              "short": {"de": "Glück", "en": "Luck"},
+              "hint": {"de": "Start: 3W6 × 5", "en": "start: 3d6 × 5"}
+            }
           ]
         },
         {
@@ -100,52 +191,282 @@
           "kind": "values",
           "label": {"de": "Fertigkeiten", "en": "Skills"},
           "items": [
-            {"key": "anthropology", "label": {"de": "Anthropologie", "en": "Anthropology"}, "format": "percent"},
-            {"key": "archaeology", "label": {"de": "Archäologie", "en": "Archaeology"}, "format": "percent"},
-            {"key": "dodge", "label": {"de": "Ausweichen", "en": "Dodge"}, "format": "percent"},
-            {"key": "drive", "label": {"de": "Autofahren", "en": "Drive Auto"}, "format": "percent"},
-            {"key": "library", "label": {"de": "Bibliotheksnutzung", "en": "Library Use"}, "format": "percent"},
-            {"key": "accounting", "label": {"de": "Buchführung", "en": "Accounting"}, "format": "percent"},
-            {"key": "charm", "label": {"de": "Charme", "en": "Charm"}, "format": "percent"},
-            {"key": "mythos", "label": {"de": "Cthulhu-Mythos", "en": "Cthulhu Mythos"}, "format": "percent"},
-            {"key": "intimidate", "label": {"de": "Einschüchtern", "en": "Intimidate"}, "format": "percent"},
-            {"key": "electricalRepair", "label": {"de": "Elektrische Reparaturen", "en": "Electrical Repair"}, "format": "percent"},
-            {"key": "firstAid", "label": {"de": "Erste Hilfe", "en": "First Aid"}, "format": "percent"},
-            {"key": "handgun", "label": {"de": "Fernkampf (Faustfeuerwaffe)", "en": "Firearms (Handgun)"}, "format": "percent"},
-            {"key": "rifle", "label": {"de": "Fernkampf (Gewehr/Flinte)", "en": "Firearms (Rifle/Shotgun)"}, "format": "percent"},
-            {"key": "creditRating", "label": {"de": "Finanzkraft", "en": "Credit Rating"}, "format": "percent"},
-            {"key": "otherLanguage", "label": {"de": "Fremdsprache", "en": "Language (Other)"}, "format": "percent"},
-            {"key": "history", "label": {"de": "Geschichte", "en": "History"}, "format": "percent"},
-            {"key": "art", "label": {"de": "Handwerk/Kunst", "en": "Art/Craft"}, "format": "percent"},
-            {"key": "listen", "label": {"de": "Horchen", "en": "Listen"}, "format": "percent"},
-            {"key": "sleightOfHand", "label": {"de": "Kaschieren", "en": "Sleight of Hand"}, "format": "percent"},
-            {"key": "climb", "label": {"de": "Klettern", "en": "Climb"}, "format": "percent"},
-            {"key": "mechanicalRepair", "label": {"de": "Mechanische Reparaturen", "en": "Mechanical Repair"}, "format": "percent"},
-            {"key": "medicine", "label": {"de": "Medizin", "en": "Medicine"}, "format": "percent"},
-            {"key": "ownLanguage", "label": {"de": "Muttersprache", "en": "Language (Own)"}, "format": "percent"},
-            {"key": "fighting", "label": {"de": "Nahkampf (Handgemenge)", "en": "Fighting (Brawl)"}, "format": "percent"},
-            {"key": "naturalWorld", "label": {"de": "Naturkunde", "en": "Natural World"}, "format": "percent"},
-            {"key": "science", "label": {"de": "Naturwissenschaft", "en": "Science"}, "format": "percent"},
-            {"key": "occult", "label": {"de": "Okkultismus", "en": "Occult"}, "format": "percent"},
-            {"key": "navigate", "label": {"de": "Orientierung", "en": "Navigate"}, "format": "percent"},
-            {"key": "psychoanalysis", "label": {"de": "Psychoanalyse", "en": "Psychoanalysis"}, "format": "percent"},
-            {"key": "psychology", "label": {"de": "Psychologie", "en": "Psychology"}, "format": "percent"},
-            {"key": "law", "label": {"de": "Rechtswesen", "en": "Law"}, "format": "percent"},
-            {"key": "ride", "label": {"de": "Reiten", "en": "Ride"}, "format": "percent"},
-            {"key": "locksmith", "label": {"de": "Schließtechnik", "en": "Locksmith"}, "format": "percent"},
-            {"key": "operateHeavyMachinery", "label": {"de": "Schweres Gerät", "en": "Operate Heavy Machinery"}, "format": "percent"},
-            {"key": "swim", "label": {"de": "Schwimmen", "en": "Swim"}, "format": "percent"},
-            {"key": "jump", "label": {"de": "Springen", "en": "Jump"}, "format": "percent"},
-            {"key": "track", "label": {"de": "Spurensuche", "en": "Track"}, "format": "percent"},
-            {"key": "pilot", "label": {"de": "Steuern", "en": "Pilot"}, "format": "percent"},
-            {"key": "survival", "label": {"de": "Überlebenskunst", "en": "Survival"}, "format": "percent"},
-            {"key": "fastTalk", "label": {"de": "Überreden", "en": "Fast Talk"}, "format": "percent"},
-            {"key": "persuade", "label": {"de": "Überzeugen", "en": "Persuade"}, "format": "percent"},
-            {"key": "stealth", "label": {"de": "Verborgen bleiben", "en": "Stealth"}, "format": "percent"},
-            {"key": "spotHidden", "label": {"de": "Verborgenes erkennen", "en": "Spot Hidden"}, "format": "percent"},
-            {"key": "disguise", "label": {"de": "Verkleiden", "en": "Disguise"}, "format": "percent"},
-            {"key": "throw", "label": {"de": "Werfen", "en": "Throw"}, "format": "percent"},
-            {"key": "appraise", "label": {"de": "Werte schätzen", "en": "Appraise"}, "format": "percent"}
+            {
+              "key": "anthropology",
+              "label": {"de": "Anthropologie", "en": "Anthropology"},
+              "format": "percent",
+              "hint": {"de": "½ für schwierige, ⅕ für extreme Proben", "en": "½ for hard, ⅕ for extreme rolls"}
+            },
+            {
+              "key": "archaeology",
+              "label": {"de": "Archäologie", "en": "Archaeology"},
+              "format": "percent",
+              "hint": {"de": "½ für schwierige, ⅕ für extreme Proben", "en": "½ for hard, ⅕ for extreme rolls"}
+            },
+            {
+              "key": "dodge",
+              "label": {"de": "Ausweichen", "en": "Dodge"},
+              "format": "percent",
+              "hint": {"de": "Start: GE ÷ 2", "en": "start: DEX ÷ 2"}
+            },
+            {
+              "key": "drive",
+              "label": {"de": "Autofahren", "en": "Drive Auto"},
+              "format": "percent",
+              "hint": {"de": "½ für schwierige, ⅕ für extreme Proben", "en": "½ for hard, ⅕ for extreme rolls"}
+            },
+            {
+              "key": "library",
+              "label": {"de": "Bibliotheksnutzung", "en": "Library Use"},
+              "format": "percent",
+              "hint": {"de": "½ für schwierige, ⅕ für extreme Proben", "en": "½ for hard, ⅕ for extreme rolls"}
+            },
+            {
+              "key": "accounting",
+              "label": {"de": "Buchführung", "en": "Accounting"},
+              "format": "percent",
+              "hint": {"de": "½ für schwierige, ⅕ für extreme Proben", "en": "½ for hard, ⅕ for extreme rolls"}
+            },
+            {
+              "key": "charm",
+              "label": {"de": "Charme", "en": "Charm"},
+              "format": "percent",
+              "hint": {"de": "½ für schwierige, ⅕ für extreme Proben", "en": "½ for hard, ⅕ for extreme rolls"}
+            },
+            {
+              "key": "mythos",
+              "label": {"de": "Cthulhu-Mythos", "en": "Cthulhu Mythos"},
+              "format": "percent",
+              "hint": {"de": "½ für schwierige, ⅕ für extreme Proben", "en": "½ for hard, ⅕ for extreme rolls"}
+            },
+            {
+              "key": "intimidate",
+              "label": {"de": "Einschüchtern", "en": "Intimidate"},
+              "format": "percent",
+              "hint": {"de": "½ für schwierige, ⅕ für extreme Proben", "en": "½ for hard, ⅕ for extreme rolls"}
+            },
+            {
+              "key": "electricalRepair",
+              "label": {"de": "Elektrische Reparaturen", "en": "Electrical Repair"},
+              "format": "percent",
+              "hint": {"de": "½ für schwierige, ⅕ für extreme Proben", "en": "½ for hard, ⅕ for extreme rolls"}
+            },
+            {
+              "key": "firstAid",
+              "label": {"de": "Erste Hilfe", "en": "First Aid"},
+              "format": "percent",
+              "hint": {"de": "½ für schwierige, ⅕ für extreme Proben", "en": "½ for hard, ⅕ for extreme rolls"}
+            },
+            {
+              "key": "handgun",
+              "label": {"de": "Fernkampf (Faustfeuerwaffe)", "en": "Firearms (Handgun)"},
+              "format": "percent",
+              "hint": {"de": "½ für schwierige, ⅕ für extreme Proben", "en": "½ for hard, ⅕ for extreme rolls"}
+            },
+            {
+              "key": "rifle",
+              "label": {"de": "Fernkampf (Gewehr/Flinte)", "en": "Firearms (Rifle/Shotgun)"},
+              "format": "percent",
+              "hint": {"de": "½ für schwierige, ⅕ für extreme Proben", "en": "½ for hard, ⅕ for extreme rolls"}
+            },
+            {
+              "key": "creditRating",
+              "label": {"de": "Finanzkraft", "en": "Credit Rating"},
+              "format": "percent",
+              "hint": {"de": "½ für schwierige, ⅕ für extreme Proben", "en": "½ for hard, ⅕ for extreme rolls"}
+            },
+            {
+              "key": "otherLanguage",
+              "label": {"de": "Fremdsprache", "en": "Language (Other)"},
+              "format": "percent",
+              "hint": {"de": "½ für schwierige, ⅕ für extreme Proben", "en": "½ for hard, ⅕ for extreme rolls"}
+            },
+            {
+              "key": "history",
+              "label": {"de": "Geschichte", "en": "History"},
+              "format": "percent",
+              "hint": {"de": "½ für schwierige, ⅕ für extreme Proben", "en": "½ for hard, ⅕ for extreme rolls"}
+            },
+            {
+              "key": "art",
+              "label": {"de": "Handwerk/Kunst", "en": "Art/Craft"},
+              "format": "percent",
+              "hint": {"de": "½ für schwierige, ⅕ für extreme Proben", "en": "½ for hard, ⅕ for extreme rolls"}
+            },
+            {
+              "key": "listen",
+              "label": {"de": "Horchen", "en": "Listen"},
+              "format": "percent",
+              "hint": {"de": "½ für schwierige, ⅕ für extreme Proben", "en": "½ for hard, ⅕ for extreme rolls"}
+            },
+            {
+              "key": "sleightOfHand",
+              "label": {"de": "Kaschieren", "en": "Sleight of Hand"},
+              "format": "percent",
+              "hint": {"de": "½ für schwierige, ⅕ für extreme Proben", "en": "½ for hard, ⅕ for extreme rolls"}
+            },
+            {
+              "key": "climb",
+              "label": {"de": "Klettern", "en": "Climb"},
+              "format": "percent",
+              "hint": {"de": "½ für schwierige, ⅕ für extreme Proben", "en": "½ for hard, ⅕ for extreme rolls"}
+            },
+            {
+              "key": "mechanicalRepair",
+              "label": {"de": "Mechanische Reparaturen", "en": "Mechanical Repair"},
+              "format": "percent",
+              "hint": {"de": "½ für schwierige, ⅕ für extreme Proben", "en": "½ for hard, ⅕ for extreme rolls"}
+            },
+            {
+              "key": "medicine",
+              "label": {"de": "Medizin", "en": "Medicine"},
+              "format": "percent",
+              "hint": {"de": "½ für schwierige, ⅕ für extreme Proben", "en": "½ for hard, ⅕ for extreme rolls"}
+            },
+            {
+              "key": "ownLanguage",
+              "label": {"de": "Muttersprache", "en": "Language (Own)"},
+              "format": "percent",
+              "hint": {"de": "Start: BI", "en": "start: EDU"}
+            },
+            {
+              "key": "fighting",
+              "label": {"de": "Nahkampf (Handgemenge)", "en": "Fighting (Brawl)"},
+              "format": "percent",
+              "hint": {"de": "½ für schwierige, ⅕ für extreme Proben", "en": "½ for hard, ⅕ for extreme rolls"}
+            },
+            {
+              "key": "naturalWorld",
+              "label": {"de": "Naturkunde", "en": "Natural World"},
+              "format": "percent",
+              "hint": {"de": "½ für schwierige, ⅕ für extreme Proben", "en": "½ for hard, ⅕ for extreme rolls"}
+            },
+            {
+              "key": "science",
+              "label": {"de": "Naturwissenschaft", "en": "Science"},
+              "format": "percent",
+              "hint": {"de": "½ für schwierige, ⅕ für extreme Proben", "en": "½ for hard, ⅕ for extreme rolls"}
+            },
+            {
+              "key": "occult",
+              "label": {"de": "Okkultismus", "en": "Occult"},
+              "format": "percent",
+              "hint": {"de": "½ für schwierige, ⅕ für extreme Proben", "en": "½ for hard, ⅕ for extreme rolls"}
+            },
+            {
+              "key": "navigate",
+              "label": {"de": "Orientierung", "en": "Navigate"},
+              "format": "percent",
+              "hint": {"de": "½ für schwierige, ⅕ für extreme Proben", "en": "½ for hard, ⅕ for extreme rolls"}
+            },
+            {
+              "key": "psychoanalysis",
+              "label": {"de": "Psychoanalyse", "en": "Psychoanalysis"},
+              "format": "percent",
+              "hint": {"de": "½ für schwierige, ⅕ für extreme Proben", "en": "½ for hard, ⅕ for extreme rolls"}
+            },
+            {
+              "key": "psychology",
+              "label": {"de": "Psychologie", "en": "Psychology"},
+              "format": "percent",
+              "hint": {"de": "½ für schwierige, ⅕ für extreme Proben", "en": "½ for hard, ⅕ for extreme rolls"}
+            },
+            {
+              "key": "law",
+              "label": {"de": "Rechtswesen", "en": "Law"},
+              "format": "percent",
+              "hint": {"de": "½ für schwierige, ⅕ für extreme Proben", "en": "½ for hard, ⅕ for extreme rolls"}
+            },
+            {
+              "key": "ride",
+              "label": {"de": "Reiten", "en": "Ride"},
+              "format": "percent",
+              "hint": {"de": "½ für schwierige, ⅕ für extreme Proben", "en": "½ for hard, ⅕ for extreme rolls"}
+            },
+            {
+              "key": "locksmith",
+              "label": {"de": "Schließtechnik", "en": "Locksmith"},
+              "format": "percent",
+              "hint": {"de": "½ für schwierige, ⅕ für extreme Proben", "en": "½ for hard, ⅕ for extreme rolls"}
+            },
+            {
+              "key": "operateHeavyMachinery",
+              "label": {"de": "Schweres Gerät", "en": "Operate Heavy Machinery"},
+              "format": "percent",
+              "hint": {"de": "½ für schwierige, ⅕ für extreme Proben", "en": "½ for hard, ⅕ for extreme rolls"}
+            },
+            {
+              "key": "swim",
+              "label": {"de": "Schwimmen", "en": "Swim"},
+              "format": "percent",
+              "hint": {"de": "½ für schwierige, ⅕ für extreme Proben", "en": "½ for hard, ⅕ for extreme rolls"}
+            },
+            {
+              "key": "jump",
+              "label": {"de": "Springen", "en": "Jump"},
+              "format": "percent",
+              "hint": {"de": "½ für schwierige, ⅕ für extreme Proben", "en": "½ for hard, ⅕ for extreme rolls"}
+            },
+            {
+              "key": "track",
+              "label": {"de": "Spurensuche", "en": "Track"},
+              "format": "percent",
+              "hint": {"de": "½ für schwierige, ⅕ für extreme Proben", "en": "½ for hard, ⅕ for extreme rolls"}
+            },
+            {
+              "key": "pilot",
+              "label": {"de": "Steuern", "en": "Pilot"},
+              "format": "percent",
+              "hint": {"de": "½ für schwierige, ⅕ für extreme Proben", "en": "½ for hard, ⅕ for extreme rolls"}
+            },
+            {
+              "key": "survival",
+              "label": {"de": "Überlebenskunst", "en": "Survival"},
+              "format": "percent",
+              "hint": {"de": "½ für schwierige, ⅕ für extreme Proben", "en": "½ for hard, ⅕ for extreme rolls"}
+            },
+            {
+              "key": "fastTalk",
+              "label": {"de": "Überreden", "en": "Fast Talk"},
+              "format": "percent",
+              "hint": {"de": "½ für schwierige, ⅕ für extreme Proben", "en": "½ for hard, ⅕ for extreme rolls"}
+            },
+            {
+              "key": "persuade",
+              "label": {"de": "Überzeugen", "en": "Persuade"},
+              "format": "percent",
+              "hint": {"de": "½ für schwierige, ⅕ für extreme Proben", "en": "½ for hard, ⅕ for extreme rolls"}
+            },
+            {
+              "key": "stealth",
+              "label": {"de": "Verborgen bleiben", "en": "Stealth"},
+              "format": "percent",
+              "hint": {"de": "½ für schwierige, ⅕ für extreme Proben", "en": "½ for hard, ⅕ for extreme rolls"}
+            },
+            {
+              "key": "spotHidden",
+              "label": {"de": "Verborgenes erkennen", "en": "Spot Hidden"},
+              "format": "percent",
+              "hint": {"de": "½ für schwierige, ⅕ für extreme Proben", "en": "½ for hard, ⅕ for extreme rolls"}
+            },
+            {
+              "key": "disguise",
+              "label": {"de": "Verkleiden", "en": "Disguise"},
+              "format": "percent",
+              "hint": {"de": "½ für schwierige, ⅕ für extreme Proben", "en": "½ for hard, ⅕ for extreme rolls"}
+            },
+            {
+              "key": "throw",
+              "label": {"de": "Werfen", "en": "Throw"},
+              "format": "percent",
+              "hint": {"de": "½ für schwierige, ⅕ für extreme Proben", "en": "½ for hard, ⅕ for extreme rolls"}
+            },
+            {
+              "key": "appraise",
+              "label": {"de": "Werte schätzen", "en": "Appraise"},
+              "format": "percent",
+              "hint": {"de": "½ für schwierige, ⅕ für extreme Proben", "en": "½ for hard, ⅕ for extreme rolls"}
+            }
           ]
         },
         {"key": "conditions", "kind": "conditions", "label": {"de": "Zustände", "en": "Conditions"}},
@@ -243,8 +564,18 @@
           "kind": "resources",
           "label": {"de": "Trefferpunkte & Magie", "en": "Hit points & magic"},
           "items": [
-            {"key": "hp", "label": {"de": "Trefferpunkte", "en": "Hit Points"}, "short": {"de": "TP", "en": "HP"}},
-            {"key": "mp", "label": {"de": "Magiepunkte", "en": "Magic Points"}, "short": {"de": "MP", "en": "MP"}}
+            {
+              "key": "hp",
+              "label": {"de": "Trefferpunkte", "en": "Hit Points"},
+              "short": {"de": "TP", "en": "HP"},
+              "hint": {"de": "(KO + GR) ÷ 10, abgerundet", "en": "(CON + SIZ) ÷ 10, rounded down"}
+            },
+            {
+              "key": "mp",
+              "label": {"de": "Magiepunkte", "en": "Magic Points"},
+              "short": {"de": "MP", "en": "MP"},
+              "hint": {"de": "MA ÷ 5", "en": "POW ÷ 5"}
+            }
           ]
         },
         {"key": "attacks", "kind": "abilities", "label": {"de": "Angriffe", "en": "Attacks"}},

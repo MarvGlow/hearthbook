@@ -91,6 +91,8 @@ interface PoolDiceDef { poolDie: string; actionDice: string[]; successOn: number
 - **Werte mit langen Namen** (z. B. Fertigkeiten) erscheinen beim Bearbeiten als Liste statt als Kacheln.
 - **`BlockDef.itemText`** (Ressourcen): Jedes Item hat eine Beschreibung, solange es heil ist. Ist es gebrochen, steht dort stattdessen der Text „Wenn gebrochen“ (`brokenText`).
 - **`BlockDef.sharesDamage`** (Ressourcen-Teile): Schaden an einem Teil senkt die Haupt-Ressource (Kondition) um denselben Betrag, auch wenn das Teil schon zerstört ist. Heilen eines Teils heilt die Haupt-Ressource nicht.
+- **`BlockItemDef.hint`:** kurzer Hinweis beim Darüberfahren (Name: Hinweis); bei errechneten Werten der Rechenweg in Kurzform, z. B. „10 + Wahrnehmung (WEI-Mod + ÜB, falls geübt)“. Nur Kurzformeln in eigenen Worten, keine Regeltexte.
+- **`BlockDef.addLabel`:** eigener Text für den Hinzufügen-Knopf, z. B. „Technik hinzufügen“.
 - **`EntryTypeTemplate.classLevelLabel`:** anderer Name für das Feld „Klasse & Stufe“ (Cthulhu: „Beruf“, Wilderfeast: „Fachgebiet“).
 - **`partyResources`:** Werte, die der ganzen Gruppe gehören (Wilderfeast: Harmonie, Maximum 3). Sie stehen in der Gruppenleiste am Tisch und im Status des Spielercharakters; gespeichert in `Campaign.partyResources`.
 - **`pool.replacing`:** Aktionswürfel, die einen Poolwürfel ersetzen (Wilderfeast: Wild werden, W20 statt eines W6). Der Aktionswürfel zählt **nie** als Erfolg, er zeigt nur, wie gut ein Erfolg ist.

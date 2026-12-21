@@ -10,6 +10,8 @@ export interface BlockItemDef {
   label: LocalizedText;
   short?: LocalizedText;
   format?: ItemFormat;
+  /** Short info shown on hover; for derived values the calculation, e.g. "GE-Mod + Übung". */
+  hint?: LocalizedText;
 }
 
 export interface BlockDef {

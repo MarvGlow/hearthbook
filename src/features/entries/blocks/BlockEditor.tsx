@@ -7,6 +7,7 @@ import { useLocalize } from '../../../core/profiles/useLocalize';
 import { Clock } from './Clock';
 import { DraftInput, DraftTextarea } from './DraftInput';
 import { parseValue, toInt } from './parse';
+import { itemTitle } from './itemTitle';
 import './blocks.css';
 
 interface Props {
@@ -37,6 +38,7 @@ function BlockBody({ def, value, conditions, onChange }: Props) {
     case 'values': {
       const labels = new Map((def.items ?? []).map((i) => [i.key, lt(i.short ?? i.label)]));
       const fullLabels = new Map((def.items ?? []).map((i) => [i.key, lt(i.label)]));
+      const titles = new Map((def.items ?? []).map((i) => [i.key, itemTitle(i, lt)]));
       const set = (index: number, patch: Partial<(typeof value.items)[number]>) =>
         onChange({ ...value, items: value.items.map((item, i) => (i === index ? { ...item, ...patch } : item)) });
       // Short names (STÄ, RK) fit on tiles; long ones (skills) go into a list of name and value.
@@ -76,7 +78,7 @@ function BlockBody({ def, value, conditions, onChange }: Props) {
                 <label
                   key={item.key}
                   className={textKeys.has(item.key) ? 'block__tile block__tile--text' : 'block__tile'}
-                  title={fullLabels.get(item.key)}
+                  title={titles.get(item.key)}
                 >
                   <span className="block__tile-label">{labels.get(item.key)}</span>
                   <DraftInput
@@ -111,7 +113,9 @@ function BlockBody({ def, value, conditions, onChange }: Props) {
               return (
                 <div key={item.key} className="block__row">
                   {labels.has(item.key) ? (
-                    <span className="block__row-label">{name}</span>
+                    <span className="block__row-label" title={itemTitle(def.items?.find((i) => i.key === item.key), lt)}>
+                      {name}
+                    </span>
                   ) : (
                     <DraftInput
                       value={item.label ?? ''}

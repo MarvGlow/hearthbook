@@ -5,6 +5,7 @@ import type { BlockDef, ConditionDef } from '../../../core/profiles/types';
 import { useLocalize } from '../../../core/profiles/useLocalize';
 import { GlossaryText } from '../../glossary/GlossaryText';
 import { Clock } from './Clock';
+import { itemTitle } from './itemTitle';
 import './blocks.css';
 
 interface Props {
@@ -34,7 +35,7 @@ export function BlockView({ def, value, conditions, limit }: Props) {
               const name = itemDef ? lt(itemDef.short ?? itemDef.label) : (item.label ?? item.key);
               const shown = itemDef?.format === 'modifier' ? formatModifier(item.value) : String(item.value);
               return (
-                <span key={item.key} className="chip" title={itemDef ? lt(itemDef.label) : undefined}>
+                <span key={item.key} className="chip" title={itemTitle(itemDef, lt)}>
                   {name} {shown}
                 </span>
               );
@@ -56,7 +57,11 @@ export function BlockView({ def, value, conditions, limit }: Props) {
               const itemDef = itemDefs.get(item.key);
               const name = itemDef ? lt(itemDef.short ?? itemDef.label) : (item.label ?? item.key);
               return (
-                <span key={item.key} className={`chip${isBroken(item) && def.brokenText ? ' chip--condition' : ''}`}>
+                <span
+                  key={item.key}
+                  className={`chip${isBroken(item) && def.brokenText ? ' chip--condition' : ''}`}
+                  title={itemTitle(itemDef, lt)}
+                >
                   {name} {item.current === item.max ? item.max : `${item.current}/${item.max}`}
                   {isBroken(item) && def.brokenText ? ` · ${t('blocks.broken')}` : ''}
                 </span>
