@@ -35,6 +35,8 @@ export interface Campaign {
   characterId?: Id;
   /** Player campaigns from a player package: id of the game master's campaign (to add later packages). */
   originId?: Id;
+  /** Stage 5: current values of the profile's party resources (Wilderfeast: Harmonie), by key. */
+  partyResources?: Record<string, number>;
 }
 
 /**
@@ -71,7 +73,8 @@ export type BlockValue =
   | { kind: 'values'; items: { key: string; label?: string; value: number | string }[] }
   | {
       kind: 'resources';
-      items: { key: string; label?: string; current: number; max: number; brokenText?: string }[];
+      /** text (stage 5): description of a part while it is not broken. */
+      items: { key: string; label?: string; current: number; max: number; text?: string; brokenText?: string }[];
     }
   | { kind: 'conditions'; items: { key: string; level: number }[] }
   | { kind: 'abilities'; items: { name: string; cost?: string; text: string }[] }
@@ -159,6 +162,8 @@ export interface Scene {
   playedAt?: string;
   /** Stage 3: how many of each pinned creature the encounter has (encounter helper). Missing means 1. */
   foeCounts?: Record<Id, number>;
+  /** Stage 5 (encounter-pf2e): elite (+1) or weak (−1) creatures of the encounter. Missing means normal. */
+  foeAdjustments?: Record<Id, -1 | 1>;
 }
 
 export type LiveNoteState = 'open' | 'accepted' | 'rejected';
@@ -195,6 +200,11 @@ export interface CombatantResource {
   current: number;
   max: number;
   broken?: boolean;
+  /** Stage 5 (Wilderfeast parts): the resource is a part; its text shows once it is broken. */
+  part?: boolean;
+  brokenText?: string;
+  /** Stage 5: damage to this resource also costs the same amount of the main resource (part damage → stamina). */
+  sharesDamage?: boolean;
 }
 
 /** One fighter in a running combat. Running values never go back into the entry (K8). */
@@ -211,7 +221,10 @@ export interface Combatant {
   acted?: boolean;
   resources: CombatantResource[];
   conditions: { key: string; level: number }[];
+  /** Stage 5 (K6): profile values per combatant, e.g. { strides: 2 }. */
   extra?: Record<string, number>;
+  /** Stage 5 (K6): the combatant this one is after, e.g. a monster's target. */
+  targetId?: Id;
 }
 
 /** The running combat at the table (session state, K1–K8). */

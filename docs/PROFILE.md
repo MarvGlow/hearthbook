@@ -79,6 +79,24 @@ interface PoolDiceDef { poolDie: string; actionDice: string[]; successOn: number
 - **Inventar (SP5):** Baustein `inventory` (Zähler) in der Vorlage `player-character` von D&D 2024 und „Eigenes“.
 - **Spielerbogen:** Oben stehen alle Ressourcen-Bausteine der Vorlage mit +/−, die Werte-Bausteine aus `compact` als Schnellwerte und der Zustände-Baustein; darunter der ganze Bogen aus `full`.
 
+### Ergänzungen in Stufe 5
+
+- **Mitgeliefert:** `dnd-2024`, `dnd-2014`, `pf2e`, `cthulhu`, `wilderfeast`, `custom`. Jede Vorlage „Spielercharakter“ ist ein ganzer, spielbarer Bogen (Pregen); die Charakter-Karte trägt ihn vollständig.
+- **D&D 2024 1.1.0:** Bogen ergänzt um Übungsbonus, Rettungswürfe, Fertigkeiten, Trefferwürfel, Todesrettungswürfe, Inspiration, Angriffe, Zauberwirken, Zauberplätze, Zauber, Übung, Münzen und Herkunft. Alle Schlüssel aus Stufe 1–4 bleiben, vorhandene Werte gehen nicht verloren. Kreaturen haben zusätzlich Bonusaktionen, Reaktionen und legendäre Aktionen.
+- **`BlockDef.inCombat: false`** hält einen Ressourcen-Baustein aus dem Kampf-Tracker heraus (Zauberplätze, Trefferwürfel). Leere Ressourcen (0 von 0) kommen ebenfalls nicht in den Kampf, außer der ersten.
+- **`BlockDef.brokenText`** (Ressourcen): Jedes Item hat einen Text „Wenn gebrochen“. Steht es bei 0 (mit Maximum), gilt es als gebrochen; Kompakt und Kampf-Tracker zeigen den Text. Solche Ressourcen sind **Teile** und entscheiden nie über „besiegt“ – das tut die erste andere Ressource (Ausdauer).
+- **`BlockDef.clock`** (Zähler): neue Einträge sind Fortschrittsuhren. Eine Uhr ist ein Zähler mit `segments` (= Maximum); jeder Zähler mit Maximum lässt sich per Haken zur Uhr machen.
+- **`EntryTypeTemplate.statusOptions`:** Schnellwahl für den Status eines Eintrags (Cthulhu-Hinweis: „offen“/„gefunden“). Kartenfeld `status` zeigt ihn in Listen.
+- **`combat.extras`:** Zahl pro Kämpfer mit Grenzen, optional nur für eine Seite (Wilderfeast: Strides 0–4 für die Gruppe). **`combat.target`:** Gegner wählen ein Ziel aus der Gruppe (Monster-Ziel).
+- **Werte mit langen Namen** (z. B. Fertigkeiten) erscheinen beim Bearbeiten als Liste statt als Kacheln.
+- **`BlockDef.itemText`** (Ressourcen): Jedes Item hat eine Beschreibung, solange es heil ist. Ist es gebrochen, steht dort stattdessen der Text „Wenn gebrochen“ (`brokenText`).
+- **`BlockDef.sharesDamage`** (Ressourcen-Teile): Schaden an einem Teil senkt die Haupt-Ressource (Kondition) um denselben Betrag, auch wenn das Teil schon zerstört ist. Heilen eines Teils heilt die Haupt-Ressource nicht.
+- **`EntryTypeTemplate.classLevelLabel`:** anderer Name für das Feld „Klasse & Stufe“ (Cthulhu: „Beruf“, Wilderfeast: „Fachgebiet“).
+- **`partyResources`:** Werte, die der ganzen Gruppe gehören (Wilderfeast: Harmonie, Maximum 3). Sie stehen in der Gruppenleiste am Tisch und im Status des Spielercharakters; gespeichert in `Campaign.partyResources`.
+- **`pool.replacing`:** Aktionswürfel, die einen Poolwürfel ersetzen (Wilderfeast: Wild werden, W20 statt eines W6). Der Aktionswürfel zählt **nie** als Erfolg, er zeigt nur, wie gut ein Erfolg ist.
+- **Wilderfeast 1.1.0** ist mit dem Material des Nutzers abgestimmt: feste Stile (Mächtig, Präzise, Schnell, Trickreich) und zwölf Fertigkeiten, Kondition, Werkzeug und Segmente mit Beständigkeit, Techniken, Eigenschaften, Zustände, Kampfoptionen, Harmonie und Schritte 0–4. Es enthält nur Namen und Struktur, keine Regeltexte. Der Festmahl-Vergleich ordnet feste Werte über ihren Schlüssel zu und lässt Werte weg, die beide Seiten leer lassen.
+- **Call of Cthulhu 1.1.0** ist mit dem deutschen Ermittlerbogen (Pegasus) abgeglichen: Fertigkeiten heißen und stehen wie dort, dazu Steuern und Schweres Gerät; Angaben zur Person; Hintergrund in den Feldern des Bogens; Geld & Anlagenbesitz; Zustände wie auf dem Bogen (Schwere Wunde, Im Sterben, Bewusstlos, Umnachtet, Geistesgestört, Wahnsinnig); Kampfoptionen Gegenschlag und Kampfmanöver. Nur Namen und Struktur, keine Grundwerte der Fertigkeiten und keine Regeltexte.
+
 ## Beispiel: D&D 5e (2024) – gekürzt
 
 Begriffe in der deutschen Fassung; Werte und Regeln für mitgelieferte Inhalte aus dem **SRD 5.2** (CC-BY-4.0).
@@ -190,9 +208,9 @@ Die Kurztexte oben sind eigene Formulierungen. Vor dem Ausliefern gegen das SRD 
 | Schlüssel | Stufe | Was er tut |
 |---|---|---|
 | `encounter-dnd2024` | 3 | EP-Budget pro Charakter je Stufe (Niedrig/Mittel/Hoch) × Anzahl Charaktere; Summe der EP der Gegner; Einordnung als Balken. Tabelle aus dem SRD 5.2 übernehmen. Beispiel Stufe 3: 150 / 225 / 400 EP pro Charakter. |
-| `encounter-dnd2014` | 5 | EP-Schwellen (leicht/mittel/schwer/tödlich) und Multiplikator nach Gegneranzahl (SRD 5.1). |
-| `encounter-pf2e` | 5 | EP-Budget nach Stufenunterschied der Kreaturen zur Gruppe (ORC); Elite/Schwach verschiebt die Stufe um ±1. |
-| `feast-wilderfeast` | 5 | Vergleicht Styles, Skills und Traits eines Monsters mit einem Wilder und hebt hervor, wo das Monster mehr Stufen hat. |
+| `encounter-dnd2014` | 5 | EP-Schwellen (leicht/mittel/schwer/tödlich) und Multiplikator nach Gegneranzahl, angepasst an die Gruppengröße (unter 3: nächsthöher, ab 6: nächstniedriger). Die Schwellen stehen nicht im SRD 5.1, sondern in den Begegnungsregeln von 2014; übernommen sind nur Zahlen. |
+| `encounter-pf2e` | 5 | EP-Budget nach Stufenunterschied der Kreaturen zur Gruppe (ORC); Elite/Schwach verschiebt die Stufe um ±1 (pro Szene gespeichert in `Scene.foeAdjustments`). Liest die Stufe aus dem Wert `level` der Kreatur. |
+| `feast-wilderfeast` | 5 | Vergleicht Styles und Skills (gemeinsame Werte-Bausteine) eines angepinnten Monsters mit einem Wilder und hebt hervor, wo das Monster mehr Stufen hat; listet Traits, die nur das Monster hat. |
 
 ## Hinweise für die übrigen Profile (Stufe 5)
 

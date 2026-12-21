@@ -1,0 +1,477 @@
+{
+  "id": "wilderfeast",
+  "name": "Wilderfeast",
+  "version": "1.1.0",
+  "formatVersion": 1,
+  "license": {
+    "text": {
+      "de": "Struktur und Begriffe für Wilderfeast nach dem Quickstart und den deutschen Charakterbögen. Kurztexte in eigenen Worten, keine Regeltexte; Monster und Werte trägst du selbst ein. Hearthbook ist kein offizielles Wilderfeast-Produkt.",
+      "en": "Structure and terms for Wilderfeast after the Quickstart and the character sheets. Short texts in our own words, no rule texts; you enter monsters and values yourself. Hearthbook is not an official Wilderfeast product."
+    }
+  },
+  "presets": {"modules": ["entries", "sessions", "combat", "dice"], "accent": "#8fb04a"},
+  "types": [
+    {
+      "type": "player-character",
+      "label": {"de": "Weiderer", "en": "Wilder"},
+      "cardFields": ["playerName", "classLevel"],
+      "compact": ["stamina", "tools", "styles", "conditions"],
+      "full": [
+        "stamina",
+        "tools",
+        "techniques",
+        "styles",
+        "skills",
+        "traits",
+        "conditions",
+        "identity",
+        "acquaintance",
+        "hometown",
+        "pantry",
+        "upbringing",
+        "initiation",
+        "ambition",
+        "connection"
+      ],
+      "quickStats": ["stamina"],
+      "classLevelLabel": {"de": "Fachgebiet", "en": "Specialty"},
+      "blocks": [
+        {
+          "key": "stamina",
+          "kind": "resources",
+          "label": {"de": "Kondition", "en": "Stamina"},
+          "items": [{"key": "stamina", "label": {"de": "Kondition", "en": "Stamina"}}]
+        },
+        {
+          "key": "tools",
+          "kind": "resources",
+          "label": {"de": "Werkzeug (Beständigkeit)", "en": "Tool (durability)"},
+          "repeatable": true,
+          "itemText": true,
+          "brokenText": true,
+          "sharesDamage": true
+        },
+        {"key": "techniques", "kind": "abilities", "label": {"de": "Techniken", "en": "Techniques"}},
+        {
+          "key": "styles",
+          "kind": "values",
+          "label": {"de": "Stile", "en": "Styles"},
+          "items": [
+            {"key": "mighty", "label": {"de": "Mächtig", "en": "Mighty"}, "format": "modifier"},
+            {"key": "precise", "label": {"de": "Präzise", "en": "Precise"}, "format": "modifier"},
+            {"key": "swift", "label": {"de": "Schnell", "en": "Swift"}, "format": "modifier"},
+            {"key": "tricky", "label": {"de": "Trickreich", "en": "Tricky"}, "format": "modifier"}
+          ]
+        },
+        {
+          "key": "skills",
+          "kind": "values",
+          "label": {"de": "Fertigkeiten", "en": "Skills"},
+          "items": [
+            {"key": "assurance", "label": {"de": "Bekräftigung", "en": "Assurance"}, "format": "modifier"},
+            {"key": "call", "label": {"de": "Ruf", "en": "Call"}, "format": "modifier"},
+            {"key": "craft", "label": {"de": "Handwerk", "en": "Craft"}, "format": "modifier"},
+            {"key": "cure", "label": {"de": "Heilung", "en": "Cure"}, "format": "modifier"},
+            {"key": "display", "label": {"de": "Vorstellung", "en": "Display"}, "format": "modifier"},
+            {"key": "grab", "label": {"de": "Griff", "en": "Grab"}, "format": "modifier"},
+            {"key": "hoard", "label": {"de": "Horten", "en": "Hoard"}, "format": "modifier"},
+            {"key": "search", "label": {"de": "Suche", "en": "Search"}, "format": "modifier"},
+            {"key": "shot", "label": {"de": "Schuss", "en": "Shot"}, "format": "modifier"},
+            {"key": "strike", "label": {"de": "Schlag", "en": "Strike"}, "format": "modifier"},
+            {"key": "study", "label": {"de": "Untersuchung", "en": "Study"}, "format": "modifier"},
+            {"key": "traversal", "label": {"de": "Durchquerung", "en": "Traversal"}, "format": "modifier"}
+          ]
+        },
+        {"key": "traits", "kind": "abilities", "label": {"de": "Eigenschaften", "en": "Traits"}},
+        {"key": "conditions", "kind": "conditions", "label": {"de": "Zustände", "en": "Conditions"}},
+        {
+          "key": "identity",
+          "kind": "values",
+          "label": {"de": "Persönlichkeit", "en": "Personality"},
+          "items": [
+            {"key": "pronouns", "label": {"de": "Pronomen", "en": "Pronouns"}, "format": "text"},
+            {"key": "youAre", "label": {"de": "Du bist", "en": "You are"}, "format": "text"},
+            {"key": "youWouldLike", "label": {"de": "Du wärst gerne", "en": "But you struggle to be"}, "format": "text"}
+          ]
+        },
+        {"key": "acquaintance", "kind": "text", "label": {"de": "Monströse Bekanntschaft", "en": "Monstrous acquaintance"}},
+        {
+          "key": "hometown",
+          "kind": "values",
+          "label": {"de": "Zutaten der Heimat", "en": "Hometown ingredients"},
+          "items": [
+            {"key": "staple", "label": {"de": "Grundnahrungsmittel", "en": "Staple"}, "format": "text"},
+            {"key": "spice", "label": {"de": "Gewürz", "en": "Spice"}, "format": "text"}
+          ]
+        },
+        {"key": "pantry", "kind": "counters", "label": {"de": "Speisekammer", "en": "Pantry"}},
+        {
+          "key": "upbringing",
+          "kind": "text",
+          "label": {"de": "Erziehung: Welches Gericht hat deine Kindheit geprägt?", "en": "Upbringing: which dish shaped your childhood?"}
+        },
+        {
+          "key": "initiation",
+          "kind": "text",
+          "label": {"de": "Initiation: Welches Gericht hat dich zum Weiderer gemacht?", "en": "Initiation: which dish made you a wilder?"}
+        },
+        {
+          "key": "ambition",
+          "kind": "text",
+          "label": {"de": "Ambition: Welches Gericht würdest du am liebsten essen?", "en": "Ambition: which dish would you most like to eat?"}
+        },
+        {"key": "connection", "kind": "text", "label": {"de": "Verbindung", "en": "Connection"}}
+      ]
+    },
+    {
+      "type": "person",
+      "label": {"de": "Person", "en": "Person"},
+      "cardFields": ["role"],
+      "compact": ["role", "behavior"],
+      "full": ["role", "behavior", "wants"],
+      "blocks": [
+        {"key": "role", "kind": "text", "label": {"de": "Rolle", "en": "Role"}},
+        {"key": "behavior", "kind": "text", "label": {"de": "Auftreten", "en": "Manner"}},
+        {"key": "wants", "kind": "text", "label": {"de": "Will", "en": "Wants"}}
+      ]
+    },
+    {
+      "type": "place",
+      "label": {"de": "Ort", "en": "Place"},
+      "cardFields": ["region"],
+      "compact": ["region", "senses"],
+      "full": ["region", "senses", "features"],
+      "blocks": [
+        {"key": "region", "kind": "text", "label": {"de": "Lage", "en": "Location"}},
+        {"key": "senses", "kind": "text", "label": {"de": "Eindruck", "en": "Impression"}},
+        {"key": "features", "kind": "text", "label": {"de": "Besonderheiten", "en": "Features"}}
+      ]
+    },
+    {
+      "type": "creature",
+      "label": {"de": "Monster", "en": "Monster"},
+      "cardFields": [],
+      "compact": ["stamina", "parts", "conditions", "traits:2", "behavior"],
+      "full": ["stamina", "parts", "styles", "skills", "traits", "combatOptions", "conditions", "behavior", "habitat"],
+      "blocks": [
+        {
+          "key": "stamina",
+          "kind": "resources",
+          "label": {"de": "Kondition", "en": "Stamina"},
+          "items": [{"key": "stamina", "label": {"de": "Kondition", "en": "Stamina"}}]
+        },
+        {
+          "key": "parts",
+          "kind": "resources",
+          "label": {"de": "Segmente (Beständigkeit)", "en": "Parts (durability)"},
+          "repeatable": true,
+          "itemText": true,
+          "brokenText": true,
+          "sharesDamage": true
+        },
+        {
+          "key": "styles",
+          "kind": "values",
+          "label": {"de": "Stile", "en": "Styles"},
+          "items": [
+            {"key": "mighty", "label": {"de": "Mächtig", "en": "Mighty"}, "format": "modifier"},
+            {"key": "precise", "label": {"de": "Präzise", "en": "Precise"}, "format": "modifier"},
+            {"key": "swift", "label": {"de": "Schnell", "en": "Swift"}, "format": "modifier"},
+            {"key": "tricky", "label": {"de": "Trickreich", "en": "Tricky"}, "format": "modifier"}
+          ]
+        },
+        {
+          "key": "skills",
+          "kind": "values",
+          "label": {"de": "Fertigkeiten", "en": "Skills"},
+          "items": [
+            {"key": "assurance", "label": {"de": "Bekräftigung", "en": "Assurance"}, "format": "modifier"},
+            {"key": "call", "label": {"de": "Ruf", "en": "Call"}, "format": "modifier"},
+            {"key": "craft", "label": {"de": "Handwerk", "en": "Craft"}, "format": "modifier"},
+            {"key": "cure", "label": {"de": "Heilung", "en": "Cure"}, "format": "modifier"},
+            {"key": "display", "label": {"de": "Vorstellung", "en": "Display"}, "format": "modifier"},
+            {"key": "grab", "label": {"de": "Griff", "en": "Grab"}, "format": "modifier"},
+            {"key": "hoard", "label": {"de": "Horten", "en": "Hoard"}, "format": "modifier"},
+            {"key": "search", "label": {"de": "Suche", "en": "Search"}, "format": "modifier"},
+            {"key": "shot", "label": {"de": "Schuss", "en": "Shot"}, "format": "modifier"},
+            {"key": "strike", "label": {"de": "Schlag", "en": "Strike"}, "format": "modifier"},
+            {"key": "study", "label": {"de": "Untersuchung", "en": "Study"}, "format": "modifier"},
+            {"key": "traversal", "label": {"de": "Durchquerung", "en": "Traversal"}, "format": "modifier"}
+          ]
+        },
+        {"key": "traits", "kind": "abilities", "label": {"de": "Eigenschaften", "en": "Traits"}},
+        {"key": "combatOptions", "kind": "abilities", "label": {"de": "Kampfoptionen", "en": "Combat options"}},
+        {"key": "conditions", "kind": "conditions", "label": {"de": "Zustände", "en": "Conditions"}},
+        {"key": "behavior", "kind": "text", "label": {"de": "Verhalten & Zielwahl", "en": "Behavior & targeting"}},
+        {"key": "habitat", "kind": "text", "label": {"de": "Lebensraum", "en": "Habitat"}}
+      ]
+    },
+    {
+      "type": "item",
+      "label": {"de": "Zutat / Gegenstand", "en": "Ingredient / item"},
+      "cardFields": ["style"],
+      "compact": ["details", "properties"],
+      "full": ["details", "properties", "charges"],
+      "blocks": [
+        {
+          "key": "details",
+          "kind": "values",
+          "label": {"de": "Angaben", "en": "Details"},
+          "items": [
+            {"key": "style", "label": {"de": "Stil", "en": "Style"}, "format": "text"},
+            {"key": "rarity", "label": {"de": "Seltenheit", "en": "Rarity"}, "format": "text"}
+          ]
+        },
+        {"key": "properties", "kind": "abilities", "label": {"de": "Wirkung beim Kochen", "en": "Effect when cooked"}},
+        {"key": "charges", "kind": "counters", "label": {"de": "Portionen", "en": "Servings"}}
+      ]
+    },
+    {
+      "type": "clue",
+      "label": {"de": "Hinweis", "en": "Clue"},
+      "cardFields": ["where"],
+      "compact": ["where", "reveals"],
+      "full": ["where", "reveals"],
+      "blocks": [
+        {"key": "where", "kind": "text", "label": {"de": "Fundort", "en": "Found at"}},
+        {"key": "reveals", "kind": "text", "label": {"de": "Weist hin auf", "en": "Points to"}}
+      ]
+    },
+    {
+      "type": "faction",
+      "label": {"de": "Fraktion", "en": "Faction"},
+      "cardFields": ["goal"],
+      "compact": ["goal", "standing"],
+      "full": ["goal", "methods", "standing"],
+      "blocks": [
+        {"key": "goal", "kind": "text", "label": {"de": "Ziel", "en": "Goal"}},
+        {"key": "methods", "kind": "text", "label": {"de": "Mittel", "en": "Methods"}},
+        {"key": "standing", "kind": "counters", "label": {"de": "Ansehen & Uhren", "en": "Standing & clocks"}}
+      ]
+    },
+    {"type": "note", "label": {"de": "Notiz", "en": "Note"}, "cardFields": [], "compact": [], "full": [], "blocks": []}
+  ],
+  "glossary": [
+    {
+      "key": "stride",
+      "term": {"de": "Schritt", "en": "Stride"},
+      "short": {
+        "de": "Abstand zum Monster im Kampf, von 0 (direkt dran) bis 4 (kaum noch eine Bedrohung).",
+        "en": "Distance to the monster in combat, from 0 (right on it) to 4 (barely a threat)."
+      },
+      "color": "neutral"
+    },
+    {
+      "key": "segment",
+      "term": {"de": "Segment", "en": "Part"},
+      "short": {
+        "de": "Ein Körperteil des Monsters (oder dein Werkzeug) mit eigener Beständigkeit. Segment-Schaden trifft es und kostet zugleich gleich viel Kondition; bei 0 gilt der Text „Wenn zerstört“.",
+        "en": "A body part of the monster (or your tool) with its own durability. Part damage hits it and costs as much stamina; at 0 the 'if broken' text applies."
+      },
+      "color": "neutral"
+    },
+    {
+      "key": "harmony",
+      "term": {"de": "Harmonie", "en": "Harmony"},
+      "short": {
+        "de": "Gemeinsame Ressource des Rudels, höchstens 3. Sinkt bei misslungenem Wild-Werden und beim Helfen, steigt bei einer gemeinsamen Mahlzeit.",
+        "en": "The pack's shared resource, at most 3. Drops when going wild fails and when helping, rises when sharing a meal."
+      },
+      "color": "neutral"
+    },
+    {
+      "key": "success",
+      "term": {"de": "Erfolg", "en": "Success"},
+      "short": {
+        "de": "Jeder Stilwürfel (W6) mit 5 oder mehr; der Aktionswürfel zählt nicht mit.",
+        "en": "Every style die (d6) showing 5 or more; the action die doesn't count."
+      },
+      "color": "neutral"
+    },
+    {
+      "key": "actionScore",
+      "term": {"de": "Aktionswert", "en": "Action score"},
+      "short": {
+        "de": "[A]: das Ergebnis des Aktionswürfels; zählt nur, wenn die Probe gelingt.",
+        "en": "[A]: the action die's result; only counts if the test succeeds."
+      },
+      "color": "neutral"
+    },
+    {
+      "key": "focusUp",
+      "term": {"de": "Konzentrieren", "en": "Focus up"},
+      "short": {"de": "Menschlich bleiben: einen W8 als Aktionswürfel dazunehmen.", "en": "Stay human: add a d8 action die."},
+      "color": "neutral"
+    },
+    {
+      "key": "goWild",
+      "term": {"de": "Wild werden", "en": "Go wild"},
+      "short": {
+        "de": "Einen W6 gegen einen W20 als Aktionswürfel tauschen und beschreiben, wie eine Eigenschaft hilft. Misslingt es, sinkt die Harmonie.",
+        "en": "Swap one d6 for a d20 action die and describe how a trait helps. If it fails, Harmony drops."
+      },
+      "color": "neutral"
+    },
+    {
+      "key": "monsterTarget",
+      "term": {"de": "Ziel des Monsters", "en": "Monster's target"},
+      "short": {
+        "de": "Das Monster greift nur sein Ziel an. Zu Rundenbeginn wählt es: Enttarnte zuerst, dann seine besondere Vorliebe, dann den Nächsten.",
+        "en": "The monster only attacks its target. At the start of a round it picks: exposed creatures first, then its special criteria, then the nearest."
+      },
+      "color": "neutral"
+    }
+  ],
+  "lists": {
+    "conditions": [
+      {
+        "key": "discordant",
+        "label": {"de": "Uneinig", "en": "Discordant"},
+        "short": {
+          "de": "Gedanken und Instinkte liegen im Streit: Nachteil auf alle Proben, bis die Harmonie wieder über 0 steigt.",
+          "en": "Thoughts and instincts clash: disadvantage on all tests until Harmony rises above 0."
+        }
+      },
+      {
+        "key": "exposed",
+        "label": {"de": "Enttarnt", "en": "Exposed"},
+        "short": {
+          "de": "Du erleidest doppelten Schaden; endet, wenn du abwehrst oder Schaden durch einen Angriff nimmst.",
+          "en": "You take double damage; ends when you brace or take damage from an attack."
+        }
+      },
+      {
+        "key": "fatigued",
+        "label": {"de": "Erschöpft", "en": "Fatigued"},
+        "short": {
+          "de": "Maximale Kondition sinkt um 1 je Stufe; hebt sich mit Ausgeruht stufenweise auf.",
+          "en": "Maximum stamina drops by 1 per level; cancels out with Rested level by level."
+        },
+        "maxLevel": 10
+      },
+      {
+        "key": "frightened",
+        "label": {"de": "Verängstigt", "en": "Frightened"},
+        "short": {
+          "de": "Nach jeder Probe sinkt [A] um 1 je Stufe; mit 3 Kondition und einer Bekräftigung abschütteln.",
+          "en": "After each test lower [A] by 1 per level; shake it off with 3 stamina and an Assurance."
+        },
+        "maxLevel": 10
+      },
+      {
+        "key": "hidden",
+        "label": {"de": "Versteckt", "en": "Hidden"},
+        "short": {
+          "de": "Deine Angriffe mit Vorteil, Angriffe gegen dich mit Nachteil; du kannst nicht Ziel des Monsters werden. Endet nach deiner nächsten Probe.",
+          "en": "Your attacks have advantage, attacks against you disadvantage; you can't become the monster's target. Ends after your next test."
+        }
+      },
+      {
+        "key": "rested",
+        "label": {"de": "Ausgeruht", "en": "Rested"},
+        "short": {
+          "de": "Maximale Kondition steigt um 1 je Stufe; hebt sich mit Erschöpft stufenweise auf.",
+          "en": "Maximum stamina rises by 1 per level; cancels out with Fatigued level by level."
+        },
+        "maxLevel": 10
+      },
+      {
+        "key": "wounded",
+        "label": {"de": "Verletzt", "en": "Wounded"},
+        "short": {
+          "de": "Stufe 1: Zeichen von Schwäche. Stufe 2: keine Kondition mehr ausgeben. Stufe 3: am Ende – wer weitermacht, stirbt beim nächsten Schaden.",
+          "en": "Level 1: signs of weakness. Level 2: can't spend stamina. Level 3: at your limit – pushing on means the next damage kills you."
+        },
+        "maxLevel": 3
+      }
+    ],
+    "actions": [
+      {
+        "key": "attack",
+        "label": {"de": "Angriff", "en": "Attack"},
+        "short": {
+          "de": "Schlag oder Schuss mit einem Stil: Mächtig (2) [A]×2 Schaden, bei Fehlschlag enttarnt; Präzise (2) [A] Segment-Schaden; Schnell (1) [A] Schaden; Trickreich (1) [A] Segment-Schaden, bei Fehlschlag enttarnt. Jeder Angriff im Zug mit einem anderen Stil.",
+          "en": "Strike or shot with a style: Mighty (2) [A]×2 damage, exposed on failure; Precise (2) [A] part damage; Swift (1) [A] damage; Tricky (1) [A] part damage, exposed on failure. Each attack in a turn uses a different style."
+        },
+        "cost": "1–2"
+      },
+      {
+        "key": "brace",
+        "label": {"de": "Verteidigen", "en": "Brace"},
+        "short": {"de": "Bis zu deinem nächsten Zug halbierst du jeden Schaden.", "en": "Until your next turn, halve all damage you take."},
+        "cost": "2"
+      },
+      {
+        "key": "eat",
+        "label": {"de": "Essen", "en": "Eat"},
+        "short": {"de": "Einen Snack aus der Speisekammer essen.", "en": "Eat a snack from your pantry."},
+        "cost": "1"
+      },
+      {
+        "key": "improvise",
+        "label": {"de": "Improvisieren", "en": "Improvise"},
+        "short": {
+          "de": "Etwas tun, das keine andere Option abdeckt; die Spielleitung legt Kosten und Probe fest.",
+          "en": "Do something no other option covers; the GM sets cost and test."
+        },
+        "cost": "variabel"
+      },
+      {
+        "key": "move",
+        "label": {"de": "Bewegen", "en": "Move"},
+        "short": {
+          "de": "Einen Schritt näher an das Monster oder weiter weg – oder dich einem Rudelmitglied auf 0 Schritten anschließen.",
+          "en": "One stride closer to or farther from the monster – or gather up with a packmate at 0 strides."
+        },
+        "cost": "1"
+      },
+      {
+        "key": "prepare",
+        "label": {"de": "Vorbereiten", "en": "Prepare"},
+        "short": {
+          "de": "Eine zusätzliche Aktion zu Beginn deines nächsten Zuges; einmal pro Zug.",
+          "en": "One extra action at the start of your next turn; once per turn."
+        },
+        "cost": "1"
+      },
+      {
+        "key": "taunt",
+        "label": {"de": "Provozieren", "en": "Taunt"},
+        "short": {"de": "Innerhalb eines Schritts wirst du zum Ziel des Monsters.", "en": "Within 1 stride you become the monster's target."},
+        "cost": "1"
+      },
+      {
+        "key": "help",
+        "label": {"de": "Helfen", "en": "Help"},
+        "short": {
+          "de": "Im Zug eines anderen: beschreibe, wie eine Eigenschaft hilft, gib 1 Harmonie aus und gib Vorteil auf seine Probe.",
+          "en": "On a packmate's turn: describe how a trait helps, spend 1 Harmony and give advantage on their test."
+        },
+        "cost": "1 Harmonie"
+      },
+      {
+        "key": "useTrait",
+        "label": {"de": "Eigenschaft nutzen", "en": "Use a Trait"},
+        "short": {
+          "de": "Kosten stehen bei der Eigenschaft: Aktionen, Erfolge, Kondition oder passiv.",
+          "en": "The trait says its cost: actions, successes, stamina or passive."
+        },
+        "cost": "variabel"
+      }
+    ]
+  },
+  "actionEconomy": [{"key": "action", "label": {"de": "Aktion", "en": "Action"}, "count": 3}],
+  "turnModel": {"kind": "free", "label": {"de": "Hat gehandelt", "en": "Has acted"}},
+  "dice": {
+    "quick": ["W6", "W8", "W20"],
+    "formulaSyntax": "standard",
+    "pool": {"poolDie": "W6", "actionDice": ["W8", "W20"], "successOn": 5, "replacing": ["W20"]}
+  },
+  "ruleLinks": [],
+  "helpers": ["feast-wilderfeast"],
+  "partyResources": [{"key": "harmony", "label": {"de": "Harmonie", "en": "Harmony"}, "max": 3}],
+  "combat": {
+    "extras": [{"key": "strides", "label": {"de": "Schritte", "en": "Strides"}, "min": 0, "max": 4, "side": "party"}],
+    "target": {"label": {"de": "Ziel des Monsters", "en": "Monster's target"}}
+  }
+}

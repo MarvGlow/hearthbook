@@ -12,7 +12,9 @@ import { BlockView } from '../entries/blocks/BlockView';
 import { DraftInput } from '../entries/blocks/DraftInput';
 import { renameEntry, updateEntry } from '../entries/entryRepo';
 import { LinkTextField } from '../entries/LinkTextField';
+import { useClassLevelLabel } from '../entries/useClassLevelLabel';
 import { ImageField } from '../media/ImageField';
+import { PartyResources } from '../party/PartyResources';
 import { ActionCards } from './ActionCards';
 import { ActionTracker } from './ActionTracker';
 import { changeCharacterResource, resourceBlocks } from './playerRepo';
@@ -31,8 +33,8 @@ export function CharacterTab({ character }: { character: KnownEntry }) {
   return (
     <div className="stack player__stack">
       <section className="panel stack" aria-label={t('player.status')}>
-        {resourceBlocks(profile, character.type).map((def) => (
-          <ResourceTracks key={def.key} character={character} def={def} />
+        {resourceBlocks(profile, character.type).map((def, index) => (
+          <ResourceTracks key={def.key} character={character} def={def} hideEmpty={index > 0} />
         ))}
         {quickDefs.length > 0 && (
           <div className="row">
@@ -41,6 +43,7 @@ export function CharacterTab({ character }: { character: KnownEntry }) {
             ))}
           </div>
         )}
+        <PartyResources />
         {conditionsDef && (
           <BlockEditor
             def={conditionsDef}
@@ -60,14 +63,17 @@ export function CharacterTab({ character }: { character: KnownEntry }) {
 }
 
 /** SP2: one bar per resource with +/− and a field for larger amounts (damage, healing). */
-function ResourceTracks({ character, def }: { character: KnownEntry; def: BlockDef }) {
+function ResourceTracks({ character, def, hideEmpty }: { character: KnownEntry; def: BlockDef; hideEmpty: boolean }) {
   const lt = useLocalize();
   const value = blockValueFor(character.blocks, def);
   if (value.kind !== 'resources') return null;
+  // Unused tracks (e.g. spell slots of levels the character does not have) stay out of the way;
+  // the first block (hit points) always shows, so a new character can start there.
+  const items = hideEmpty ? value.items.filter((i) => i.max !== 0 || i.current !== 0) : value.items;
   const labels = new Map((def.items ?? []).map((i) => [i.key, i]));
   return (
     <>
-      {value.items.map((item) => {
+      {items.map((item) => {
         const itemDef = labels.get(item.key);
         const name = itemDef ? lt(itemDef.label) : item.label || lt(def.label);
         const short = itemDef ? lt(itemDef.short ?? itemDef.label) : name;
@@ -173,6 +179,7 @@ function CharacterSheet({ character, skip }: { character: KnownEntry; skip?: str
   const { campaign, profile } = useCampaign();
   const template = getTemplate(profile, character.type);
   const conditions = profile?.lists.conditions ?? [];
+  const classLevel = useClassLevelLabel(profile);
   const setBlock = (key: string, value: BlockValue) => void updateEntry(character.id, { blocks: { [key]: value } });
 
   return (
@@ -186,10 +193,10 @@ function CharacterSheet({ character, skip }: { character: KnownEntry; skip?: str
           <DraftInput value={character.name} onCommit={(name) => void renameEntry(character.id, name)} />
         </label>
         <label className="field">
-          <span className="label">{t('entries.classLevel')}</span>
+          <span className="label">{classLevel.label}</span>
           <DraftInput
             value={character.pc?.classLevel ?? ''}
-            placeholder={t('entries.classLevelPlaceholder')}
+            placeholder={classLevel.placeholder}
             onCommit={(classLevel) => void updateEntry(character.id, { pc: { classLevel } })}
           />
         </label>

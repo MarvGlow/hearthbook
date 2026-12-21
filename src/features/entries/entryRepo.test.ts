@@ -31,7 +31,8 @@ describe('entries', () => {
     const { campaign } = await setup();
     const creature = await createEntry(campaign.id, dnd, { type: 'creature', name: 'Moorschlinger' });
     expect(Object.keys(creature.blocks)).toEqual([
-      'defense', 'hp', 'abilities', 'traits', 'actions', 'conditions', 'behavior', 'habitat',
+      'defense', 'hp', 'abilities', 'details', 'traits', 'actions', 'bonusActions', 'reactions', 'legendary',
+      'conditions', 'behavior', 'habitat',
     ]);
     const pc = await createEntry(campaign.id, dnd, { type: 'player-character', name: 'Ilva' });
     expect(pc.pc?.quickStats).toEqual(['ac', 'hp', 'pp']);

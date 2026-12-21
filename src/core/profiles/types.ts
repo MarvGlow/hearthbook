@@ -19,6 +19,16 @@ export interface BlockDef {
   /** Fixed items. Without items, the user names the items freely (profile "Eigenes"). */
   items?: BlockItemDef[];
   repeatable?: boolean;
+  /** Resources (stage 5, Wilderfeast parts): each item has a text that shows once it is broken (at 0). */
+  brokenText?: boolean;
+  /** Resources (stage 5): false keeps the block out of the combat tracker (e.g. spell slots, hit dice). */
+  inCombat?: boolean;
+  /** Resources (stage 5, Wilderfeast parts): each item also has a description, shown while it is not broken. */
+  itemText?: boolean;
+  /** Resources (stage 5): damage to an item also costs the same amount of the main resource (part damage → stamina). */
+  sharesDamage?: boolean;
+  /** Counters (stage 5, R8): new items are progress clocks with segments. */
+  clock?: boolean;
 }
 
 export interface EntryTypeTemplate {
@@ -35,6 +45,10 @@ export interface EntryTypeTemplate {
   quickStats?: string[];
   /** Player characters (stage 4): block keys a character card carries to the game master. Missing means all blocks. */
   characterCard?: string[];
+  /** Player characters (stage 5): name of the field "Klasse & Stufe" in this system, e.g. "Beruf" or "Fachgebiet". */
+  classLevelLabel?: LocalizedText;
+  /** Stage 5 (R8): quick choices for the status of an entry, e.g. a clue "offen" / "gefunden". */
+  statusOptions?: LocalizedText[];
 }
 
 export interface GlossaryTerm {
@@ -62,6 +76,8 @@ export interface PoolDiceDef {
   poolDie: string;
   actionDice: string[];
   successOn: number;
+  /** Stage 5: action dice that take the place of one pool die (Wilderfeast: going wild with a W20). */
+  replacing?: string[];
 }
 
 /** W3: roll the die twice and keep the higher (advantage) or lower (disadvantage) result. */
@@ -76,6 +92,22 @@ export interface RuleLinkDef {
   urlTemplate: string;
   /** Language the rule source is written in; the term is looked up in that language. */
   language?: string;
+}
+
+/** Stage 5 (K6): a number per combatant, e.g. Wilderfeast distance in strides (0–4). */
+export interface CombatExtraDef {
+  key: string;
+  label: LocalizedText;
+  min: number;
+  max: number;
+  /** Which side has the value; missing means everyone. */
+  side?: 'party' | 'foe';
+}
+
+export interface CombatRulesDef {
+  extras?: CombatExtraDef[];
+  /** Stage 5 (K6): opponents name a target from the party, e.g. the Wilder a monster hunts. */
+  target?: { label: LocalizedText };
 }
 
 export interface SystemProfile {
@@ -94,4 +126,8 @@ export interface SystemProfile {
   dice: { quick: string[]; formulaSyntax: 'standard'; pool?: PoolDiceDef; advantage?: AdvantageDef };
   ruleLinks: RuleLinkDef[];
   helpers?: string[];
+  /** Stage 5: resources the whole party shares (Wilderfeast: Harmonie), kept at the campaign. */
+  partyResources?: { key: string; label: LocalizedText; max: number; start?: number }[];
+  /** Stage 5: extra values and targets in the combat tracker. */
+  combat?: CombatRulesDef;
 }

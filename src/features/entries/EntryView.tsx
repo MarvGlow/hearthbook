@@ -5,6 +5,7 @@ import { DETAIL_LEVELS, type BlockValue, type Entry } from '../../core/model/typ
 import { getBlockDef, getTemplate, parseLevelKey, typeLabel } from '../../core/profiles/registry';
 import { toRichText } from '../../core/links/richText';
 import { useLocalize } from '../../core/profiles/useLocalize';
+import { useClassLevelLabel } from './useClassLevelLabel';
 import { ConfirmDialog } from '../../core/ui/Dialog';
 import { useUi } from '../../core/ui/store';
 import { relativeTime } from '../../core/ui/time';
@@ -254,7 +255,9 @@ export function EntryCompact({ entry }: { entry: Entry }) {
 /** Detail level "full" (I6): everything, editable in place (E3). */
 function EntryFull({ entry }: { entry: KnownEntry }) {
   const { t, i18n } = useTranslation();
+  const lt = useLocalize();
   const { campaign, profile, sessions } = useCampaign();
+  const classLevel = useClassLevelLabel(profile);
   const template = getTemplate(profile, entry.type);
   const conditions = profile?.lists.conditions ?? [];
   const [archiving, setArchiving] = useState(false);
@@ -297,10 +300,10 @@ function EntryFull({ entry }: { entry: KnownEntry }) {
                 />
               </label>
               <label className="field">
-                <span className="label">{t('entries.classLevel')}</span>
+                <span className="label">{classLevel.label}</span>
                 <DraftInput
                   value={entry.pc.classLevel}
-                  placeholder={t('entries.classLevelPlaceholder')}
+                  placeholder={classLevel.placeholder}
                   onCommit={(classLevel) => void updateEntry(entry.id, { pc: { classLevel } })}
                 />
               </label>
@@ -315,6 +318,13 @@ function EntryFull({ entry }: { entry: KnownEntry }) {
                 onCommit={(status) => void updateEntry(entry.id, { status: status.trim() || undefined })}
               />
             </label>
+          )}
+          {!isLibrary && template?.statusOptions && template.statusOptions.length > 0 && (
+            <StatusChoice
+              options={template.statusOptions.map((o) => lt(o))}
+              status={entry.status}
+              onChange={(status) => void updateEntry(entry.id, { status })}
+            />
           )}
           <TagEditor tags={entry.tags} onChange={(tags) => void updateEntry(entry.id, { tags })} />
         </div>
@@ -436,6 +446,34 @@ function EntryFull({ entry }: { entry: KnownEntry }) {
           void archiveEntry(entry.id);
         }}
       />
+    </div>
+  );
+}
+
+/** Stage 5 (R8): quick choices for the status from the template, e.g. a clue "offen" / "gefunden". */
+function StatusChoice({
+  options,
+  status,
+  onChange,
+}: {
+  options: string[];
+  status: string | undefined;
+  onChange: (status: string | undefined) => void;
+}) {
+  const { t } = useTranslation();
+  return (
+    <div className="row" role="group" aria-label={t('entries.statusChoice')}>
+      {options.map((option) => (
+        <button
+          key={option}
+          type="button"
+          className="button button--small"
+          aria-pressed={status === option}
+          onClick={() => onChange(status === option ? undefined : option)}
+        >
+          {option}
+        </button>
+      ))}
     </div>
   );
 }

@@ -2,7 +2,7 @@
 
 Jede Stufe endet mit einem **Test am echten Gerät** durch den Nutzer. Erst wenn alle Abnahmekriterien abgehakt sind, beginnt die nächste Stufe. Anforderungs-IDs verweisen auf `ANFORDERUNGEN.md`.
 
-Reihenfolge: **0 Grundgerüst → 1 Datenkern → 2 Sitzungen & Am Tisch → 3 Kampf, Würfel & Glossar → 4 Spielermodus → 5 Weitere Profile & Versionierung → 6 Karten → 7 Beziehungsnetz → 8 Musik → 9 Zeitleiste & Kalender**
+Reihenfolge: **0 Grundgerüst → 1 Datenkern → 2 Sitzungen & Am Tisch → 3 Kampf, Würfel & Glossar → 4 Spielermodus → 5 Weitere Profile & Versionierung → 6 Zufallstabellen & Generatoren → 7 Karten → 8 Beziehungsnetz → 9 Musik → 10 Zeitleiste & Kalender**
 
 ---
 
@@ -110,7 +110,20 @@ Umfang: Profile D&D 2014, PF2e, Cthulhu, Wilderfeast **gemeinsam mit dem Nutzer 
 
 ---
 
-## Stufe 6 – Karten
+## Stufe 6 – Zufallstabellen & Generatoren
+
+**Ziel:** Beute und Nichtspielercharaktere auf Knopfdruck, passend zum System.
+
+Umfang: ZG1–ZG5. Zufallstabellen als Daten (aus dem Profil, eigene in Kampagne oder Bibliothek) · Loot-Generator · NPC-Generator · Inhalte nur, wo die Lizenz es erlaubt (SRD 5.1/5.2, ORC), sonst eigene erfundene Tabellen.
+
+**Abnahme**
+- [ ] Je System lässt sich Beute würfeln; das Ergebnis landet in der Nachbereitung (Belohnung) oder als neuer Gegenstand.
+- [ ] Je System lässt sich ein NPC würfeln und als neue Person anlegen.
+- [ ] Eine eigene Zufallstabelle lässt sich anlegen, würfeln und in die Bibliothek kopieren.
+
+---
+
+## Stufe 7 – Karten
 
 Umfang: KA1–KA6. Bilder und PDF-Seiten (einmalig mit pdf.js umgewandelt), Ausschnitte, Pins mit Verknüpfungen, Ebenen, Nebel.
 
@@ -122,7 +135,7 @@ Umfang: KA1–KA6. Bilder und PDF-Seiten (einmalig mit pdf.js umgewandelt), Auss
 
 ---
 
-## Stufe 7 – Beziehungsnetz
+## Stufe 8 – Beziehungsnetz
 
 **Ziel:** Orte, Personen, Fraktionen und Gegebenheiten auf einer eigenen Zeichenfläche verknüpfen und darstellen, als Meister und als Spieler.
 
@@ -141,7 +154,7 @@ Umfang: BN1–BN10. Ein Netz pro Kampagne mit Filtern und gespeicherten Ansichte
 
 ---
 
-## Stufe 8 – Musik
+## Stufe 9 – Musik
 
 Umfang: MU1–MU3, P5. Musik-Szenen mit Ambiente-Schichten und Effekten aus dem Kampagnenordner (nur Windows), Überblendung, Steuerung in der Leiste am Tisch.
 
@@ -151,7 +164,7 @@ Umfang: MU1–MU3, P5. Musik-Szenen mit Ambiente-Schichten und Effekten aus dem 
 
 ---
 
-## Stufe 9 – Zeitleiste & Kalender
+## Stufe 10 – Zeitleiste & Kalender
 
 Umfang: Z1, Z2.
 

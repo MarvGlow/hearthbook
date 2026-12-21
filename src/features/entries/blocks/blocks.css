@@ -122,3 +122,80 @@
 .block-view__text {
   white-space: pre-wrap;
 }
+
+/* Stage 5 (R8): progress clocks. */
+.clock {
+  flex: none;
+  vertical-align: middle;
+}
+
+.clock__face {
+  fill: var(--color-raised);
+  stroke: var(--color-line-strong);
+  stroke-width: 1.5;
+}
+
+.clock__filled {
+  fill: var(--color-accent);
+}
+
+.clock__line {
+  stroke: var(--color-line-strong);
+  stroke-width: 1;
+}
+
+.block__broken {
+  margin: 0;
+  padding: var(--space-2);
+  border-left: 3px solid var(--color-critical);
+  background: var(--color-raised);
+}
+
+.block__clock-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+}
+
+/* Values with long names (skills): name and value side by side, in columns. */
+.block__tiles--list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--space-1) var(--space-3);
+}
+
+.block__tiles--list .block__tile {
+  flex-direction: row;
+  justify-content: space-between;
+  width: auto;
+  padding: 0 0 0 var(--space-2);
+  border-width: 0 0 1px;
+  border-radius: 0;
+  background: transparent;
+}
+
+.block__tiles--list .block__tile-label {
+  text-align: left;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: inherit;
+  font-weight: 400;
+  color: var(--color-text);
+}
+
+.block__tiles--list .block__tile-input {
+  flex: 0 0 84px;
+  width: 84px;
+  min-height: 44px;
+}
+
+.block__tiles--list .block__tile-input {
+  border-color: var(--color-line);
+}
+
+.block__item-text {
+  margin: 0;
+  padding-left: var(--space-2);
+  border-left: 3px solid var(--color-line-strong);
+}

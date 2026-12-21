@@ -146,6 +146,15 @@ export function rollTerms(
  * W3: a dice pool (e.g. Wilderfeast): `count` pool dice plus an optional action die;
  * every die showing `successOn` or more is a success. The total is the number of successes.
  */
+/**
+ * Number of pool dice actually rolled: an action die the profile lists in `replacing`
+ * (Wilderfeast: going wild) takes the place of one pool die.
+ */
+export function poolDiceCount(typed: number, actionDie: string | undefined, replacing: string[] | undefined): number {
+  const n = Math.max(1, Math.floor(typed) || 1);
+  return actionDie && replacing?.includes(actionDie) ? n - 1 : n;
+}
+
 export function rollPool(
   count: number,
   poolSides: number,
@@ -156,8 +165,8 @@ export function rollPool(
   const n = Math.max(0, Math.min(MAX_DICE, Math.floor(count)));
   const poolRolls = Array.from({ length: n }, () => die(poolSides));
   const actionRoll = actionSides ? die(actionSides) : undefined;
-  const all = actionRoll === undefined ? poolRolls : [...poolRolls, actionRoll];
-  const successes = all.filter((r) => r >= successOn).length;
+  // Only pool dice count as successes; the action die measures how good a success is ([A]).
+  const successes = poolRolls.filter((r) => r >= successOn).length;
   const pool: PoolOutcome = {
     successOn,
     poolRolls,

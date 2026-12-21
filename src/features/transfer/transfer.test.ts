@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { db } from '../../core/db/database';
+import { FILE_FORMAT_VERSION } from '../../core/db/format';
 import { linkMarker, toRichText } from '../../core/links/richText';
 import { getProfile } from '../../core/profiles/registry';
 import { resetDatabase } from '../../test/db';
@@ -41,7 +42,7 @@ describe('campaign file', () => {
     const { campaign } = await sampleCampaign();
     const file = await buildCampaignFile(campaign.id);
     expect(file.format).toBe('hearthbook.campaign');
-    expect(file.formatVersion).toBe(1);
+    expect(file.formatVersion).toBe(FILE_FORMAT_VERSION);
     expect(file.profile.id).toBe('dnd-2024');
     expect(file.campaign.entryIds).toHaveLength(3);
     expect(file.media).toEqual([{ path: 'medien/orte/treibholz.jpg', kind: 'image' }]);
@@ -92,8 +93,8 @@ describe('campaign file', () => {
       problem: { code: 'newerVersion', version: 99 },
     });
     expect(
-      parseCampaignFile(JSON.stringify({ format: 'hearthbook.campaign', formatVersion: 1, profile: { id: 'pf2e' } })),
-    ).toEqual({ ok: false, problem: { code: 'missingProfile', profileId: 'pf2e' } });
+      parseCampaignFile(JSON.stringify({ format: 'hearthbook.campaign', formatVersion: 1, profile: { id: 'gurps' } })),
+    ).toEqual({ ok: false, problem: { code: 'missingProfile', profileId: 'gurps' } });
   });
 });
 

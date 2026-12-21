@@ -1,0 +1,19 @@
+.party-resource {
+  align-items: center;
+}
+
+.party-resource__label {
+  flex: 1 1 auto;
+}
+
+.party-resource__value {
+  min-width: 4ch;
+  text-align: center;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.party-resource .button {
+  min-width: 44px;
+  min-height: 44px;
+}

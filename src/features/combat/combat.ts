@@ -2,7 +2,8 @@ import { blockValueFor } from '../../core/model/blocks';
 import { newId, nowIso } from '../../core/model/ids';
 import type { Combat, Combatant, CombatantResource, CombatSummary, Entry, Id } from '../../core/model/types';
 import { getTemplate } from '../../core/profiles/registry';
-import type { LocalizedText, SystemProfile } from '../../core/profiles/types';
+import type { CombatExtraDef, LocalizedText, SystemProfile } from '../../core/profiles/types';
+import { isBroken } from '../../core/model/blocks';
 
 /**
  * Combat tracker logic (K1–K8, T6). Pure functions: each returns a new combat and never touches
@@ -53,13 +54,26 @@ export function buildCombatant(
   const conditions: Combatant['conditions'] = [];
   for (const def of template?.blocks ?? []) {
     const value = blockValueFor(entry.blocks, def);
-    if (value.kind === 'resources') {
+    if (value.kind === 'resources' && def.inCombat !== false) {
       for (const item of value.items) {
+        // Unused tracks (e.g. temporary hit points of 0) stay out, except the very first resource.
+        if (resources.length > 0 && item.max === 0 && item.current === 0) continue;
         const itemDef = def.items?.find((i) => i.key === item.key);
         const label = itemDef ? lt(itemDef.short ?? itemDef.label) : (item.label ?? item.key);
         // A creature starts unhurt; a player character keeps its current value, if one is entered.
         const current = side === 'foe' || item.current <= 0 ? item.max : item.current;
-        resources.push({ key: `${def.key}.${item.key}`, label, current: Math.min(current, item.max || current), max: item.max });
+        const resource: CombatantResource = {
+          key: `${def.key}.${item.key}`,
+          label,
+          current: Math.min(current, item.max || current),
+          max: item.max,
+        };
+        if (def.brokenText) {
+          resource.part = true;
+          if (item.brokenText?.trim()) resource.brokenText = item.brokenText;
+        }
+        if (def.sharesDamage) resource.sharesDamage = true;
+        resources.push(resource);
       }
     } else if (value.kind === 'conditions') {
       for (const item of value.items) {
@@ -68,6 +82,8 @@ export function buildCombatant(
     }
   }
   const combatant: Combatant = { id: newId(), entryId: entry.id, name: entry.name, side, resources, conditions };
+  const extras = combatExtras(profile, side);
+  if (extras.length > 0) combatant.extra = Object.fromEntries(extras.map((x) => [x.key, x.min]));
   const valueKey = profile?.turnModel.valueKey;
   if (profile?.turnModel.kind === 'fixed' && valueKey) {
     const order = entryValue(entry, profile, valueKey);
@@ -175,9 +191,43 @@ export function sortCombatants(combat: Combat): Combat {
   return { ...combat, combatants, activeIndex };
 }
 
+/** K6: the profile's extra values (e.g. strides) a combatant of this side has. */
+export function combatExtras(profile: SystemProfile | undefined, side: Combatant['side']): CombatExtraDef[] {
+  return (profile?.combat?.extras ?? []).filter((x) => !x.side || x.side === side);
+}
+
+/** K6: sets an extra value (e.g. strides 0–4), kept within its bounds. */
+export function setExtra(combat: Combat, id: Id, def: CombatExtraDef, value: number, t: Translate, label: string): Combat {
+  const combatant = combat.combatants.find((c) => c.id === id);
+  if (!combatant || !Number.isFinite(value)) return combat;
+  const next = Math.max(def.min, Math.min(def.max, Math.round(value)));
+  if ((combatant.extra?.[def.key] ?? def.min) === next) return combat;
+  const changed = update(combat, id, (c) => ({ ...c, extra: { ...c.extra, [def.key]: next } }));
+  return log(changed, combatant, t('combat.log.extra', { label, value: next }));
+}
+
+/** K6: the combatant this one is after (e.g. a monster's target); undefined clears it. */
+export function setTarget(combat: Combat, id: Id, targetId: Id | undefined, t: Translate): Combat {
+  const combatant = combat.combatants.find((c) => c.id === id);
+  if (!combatant || combatant.targetId === targetId) return combat;
+  const target = combat.combatants.find((c) => c.id === targetId);
+  const changed = update(combat, id, (c) => {
+    const next = { ...c };
+    if (target) next.targetId = target.id;
+    else delete next.targetId;
+    return next;
+  });
+  return log(changed, combatant, target ? t('combat.log.target', { name: target.name }) : t('combat.log.noTarget'));
+}
+
+/** The resource that decides "defeated": the first one with a maximum that is not a part. */
+export function mainResource(combatant: Combatant): CombatantResource | undefined {
+  return combatant.resources.find((r) => r.max > 0 && !r.part) ?? combatant.resources.find((r) => !r.part);
+}
+
 /** First resource with a maximum (e.g. hit points) is at zero. */
 export function isDefeated(combatant: Combatant): boolean {
-  const main = combatant.resources.find((r) => r.max > 0);
+  const main = mainResource(combatant);
   return main !== undefined && main.current <= 0;
 }
 
@@ -224,13 +274,26 @@ export function changeResource(combat: Combat, id: Id, key: string, amount: numb
   if (!combatant || !resource || !Number.isFinite(amount) || amount === 0) return combat;
   const ceiling = resource.max > 0 ? resource.max : Number.POSITIVE_INFINITY;
   const current = Math.max(0, Math.min(ceiling, resource.current + amount));
+  // Part damage (Wilderfeast): the main resource loses the same amount, even if the part is already broken.
+  const main = amount < 0 && resource.sharesDamage ? mainResource(combatant) : undefined;
+  const linked = main && main.key !== key ? main : undefined;
+  const mainCurrent = linked ? Math.max(0, linked.current + amount) : undefined;
   const changed: Combatant = {
     ...combatant,
-    resources: combatant.resources.map((r) => (r.key === key ? { ...r, current } : r)),
+    resources: combatant.resources.map((r) =>
+      r.key === key ? { ...r, current } : linked && r.key === linked.key ? { ...r, current: mainCurrent ?? r.current } : r,
+    ),
   };
   let next = update(combat, id, () => changed);
   const values = { label: resource.label, amount: Math.abs(amount), from: resource.current, to: current };
   next = log(next, combatant, t(amount < 0 ? 'combat.log.damage' : 'combat.log.heal', values));
+  if (linked && mainCurrent !== undefined) {
+    const shared = { label: linked.label, amount: Math.abs(amount), from: linked.current, to: mainCurrent };
+    next = log(next, combatant, t('combat.log.damage', shared));
+  }
+  if (resource.part && !isBroken(resource) && current <= 0 && resource.max > 0) {
+    next = log(next, combatant, t('combat.log.broken', { label: resource.label }));
+  }
   if (!isDefeated(combatant) && isDefeated(changed)) {
     next = log(next, combatant, t(combatant.side === 'foe' ? 'combat.log.defeated' : 'combat.log.down'));
   }

@@ -7,6 +7,7 @@ import { getTemplate, typeLabel } from '../../core/profiles/registry';
 import { useLocalize } from '../../core/profiles/useLocalize';
 import { useUi } from '../../core/ui/store';
 import { clockTime } from '../../core/ui/time';
+import { PartyResources } from '../party/PartyResources';
 import { useCampaign, type KnownEntry } from '../campaign/CampaignContext';
 import { DraftTextarea } from '../entries/blocks/DraftTextarea';
 import { EntryCompact } from '../entries/EntryView';
@@ -319,6 +320,7 @@ function PartyPanel() {
       <h2 id="party-title" className="label">
         {t('table.party')}
       </h2>
+      <PartyResources />
       {party.length === 0 && <p className="muted small">{t('table.noParty')}</p>}
       <ul className="party">
         {party.map((pc) => {

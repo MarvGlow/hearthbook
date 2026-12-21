@@ -119,7 +119,7 @@
       "invalidJson": "Die Datei ist keine Hearthbook-Datei oder beschädigt.",
       "wrongFormat": "Die Datei hat nicht das erwartete Format.",
       "newerVersion": "Die Datei stammt aus einer neueren Hearthbook-Version (Format {{version}}). Bitte aktualisiere die App.",
-      "olderVersion": "Die Datei stammt aus einer älteren Hearthbook-Version (Format {{version}}). Ältere Formate können erst ab einer späteren Version gelesen werden.",
+      "olderVersion": "Die Datei stammt aus einer sehr alten Hearthbook-Version (Format {{version}}), die sich nicht mehr hochrüsten lässt.",
       "missingProfile": "Die Datei braucht das Systemprofil „{{profileId}}“, das in dieser App nicht installiert ist.",
       "notAPackage": "Das ist kein Hearthbook-Paket."
     }
@@ -220,7 +220,8 @@
     "deleteLibraryEntry": "Aus der Bibliothek löschen",
     "createdFromMention": "Leerer Eintrag, angelegt über eine @-Verknüpfung.",
     "lastChange": "Zuletzt:",
-    "statusPlaceholder": "z. B. geflohen, bei Brom"
+    "statusPlaceholder": "z. B. geflohen, bei Brom",
+    "statusChoice": "Status wählen"
   },
   "links": {
     "linkedWith": "Verknüpft mit",
@@ -264,7 +265,11 @@
     "decrease": "{{label}} verringern",
     "increase": "{{label}} erhöhen",
     "empty": "Noch nichts eingetragen.",
-    "moreItems": "+ {{count}} weitere"
+    "moreItems": "+ {{count}} weitere",
+    "brokenText": "Wenn gebrochen",
+    "broken": "gebrochen",
+    "clock": "Uhr",
+    "itemText": "Beschreibung"
   },
   "media": {
     "image": "Bild",
@@ -406,7 +411,8 @@
     "rollPool": "Pool würfeln",
     "successes_one": "{{count}} Erfolg",
     "successes_other": "{{count}} Erfolge",
-    "successOn": "Erfolg ab {{value}}"
+    "successOn": "Erfolg ab {{value}}",
+    "replacingDie": "{{die}} statt eines {{pool}}"
   },
   "recap": {
     "noSession": "Es gibt noch keine Sitzung zum Nachbereiten.",
@@ -501,7 +507,11 @@
       "down": "fällt auf 0",
       "condition": "{{label}}",
       "conditionLevel": "{{label}} {{level}}",
-      "conditionEnds": "{{label}} endet"
+      "conditionEnds": "{{label}} endet",
+      "extra": "{{label}} jetzt {{value}}",
+      "target": "hat jetzt {{name}} im Visier",
+      "noTarget": "hat kein Ziel mehr",
+      "broken": "{{label}} gebrochen"
     },
     "summary": {
       "in": "Kampf in „{{scene}}“",
@@ -509,7 +519,12 @@
       "rounds_other": "{{count}} Runden",
       "foes_one": "{{defeated}} von {{count}} Gegner besiegt",
       "foes_other": "{{defeated}} von {{count}} Gegnern besiegt"
-    }
+    },
+    "partBroken": "{{label}} gebrochen",
+    "targetShort": "Ziel: {{name}}",
+    "noTarget": "Kein Ziel",
+    "extraDown": "{{label}} verringern",
+    "extraUp": "{{label}} erhöhen"
   },
   "glossary": {
     "open": "Kurzinfo zu {{term}}",
@@ -650,5 +665,59 @@
     "suspicionsPlaceholder": "Was vermutest du? Wem traust du? (@ verknüpft)",
     "archivedBanner": "Dieser Eintrag ist archiviert und erscheint in keiner Liste.",
     "archiveMessage": "„{{name}}“ verschwindet aus deinen Listen. Unten unter „Archiviert“ kannst du ihn wiederherstellen."
+  },
+  "encounter2014": {
+    "adjusted": "{{xp}} angepasste EP",
+    "multiplier": "({{xp}} EP × {{factor}} für {{count}} Gegner)",
+    "thresholds": "Schwellen in EP: Leicht {{easy}} · Mittel {{medium}} · Schwer {{hard}} · Tödlich {{deadly}}",
+    "rating": {
+      "none": "Noch keine Gegner mit EP.",
+      "trivial": "Trivial: unter der Schwelle für Leicht.",
+      "easy": "Leicht.",
+      "medium": "Mittel.",
+      "hard": "Schwer.",
+      "deadly": "Tödlich: erreicht die Schwelle für Tödlich."
+    },
+    "source": "EP-Schwellen und Multiplikator nach den Begegnungsregeln von D&D 5e (2014); EP je HG wie im SRD 5.1 (CC-BY-4.0)."
+  },
+  "encounterPf2e": {
+    "noFoes": "Pinne Kreaturen mit Stufe an diese Szene, dann ordnet Hearthbook die Begegnung ein.",
+    "noLevel": "keine Stufe eingetragen",
+    "each": "Stufe {{level}} · je {{xp}} EP",
+    "tooStrong": "Stufe {{level}}: mehr als 4 Stufen über der Gruppe",
+    "adjustment": "Anpassung {{name}}",
+    "adjust": {
+      "weak": "Schwach",
+      "normal": "Normal",
+      "elite": "Elite"
+    },
+    "partyLevel": "Gruppenstufe {{level}}",
+    "budget": "Budget in EP: Trivial {{trivial}} · Gering {{low}} · Mittel {{moderate}} · Ernst {{severe}} · Extrem {{extreme}}",
+    "rating": {
+      "none": "Noch keine Gegner mit Stufe.",
+      "trivial": "Trivial.",
+      "low": "Gering.",
+      "moderate": "Mittel.",
+      "severe": "Ernst.",
+      "extreme": "Extrem: an der Grenze dessen, was die Gruppe schaffen kann.",
+      "above": "Über Extrem: sehr wahrscheinlich tödlich."
+    },
+    "source": "EP nach den Begegnungsregeln von Pathfinder 2e (Spielmechanik unter der ORC-Lizenz)."
+  },
+  "feast": {
+    "title": "Festmahl-Vergleich",
+    "empty": "Pinne ein Monster an diese Szene und lege einen Wilder an, dann vergleicht Hearthbook beide.",
+    "monster": "Monster",
+    "wilder": "Wilder",
+    "name": "Wert",
+    "ahead": "(Monster höher)",
+    "onlyMonster": "Nur das Monster hat:",
+    "nothing": "Monster und Wilder haben noch keine Styles oder Skills mit gleichem Namen.",
+    "hint": "Rot: Hier hat das Monster mehr Stufen. Freie Werte werden über den gleichen Namen verglichen."
+  },
+  "party": {
+    "resources": "Gruppenressourcen",
+    "less": "{{label}} senken",
+    "more": "{{label}} erhöhen"
   }
 }

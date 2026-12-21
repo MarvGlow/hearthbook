@@ -3,6 +3,7 @@ import { useEffect, useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { db } from '../../core/db/database';
 import type { Id } from '../../core/model/types';
+import { useClassLevelLabel } from '../entries/useClassLevelLabel';
 import { getProfile } from '../../core/profiles/registry';
 import { useLocalize } from '../../core/profiles/useLocalize';
 import { Dialog } from '../../core/ui/Dialog';
@@ -54,6 +55,7 @@ function CardImportForm({
   const lt = useLocalize();
   const campaignSelectId = useId();
   const profile = getProfile(card.profile.id);
+  const classLevel = useClassLevelLabel(profile);
   const campaigns = useLiveQuery(
     async () =>
       (await db.campaigns.filter((c) => c.role === 'gm' && c.archived === 0 && c.profileId === card.profile.id).toArray()).sort(
@@ -109,7 +111,7 @@ function CardImportForm({
     );
   }
 
-  const labels = { classLevel: t('entries.classLevel'), image: t('characterCard.image') };
+  const labels = { classLevel: classLevel.label, image: t('characterCard.image') };
   const changes = entry ? cardChanges(card, entry, profile, labels) : [];
   const isChecked = (key: string) => !unchecked.has(key) && (key !== 'image' || imageOk);
 

@@ -249,3 +249,18 @@
   appearance: none;
   margin: 0;
 }
+
+/* Stage 5 (K6): extra values such as strides. */
+.combat__extra {
+  align-items: center;
+}
+
+.combat__extra .label {
+  flex: 1 1 auto;
+}
+
+.combat__extra-value {
+  min-width: 2ch;
+  text-align: center;
+  font-weight: 600;
+}

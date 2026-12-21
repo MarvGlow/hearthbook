@@ -146,7 +146,7 @@ interface Scene {
   title: string;
   plan: RichText;
   pinnedEntryIds: Id[];
-  musicSceneId?: Id;            // ab Stufe 8
+  musicSceneId?: Id;            // ab Stufe 9
   playedAt?: string;
 }
 
@@ -346,3 +346,17 @@ Felder, die beim Bauen von Stufe 4 dazugekommen sind (nichts wurde umbenannt ode
 - `blocks` enthält den **ganzen Charakterbogen** (alle Bausteine der Vorlage, auch Inventar und Ziele), damit eine Karte einen spielbaren Charakter beschreibt. Ein Profil kann das mit `characterCard` einschränken; die mitgelieferten Profile tun das nicht.
 - Import beim Meister: Vorschlag nach `originId`, sonst nach Name. Die App zeigt, welche Felder sich unterscheiden (Klasse & Stufe, einzelne Bausteine, Bild); jedes lässt sich abwählen. Meisternotiz, Verlauf, Text, Status und Tags bleiben immer unverändert. Das Bild ist nur ein Verweis: Es wird nur angeboten, wenn die Datei im Kampagnenordner des Meisters liegt.
 - Ohne passenden SC kann die Karte als neuer Spielercharakter angelegt werden.
+
+## Ergänzungen in Stufe 5
+
+Felder, die beim Bauen von Stufe 5 dazugekommen sind (nichts wurde umbenannt oder entfernt):
+
+- **Formatversion 2** für alle Dateien (Kampagnendatei, Paket, Bibliothek, Charakter-Karte). Änderung: Ein Zähler trägt `segments` nur noch, wenn er eine **Fortschrittsuhr** ist. Version 1 hatte bei jedem Zähler mit Maximum `segments` = Maximum gesetzt.
+- **Hochrüsten (X8):** `src/core/db/upgrade.ts` hebt eine Datei Schritt für Schritt von ihrer Version auf die aktuelle (1 → 2 → …). Das passiert beim Einlesen, vor allen Prüfungen; neuere Versionen werden weiter abgelehnt, Versionen ohne Weg (z. B. 0) mit verständlicher Meldung. Die Browser-Datenbank wird beim ersten Start mit demselben Schritt hochgerüstet (Dexie-Version 3).
+- Neue Formatänderungen: Konstante `FILE_FORMAT_VERSION` erhöhen, pro Dateiformat einen Schritt in `upgrade.ts` ergänzen, bei Bedarf die Datenbank ebenso, Test mit einer Datei der alten Version.
+- `CombatantResource.part?` und `brokenText?` – Teile (Wilderfeast) im laufenden Kampf.
+- `Combatant.extra` wird genutzt (z. B. `{ strides: 2 }`), dazu `Combatant.targetId?` (Ziel eines Monsters).
+- `Scene.foeAdjustments?: Record<Id, -1 | 1>` – Elite (+1) oder Schwach (−1) für den PF2e-Begegnungsrechner. Beim Import als Kopie werden `foeCounts` und `foeAdjustments` mit den neuen IDs umgeschrieben.
+- Hinweis-Status (Cthulhu) steht im vorhandenen Feld `Entry.status`.
+- Ressourcen-Items können `text?` tragen (Beschreibung eines Werkzeugs oder Segments, solange es heil ist). `CombatantResource.sharesDamage?` gibt Schaden an einem Teil an die Haupt-Ressource weiter.
+- `Campaign.partyResources?: Record<string, number>` – Gruppenwerte nach Schlüssel aus dem Profil (z. B. `{ harmony: 2 }`). Fehlt der Wert, gilt der Startwert bzw. das Maximum aus dem Profil.

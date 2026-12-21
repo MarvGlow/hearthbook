@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { db } from '../../core/db/database';
+import { FILE_FORMAT_VERSION } from '../../core/db/format';
 import { extractLinks, linkMarker, toRichText } from '../../core/links/richText';
 import { getProfile } from '../../core/profiles/registry';
 import { resetDatabase } from '../../test/db';
@@ -190,25 +191,19 @@ describe('character card (X6)', () => {
     });
     const card = buildCharacterCard(fromRecord((await db.entries.get(myIlva.id))!), dnd!);
     expect(card.format).toBe('hearthbook.character');
-    expect(card.formatVersion).toBe(1);
+    expect(card.formatVersion).toBe(FILE_FORMAT_VERSION);
     expect(card.profile.id).toBe('dnd-2024');
     expect(card.character).toMatchObject({ originId: ilva.id, name: 'Ilva', playerName: 'Anna', classLevel: 'Waldläuferin 4' });
     // The whole sheet (a playable character), but never the notes.
-    expect(Object.keys(card.character.blocks).sort()).toEqual([
-      'abilities',
-      'conditions',
-      'defense',
-      'features',
-      'goals',
-      'hp',
-      'inventory',
-      'senses',
-    ]);
+    expect(Object.keys(card.character.blocks).sort()).toEqual(
+      dnd!.types.find((t) => t.type === 'player-character')!.blocks.map((b) => b.key).sort(),
+    );
+    expect(Object.keys(card.character.blocks)).toEqual(expect.arrayContaining(['inventory', 'goals', 'skills', 'spells']));
     expect(serialize(card)).not.toContain('Meine Notiz');
 
     const parsed = parseCharacterCard(serialize(card));
     expect(parsed.ok).toBe(true);
-    expect(parseCharacterCard(serialize({ ...card, formatVersion: 2 })).ok).toBe(false);
+    expect(parseCharacterCard(serialize({ ...card, formatVersion: 3 })).ok).toBe(false);
     expect(parseCharacterCard(serialize({ ...card, profile: { id: 'unknown' } })).ok).toBe(false);
   });
 
@@ -236,7 +231,7 @@ describe('character card (X6)', () => {
     );
     const after = fromRecord((await db.entries.get(ilva.id))!);
     expect(after.pc?.classLevel).toBe('Waldläuferin 4');
-    expect(after.blocks.hp).toEqual({ kind: 'resources', items: [{ key: 'hp', current: 31, max: 36 }] });
+    expect(after.blocks.hp).toMatchObject({ kind: 'resources', items: expect.arrayContaining([{ key: 'hp', current: 31, max: 36 }]) });
     expect(after.gmNote).toBe('Ihr Bruder lebt.');
     expect(after.history).toHaveLength(1);
     expect(after.summary).toBe('Fährtenleserin');

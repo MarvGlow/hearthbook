@@ -65,7 +65,6 @@
 
 .encounter__zone--low {
   left: 0;
-  border-radius: 5px 0 0 5px;
   background: color-mix(in srgb, var(--color-good) 45%, transparent);
 }
 
@@ -90,4 +89,32 @@
 .encounter__rating--above {
   color: var(--color-critical);
   font-weight: 600;
+}
+
+/* R7: feast comparison. */
+.feast {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.feast caption {
+  text-align: left;
+  padding-bottom: var(--space-1);
+}
+
+.feast th,
+.feast td {
+  padding: var(--space-1) var(--space-2);
+  border-bottom: 1px solid var(--color-line);
+  text-align: left;
+}
+
+.feast td {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.feast__ahead td:first-of-type {
+  color: var(--color-critical);
+  font-weight: 700;
 }

@@ -1,7 +1,7 @@
 {
   "id": "dnd-2024",
   "name": "D&D 5e (2024)",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "license": {
     "text": {
@@ -10,204 +10,613 @@
     },
     "url": "https://creativecommons.org/licenses/by/4.0/"
   },
-  "presets": { "modules": ["entries", "sessions", "combat", "dice"], "accent": "#e3a94f" },
-
+  "presets": {"modules": ["entries", "sessions", "combat", "dice"], "accent": "#e3a94f"},
   "types": [
     {
       "type": "player-character",
-      "label": { "de": "Spielercharakter", "en": "Player character" },
+      "label": {"de": "Spielercharakter", "en": "Player character"},
       "cardFields": ["playerName", "classLevel"],
       "compact": ["defense", "hp", "senses", "conditions"],
-      "full": ["defense", "hp", "senses", "abilities", "conditions", "features", "inventory", "goals"],
+      "full": [
+        "defense",
+        "hp",
+        "hitDice",
+        "deathSaves",
+        "inspiration",
+        "abilities",
+        "saves",
+        "skills",
+        "senses",
+        "conditions",
+        "attacks",
+        "spellcasting",
+        "spellSlots",
+        "spells",
+        "features",
+        "proficiencies",
+        "inventory",
+        "coins",
+        "origin",
+        "goals"
+      ],
       "quickStats": ["ac", "hp", "pp"],
       "blocks": [
-        { "key": "defense", "kind": "values", "label": { "de": "Kampfwerte", "en": "Combat" }, "items": [
-          { "key": "ac", "label": { "de": "Rüstungsklasse", "en": "Armor Class" }, "short": { "de": "RK", "en": "AC" }, "format": "number" },
-          { "key": "init", "label": { "de": "Initiative", "en": "Initiative" }, "short": { "de": "Ini", "en": "Init" }, "format": "modifier" },
-          { "key": "speed", "label": { "de": "Bewegung", "en": "Speed" }, "format": "text" }
-        ] },
-        { "key": "hp", "kind": "resources", "label": { "de": "Trefferpunkte", "en": "Hit Points" }, "items": [
-          { "key": "hp", "label": { "de": "Trefferpunkte", "en": "Hit Points" }, "short": { "de": "TP", "en": "HP" } }
-        ] },
-        { "key": "senses", "kind": "values", "label": { "de": "Sinne", "en": "Senses" }, "items": [
-          { "key": "pp", "label": { "de": "Passive Wahrnehmung", "en": "Passive Perception" }, "short": { "de": "PW", "en": "PP" }, "format": "number" }
-        ] },
-        { "key": "abilities", "kind": "values", "label": { "de": "Attribute", "en": "Abilities" }, "items": [
-          { "key": "str", "label": { "de": "Stärke", "en": "Strength" }, "short": { "de": "STÄ", "en": "STR" }, "format": "number" },
-          { "key": "dex", "label": { "de": "Geschicklichkeit", "en": "Dexterity" }, "short": { "de": "GES", "en": "DEX" }, "format": "number" },
-          { "key": "con", "label": { "de": "Konstitution", "en": "Constitution" }, "short": { "de": "KON", "en": "CON" }, "format": "number" },
-          { "key": "int", "label": { "de": "Intelligenz", "en": "Intelligence" }, "short": { "de": "INT", "en": "INT" }, "format": "number" },
-          { "key": "wis", "label": { "de": "Weisheit", "en": "Wisdom" }, "short": { "de": "WEI", "en": "WIS" }, "format": "number" },
-          { "key": "cha", "label": { "de": "Charisma", "en": "Charisma" }, "short": { "de": "CHA", "en": "CHA" }, "format": "number" }
-        ] },
-        { "key": "conditions", "kind": "conditions", "label": { "de": "Zustände", "en": "Conditions" } },
-        { "key": "features", "kind": "abilities", "label": { "de": "Merkmale", "en": "Features" } },
-        { "key": "inventory", "kind": "counters", "label": { "de": "Inventar", "en": "Inventory" } },
-        { "key": "goals", "kind": "text", "label": { "de": "Ziele & Haken", "en": "Goals & hooks" } }
+        {
+          "key": "defense",
+          "kind": "values",
+          "label": {"de": "Kampfwerte", "en": "Combat"},
+          "items": [
+            {"key": "ac", "label": {"de": "Rüstungsklasse", "en": "Armor Class"}, "short": {"de": "RK", "en": "AC"}, "format": "number"},
+            {"key": "init", "label": {"de": "Initiative", "en": "Initiative"}, "short": {"de": "Ini", "en": "Init"}, "format": "modifier"},
+            {"key": "speed", "label": {"de": "Bewegung", "en": "Speed"}, "format": "text"},
+            {"key": "prof", "label": {"de": "Übungsbonus", "en": "Proficiency Bonus"}, "short": {"de": "ÜB", "en": "PB"}, "format": "modifier"}
+          ]
+        },
+        {
+          "key": "hp",
+          "kind": "resources",
+          "label": {"de": "Trefferpunkte", "en": "Hit Points"},
+          "items": [
+            {"key": "hp", "label": {"de": "Trefferpunkte", "en": "Hit Points"}, "short": {"de": "TP", "en": "HP"}},
+            {"key": "temp", "label": {"de": "Temporäre Trefferpunkte", "en": "Temporary Hit Points"}, "short": {"de": "Temp. TP", "en": "Temp HP"}}
+          ]
+        },
+        {
+          "key": "hitDice",
+          "kind": "resources",
+          "label": {"de": "Trefferwürfel", "en": "Hit Dice"},
+          "items": [{"key": "hd", "label": {"de": "Trefferwürfel", "en": "Hit Dice"}, "short": {"de": "TW", "en": "HD"}}],
+          "inCombat": false
+        },
+        {
+          "key": "deathSaves",
+          "kind": "resources",
+          "label": {"de": "Todesrettungswürfe", "en": "Death Saving Throws"},
+          "items": [
+            {"key": "successes", "label": {"de": "Erfolge", "en": "Successes"}},
+            {"key": "failures", "label": {"de": "Fehlschläge", "en": "Failures"}}
+          ]
+        },
+        {
+          "key": "inspiration",
+          "kind": "resources",
+          "label": {"de": "Heldenhafte Inspiration", "en": "Heroic Inspiration"},
+          "items": [{"key": "inspiration", "label": {"de": "Heldenhafte Inspiration", "en": "Heroic Inspiration"}}],
+          "inCombat": false
+        },
+        {
+          "key": "senses",
+          "kind": "values",
+          "label": {"de": "Sinne", "en": "Senses"},
+          "items": [
+            {"key": "pp", "label": {"de": "Passive Wahrnehmung", "en": "Passive Perception"}, "short": {"de": "PW", "en": "PP"}, "format": "number"}
+          ]
+        },
+        {
+          "key": "abilities",
+          "kind": "values",
+          "label": {"de": "Attribute", "en": "Abilities"},
+          "items": [
+            {"key": "str", "label": {"de": "Stärke", "en": "Strength"}, "short": {"de": "STÄ", "en": "STR"}, "format": "number"},
+            {"key": "dex", "label": {"de": "Geschicklichkeit", "en": "Dexterity"}, "short": {"de": "GES", "en": "DEX"}, "format": "number"},
+            {"key": "con", "label": {"de": "Konstitution", "en": "Constitution"}, "short": {"de": "KON", "en": "CON"}, "format": "number"},
+            {"key": "int", "label": {"de": "Intelligenz", "en": "Intelligence"}, "short": {"de": "INT", "en": "INT"}, "format": "number"},
+            {"key": "wis", "label": {"de": "Weisheit", "en": "Wisdom"}, "short": {"de": "WEI", "en": "WIS"}, "format": "number"},
+            {"key": "cha", "label": {"de": "Charisma", "en": "Charisma"}, "short": {"de": "CHA", "en": "CHA"}, "format": "number"}
+          ]
+        },
+        {
+          "key": "saves",
+          "kind": "values",
+          "label": {"de": "Rettungswürfe", "en": "Saving Throws"},
+          "items": [
+            {"key": "saveStr", "label": {"de": "Stärke", "en": "Strength"}, "short": {"de": "STÄ", "en": "STR"}, "format": "modifier"},
+            {"key": "saveDex", "label": {"de": "Geschicklichkeit", "en": "Dexterity"}, "short": {"de": "GES", "en": "DEX"}, "format": "modifier"},
+            {"key": "saveCon", "label": {"de": "Konstitution", "en": "Constitution"}, "short": {"de": "KON", "en": "CON"}, "format": "modifier"},
+            {"key": "saveInt", "label": {"de": "Intelligenz", "en": "Intelligence"}, "short": {"de": "INT", "en": "INT"}, "format": "modifier"},
+            {"key": "saveWis", "label": {"de": "Weisheit", "en": "Wisdom"}, "short": {"de": "WEI", "en": "WIS"}, "format": "modifier"},
+            {"key": "saveCha", "label": {"de": "Charisma", "en": "Charisma"}, "short": {"de": "CHA", "en": "CHA"}, "format": "modifier"}
+          ]
+        },
+        {
+          "key": "skills",
+          "kind": "values",
+          "label": {"de": "Fertigkeiten", "en": "Skills"},
+          "items": [
+            {"key": "acrobatics", "label": {"de": "Akrobatik", "en": "Acrobatics"}, "format": "modifier"},
+            {"key": "animalHandling", "label": {"de": "Mit Tieren umgehen", "en": "Animal Handling"}, "format": "modifier"},
+            {"key": "arcana", "label": {"de": "Arkane Kunde", "en": "Arcana"}, "format": "modifier"},
+            {"key": "athletics", "label": {"de": "Athletik", "en": "Athletics"}, "format": "modifier"},
+            {"key": "deception", "label": {"de": "Täuschen", "en": "Deception"}, "format": "modifier"},
+            {"key": "history", "label": {"de": "Geschichte", "en": "History"}, "format": "modifier"},
+            {"key": "insight", "label": {"de": "Motiv erkennen", "en": "Insight"}, "format": "modifier"},
+            {"key": "intimidation", "label": {"de": "Einschüchtern", "en": "Intimidation"}, "format": "modifier"},
+            {"key": "investigation", "label": {"de": "Nachforschungen", "en": "Investigation"}, "format": "modifier"},
+            {"key": "medicine", "label": {"de": "Heilkunde", "en": "Medicine"}, "format": "modifier"},
+            {"key": "nature", "label": {"de": "Naturkunde", "en": "Nature"}, "format": "modifier"},
+            {"key": "perception", "label": {"de": "Wahrnehmung", "en": "Perception"}, "format": "modifier"},
+            {"key": "performance", "label": {"de": "Auftreten", "en": "Performance"}, "format": "modifier"},
+            {"key": "persuasion", "label": {"de": "Überzeugen", "en": "Persuasion"}, "format": "modifier"},
+            {"key": "religion", "label": {"de": "Religion", "en": "Religion"}, "format": "modifier"},
+            {"key": "sleightOfHand", "label": {"de": "Fingerfertigkeit", "en": "Sleight of Hand"}, "format": "modifier"},
+            {"key": "stealth", "label": {"de": "Heimlichkeit", "en": "Stealth"}, "format": "modifier"},
+            {"key": "survival", "label": {"de": "Überlebenskunst", "en": "Survival"}, "format": "modifier"}
+          ]
+        },
+        {"key": "conditions", "kind": "conditions", "label": {"de": "Zustände", "en": "Conditions"}},
+        {"key": "attacks", "kind": "abilities", "label": {"de": "Angriffe", "en": "Attacks"}},
+        {
+          "key": "spellcasting",
+          "kind": "values",
+          "label": {"de": "Zauberwirken", "en": "Spellcasting"},
+          "items": [
+            {"key": "spellAbility", "label": {"de": "Zauberattribut", "en": "Spellcasting Ability"}, "format": "text"},
+            {"key": "spellDc", "label": {"de": "Zauberrettungswurf-SG", "en": "Spell Save DC"}, "short": {"de": "SG", "en": "DC"}, "format": "number"},
+            {
+              "key": "spellAttack",
+              "label": {"de": "Zauberangriffsbonus", "en": "Spell Attack Bonus"},
+              "short": {"de": "Angriff", "en": "Attack"},
+              "format": "modifier"
+            }
+          ]
+        },
+        {
+          "key": "spellSlots",
+          "kind": "resources",
+          "label": {"de": "Zauberplätze", "en": "Spell Slots"},
+          "items": [
+            {"key": "slot1", "label": {"de": "Grad 1", "en": "Level 1"}},
+            {"key": "slot2", "label": {"de": "Grad 2", "en": "Level 2"}},
+            {"key": "slot3", "label": {"de": "Grad 3", "en": "Level 3"}},
+            {"key": "slot4", "label": {"de": "Grad 4", "en": "Level 4"}},
+            {"key": "slot5", "label": {"de": "Grad 5", "en": "Level 5"}},
+            {"key": "slot6", "label": {"de": "Grad 6", "en": "Level 6"}},
+            {"key": "slot7", "label": {"de": "Grad 7", "en": "Level 7"}},
+            {"key": "slot8", "label": {"de": "Grad 8", "en": "Level 8"}},
+            {"key": "slot9", "label": {"de": "Grad 9", "en": "Level 9"}}
+          ],
+          "inCombat": false
+        },
+        {"key": "spells", "kind": "abilities", "label": {"de": "Zauber", "en": "Spells"}},
+        {"key": "features", "kind": "abilities", "label": {"de": "Merkmale", "en": "Features"}},
+        {
+          "key": "proficiencies",
+          "kind": "text",
+          "label": {"de": "Übung: Rüstung, Waffen, Werkzeuge, Sprachen", "en": "Training: armor, weapons, tools, languages"}
+        },
+        {"key": "inventory", "kind": "counters", "label": {"de": "Inventar", "en": "Inventory"}},
+        {
+          "key": "coins",
+          "kind": "values",
+          "label": {"de": "Münzen", "en": "Coins"},
+          "items": [
+            {"key": "cp", "label": {"de": "Kupfermünzen", "en": "Copper"}, "short": {"de": "KM", "en": "CP"}, "format": "number"},
+            {"key": "sp", "label": {"de": "Silbermünzen", "en": "Silver"}, "short": {"de": "SM", "en": "SP"}, "format": "number"},
+            {"key": "ep", "label": {"de": "Elektrummünzen", "en": "Electrum"}, "short": {"de": "EM", "en": "EP"}, "format": "number"},
+            {"key": "gp", "label": {"de": "Goldmünzen", "en": "Gold"}, "short": {"de": "GM", "en": "GP"}, "format": "number"},
+            {"key": "pt", "label": {"de": "Platinmünzen", "en": "Platinum"}, "short": {"de": "PM", "en": "PP"}, "format": "number"}
+          ]
+        },
+        {
+          "key": "origin",
+          "kind": "text",
+          "label": {"de": "Herkunft: Spezies, Hintergrund, Gesinnung", "en": "Origin: species, background, alignment"}
+        },
+        {"key": "goals", "kind": "text", "label": {"de": "Ziele & Haken", "en": "Goals & hooks"}}
       ]
     },
     {
       "type": "person",
-      "label": { "de": "Person", "en": "Person" },
+      "label": {"de": "Person", "en": "Person"},
       "cardFields": ["role"],
       "compact": ["role", "behavior"],
       "full": ["role", "behavior", "wants"],
       "blocks": [
-        { "key": "role", "kind": "text", "label": { "de": "Rolle", "en": "Role" } },
-        { "key": "behavior", "kind": "text", "label": { "de": "Auftreten", "en": "Manner" } },
-        { "key": "wants", "kind": "text", "label": { "de": "Will", "en": "Wants" } }
+        {"key": "role", "kind": "text", "label": {"de": "Rolle", "en": "Role"}},
+        {"key": "behavior", "kind": "text", "label": {"de": "Auftreten", "en": "Manner"}},
+        {"key": "wants", "kind": "text", "label": {"de": "Will", "en": "Wants"}}
       ]
     },
     {
       "type": "place",
-      "label": { "de": "Ort", "en": "Place" },
+      "label": {"de": "Ort", "en": "Place"},
       "cardFields": ["region"],
       "compact": ["region", "senses"],
       "full": ["region", "senses", "features"],
       "blocks": [
-        { "key": "region", "kind": "text", "label": { "de": "Lage", "en": "Location" } },
-        { "key": "senses", "kind": "text", "label": { "de": "Eindruck", "en": "Impression" } },
-        { "key": "features", "kind": "text", "label": { "de": "Besonderheiten", "en": "Features" } }
+        {"key": "region", "kind": "text", "label": {"de": "Lage", "en": "Location"}},
+        {"key": "senses", "kind": "text", "label": {"de": "Eindruck", "en": "Impression"}},
+        {"key": "features", "kind": "text", "label": {"de": "Besonderheiten", "en": "Features"}}
       ]
     },
     {
       "type": "creature",
-      "label": { "de": "Kreatur", "en": "Creature" },
+      "label": {"de": "Kreatur", "en": "Creature"},
       "cardFields": ["cr"],
       "compact": ["defense", "hp", "conditions", "actions:2", "behavior"],
-      "full": ["defense", "hp", "abilities", "traits", "actions", "conditions", "behavior", "habitat"],
+      "full": [
+        "defense",
+        "hp",
+        "abilities",
+        "details",
+        "traits",
+        "actions",
+        "bonusActions",
+        "reactions",
+        "legendary",
+        "conditions",
+        "behavior",
+        "habitat"
+      ],
       "blocks": [
-        { "key": "defense", "kind": "values", "label": { "de": "Kampfwerte", "en": "Combat" }, "items": [
-          { "key": "ac", "label": { "de": "Rüstungsklasse", "en": "Armor Class" }, "short": { "de": "RK", "en": "AC" }, "format": "number" },
-          { "key": "init", "label": { "de": "Initiative", "en": "Initiative" }, "short": { "de": "Ini", "en": "Init" }, "format": "modifier" },
-          { "key": "speed", "label": { "de": "Bewegung", "en": "Speed" }, "format": "text" },
-          { "key": "cr", "label": { "de": "Herausforderungsgrad", "en": "Challenge Rating" }, "short": { "de": "HG", "en": "CR" }, "format": "text" },
-          { "key": "xp", "label": { "de": "Erfahrungspunkte", "en": "Experience Points" }, "short": { "de": "EP", "en": "XP" }, "format": "number" }
-        ] },
-        { "key": "hp", "kind": "resources", "label": { "de": "Trefferpunkte", "en": "Hit Points" }, "items": [
-          { "key": "hp", "label": { "de": "Trefferpunkte", "en": "Hit Points" }, "short": { "de": "TP", "en": "HP" } }
-        ] },
-        { "key": "abilities", "kind": "values", "label": { "de": "Attribute", "en": "Abilities" }, "items": [
-          { "key": "str", "label": { "de": "Stärke", "en": "Strength" }, "short": { "de": "STÄ", "en": "STR" }, "format": "number" },
-          { "key": "dex", "label": { "de": "Geschicklichkeit", "en": "Dexterity" }, "short": { "de": "GES", "en": "DEX" }, "format": "number" },
-          { "key": "con", "label": { "de": "Konstitution", "en": "Constitution" }, "short": { "de": "KON", "en": "CON" }, "format": "number" },
-          { "key": "int", "label": { "de": "Intelligenz", "en": "Intelligence" }, "short": { "de": "INT", "en": "INT" }, "format": "number" },
-          { "key": "wis", "label": { "de": "Weisheit", "en": "Wisdom" }, "short": { "de": "WEI", "en": "WIS" }, "format": "number" },
-          { "key": "cha", "label": { "de": "Charisma", "en": "Charisma" }, "short": { "de": "CHA", "en": "CHA" }, "format": "number" }
-        ] },
-        { "key": "traits", "kind": "abilities", "label": { "de": "Merkmale", "en": "Traits" } },
-        { "key": "actions", "kind": "abilities", "label": { "de": "Aktionen", "en": "Actions" } },
-        { "key": "conditions", "kind": "conditions", "label": { "de": "Zustände", "en": "Conditions" } },
-        { "key": "behavior", "kind": "text", "label": { "de": "Verhalten", "en": "Behavior" } },
-        { "key": "habitat", "kind": "text", "label": { "de": "Lebensraum", "en": "Habitat" } }
+        {
+          "key": "defense",
+          "kind": "values",
+          "label": {"de": "Kampfwerte", "en": "Combat"},
+          "items": [
+            {"key": "ac", "label": {"de": "Rüstungsklasse", "en": "Armor Class"}, "short": {"de": "RK", "en": "AC"}, "format": "number"},
+            {"key": "init", "label": {"de": "Initiative", "en": "Initiative"}, "short": {"de": "Ini", "en": "Init"}, "format": "modifier"},
+            {"key": "speed", "label": {"de": "Bewegung", "en": "Speed"}, "format": "text"},
+            {"key": "cr", "label": {"de": "Herausforderungsgrad", "en": "Challenge Rating"}, "short": {"de": "HG", "en": "CR"}, "format": "text"},
+            {"key": "xp", "label": {"de": "Erfahrungspunkte", "en": "Experience Points"}, "short": {"de": "EP", "en": "XP"}, "format": "number"}
+          ]
+        },
+        {
+          "key": "hp",
+          "kind": "resources",
+          "label": {"de": "Trefferpunkte", "en": "Hit Points"},
+          "items": [{"key": "hp", "label": {"de": "Trefferpunkte", "en": "Hit Points"}, "short": {"de": "TP", "en": "HP"}}]
+        },
+        {
+          "key": "abilities",
+          "kind": "values",
+          "label": {"de": "Attribute", "en": "Abilities"},
+          "items": [
+            {"key": "str", "label": {"de": "Stärke", "en": "Strength"}, "short": {"de": "STÄ", "en": "STR"}, "format": "number"},
+            {"key": "dex", "label": {"de": "Geschicklichkeit", "en": "Dexterity"}, "short": {"de": "GES", "en": "DEX"}, "format": "number"},
+            {"key": "con", "label": {"de": "Konstitution", "en": "Constitution"}, "short": {"de": "KON", "en": "CON"}, "format": "number"},
+            {"key": "int", "label": {"de": "Intelligenz", "en": "Intelligence"}, "short": {"de": "INT", "en": "INT"}, "format": "number"},
+            {"key": "wis", "label": {"de": "Weisheit", "en": "Wisdom"}, "short": {"de": "WEI", "en": "WIS"}, "format": "number"},
+            {"key": "cha", "label": {"de": "Charisma", "en": "Charisma"}, "short": {"de": "CHA", "en": "CHA"}, "format": "number"}
+          ]
+        },
+        {
+          "key": "details",
+          "kind": "text",
+          "label": {"de": "Rettungswürfe, Fertigkeiten, Sinne, Sprachen", "en": "Saving throws, skills, senses, languages"}
+        },
+        {"key": "traits", "kind": "abilities", "label": {"de": "Merkmale", "en": "Traits"}},
+        {"key": "actions", "kind": "abilities", "label": {"de": "Aktionen", "en": "Actions"}},
+        {"key": "bonusActions", "kind": "abilities", "label": {"de": "Bonusaktionen", "en": "Bonus Actions"}},
+        {"key": "reactions", "kind": "abilities", "label": {"de": "Reaktionen", "en": "Reactions"}},
+        {"key": "legendary", "kind": "abilities", "label": {"de": "Legendäre Aktionen", "en": "Legendary Actions"}},
+        {"key": "conditions", "kind": "conditions", "label": {"de": "Zustände", "en": "Conditions"}},
+        {"key": "behavior", "kind": "text", "label": {"de": "Verhalten", "en": "Behavior"}},
+        {"key": "habitat", "kind": "text", "label": {"de": "Lebensraum", "en": "Habitat"}}
       ]
     },
     {
       "type": "item",
-      "label": { "de": "Gegenstand", "en": "Item" },
+      "label": {"de": "Gegenstand", "en": "Item"},
       "cardFields": ["rarity"],
       "compact": ["details", "properties"],
       "full": ["details", "properties", "charges"],
       "blocks": [
-        { "key": "details", "kind": "values", "label": { "de": "Angaben", "en": "Details" }, "items": [
-          { "key": "rarity", "label": { "de": "Seltenheit", "en": "Rarity" }, "format": "text" },
-          { "key": "cost", "label": { "de": "Preis", "en": "Cost" }, "format": "text" },
-          { "key": "weight", "label": { "de": "Gewicht", "en": "Weight" }, "format": "text" }
-        ] },
-        { "key": "properties", "kind": "abilities", "label": { "de": "Eigenschaften", "en": "Properties" } },
-        { "key": "charges", "kind": "counters", "label": { "de": "Ladungen", "en": "Charges" } }
+        {
+          "key": "details",
+          "kind": "values",
+          "label": {"de": "Angaben", "en": "Details"},
+          "items": [
+            {"key": "rarity", "label": {"de": "Seltenheit", "en": "Rarity"}, "format": "text"},
+            {"key": "cost", "label": {"de": "Preis", "en": "Cost"}, "format": "text"},
+            {"key": "weight", "label": {"de": "Gewicht", "en": "Weight"}, "format": "text"}
+          ]
+        },
+        {"key": "properties", "kind": "abilities", "label": {"de": "Eigenschaften", "en": "Properties"}},
+        {"key": "charges", "kind": "counters", "label": {"de": "Ladungen", "en": "Charges"}}
       ]
     },
     {
       "type": "clue",
-      "label": { "de": "Hinweis", "en": "Clue" },
+      "label": {"de": "Hinweis", "en": "Clue"},
       "cardFields": ["where"],
       "compact": ["where", "reveals"],
       "full": ["where", "reveals"],
       "blocks": [
-        { "key": "where", "kind": "text", "label": { "de": "Fundort", "en": "Found at" } },
-        { "key": "reveals", "kind": "text", "label": { "de": "Weist hin auf", "en": "Points to" } }
+        {"key": "where", "kind": "text", "label": {"de": "Fundort", "en": "Found at"}},
+        {"key": "reveals", "kind": "text", "label": {"de": "Weist hin auf", "en": "Points to"}}
       ]
     },
     {
       "type": "faction",
-      "label": { "de": "Fraktion", "en": "Faction" },
+      "label": {"de": "Fraktion", "en": "Faction"},
       "cardFields": ["goal"],
       "compact": ["goal", "standing"],
       "full": ["goal", "methods", "standing"],
       "blocks": [
-        { "key": "goal", "kind": "text", "label": { "de": "Ziel", "en": "Goal" } },
-        { "key": "methods", "kind": "text", "label": { "de": "Mittel", "en": "Methods" } },
-        { "key": "standing", "kind": "counters", "label": { "de": "Ansehen & Uhren", "en": "Standing & clocks" } }
+        {"key": "goal", "kind": "text", "label": {"de": "Ziel", "en": "Goal"}},
+        {"key": "methods", "kind": "text", "label": {"de": "Mittel", "en": "Methods"}},
+        {"key": "standing", "kind": "counters", "label": {"de": "Ansehen & Uhren", "en": "Standing & clocks"}}
       ]
     },
+    {"type": "note", "label": {"de": "Notiz", "en": "Note"}, "cardFields": [], "compact": [], "full": [], "blocks": []}
+  ],
+  "glossary": [
     {
-      "type": "note",
-      "label": { "de": "Notiz", "en": "Note" },
-      "cardFields": [],
-      "compact": [],
-      "full": [],
-      "blocks": []
+      "key": "advantage",
+      "term": {"de": "Vorteil", "en": "Advantage"},
+      "short": {"de": "Zwei W20 würfeln, das höhere Ergebnis zählt.", "en": "Roll two d20s and use the higher result."},
+      "color": "neutral"
+    },
+    {
+      "key": "disadvantage",
+      "term": {"de": "Nachteil", "en": "Disadvantage"},
+      "short": {"de": "Zwei W20 würfeln, das niedrigere Ergebnis zählt.", "en": "Roll two d20s and use the lower result."},
+      "color": "neutral"
+    },
+    {
+      "key": "saving-throw",
+      "term": {"de": "Rettungswurf", "en": "Saving Throw"},
+      "short": {
+        "de": "W20 plus Attributsmodifikator (und Übungsbonus, falls geübt), um einer Gefahr zu entgehen.",
+        "en": "d20 plus ability modifier (and proficiency bonus if proficient) to avoid a danger."
+      },
+      "color": "neutral"
+    },
+    {
+      "key": "death-saving-throw",
+      "term": {"de": "Todesrettungswurf", "en": "Death Saving Throw"},
+      "short": {
+        "de": "Bei 0 TP zu Beginn des eigenen Zuges W20: ab 10 ein Erfolg. Drei Erfolge stabilisieren, drei Fehlschläge sind tödlich.",
+        "en": "At 0 HP, roll a d20 at the start of your turn: 10 or more is a success. Three successes stabilize you, three failures are deadly."
+      },
+      "color": "neutral"
+    },
+    {
+      "key": "concentration",
+      "term": {"de": "Konzentration", "en": "Concentration"},
+      "short": {
+        "de": "Manche Zauber wirken nur, solange man sich konzentriert. Schaden verlangt einen Konstitutions-Rettungswurf, sonst endet der Zauber.",
+        "en": "Some spells last only while you concentrate. Taking damage calls for a Constitution saving throw or the spell ends."
+      },
+      "color": "neutral"
+    },
+    {
+      "key": "opportunity-attack",
+      "term": {"de": "Gelegenheitsangriff", "en": "Opportunity Attack"},
+      "short": {
+        "de": "Reaktion: ein Nahkampfangriff, wenn ein sichtbarer Gegner die eigene Reichweite verlässt.",
+        "en": "Reaction: a melee attack when a visible enemy leaves your reach."
+      },
+      "color": "neutral"
+    },
+    {
+      "key": "critical-hit",
+      "term": {"de": "Kritischer Treffer", "en": "Critical Hit"},
+      "short": {
+        "de": "Eine 20 auf dem W20 beim Angriff trifft immer; die Schadenswürfel werden doppelt gewürfelt.",
+        "en": "A 20 on the d20 of an attack always hits; the damage dice are rolled twice."
+      },
+      "color": "neutral"
+    },
+    {
+      "key": "difficult-terrain",
+      "term": {"de": "Schwieriges Gelände", "en": "Difficult Terrain"},
+      "short": {"de": "Jeder Meter Bewegung kostet einen Meter zusätzlich.", "en": "Every foot of movement costs one extra foot."},
+      "color": "neutral"
+    },
+    {
+      "key": "cover",
+      "term": {"de": "Deckung", "en": "Cover"},
+      "short": {
+        "de": "Halbe Deckung: +2 auf RK und Geschicklichkeitsrettungswürfe, Dreivierteldeckung: +5, volle Deckung: kein direktes Ziel.",
+        "en": "Half cover: +2 to AC and Dexterity saving throws, three-quarters cover: +5, total cover: can't be targeted directly."
+      },
+      "color": "neutral"
+    },
+    {
+      "key": "heroic-inspiration",
+      "term": {"de": "Heldenhafte Inspiration", "en": "Heroic Inspiration"},
+      "short": {"de": "Einmal einlösbar, um einen eigenen W20-Wurf zu wiederholen.", "en": "Spend it once to reroll one of your d20 rolls."},
+      "color": "neutral"
+    },
+    {
+      "key": "proficiency-bonus",
+      "term": {"de": "Übungsbonus", "en": "Proficiency Bonus"},
+      "short": {
+        "de": "Bonus, der mit der Stufe steigt; kommt auf Würfe, in denen man geübt ist.",
+        "en": "Bonus that grows with level; added to rolls you are proficient in."
+      },
+      "color": "neutral"
+    },
+    {
+      "key": "bonus-action",
+      "term": {"de": "Bonusaktion", "en": "Bonus Action"},
+      "short": {
+        "de": "Eine kurze zusätzliche Handlung im eigenen Zug, nur wenn eine Fähigkeit sie erlaubt.",
+        "en": "A short extra action on your turn, only if a feature allows it."
+      },
+      "color": "neutral"
     }
   ],
-
-  "glossary": [
-    { "key": "advantage", "term": { "de": "Vorteil", "en": "Advantage" }, "short": { "de": "Zwei W20 würfeln, das höhere Ergebnis zählt.", "en": "Roll two d20s and use the higher result." }, "color": "neutral" },
-    { "key": "disadvantage", "term": { "de": "Nachteil", "en": "Disadvantage" }, "short": { "de": "Zwei W20 würfeln, das niedrigere Ergebnis zählt.", "en": "Roll two d20s and use the lower result." }, "color": "neutral" },
-    { "key": "saving-throw", "term": { "de": "Rettungswurf", "en": "Saving Throw" }, "short": { "de": "W20 plus Attributsmodifikator (und Übungsbonus, falls geübt), um einer Gefahr zu entgehen.", "en": "d20 plus ability modifier (and proficiency bonus if proficient) to avoid a danger." }, "color": "neutral" },
-    { "key": "death-saving-throw", "term": { "de": "Todesrettungswurf", "en": "Death Saving Throw" }, "short": { "de": "Bei 0 TP zu Beginn des eigenen Zuges W20: ab 10 ein Erfolg. Drei Erfolge stabilisieren, drei Fehlschläge sind tödlich.", "en": "At 0 HP, roll a d20 at the start of your turn: 10 or more is a success. Three successes stabilize you, three failures are deadly." }, "color": "neutral" },
-    { "key": "concentration", "term": { "de": "Konzentration", "en": "Concentration" }, "short": { "de": "Manche Zauber wirken nur, solange man sich konzentriert. Schaden verlangt einen Konstitutions-Rettungswurf, sonst endet der Zauber.", "en": "Some spells last only while you concentrate. Taking damage calls for a Constitution saving throw or the spell ends." }, "color": "neutral" },
-    { "key": "opportunity-attack", "term": { "de": "Gelegenheitsangriff", "en": "Opportunity Attack" }, "short": { "de": "Reaktion: ein Nahkampfangriff, wenn ein sichtbarer Gegner die eigene Reichweite verlässt.", "en": "Reaction: a melee attack when a visible enemy leaves your reach." }, "color": "neutral" },
-    { "key": "critical-hit", "term": { "de": "Kritischer Treffer", "en": "Critical Hit" }, "short": { "de": "Eine 20 auf dem W20 beim Angriff trifft immer; die Schadenswürfel werden doppelt gewürfelt.", "en": "A 20 on the d20 of an attack always hits; the damage dice are rolled twice." }, "color": "neutral" },
-    { "key": "difficult-terrain", "term": { "de": "Schwieriges Gelände", "en": "Difficult Terrain" }, "short": { "de": "Jeder Meter Bewegung kostet einen Meter zusätzlich.", "en": "Every foot of movement costs one extra foot." }, "color": "neutral" },
-    { "key": "cover", "term": { "de": "Deckung", "en": "Cover" }, "short": { "de": "Halbe Deckung: +2 auf RK und Geschicklichkeitsrettungswürfe, Dreivierteldeckung: +5, volle Deckung: kein direktes Ziel.", "en": "Half cover: +2 to AC and Dexterity saving throws, three-quarters cover: +5, total cover: can't be targeted directly." }, "color": "neutral" },
-    { "key": "heroic-inspiration", "term": { "de": "Heldenhafte Inspiration", "en": "Heroic Inspiration" }, "short": { "de": "Einmal einlösbar, um einen eigenen W20-Wurf zu wiederholen.", "en": "Spend it once to reroll one of your d20 rolls." }, "color": "neutral" },
-    { "key": "proficiency-bonus", "term": { "de": "Übungsbonus", "en": "Proficiency Bonus" }, "short": { "de": "Bonus, der mit der Stufe steigt; kommt auf Würfe, in denen man geübt ist.", "en": "Bonus that grows with level; added to rolls you are proficient in." }, "color": "neutral" },
-    { "key": "bonus-action", "term": { "de": "Bonusaktion", "en": "Bonus Action" }, "short": { "de": "Eine kurze zusätzliche Handlung im eigenen Zug, nur wenn eine Fähigkeit sie erlaubt.", "en": "A short extra action on your turn, only if a feature allows it." }, "color": "neutral" }
-  ],
-
   "lists": {
     "conditions": [
-      { "key": "blinded", "label": { "de": "Blind", "en": "Blinded" }, "short": { "de": "Kann nicht sehen; Angriffe gegen dich mit Vorteil, deine mit Nachteil.", "en": "Can't see; attacks against you have advantage, yours have disadvantage." } },
-      { "key": "charmed", "label": { "de": "Bezaubert", "en": "Charmed" }, "short": { "de": "Greift den Bezaubernden nicht an; er hat Vorteil bei sozialen Würfen gegen dich.", "en": "Won't attack the charmer; they have advantage on social checks against you." } },
-      { "key": "deafened", "label": { "de": "Taub", "en": "Deafened" }, "short": { "de": "Kann nicht hören.", "en": "Can't hear." } },
-      { "key": "exhaustion", "label": { "de": "Erschöpfung", "en": "Exhaustion" }, "short": { "de": "Jede Stufe senkt W20-Würfe und Bewegung; Stufe 6 ist tödlich.", "en": "Each level lowers d20 tests and speed; level 6 is deadly." }, "maxLevel": 6 },
-      { "key": "frightened", "label": { "de": "Verängstigt", "en": "Frightened" }, "short": { "de": "Nachteil, solange die Quelle sichtbar ist; nicht freiwillig näher heran.", "en": "Disadvantage while the source is in sight; can't willingly move closer." } },
-      { "key": "grappled", "label": { "de": "Gepackt", "en": "Grappled" }, "short": { "de": "Bewegung 0; Nachteil bei Angriffen gegen andere als den Packenden.", "en": "Speed 0; disadvantage on attacks against anyone but the grappler." } },
-      { "key": "incapacitated", "label": { "de": "Kampfunfähig", "en": "Incapacitated" }, "short": { "de": "Keine Aktionen, Bonusaktionen oder Reaktionen.", "en": "No actions, bonus actions or reactions." } },
-      { "key": "invisible", "label": { "de": "Unsichtbar", "en": "Invisible" }, "short": { "de": "Nicht zu sehen; Angriffe gegen dich mit Nachteil, deine mit Vorteil.", "en": "Can't be seen; attacks against you have disadvantage, yours have advantage." } },
-      { "key": "paralyzed", "label": { "de": "Gelähmt", "en": "Paralyzed" }, "short": { "de": "Kampfunfähig, Bewegung 0; Treffer aus der Nähe sind kritisch.", "en": "Incapacitated, speed 0; hits from close by are critical." } },
-      { "key": "petrified", "label": { "de": "Versteinert", "en": "Petrified" }, "short": { "de": "Zu Stein verwandelt, kampfunfähig, widersteht fast jedem Schaden.", "en": "Turned to stone, incapacitated, resists almost all damage." } },
-      { "key": "poisoned", "label": { "de": "Vergiftet", "en": "Poisoned" }, "short": { "de": "Nachteil bei Angriffen und Attributswürfen.", "en": "Disadvantage on attacks and ability checks." } },
-      { "key": "prone", "label": { "de": "Liegend", "en": "Prone" }, "short": { "de": "Nahkampfangriffe gegen dich mit Vorteil, Fernkampf mit Nachteil.", "en": "Melee attacks against you have advantage, ranged ones disadvantage." } },
-      { "key": "restrained", "label": { "de": "Festgesetzt", "en": "Restrained" }, "short": { "de": "Bewegung 0; Angriffe gegen dich mit Vorteil, deine mit Nachteil.", "en": "Speed 0; attacks against you have advantage, yours have disadvantage." } },
-      { "key": "stunned", "label": { "de": "Betäubt", "en": "Stunned" }, "short": { "de": "Kampfunfähig; Angriffe gegen dich mit Vorteil.", "en": "Incapacitated; attacks against you have advantage." } },
-      { "key": "unconscious", "label": { "de": "Bewusstlos", "en": "Unconscious" }, "short": { "de": "Kampfunfähig und liegend; Treffer aus der Nähe sind kritisch.", "en": "Incapacitated and prone; hits from close by are critical." } }
+      {
+        "key": "blinded",
+        "label": {"de": "Blind", "en": "Blinded"},
+        "short": {
+          "de": "Kann nicht sehen; Angriffe gegen dich mit Vorteil, deine mit Nachteil.",
+          "en": "Can't see; attacks against you have advantage, yours have disadvantage."
+        }
+      },
+      {
+        "key": "charmed",
+        "label": {"de": "Bezaubert", "en": "Charmed"},
+        "short": {
+          "de": "Greift den Bezaubernden nicht an; er hat Vorteil bei sozialen Würfen gegen dich.",
+          "en": "Won't attack the charmer; they have advantage on social checks against you."
+        }
+      },
+      {"key": "deafened", "label": {"de": "Taub", "en": "Deafened"}, "short": {"de": "Kann nicht hören.", "en": "Can't hear."}},
+      {
+        "key": "exhaustion",
+        "label": {"de": "Erschöpfung", "en": "Exhaustion"},
+        "short": {
+          "de": "Jede Stufe senkt W20-Würfe und Bewegung; Stufe 6 ist tödlich.",
+          "en": "Each level lowers d20 tests and speed; level 6 is deadly."
+        },
+        "maxLevel": 6
+      },
+      {
+        "key": "frightened",
+        "label": {"de": "Verängstigt", "en": "Frightened"},
+        "short": {
+          "de": "Nachteil, solange die Quelle sichtbar ist; nicht freiwillig näher heran.",
+          "en": "Disadvantage while the source is in sight; can't willingly move closer."
+        }
+      },
+      {
+        "key": "grappled",
+        "label": {"de": "Gepackt", "en": "Grappled"},
+        "short": {
+          "de": "Bewegung 0; Nachteil bei Angriffen gegen andere als den Packenden.",
+          "en": "Speed 0; disadvantage on attacks against anyone but the grappler."
+        }
+      },
+      {
+        "key": "incapacitated",
+        "label": {"de": "Kampfunfähig", "en": "Incapacitated"},
+        "short": {"de": "Keine Aktionen, Bonusaktionen oder Reaktionen.", "en": "No actions, bonus actions or reactions."}
+      },
+      {
+        "key": "invisible",
+        "label": {"de": "Unsichtbar", "en": "Invisible"},
+        "short": {
+          "de": "Nicht zu sehen; Angriffe gegen dich mit Nachteil, deine mit Vorteil.",
+          "en": "Can't be seen; attacks against you have disadvantage, yours have advantage."
+        }
+      },
+      {
+        "key": "paralyzed",
+        "label": {"de": "Gelähmt", "en": "Paralyzed"},
+        "short": {
+          "de": "Kampfunfähig, Bewegung 0; Treffer aus der Nähe sind kritisch.",
+          "en": "Incapacitated, speed 0; hits from close by are critical."
+        }
+      },
+      {
+        "key": "petrified",
+        "label": {"de": "Versteinert", "en": "Petrified"},
+        "short": {
+          "de": "Zu Stein verwandelt, kampfunfähig, widersteht fast jedem Schaden.",
+          "en": "Turned to stone, incapacitated, resists almost all damage."
+        }
+      },
+      {
+        "key": "poisoned",
+        "label": {"de": "Vergiftet", "en": "Poisoned"},
+        "short": {"de": "Nachteil bei Angriffen und Attributswürfen.", "en": "Disadvantage on attacks and ability checks."}
+      },
+      {
+        "key": "prone",
+        "label": {"de": "Liegend", "en": "Prone"},
+        "short": {
+          "de": "Nahkampfangriffe gegen dich mit Vorteil, Fernkampf mit Nachteil.",
+          "en": "Melee attacks against you have advantage, ranged ones disadvantage."
+        }
+      },
+      {
+        "key": "restrained",
+        "label": {"de": "Festgesetzt", "en": "Restrained"},
+        "short": {
+          "de": "Bewegung 0; Angriffe gegen dich mit Vorteil, deine mit Nachteil.",
+          "en": "Speed 0; attacks against you have advantage, yours have disadvantage."
+        }
+      },
+      {
+        "key": "stunned",
+        "label": {"de": "Betäubt", "en": "Stunned"},
+        "short": {"de": "Kampfunfähig; Angriffe gegen dich mit Vorteil.", "en": "Incapacitated; attacks against you have advantage."}
+      },
+      {
+        "key": "unconscious",
+        "label": {"de": "Bewusstlos", "en": "Unconscious"},
+        "short": {
+          "de": "Kampfunfähig und liegend; Treffer aus der Nähe sind kritisch.",
+          "en": "Incapacitated and prone; hits from close by are critical."
+        }
+      }
     ],
     "actions": [
-      { "key": "attack", "label": { "de": "Angriff", "en": "Attack" }, "short": { "de": "Einen Waffenangriff oder waffenlosen Schlag ausführen.", "en": "Make a weapon attack or an unarmed strike." } },
-      { "key": "dash", "label": { "de": "Spurt", "en": "Dash" }, "short": { "de": "Zusätzliche Bewegung in Höhe deiner Geschwindigkeit.", "en": "Gain extra movement equal to your speed." } },
-      { "key": "disengage", "label": { "de": "Rückzug", "en": "Disengage" }, "short": { "de": "Bewegen, ohne Gelegenheitsangriffe auszulösen.", "en": "Move without provoking opportunity attacks." } },
-      { "key": "dodge", "label": { "de": "Ausweichen", "en": "Dodge" }, "short": { "de": "Angriffe gegen dich mit Nachteil bis zu deinem nächsten Zug.", "en": "Attacks against you have disadvantage until your next turn." } },
-      { "key": "help", "label": { "de": "Helfen", "en": "Help" }, "short": { "de": "Einem Verbündeten Vorteil verschaffen.", "en": "Give an ally advantage." } },
-      { "key": "hide", "label": { "de": "Verstecken", "en": "Hide" }, "short": { "de": "Heimlichkeit würfeln, um unbemerkt zu bleiben.", "en": "Roll Stealth to stay unnoticed." } },
-      { "key": "influence", "label": { "de": "Beeinflussen", "en": "Influence" }, "short": { "de": "Eine Kreatur durch Worte zu etwas bewegen.", "en": "Talk a creature into something." } },
-      { "key": "magic", "label": { "de": "Magie", "en": "Magic" }, "short": { "de": "Zauber wirken oder magischen Gegenstand einsetzen.", "en": "Cast a spell or use a magic item." } },
-      { "key": "ready", "label": { "de": "Bereithalten", "en": "Ready" }, "short": { "de": "Eine Aktion für einen Auslöser aufheben.", "en": "Hold an action for a trigger." } },
-      { "key": "search", "label": { "de": "Suchen", "en": "Search" }, "short": { "de": "Mit Weisheit etwas aufspüren.", "en": "Use Wisdom to find something." } },
-      { "key": "study", "label": { "de": "Studieren", "en": "Study" }, "short": { "de": "Mit Intelligenz untersuchen oder Wissen abrufen.", "en": "Use Intelligence to examine or recall." } },
-      { "key": "utilize", "label": { "de": "Verwenden", "en": "Utilize" }, "short": { "de": "Einen Gegenstand benutzen.", "en": "Use an object." } }
+      {
+        "key": "attack",
+        "label": {"de": "Angriff", "en": "Attack"},
+        "short": {"de": "Einen Waffenangriff oder waffenlosen Schlag ausführen.", "en": "Make a weapon attack or an unarmed strike."}
+      },
+      {
+        "key": "dash",
+        "label": {"de": "Spurt", "en": "Dash"},
+        "short": {"de": "Zusätzliche Bewegung in Höhe deiner Geschwindigkeit.", "en": "Gain extra movement equal to your speed."}
+      },
+      {
+        "key": "disengage",
+        "label": {"de": "Rückzug", "en": "Disengage"},
+        "short": {"de": "Bewegen, ohne Gelegenheitsangriffe auszulösen.", "en": "Move without provoking opportunity attacks."}
+      },
+      {
+        "key": "dodge",
+        "label": {"de": "Ausweichen", "en": "Dodge"},
+        "short": {
+          "de": "Angriffe gegen dich mit Nachteil bis zu deinem nächsten Zug.",
+          "en": "Attacks against you have disadvantage until your next turn."
+        }
+      },
+      {
+        "key": "help",
+        "label": {"de": "Helfen", "en": "Help"},
+        "short": {"de": "Einem Verbündeten Vorteil verschaffen.", "en": "Give an ally advantage."}
+      },
+      {
+        "key": "hide",
+        "label": {"de": "Verstecken", "en": "Hide"},
+        "short": {"de": "Heimlichkeit würfeln, um unbemerkt zu bleiben.", "en": "Roll Stealth to stay unnoticed."}
+      },
+      {
+        "key": "influence",
+        "label": {"de": "Beeinflussen", "en": "Influence"},
+        "short": {"de": "Eine Kreatur durch Worte zu etwas bewegen.", "en": "Talk a creature into something."}
+      },
+      {
+        "key": "magic",
+        "label": {"de": "Magie", "en": "Magic"},
+        "short": {"de": "Zauber wirken oder magischen Gegenstand einsetzen.", "en": "Cast a spell or use a magic item."}
+      },
+      {
+        "key": "ready",
+        "label": {"de": "Bereithalten", "en": "Ready"},
+        "short": {"de": "Eine Aktion für einen Auslöser aufheben.", "en": "Hold an action for a trigger."}
+      },
+      {
+        "key": "search",
+        "label": {"de": "Suchen", "en": "Search"},
+        "short": {"de": "Mit Weisheit etwas aufspüren.", "en": "Use Wisdom to find something."}
+      },
+      {
+        "key": "study",
+        "label": {"de": "Studieren", "en": "Study"},
+        "short": {"de": "Mit Intelligenz untersuchen oder Wissen abrufen.", "en": "Use Intelligence to examine or recall."}
+      },
+      {"key": "utilize", "label": {"de": "Verwenden", "en": "Utilize"}, "short": {"de": "Einen Gegenstand benutzen.", "en": "Use an object."}}
     ]
   },
-
   "actionEconomy": [
-    { "key": "action", "label": { "de": "Aktion", "en": "Action" } },
-    { "key": "bonus", "label": { "de": "Bonusaktion", "en": "Bonus action" } },
-    { "key": "reaction", "label": { "de": "Reaktion", "en": "Reaction" } },
-    { "key": "move", "label": { "de": "Bewegung", "en": "Movement" } }
+    {"key": "action", "label": {"de": "Aktion", "en": "Action"}},
+    {"key": "bonus", "label": {"de": "Bonusaktion", "en": "Bonus action"}},
+    {"key": "reaction", "label": {"de": "Reaktion", "en": "Reaction"}},
+    {"key": "move", "label": {"de": "Bewegung", "en": "Movement"}}
   ],
-  "turnModel": { "kind": "initiative", "label": { "de": "Initiative", "en": "Initiative" } },
-  "dice": { "quick": ["W20", "W12", "W10", "W8", "W6", "W4"], "formulaSyntax": "standard", "advantage": { "die": "W20" } },
-  "ruleLinks": [{ "label": "D&D Beyond", "urlTemplate": "https://www.dndbeyond.com/search?q={term}", "language": "en" }],
+  "turnModel": {"kind": "initiative", "label": {"de": "Initiative", "en": "Initiative"}},
+  "dice": {"quick": ["W20", "W12", "W10", "W8", "W6", "W4"], "formulaSyntax": "standard", "advantage": {"die": "W20"}},
+  "ruleLinks": [{"label": "D&D Beyond", "urlTemplate": "https://www.dndbeyond.com/search?q={term}", "language": "en"}],
   "helpers": ["encounter-dnd2024"]
 }

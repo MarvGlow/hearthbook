@@ -1,9 +1,10 @@
 import { useTranslation } from 'react-i18next';
-import { formatModifier, isBlockEmpty } from '../../../core/model/blocks';
+import { formatModifier, isBlockEmpty, isBroken } from '../../../core/model/blocks';
 import type { BlockValue } from '../../../core/model/types';
 import type { BlockDef, ConditionDef } from '../../../core/profiles/types';
 import { useLocalize } from '../../../core/profiles/useLocalize';
 import { GlossaryText } from '../../glossary/GlossaryText';
+import { Clock } from './Clock';
 import './blocks.css';
 
 interface Props {
@@ -40,22 +41,40 @@ export function BlockView({ def, value, conditions, limit }: Props) {
             })}
         </div>
       );
-    case 'resources':
+    case 'resources': {
+      const shown = value.items.filter((i) => i.max !== 0 || i.current !== 0);
+      // A broken part shows its "if broken" text instead of its description.
+      const texts = shown.flatMap((i) => {
+        const brokenNow = !!def.brokenText && isBroken(i);
+        const text = brokenNow ? i.brokenText : def.itemText ? i.text : undefined;
+        return text?.trim() ? [{ item: i, brokenNow, text }] : [];
+      });
       return (
-        <div className="row" aria-label={label}>
-          {value.items
-            .filter((i) => i.max !== 0 || i.current !== 0)
-            .map((item) => {
+        <>
+          <div className="row" aria-label={label}>
+            {shown.map((item) => {
               const itemDef = itemDefs.get(item.key);
               const name = itemDef ? lt(itemDef.short ?? itemDef.label) : (item.label ?? item.key);
               return (
-                <span key={item.key} className="chip">
+                <span key={item.key} className={`chip${isBroken(item) && def.brokenText ? ' chip--condition' : ''}`}>
                   {name} {item.current === item.max ? item.max : `${item.current}/${item.max}`}
+                  {isBroken(item) && def.brokenText ? ` · ${t('blocks.broken')}` : ''}
                 </span>
               );
             })}
-        </div>
+          </div>
+          {texts.map(({ item, brokenNow, text }) => (
+            <p key={item.key} className={`small ${brokenNow ? 'block__broken' : 'block__item-text'}`}>
+              <strong>
+                {itemDefs.get(item.key) ? lt(itemDefs.get(item.key)?.label) : (item.label ?? item.key)}
+                {brokenNow ? ` · ${t('blocks.broken')}` : ''}:
+              </strong>{' '}
+              <GlossaryText text={text} />
+            </p>
+          ))}
+        </>
       );
+    }
     case 'conditions': {
       const defs = new Map(conditions.map((c) => [c.key, c]));
       return (
@@ -98,7 +117,7 @@ export function BlockView({ def, value, conditions, limit }: Props) {
         <div className="row" aria-label={label}>
           {value.items.map((item) => (
             <span key={item.key} className="chip">
-              {item.label} {item.value}
+              {item.segments ? <Clock value={item.value} segments={item.segments} size={20} /> : null} {item.label} {item.value}
               {item.max ? `/${item.max}` : ''}
             </span>
           ))}
