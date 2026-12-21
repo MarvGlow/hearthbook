@@ -6,7 +6,8 @@ import { useCampaign } from '../campaign/CampaignContext';
 import { entryItemValue } from '../combat/combat';
 import { setFoeAdjustment } from '../sessions/sessionRepo';
 import { creatureXpPf2e, parseCreatureLevel, partyBudget, ratePf2e, THREATS, type Adjustment } from './encounterPf2e';
-import { FoeRow, PartyFields, usePinnedFoes, useEncounterParty, ZoneBar } from './EncounterParts';
+import { FoeRow, PartyFields, ZoneBar } from './EncounterParts';
+import { useEncounterParty, usePinnedFoes } from './encounterParty';
 import './helpers.css';
 
 /** R5: Pathfinder 2e — XP budget by threat; each creature is worth XP by its level against the party level. */

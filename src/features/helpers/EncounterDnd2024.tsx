@@ -5,7 +5,8 @@ import type { Scene } from '../../core/model/types';
 import { useCampaign } from '../campaign/CampaignContext';
 import { entryItemValue } from '../combat/combat';
 import { creatureXp, partyBudget, rateEncounter } from './encounterDnd2024';
-import { FoeRow, PartyFields, usePinnedFoes, useEncounterParty, ZoneBar } from './EncounterParts';
+import { FoeRow, PartyFields, ZoneBar } from './EncounterParts';
+import { useEncounterParty, usePinnedFoes } from './encounterParty';
 import './helpers.css';
 
 interface Props {

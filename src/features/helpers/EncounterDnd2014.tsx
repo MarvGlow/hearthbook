@@ -5,7 +5,8 @@ import type { Scene } from '../../core/model/types';
 import { useCampaign } from '../campaign/CampaignContext';
 import { entryItemValue } from '../combat/combat';
 import { creatureXp, multiplier, partyThresholds, rate2014 } from './encounterDnd2014';
-import { FoeRow, PartyFields, usePinnedFoes, useEncounterParty, ZoneBar } from './EncounterParts';
+import { FoeRow, PartyFields, ZoneBar } from './EncounterParts';
+import { useEncounterParty, usePinnedFoes } from './encounterParty';
 import './helpers.css';
 
 /** R5: D&D 2014 — XP thresholds and multiplier for the number of opponents. */
