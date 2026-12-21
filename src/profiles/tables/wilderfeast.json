@@ -1,0 +1,266 @@
+{
+  "tables": [
+    {"key": "names", "name": {"de": "Namen", "en": "Names"}, "rows": [
+      {"text": "{{table:first}} {{table:last}}"}
+    ] },
+    {"key": "first", "name": {"de": "Rufnamen", "en": "Given names"}, "rows": [
+      {"text": "Amaru"},
+      {"text": "Bao"},
+      {"text": {"de": "Birke", "en": "Birch"}},
+      {"text": "Cato"},
+      {"text": "Dalia"},
+      {"text": "Enu"},
+      {"text": "Fenja"},
+      {"text": "Goro"},
+      {"text": {"de": "Hasel", "en": "Hazel"}},
+      {"text": "Imani"},
+      {"text": "Juno"},
+      {"text": "Kiri"},
+      {"text": "Lumo"},
+      {"text": "Mako"},
+      {"text": "Nilo"},
+      {"text": "Oona"},
+      {"text": "Pepa"},
+      {"text": "Quill"},
+      {"text": "Reva"},
+      {"text": "Sami"},
+      {"text": "Taro"},
+      {"text": "Umi"},
+      {"text": "Veda"},
+      {"text": "Wren"},
+      {"text": "Yuki"},
+      {"text": "Zadie"}
+    ] },
+    {"key": "last", "name": {"de": "Beinamen", "en": "Bynames"}, "rows": [
+      {"text": {"de": "vom Schilfufer", "en": "of the Reed Bank"}},
+      {"text": {"de": "aus der Rauchküche", "en": "of the Smokehouse"}},
+      {"text": {"de": "vom Hohen Pass", "en": "of the High Pass"}},
+      {"text": {"de": "Dreitopf", "en": "Threepots"}},
+      {"text": {"de": "Glutfinger", "en": "Emberfingers"}},
+      {"text": {"de": "Honigmund", "en": "Honeymouth"}},
+      {"text": {"de": "Langlöffel", "en": "Longspoon"}},
+      {"text": {"de": "Moosfuß", "en": "Mossfoot"}},
+      {"text": {"de": "Salzhand", "en": "Salthand"}},
+      {"text": {"de": "Sturmkessel", "en": "Stormkettle"}},
+      {"text": {"de": "Wurzelgrab", "en": "Rootdigger"}},
+      {"text": {"de": "Zwiebelträne", "en": "Oniontear"}}
+    ] },
+    {"key": "npc-role", "name": {"de": "Rolle", "en": "Role"}, "rows": [
+      {"text": {"de": "führt eine Garküche am Wegrand", "en": "runs a cookshop by the road"}},
+      {"text": {"de": "räuchert Fisch für das ganze Dorf", "en": "smokes fish for the whole village"}},
+      {"text": {"de": "sammelt Pilze und kennt jeden Hang", "en": "gathers mushrooms and knows every slope"}},
+      {"text": {"de": "schmiedet Pfannen und Klingen", "en": "forges pans and blades"}},
+      {"text": {"de": "führt Karawanen durchs Hochland", "en": "leads caravans through the highlands"}},
+      {"text": {"de": "hütet eine Herde halbzahmer Tiere", "en": "tends a herd of half-tame animals"}},
+      {"text": {"de": "handelt mit Gewürzen", "en": "trades in spices"}},
+      {"text": {"de": "verarztet Tiere und Leute", "en": "treats animals and people alike"}},
+      {"text": {"de": "züchtet Bienen", "en": "keeps bees"}},
+      {"text": {"de": "erzählt am Feuer alte Jagdgeschichten", "en": "tells old hunting stories by the fire"}},
+      {"text": {"de": "baut Boote aus Schilf", "en": "builds boats from reeds"}},
+      {"text": {"de": "bewacht einen heiligen Hain", "en": "guards a sacred grove"}},
+      {"text": {"de": "brennt Schnaps aus Beeren", "en": "distils spirits from berries"}},
+      {"text": {"de": "zeichnet die Wege wandernder Herden auf", "en": "charts the paths of migrating herds"}},
+      {"text": {"de": "backt Fladenbrot im Erdofen", "en": "bakes flatbread in an earth oven"}},
+      {"text": {"de": "gerbt Leder und Schuppenhaut", "en": "tans leather and scaly hide"}}
+    ] },
+    {"key": "npc-look", "name": {"de": "Aussehen", "en": "Appearance"}, "rows": [
+      {"text": {"de": "Rußgeschwärzte Schürze und ein breites Grinsen.", "en": "Soot-blackened apron and a broad grin."}},
+      {"text": {"de": "Kette aus Tierzähnen, jeder mit einer Geschichte.", "en": "Necklace of animal teeth, each with a story."}},
+      {"text": {"de": "Unzählige kleine Narben an den Händen.", "en": "Countless small scars on the hands."}},
+      {"text": {"de": "Ein Kochlöffel steckt quer im Haarknoten.", "en": "A wooden spoon is stuck through the bun."}},
+      {"text": {"de": "Umhang aus schillernden Federn.", "en": "Cloak of shimmering feathers."}},
+      {"text": {"de": "Barfuß, egal wie kalt es ist.", "en": "Barefoot, however cold it is."}},
+      {"text": {"de": "Riecht nach Kümmel und nassem Fell.", "en": "Smells of caraway and wet fur."}},
+      {"text": {"de": "Tätowierte Linien vom Hals bis zu den Fingern.", "en": "Tattooed lines from neck to fingers."}},
+      {"text": {"de": "Trägt einen riesigen Rucksack voller Töpfe.", "en": "Carries a huge pack full of pots."}},
+      {"text": {"de": "Ein zahmer Vogel sitzt auf der Schulter.", "en": "A tame bird sits on one shoulder."}},
+      {"text": {"de": "Augen, die im Dämmerlicht leicht glänzen.", "en": "Eyes that gleam slightly at dusk."}},
+      {"text": {"de": "Kleidung in den Farben des Waldbodens.", "en": "Clothes in the colours of the forest floor."}},
+      {"text": {"de": "Großer Hut mit getrockneten Kräutern an der Krempe.", "en": "Big hat with dried herbs around the brim."}},
+      {"text": {"de": "Mehlige Hände, kräftiger Händedruck.", "en": "Floury hands, firm handshake."}}
+    ] },
+    {"key": "npc-quirk", "name": {"de": "Eigenheit", "en": "Quirk"}, "rows": [
+      {"text": {"de": "Probiert alles, wirklich alles.", "en": "Tastes everything, really everything."}},
+      {"text": {"de": "Dankt jedem Tier laut, bevor gegessen wird.", "en": "Thanks every animal aloud before eating."}},
+      {"text": {"de": "Beurteilt Leute nach ihrer Lieblingssuppe.", "en": "Judges people by their favourite soup."}},
+      {"text": {"de": "Schnuppert an Fremden zur Begrüßung.", "en": "Greets strangers by sniffing them."}},
+      {"text": {"de": "Würzt heimlich das Essen anderer nach.", "en": "Secretly adds spice to other people's food."}},
+      {"text": {"de": "Schläft nur unter freiem Himmel.", "en": "Only sleeps under the open sky."}},
+      {"text": {"de": "Spricht beim Essen kein Wort.", "en": "Never says a word while eating."}},
+      {"text": {"de": "Ahmt Tierstimmen täuschend echt nach.", "en": "Imitates animal calls perfectly."}},
+      {"text": {"de": "Teilt jede Portion genau in gleiche Teile.", "en": "Divides every portion into exactly equal parts."}},
+      {"text": {"de": "Verliert ständig Dinge, findet dafür andere.", "en": "Constantly loses things and finds others instead."}},
+      {"text": {"de": "Kennt zu jedem Kraut einen Reim.", "en": "Knows a rhyme for every herb."}},
+      {"text": {"de": "Wirft nie etwas weg.", "en": "Never throws anything away."}},
+      {"text": {"de": "Fordert jeden zum Kochduell heraus.", "en": "Challenges everyone to a cooking duel."}},
+      {"text": {"de": "Hört auf den Wind, bevor eine Antwort kommt.", "en": "Listens to the wind before answering."}}
+    ] },
+    {"key": "npc-motive", "name": {"de": "Motiv", "en": "Motive"}, "rows": [
+      {"text": {"de": "Will ein verlorenes Rezept wiederfinden.", "en": "Wants to recover a lost recipe."}},
+      {"text": {"de": "Sucht die Fährte eines Tieres, das es nicht geben soll.", "en": "Follows the trail of an animal that is said not to exist."}},
+      {"text": {"de": "Will ein Festmahl für zwei zerstrittene Dörfer ausrichten.", "en": "Wants to hold a feast for two feuding villages."}},
+      {"text": {"de": "Möchte einem kranken Tier helfen, statt es zu jagen.", "en": "Wants to help a sick animal instead of hunting it."}},
+      {"text": {"de": "Will eine Quelle vor der Verschmutzung retten.", "en": "Wants to save a spring from being fouled."}},
+      {"text": {"de": "Sucht Leute, die das Handwerk lernen wollen.", "en": "Is looking for people who want to learn the craft."}},
+      {"text": {"de": "Hat ein Wort gegeben und kann es allein nicht halten.", "en": "Gave their word and cannot keep it alone."}},
+      {"text": {"de": "Will wissen, warum die Herden ausbleiben.", "en": "Wants to know why the herds stay away."}},
+      {"text": {"de": "Schämt sich für eine Jagd, die schiefging.", "en": "Is ashamed of a hunt that went wrong."}},
+      {"text": {"de": "Möchte einmal im Leben das Meer schmecken.", "en": "Wants to taste the sea once in a lifetime."}},
+      {"text": {"de": "Will die alten Bräuche bewahren.", "en": "Wants to preserve the old customs."}},
+      {"text": {"de": "Braucht Vorräte, bevor der Winter kommt.", "en": "Needs provisions before winter comes."}}
+    ] },
+    {"key": "ingredients-common", "name": {"de": "Zutaten: häufig", "en": "Ingredients: common"}, "rows": [
+      {"text": {"de": "Handvoll Wildzwiebeln ([1W6+2] Stück)", "en": "Handful of wild onions ([1d6+2] pieces)"}, "item": {"values": {"rarity": {"de": "Häufig", "en": "Common"}}}},
+      {"text": {"de": "Geräucherter Schilfaal", "en": "Smoked reed eel"}, "item": {"values": {"rarity": {"de": "Häufig", "en": "Common"}}}},
+      {"text": {"de": "Beutel mit Haselmehl", "en": "Pouch of hazel flour"}, "item": {"values": {"rarity": {"de": "Häufig", "en": "Common"}}}},
+      {"text": {"de": "Knollen vom Sumpfrand", "en": "Tubers from the edge of the marsh"}, "item": {"values": {"rarity": {"de": "Häufig", "en": "Common"}}}},
+      {"text": {"de": "Getrocknete Steinpilze", "en": "Dried porcini mushrooms"}, "item": {"values": {"rarity": {"de": "Häufig", "en": "Common"}}}},
+      {"text": {"de": "Körbchen saurer Beeren", "en": "Small basket of sour berries"}, "item": {"values": {"rarity": {"de": "Häufig", "en": "Common"}}}},
+      {"text": {"de": "Salzkruste von einem Leckstein", "en": "Salt crust from a lick stone"}, "item": {"values": {"rarity": {"de": "Häufig", "en": "Common"}}}},
+      {"text": {"de": "Bund Bärlauch", "en": "Bunch of wild garlic"}, "item": {"values": {"rarity": {"de": "Häufig", "en": "Common"}}}},
+      {"text": {"de": "[1W4+1] gesprenkelte Eier", "en": "[1d4+1] speckled eggs"}, "item": {"values": {"rarity": {"de": "Häufig", "en": "Common"}}}},
+      {"text": {"de": "Flusskrebse in nassem Moos", "en": "Crayfish in wet moss"}, "item": {"values": {"rarity": {"de": "Häufig", "en": "Common"}}}}
+    ] },
+    {"key": "ingredients-rare", "name": {"de": "Zutaten: selten", "en": "Ingredients: rare"}, "rows": [
+      {"text": {"de": "Wabe mit fast schwarzem Honig", "en": "Comb of almost black honey"}, "item": {"values": {"rarity": {"de": "Selten", "en": "Rare"}}}},
+      {"text": {"de": "Frostpfeffer, der die Zunge kühlt", "en": "Frost pepper that cools the tongue"}, "item": {"values": {"rarity": {"de": "Selten", "en": "Rare"}}}},
+      {"text": {"de": "Leuchtende Höhlenpilze", "en": "Glowing cave mushrooms"}, "item": {"values": {"rarity": {"de": "Selten", "en": "Rare"}}}},
+      {"text": {"de": "Fett aus dem Nacken eines Bergriesen-Ebers", "en": "Fat from the neck of a giant mountain boar"}, "item": {"values": {"rarity": {"de": "Selten", "en": "Rare"}}}},
+      {"text": {"de": "Blüten, die nur bei Gewitter aufgehen", "en": "Blossoms that open only in thunderstorms"}, "item": {"values": {"rarity": {"de": "Selten", "en": "Rare"}}}},
+      {"text": {"de": "Hundertjähriger Essig in einem Tonkrug", "en": "Hundred-year-old vinegar in a clay jug"}, "item": {"values": {"rarity": {"de": "Selten", "en": "Rare"}}}},
+      {"text": {"de": "Rauchsalz aus einem Vulkansee", "en": "Smoked salt from a volcanic lake"}, "item": {"values": {"rarity": {"de": "Selten", "en": "Rare"}}}},
+      {"text": {"de": "Samen einer Pflanze, die niemand mehr kennt", "en": "Seeds of a plant nobody knows any more"}, "item": {"values": {"rarity": {"de": "Selten", "en": "Rare"}}}}
+    ] },
+    {"key": "materials", "name": {"de": "Material", "en": "Materials"}, "rows": [
+      {"text": {"de": "Biegsame Rippe, gut für einen Bogen", "en": "Flexible rib, good for a bow"}},
+      {"text": {"de": "Handgroße Schuppen, hart wie Stein", "en": "Palm-sized scales, hard as stone"}},
+      {"text": {"de": "Bündel zäher Sehnen", "en": "Bundle of tough sinews"}},
+      {"text": {"de": "Gebogene Kralle", "en": "Curved claw"}},
+      {"text": {"de": "Dichtes, wasserabweisendes Fell", "en": "Dense, waterproof fur"}},
+      {"text": {"de": "Hohler Knochen, der beim Anblasen dröhnt", "en": "Hollow bone that booms when blown"}},
+      {"text": {"de": "Durchsichtige Flügelhaut", "en": "Translucent wing membrane"}},
+      {"text": {"de": "Stück Harz mit eingeschlossenen Funken", "en": "Lump of resin with sparks trapped inside"}},
+      {"text": {"de": "Stachel mit einem Rest Gift", "en": "Spine with traces of venom"}},
+      {"text": {"de": "Splitter eines Horns, warm wie frisches Brot", "en": "Splinter of horn, warm as fresh bread"}}
+    ] },
+    {"key": "finds", "name": {"de": "Fundstücke", "en": "Finds"}, "rows": [
+      {"text": {"de": "Verbeulter Kupfertopf mit eingeritztem Namen", "en": "Dented copper pot with a name scratched into it"}},
+      {"text": {"de": "Rezept auf Birkenrinde, zur Hälfte unleserlich", "en": "Recipe on birch bark, half illegible"}},
+      {"text": {"de": "Seil aus geflochtenem Schilf", "en": "Rope of braided reeds"}},
+      {"text": {"de": "Schleifstein mit Trageschlaufe", "en": "Whetstone with a carrying loop"}},
+      {"text": {"de": "Karte eines Wildwechsels", "en": "Map of a game trail"}},
+      {"text": {"de": "Kleine Trommel aus Echsenhaut", "en": "Small lizard-skin drum"}},
+      {"text": {"de": "Feuerstahl in einer Ledertasche", "en": "Fire steel in a leather pouch"}},
+      {"text": {"de": "Schale, in Gold geflickt", "en": "Bowl mended with gold"}},
+      {"text": {"de": "Pfeife, die nur Tiere hören", "en": "Whistle only animals can hear"}},
+      {"text": {"de": "Decke mit dem Muster eines fernen Dorfes", "en": "Blanket in the pattern of a distant village"}}
+    ] }
+  ],
+  "generators": {
+    "loot": {
+      "variants": [
+        {
+          "key": "forage",
+          "label": {
+            "de": "Sammeln unterwegs",
+            "en": "Foraging"
+          },
+          "lines": [
+            {
+              "table": "ingredients-common",
+              "times": "1W3+1"
+            },
+            {
+              "table": "ingredients-rare",
+              "chance": 20
+            }
+          ]
+        },
+        {
+          "key": "hunt",
+          "label": {
+            "de": "Nach der Jagd",
+            "en": "After the hunt"
+          },
+          "lines": [
+            {
+              "table": "materials",
+              "times": "1W3"
+            },
+            {
+              "table": "ingredients-common",
+              "times": "1W2"
+            },
+            {
+              "table": "ingredients-rare",
+              "chance": 40
+            }
+          ]
+        },
+        {
+          "key": "camp",
+          "label": {
+            "de": "Verlassenes Lager",
+            "en": "Abandoned camp"
+          },
+          "lines": [
+            {
+              "table": "finds",
+              "times": "1W3"
+            },
+            {
+              "table": "ingredients-common",
+              "chance": 60
+            }
+          ]
+        }
+      ]
+    },
+    "npc": {
+      "fields": [
+        {
+          "key": "name",
+          "label": "Name",
+          "table": "names",
+          "target": "name"
+        },
+        {
+          "key": "role",
+          "label": {
+            "de": "Rolle",
+            "en": "Role"
+          },
+          "table": "npc-role",
+          "target": "role"
+        },
+        {
+          "key": "look",
+          "label": {
+            "de": "Aussehen",
+            "en": "Appearance"
+          },
+          "table": "npc-look",
+          "target": "summary"
+        },
+        {
+          "key": "quirk",
+          "label": {
+            "de": "Eigenheit",
+            "en": "Quirk"
+          },
+          "table": "npc-quirk",
+          "target": "behavior"
+        },
+        {
+          "key": "motive",
+          "label": {
+            "de": "Motiv",
+            "en": "Motive"
+          },
+          "table": "npc-motive",
+          "target": "wants"
+        }
+      ]
+    }
+  }
+}

@@ -114,7 +114,7 @@ Umfang: Profile D&D 2014, PF2e, Cthulhu, Wilderfeast **gemeinsam mit dem Nutzer 
 
 **Ziel:** Beute und Nichtspielercharaktere auf Knopfdruck, passend zum System.
 
-Umfang: ZG1–ZG5. Zufallstabellen als Daten (aus dem Profil, eigene in Kampagne oder Bibliothek) · Loot-Generator · NPC-Generator · Inhalte nur, wo die Lizenz es erlaubt (SRD 5.1/5.2, ORC), sonst eigene erfundene Tabellen.
+Umfang: ZG1–ZG5. Stand: gebaut, Test am Gerät durch den Nutzer steht aus. Zufallstabellen als Daten (aus dem Profil, eigene in Kampagne oder Bibliothek) · Loot-Generator · NPC-Generator · Inhalte nur, wo die Lizenz es erlaubt (SRD 5.1/5.2, ORC), sonst eigene erfundene Tabellen.
 
 **Abnahme**
 - [ ] Je System lässt sich Beute würfeln; das Ergebnis landet in der Nachbereitung (Belohnung) oder als neuer Gegenstand.

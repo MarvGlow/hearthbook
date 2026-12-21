@@ -31,7 +31,10 @@ export function Dialog({ open, onClose, title, children, actions, wide, classNam
       ref={ref}
       className={`dialog panel${wide ? ' dialog--wide' : ''}${className ? ` ${className}` : ''}`}
       aria-labelledby={titleId}
-      onClose={onClose}
+      onClose={(event) => {
+        // A question on top of this dialog (nested <dialog>) closes on its own.
+        if (event.target === ref.current) onClose();
+      }}
       onClick={(event) => {
         // A click on the backdrop reaches the <dialog> itself, outside its box.
         if (!closeOnBackdrop || event.target !== ref.current) return;
@@ -40,6 +43,7 @@ export function Dialog({ open, onClose, title, children, actions, wide, classNam
         if (!inside) onClose();
       }}
       onCancel={(event) => {
+        if (event.target !== ref.current) return;
         event.preventDefault();
         onClose();
       }}

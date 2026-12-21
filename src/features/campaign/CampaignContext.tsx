@@ -1,7 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
 import { db } from '../../core/db/database';
-import type { CampaignRecord, EntryRecord, SessionRecord } from '../../core/db/types';
+import type { CampaignRecord, EntryRecord, LibraryRecord, SessionRecord } from '../../core/db/types';
 import type { Entry, Id } from '../../core/model/types';
 import { getProfile } from '../../core/profiles/registry';
 import type { SystemProfile } from '../../core/profiles/types';
@@ -24,6 +24,8 @@ export interface CampaignData {
   byId: Map<Id, KnownEntry>;
   /** Sessions of the campaign, by number. */
   sessions: SessionRecord[];
+  /** The library of the system, if it exists yet (its random tables, ZG1). */
+  library: LibraryRecord | undefined;
 }
 
 const CampaignContext = createContext<CampaignData | null>(null);
@@ -33,6 +35,7 @@ export function buildCampaignData(
   campaignRecords: EntryRecord[],
   libraryRecords: EntryRecord[],
   sessions: SessionRecord[] = [],
+  library?: LibraryRecord,
 ): CampaignData {
   const libraryById = new Map(libraryRecords.map((r) => [r.id, r]));
   const entries: KnownEntry[] = campaignRecords.map((r) => ({
@@ -51,6 +54,7 @@ export function buildCampaignData(
     libraryEntries,
     byId,
     sessions: [...sessions].sort((a, b) => a.number - b.number),
+    library,
   };
 }
 
@@ -64,12 +68,14 @@ export function CampaignProvider({ campaignId, children, fallback }: { campaignI
     [libraryId],
   );
   const sessions = useLiveQuery(() => db.sessions.where('campaignId').equals(campaignId).toArray(), [campaignId]);
+  // An empty list instead of undefined tells "no library yet" from "still loading".
+  const libraries = useLiveQuery(async () => (libraryId ? db.libraries.where('id').equals(libraryId).toArray() : []), [libraryId]);
   const data = useMemo(
     () =>
-      campaign && records && libraryRecords && sessions
-        ? buildCampaignData(campaign, records, libraryRecords, sessions)
+      campaign && records && libraryRecords && sessions && libraries
+        ? buildCampaignData(campaign, records, libraryRecords, sessions, libraries[0])
         : null,
-    [campaign, records, libraryRecords, sessions],
+    [campaign, records, libraryRecords, sessions, libraries],
   );
   if (!data) return <>{fallback ?? null}</>;
   return <CampaignContext.Provider value={data}>{children}</CampaignContext.Provider>;

@@ -1,0 +1,391 @@
+{
+  "tables": [
+    {"key": "coins-1", "name": {"de": "Münzen: Taschen, Stufe 1–4", "en": "Coins: pockets, levels 1–4"}, "rows": [
+      {"text": {"de": "[3W6] KM und [2W6] SM", "en": "[3d6] cp and [2d6] sp"}, "weight": 3},
+      {"text": {"de": "[4W6] SM", "en": "[4d6] sp"}, "weight": 3},
+      {"text": {"de": "[2W6] GM", "en": "[2d6] gp"}, "weight": 2}
+    ] },
+    {"key": "coins-2", "name": {"de": "Münzen: Taschen, Stufe 5–10", "en": "Coins: pockets, levels 5–10"}, "rows": [
+      {"text": {"de": "[4W6 × 10] SM und [4W6] GM", "en": "[4d6 × 10] sp and [4d6] gp"}, "weight": 3},
+      {"text": {"de": "[2W6 × 10] GM", "en": "[2d6 × 10] gp"}, "weight": 3},
+      {"text": {"de": "[2W6 × 10] GM und [2W4] PM", "en": "[2d6 × 10] gp and [2d4] pp"}, "weight": 1}
+    ] },
+    {"key": "coins-3", "name": {"de": "Münzen: Taschen, Stufe 11–16", "en": "Coins: pockets, levels 11–16"}, "rows": [
+      {"text": {"de": "[2W6 × 100] GM", "en": "[2d6 × 100] gp"}, "weight": 3},
+      {"text": {"de": "[2W6 × 50] GM und [4W6] PM", "en": "[2d6 × 50] gp and [4d6] pp"}, "weight": 2}
+    ] },
+    {"key": "coins-4", "name": {"de": "Münzen: Taschen, Stufe 17–20", "en": "Coins: pockets, levels 17–20"}, "rows": [
+      {"text": {"de": "[2W6 × 1000] GM", "en": "[2d6 × 1000] gp"}, "weight": 3},
+      {"text": {"de": "[2W6 × 100] GM und [3W6 × 50] PM", "en": "[2d6 × 100] gp and [3d6 × 50] pp"}, "weight": 2}
+    ] },
+    {"key": "hoard-1", "name": {"de": "Münzen: Hort, Stufe 1–4", "en": "Coins: hoard, levels 1–4"}, "rows": [
+      {"text": {"de": "[4W6 × 100] KM, [3W6 × 10] SM und [3W6 × 10] GM", "en": "[4d6 × 100] cp, [3d6 × 10] sp and [3d6 × 10] gp"}},
+      {"text": {"de": "[2W6 × 100] SM und [2W6 × 10] GM", "en": "[2d6 × 100] sp and [2d6 × 10] gp"}}
+    ] },
+    {"key": "hoard-2", "name": {"de": "Münzen: Hort, Stufe 5–10", "en": "Coins: hoard, levels 5–10"}, "rows": [
+      {"text": {"de": "[2W6 × 1000] SM und [4W6 × 100] GM", "en": "[2d6 × 1000] sp and [4d6 × 100] gp"}},
+      {"text": {"de": "[5W6 × 100] GM und [3W6 × 10] PM", "en": "[5d6 × 100] gp and [3d6 × 10] pp"}}
+    ] },
+    {"key": "hoard-3", "name": {"de": "Münzen: Hort, Stufe 11–16", "en": "Coins: hoard, levels 11–16"}, "rows": [
+      {"text": {"de": "[4W6 × 1000] GM und [4W6 × 100] PM", "en": "[4d6 × 1000] gp and [4d6 × 100] pp"}},
+      {"text": {"de": "[5W6 × 1000] GM und [2W6 × 100] PM", "en": "[5d6 × 1000] gp and [2d6 × 100] pp"}}
+    ] },
+    {"key": "hoard-4", "name": {"de": "Münzen: Hort, Stufe 17–20", "en": "Coins: hoard, levels 17–20"}, "rows": [
+      {"text": {"de": "[12W6 × 1000] GM und [8W6 × 1000] PM", "en": "[12d6 × 1000] gp and [8d6 × 1000] pp"}},
+      {"text": {"de": "[20W6 × 1000] GM und [6W6 × 1000] PM", "en": "[20d6 × 1000] gp and [6d6 × 1000] pp"}}
+    ] },
+    {"key": "valuables-1", "name": {"de": "Wertsachen: klein", "en": "Valuables: small"}, "rows": [
+      {"text": {"de": "Silberring mit Blattmuster (15 GM)", "en": "Silver ring with a leaf pattern (15 gp)"}, "item": {"name": {"de": "Silberring mit Blattmuster", "en": "Silver ring with a leaf pattern"}, "values": {"cost": {"de": "15 GM", "en": "15 gp"}}}},
+      {"text": {"de": "Rauchquarz, tropfenförmig (10 GM)", "en": "Smoky quartz, teardrop cut (10 gp)"}, "item": {"name": {"de": "Rauchquarz, tropfenförmig", "en": "Smoky quartz, teardrop cut"}, "values": {"cost": {"de": "10 GM", "en": "10 gp"}}}},
+      {"text": {"de": "Bernstein mit eingeschlossener Mücke (30 GM)", "en": "Amber with a trapped midge (30 gp)"}, "item": {"name": {"de": "Bernstein mit eingeschlossener Mücke", "en": "Amber with a trapped midge"}, "values": {"cost": {"de": "30 GM", "en": "30 gp"}}}},
+      {"text": {"de": "Zinnbecher mit Jagdszene (12 GM)", "en": "Pewter cup with a hunting scene (12 gp)"}, "item": {"name": {"de": "Zinnbecher mit Jagdszene", "en": "Pewter cup with a hunting scene"}, "values": {"cost": {"de": "12 GM", "en": "12 gp"}}}},
+      {"text": {"de": "Besticktes Seidentuch (20 GM)", "en": "Embroidered silk scarf (20 gp)"}, "item": {"name": {"de": "Besticktes Seidentuch", "en": "Embroidered silk scarf"}, "values": {"cost": {"de": "20 GM", "en": "20 gp"}}}},
+      {"text": {"de": "Geschnitzte Knochenflöte (15 GM)", "en": "Carved bone flute (15 gp)"}, "item": {"name": {"de": "Geschnitzte Knochenflöte", "en": "Carved bone flute"}, "values": {"cost": {"de": "15 GM", "en": "15 gp"}}}},
+      {"text": {"de": "Beutel mit fünf Flussperlen (25 GM)", "en": "Pouch of five river pearls (25 gp)"}, "item": {"name": {"de": "Beutel mit fünf Flussperlen", "en": "Pouch of five river pearls"}, "values": {"cost": {"de": "25 GM", "en": "25 gp"}}}},
+      {"text": {"de": "Messingkompass im Lederetui (35 GM)", "en": "Brass compass in a leather case (35 gp)"}, "item": {"name": {"de": "Messingkompass im Lederetui", "en": "Brass compass in a leather case"}, "values": {"cost": {"de": "35 GM", "en": "35 gp"}}}},
+      {"text": {"de": "Kleine Specksteinfigur eines Bären (10 GM)", "en": "Small soapstone figure of a bear (10 gp)"}, "item": {"name": {"de": "Kleine Specksteinfigur eines Bären", "en": "Small soapstone figure of a bear"}, "values": {"cost": {"de": "10 GM", "en": "10 gp"}}}},
+      {"text": {"de": "Gewürzdose mit Safran (30 GM)", "en": "Spice box of saffron (30 gp)"}, "item": {"name": {"de": "Gewürzdose mit Safran", "en": "Spice box of saffron"}, "values": {"cost": {"de": "30 GM", "en": "30 gp"}}}},
+      {"text": {"de": "Türkis in Kupferfassung (18 GM)", "en": "Turquoise in a copper setting (18 gp)"}, "item": {"name": {"de": "Türkis in Kupferfassung", "en": "Turquoise in a copper setting"}, "values": {"cost": {"de": "18 GM", "en": "18 gp"}}}},
+      {"text": {"de": "Kamm aus Schildpatt (12 GM)", "en": "Tortoiseshell comb (12 gp)"}, "item": {"name": {"de": "Kamm aus Schildpatt", "en": "Tortoiseshell comb"}, "values": {"cost": {"de": "12 GM", "en": "12 gp"}}}}
+    ] },
+    {"key": "valuables-2", "name": {"de": "Wertsachen: ordentlich", "en": "Valuables: solid"}, "rows": [
+      {"text": {"de": "Silberkelch mit Mondsteinen (120 GM)", "en": "Silver chalice set with moonstones (120 gp)"}, "item": {"name": {"de": "Silberkelch mit Mondsteinen", "en": "Silver chalice set with moonstones"}, "values": {"cost": {"de": "120 GM", "en": "120 gp"}}}},
+      {"text": {"de": "Granat, dunkelrot und lupenrein (100 GM)", "en": "Garnet, deep red and flawless (100 gp)"}, "item": {"name": {"de": "Granat, dunkelrot und lupenrein", "en": "Garnet, deep red and flawless"}, "values": {"cost": {"de": "100 GM", "en": "100 gp"}}}},
+      {"text": {"de": "Goldarmreif in Schlangenform (180 GM)", "en": "Gold bangle in the shape of a snake (180 gp)"}, "item": {"name": {"de": "Goldarmreif in Schlangenform", "en": "Gold bangle in the shape of a snake"}, "values": {"cost": {"de": "180 GM", "en": "180 gp"}}}},
+      {"text": {"de": "Wandteppich mit einer Seeschlacht (150 GM)", "en": "Tapestry of a sea battle (150 gp)"}, "item": {"name": {"de": "Wandteppich mit einer Seeschlacht", "en": "Tapestry of a sea battle"}, "values": {"cost": {"de": "150 GM", "en": "150 gp"}}}},
+      {"text": {"de": "Schreibset aus Silber und Ebenholz (90 GM)", "en": "Writing set of silver and ebony (90 gp)"}, "item": {"name": {"de": "Schreibset aus Silber und Ebenholz", "en": "Writing set of silver and ebony"}, "values": {"cost": {"de": "90 GM", "en": "90 gp"}}}},
+      {"text": {"de": "Spieluhr mit tanzenden Füchsen (140 GM)", "en": "Music box with dancing foxes (140 gp)"}, "item": {"name": {"de": "Spieluhr mit tanzenden Füchsen", "en": "Music box with dancing foxes"}, "values": {"cost": {"de": "140 GM", "en": "140 gp"}}}},
+      {"text": {"de": "Amethyst, faustgroß und ungeschliffen (110 GM)", "en": "Amethyst, fist-sized and uncut (110 gp)"}, "item": {"name": {"de": "Amethyst, faustgroß und ungeschliffen", "en": "Amethyst, fist-sized and uncut"}, "values": {"cost": {"de": "110 GM", "en": "110 gp"}}}},
+      {"text": {"de": "Pelzmantel mit Goldspangen (200 GM)", "en": "Fur cloak with gold clasps (200 gp)"}, "item": {"name": {"de": "Pelzmantel mit Goldspangen", "en": "Fur cloak with gold clasps"}, "values": {"cost": {"de": "200 GM", "en": "200 gp"}}}},
+      {"text": {"de": "Elfenbeinfarbene Maske aus Porzellan (80 GM)", "en": "Ivory-white porcelain mask (80 gp)"}, "item": {"name": {"de": "Elfenbeinfarbene Maske aus Porzellan", "en": "Ivory-white porcelain mask"}, "values": {"cost": {"de": "80 GM", "en": "80 gp"}}}},
+      {"text": {"de": "Ledergebundenes Buch mit vergoldetem Schnitt (130 GM)", "en": "Leather-bound book with gilded edges (130 gp)"}, "item": {"name": {"de": "Ledergebundenes Buch mit vergoldetem Schnitt", "en": "Leather-bound book with gilded edges"}, "values": {"cost": {"de": "130 GM", "en": "130 gp"}}}}
+    ] },
+    {"key": "valuables-3", "name": {"de": "Wertsachen: kostbar", "en": "Valuables: precious"}, "rows": [
+      {"text": {"de": "Goldkette mit Smaragden (1.200 GM)", "en": "Gold necklace with emeralds (1,200 gp)"}, "item": {"name": {"de": "Goldkette mit Smaragden", "en": "Gold necklace with emeralds"}, "values": {"cost": {"de": "1.200 GM", "en": "1,200 gp"}}}},
+      {"text": {"de": "Saphir von der Farbe des Nachthimmels (1.000 GM)", "en": "Sapphire the colour of the night sky (1,000 gp)"}, "item": {"name": {"de": "Saphir von der Farbe des Nachthimmels", "en": "Sapphire the colour of the night sky"}, "values": {"cost": {"de": "1.000 GM", "en": "1,000 gp"}}}},
+      {"text": {"de": "Zeremoniendolch mit Rubinen am Griff (900 GM)", "en": "Ceremonial dagger with rubies on the hilt (900 gp)"}, "item": {"name": {"de": "Zeremoniendolch mit Rubinen am Griff", "en": "Ceremonial dagger with rubies on the hilt"}, "values": {"cost": {"de": "900 GM", "en": "900 gp"}}}},
+      {"text": {"de": "Gemälde einer vergessenen Königsfamilie (750 GM)", "en": "Painting of a forgotten royal family (750 gp)"}, "item": {"name": {"de": "Gemälde einer vergessenen Königsfamilie", "en": "Painting of a forgotten royal family"}, "values": {"cost": {"de": "750 GM", "en": "750 gp"}}}},
+      {"text": {"de": "Harfe mit goldenen Einlagen (1.100 GM)", "en": "Harp with gold inlays (1,100 gp)"}, "item": {"name": {"de": "Harfe mit goldenen Einlagen", "en": "Harp with gold inlays"}, "values": {"cost": {"de": "1.100 GM", "en": "1,100 gp"}}}},
+      {"text": {"de": "Silberne Rüstungsschnalle mit Opalen (800 GM)", "en": "Silver armour buckle with opals (800 gp)"}, "item": {"name": {"de": "Silberne Rüstungsschnalle mit Opalen", "en": "Silver armour buckle with opals"}, "values": {"cost": {"de": "800 GM", "en": "800 gp"}}}},
+      {"text": {"de": "Kristallkaraffe mit Platinfuß (850 GM)", "en": "Crystal decanter with a platinum foot (850 gp)"}, "item": {"name": {"de": "Kristallkaraffe mit Platinfuß", "en": "Crystal decanter with a platinum foot"}, "values": {"cost": {"de": "850 GM", "en": "850 gp"}}}},
+      {"text": {"de": "Schwarze Perle in einer Muschel aus Gold (1.300 GM)", "en": "Black pearl in a golden shell (1,300 gp)"}, "item": {"name": {"de": "Schwarze Perle in einer Muschel aus Gold", "en": "Black pearl in a golden shell"}, "values": {"cost": {"de": "1.300 GM", "en": "1,300 gp"}}}}
+    ] },
+    {"key": "valuables-4", "name": {"de": "Wertsachen: königlich", "en": "Valuables: royal"}, "rows": [
+      {"text": {"de": "Krone eines untergegangenen Reiches (8.000 GM)", "en": "Crown of a fallen realm (8,000 gp)"}, "item": {"name": {"de": "Krone eines untergegangenen Reiches", "en": "Crown of a fallen realm"}, "values": {"cost": {"de": "8.000 GM", "en": "8,000 gp"}}}},
+      {"text": {"de": "Diamant, groß wie ein Taubenei (6.000 GM)", "en": "Diamond the size of a pigeon's egg (6,000 gp)"}, "item": {"name": {"de": "Diamant, groß wie ein Taubenei", "en": "Diamond the size of a pigeon's egg"}, "values": {"cost": {"de": "6.000 GM", "en": "6,000 gp"}}}},
+      {"text": {"de": "Goldener Thronaufsatz in Drachenform (7.500 GM)", "en": "Golden throne ornament in the shape of a dragon (7,500 gp)"}, "item": {"name": {"de": "Goldener Thronaufsatz in Drachenform", "en": "Golden throne ornament in the shape of a dragon"}, "values": {"cost": {"de": "7.500 GM", "en": "7,500 gp"}}}},
+      {"text": {"de": "Rubin mit einem Stern im Inneren (5.500 GM)", "en": "Ruby with a star inside (5,500 gp)"}, "item": {"name": {"de": "Rubin mit einem Stern im Inneren", "en": "Ruby with a star inside"}, "values": {"cost": {"de": "5.500 GM", "en": "5,500 gp"}}}},
+      {"text": {"de": "Zepter aus Platin und Sternsaphiren (9.000 GM)", "en": "Sceptre of platinum and star sapphires (9,000 gp)"}, "item": {"name": {"de": "Zepter aus Platin und Sternsaphiren", "en": "Sceptre of platinum and star sapphires"}, "values": {"cost": {"de": "9.000 GM", "en": "9,000 gp"}}}},
+      {"text": {"de": "Reliquienschrein aus massivem Gold (7.000 GM)", "en": "Reliquary of solid gold (7,000 gp)"}, "item": {"name": {"de": "Reliquienschrein aus massivem Gold", "en": "Reliquary of solid gold"}, "values": {"cost": {"de": "7.000 GM", "en": "7,000 gp"}}}}
+    ] },
+    {"key": "magic-common", "name": {"de": "Magisches: Verbrauch", "en": "Magic: consumables"}, "rows": [
+      {"text": {"de": "Heiltrank", "en": "Potion of Healing"}, "weight": 4, "item": {"values": {"rarity": {"de": "Gewöhnlich", "en": "Common"}}}},
+      {"text": {"de": "Trank des Kletterns", "en": "Potion of Climbing"}, "weight": 2, "item": {"values": {"rarity": {"de": "Gewöhnlich", "en": "Common"}}}},
+      {"text": {"de": "Zauberschriftrolle (Zaubertrick oder 1. Grad)", "en": "Spell Scroll (cantrip or level 1)"}, "weight": 2, "item": {"values": {"rarity": {"de": "Gewöhnlich", "en": "Common"}}}}
+    ] },
+    {"key": "magic-uncommon", "name": {"de": "Magisches: ungewöhnlich", "en": "Magic: uncommon"}, "rows": [
+      {"text": {"de": "Nimmervoller Beutel", "en": "Bag of Holding"}, "item": {"values": {"rarity": {"de": "Ungewöhnlich", "en": "Uncommon"}}}},
+      {"text": {"de": "Stiefel der Elfen", "en": "Boots of Elvenkind"}, "item": {"values": {"rarity": {"de": "Ungewöhnlich", "en": "Uncommon"}}}},
+      {"text": {"de": "Stiefel der Winterlande", "en": "Boots of the Winterlands"}, "item": {"values": {"rarity": {"de": "Ungewöhnlich", "en": "Uncommon"}}}},
+      {"text": {"de": "Umhang des Schutzes", "en": "Cloak of Protection"}, "item": {"values": {"rarity": {"de": "Ungewöhnlich", "en": "Uncommon"}}}},
+      {"text": {"de": "Brosche des Abschirmens", "en": "Brooch of Shielding"}, "item": {"values": {"rarity": {"de": "Ungewöhnlich", "en": "Uncommon"}}}},
+      {"text": {"de": "Flugbesen", "en": "Broom of Flying"}, "item": {"values": {"rarity": {"de": "Ungewöhnlich", "en": "Uncommon"}}}},
+      {"text": {"de": "Karaffe des endlosen Wassers", "en": "Decanter of Endless Water"}, "item": {"values": {"rarity": {"de": "Ungewöhnlich", "en": "Uncommon"}}}},
+      {"text": {"de": "Staub des Verschwindens", "en": "Dust of Disappearance"}, "item": {"values": {"rarity": {"de": "Ungewöhnlich", "en": "Uncommon"}}}},
+      {"text": {"de": "Augen des Adlers", "en": "Eyes of the Eagle"}, "item": {"values": {"rarity": {"de": "Ungewöhnlich", "en": "Uncommon"}}}},
+      {"text": {"de": "Nachtbrille", "en": "Goggles of Night"}, "item": {"values": {"rarity": {"de": "Ungewöhnlich", "en": "Uncommon"}}}},
+      {"text": {"de": "Hut der Verkleidung", "en": "Hat of Disguise"}, "item": {"values": {"rarity": {"de": "Ungewöhnlich", "en": "Uncommon"}}}},
+      {"text": {"de": "Unbewegliches Zepter", "en": "Immovable Rod"}, "item": {"values": {"rarity": {"de": "Ungewöhnlich", "en": "Uncommon"}}}},
+      {"text": {"de": "Wurfspeer des Blitzes", "en": "Javelin of Lightning"}, "item": {"values": {"rarity": {"de": "Ungewöhnlich", "en": "Uncommon"}}}},
+      {"text": {"de": "Laterne der Enttarnung", "en": "Lantern of Revealing"}, "item": {"values": {"rarity": {"de": "Ungewöhnlich", "en": "Uncommon"}}}},
+      {"text": {"de": "Perle der Macht", "en": "Pearl of Power"}, "item": {"values": {"rarity": {"de": "Ungewöhnlich", "en": "Uncommon"}}}},
+      {"text": {"de": "Trank der Wasseratmung", "en": "Potion of Water Breathing"}, "item": {"values": {"rarity": {"de": "Ungewöhnlich", "en": "Uncommon"}}}},
+      {"text": {"de": "Ring des Springens", "en": "Ring of Jumping"}, "item": {"values": {"rarity": {"de": "Ungewöhnlich", "en": "Uncommon"}}}},
+      {"text": {"de": "Ring der Wärme", "en": "Ring of Warmth"}, "item": {"values": {"rarity": {"de": "Ungewöhnlich", "en": "Uncommon"}}}},
+      {"text": {"de": "Seil des Kletterns", "en": "Rope of Climbing"}, "item": {"values": {"rarity": {"de": "Ungewöhnlich", "en": "Uncommon"}}}},
+      {"text": {"de": "Stein des Glücks", "en": "Stone of Good Luck"}, "item": {"values": {"rarity": {"de": "Ungewöhnlich", "en": "Uncommon"}}}},
+      {"text": {"de": "Zauberstab der magischen Geschosse", "en": "Wand of Magic Missiles"}, "item": {"values": {"rarity": {"de": "Ungewöhnlich", "en": "Uncommon"}}}},
+      {"text": {"de": "Geflügelte Stiefel", "en": "Winged Boots"}, "item": {"values": {"rarity": {"de": "Ungewöhnlich", "en": "Uncommon"}}}}
+    ] },
+    {"key": "magic-rare", "name": {"de": "Magisches: selten", "en": "Magic: rare"}, "rows": [
+      {"text": {"de": "Umhang der Verlagerung", "en": "Cloak of Displacement"}, "item": {"values": {"rarity": {"de": "Selten", "en": "Rare"}}}},
+      {"text": {"de": "Fesselseil", "en": "Rope of Entanglement"}, "item": {"values": {"rarity": {"de": "Selten", "en": "Rare"}}}},
+      {"text": {"de": "Stiefel der Geschwindigkeit", "en": "Boots of Speed"}, "item": {"values": {"rarity": {"de": "Selten", "en": "Rare"}}}},
+      {"text": {"de": "Armschienen der Verteidigung", "en": "Bracers of Defense"}, "item": {"values": {"rarity": {"de": "Selten", "en": "Rare"}}}},
+      {"text": {"de": "Umhang der Fledermaus", "en": "Cloak of the Bat"}, "item": {"values": {"rarity": {"de": "Selten", "en": "Rare"}}}},
+      {"text": {"de": "Dolch des Gifts", "en": "Dagger of Venom"}, "item": {"values": {"rarity": {"de": "Selten", "en": "Rare"}}}},
+      {"text": {"de": "Drachentöter", "en": "Dragon Slayer"}, "item": {"values": {"rarity": {"de": "Selten", "en": "Rare"}}}},
+      {"text": {"de": "Elfenrüstung", "en": "Elven Chain"}, "item": {"values": {"rarity": {"de": "Selten", "en": "Rare"}}}},
+      {"text": {"de": "Flammenzunge", "en": "Flame Tongue"}, "item": {"values": {"rarity": {"de": "Selten", "en": "Rare"}}}},
+      {"text": {"de": "Edelstein des Sehens", "en": "Gem of Seeing"}, "item": {"values": {"rarity": {"de": "Selten", "en": "Rare"}}}},
+      {"text": {"de": "Riesentöter", "en": "Giant Slayer"}, "item": {"values": {"rarity": {"de": "Selten", "en": "Rare"}}}},
+      {"text": {"de": "Helm der Teleportation", "en": "Helm of Teleportation"}, "item": {"values": {"rarity": {"de": "Selten", "en": "Rare"}}}},
+      {"text": {"de": "Horn der Sprengung", "en": "Horn of Blasting"}, "item": {"values": {"rarity": {"de": "Selten", "en": "Rare"}}}},
+      {"text": {"de": "Streitkolben des Terrors", "en": "Mace of Terror"}, "item": {"values": {"rarity": {"de": "Selten", "en": "Rare"}}}},
+      {"text": {"de": "Halskette der Feuerbälle", "en": "Necklace of Fireballs"}, "item": {"values": {"rarity": {"de": "Selten", "en": "Rare"}}}},
+      {"text": {"de": "Tragbares Loch", "en": "Portable Hole"}, "item": {"values": {"rarity": {"de": "Selten", "en": "Rare"}}}},
+      {"text": {"de": "Trank des Heldenmuts", "en": "Potion of Heroism"}, "item": {"values": {"rarity": {"de": "Selten", "en": "Rare"}}}},
+      {"text": {"de": "Ring des Schutzes", "en": "Ring of Protection"}, "item": {"values": {"rarity": {"de": "Selten", "en": "Rare"}}}},
+      {"text": {"de": "Ring der Bewegungsfreiheit", "en": "Ring of Free Action"}, "item": {"values": {"rarity": {"de": "Selten", "en": "Rare"}}}},
+      {"text": {"de": "Sonnenklinge", "en": "Sun Blade"}, "item": {"values": {"rarity": {"de": "Selten", "en": "Rare"}}}},
+      {"text": {"de": "Zauberstab der Feuerbälle", "en": "Wand of Fireballs"}, "item": {"values": {"rarity": {"de": "Selten", "en": "Rare"}}}},
+      {"text": {"de": "Zauberflügel", "en": "Wings of Flying"}, "item": {"values": {"rarity": {"de": "Selten", "en": "Rare"}}}}
+    ] },
+    {"key": "magic-very-rare", "name": {"de": "Magisches: sehr selten", "en": "Magic: very rare"}, "rows": [
+      {"text": {"de": "Belebter Schild", "en": "Animated Shield"}, "item": {"values": {"rarity": {"de": "Sehr selten", "en": "Very rare"}}}},
+      {"text": {"de": "Fliegender Teppich", "en": "Carpet of Flying"}, "item": {"values": {"rarity": {"de": "Sehr selten", "en": "Very rare"}}}},
+      {"text": {"de": "Umhang der Spinnentiere", "en": "Cloak of Arachnida"}, "item": {"values": {"rarity": {"de": "Sehr selten", "en": "Very rare"}}}},
+      {"text": {"de": "Kristallkugel", "en": "Crystal Ball"}, "item": {"values": {"rarity": {"de": "Sehr selten", "en": "Very rare"}}}},
+      {"text": {"de": "Tanzendes Schwert", "en": "Dancing Sword"}, "item": {"values": {"rarity": {"de": "Sehr selten", "en": "Very rare"}}}},
+      {"text": {"de": "Zwergische Ritterrüstung", "en": "Dwarven Plate"}, "item": {"values": {"rarity": {"de": "Sehr selten", "en": "Very rare"}}}},
+      {"text": {"de": "Frostbrand", "en": "Frost Brand"}, "item": {"values": {"rarity": {"de": "Sehr selten", "en": "Very rare"}}}},
+      {"text": {"de": "Seelenspiegel", "en": "Mirror of Life Trapping"}, "item": {"values": {"rarity": {"de": "Sehr selten", "en": "Very rare"}}}},
+      {"text": {"de": "Schwurbogen", "en": "Oathbow"}, "item": {"values": {"rarity": {"de": "Sehr selten", "en": "Very rare"}}}},
+      {"text": {"de": "Trank der Geschwindigkeit", "en": "Potion of Speed"}, "item": {"values": {"rarity": {"de": "Sehr selten", "en": "Very rare"}}}},
+      {"text": {"de": "Ring der Regeneration", "en": "Ring of Regeneration"}, "item": {"values": {"rarity": {"de": "Sehr selten", "en": "Very rare"}}}},
+      {"text": {"de": "Ring der Telekinese", "en": "Ring of Telekinesis"}, "item": {"values": {"rarity": {"de": "Sehr selten", "en": "Very rare"}}}},
+      {"text": {"de": "Robe der Sterne", "en": "Robe of Stars"}, "item": {"values": {"rarity": {"de": "Sehr selten", "en": "Very rare"}}}},
+      {"text": {"de": "Zauberstab der Verwandlung", "en": "Wand of Polymorph"}, "item": {"values": {"rarity": {"de": "Sehr selten", "en": "Very rare"}}}}
+    ] },
+    {"key": "magic-legendary", "name": {"de": "Magisches: legendär", "en": "Magic: legendary"}, "rows": [
+      {"text": {"de": "Rüstung der Unverwundbarkeit", "en": "Armor of Invulnerability"}, "item": {"values": {"rarity": {"de": "Legendär", "en": "Legendary"}}}},
+      {"text": {"de": "Verteidiger", "en": "Defender"}, "item": {"values": {"rarity": {"de": "Legendär", "en": "Legendary"}}}},
+      {"text": {"de": "Hammer des Blitzschlags", "en": "Hammer of Thunderbolts"}, "item": {"values": {"rarity": {"de": "Legendär", "en": "Legendary"}}}},
+      {"text": {"de": "Heiliger Rächer", "en": "Holy Avenger"}, "item": {"values": {"rarity": {"de": "Legendär", "en": "Legendary"}}}},
+      {"text": {"de": "Glücksklinge", "en": "Luck Blade"}, "item": {"values": {"rarity": {"de": "Legendär", "en": "Legendary"}}}},
+      {"text": {"de": "Ring der Unsichtbarkeit", "en": "Ring of Invisibility"}, "item": {"values": {"rarity": {"de": "Legendär", "en": "Legendary"}}}},
+      {"text": {"de": "Ring der drei Wünsche", "en": "Ring of Three Wishes"}, "item": {"values": {"rarity": {"de": "Legendär", "en": "Legendary"}}}},
+      {"text": {"de": "Würfel der Ebenen", "en": "Cubic Gate"}, "item": {"values": {"rarity": {"de": "Legendär", "en": "Legendary"}}}},
+      {"text": {"de": "Skarabäus des Schutzes", "en": "Scarab of Protection"}, "item": {"values": {"rarity": {"de": "Legendär", "en": "Legendary"}}}},
+      {"text": {"de": "Henkersschwert", "en": "Vorpal Sword"}, "item": {"values": {"rarity": {"de": "Legendär", "en": "Legendary"}}}}
+    ] },
+    {"key": "gear", "name": {"de": "Ausrüstung", "en": "Gear"}, "rows": [
+      {"text": {"de": "Hanfseil, 15 m", "en": "Hempen rope, 50 ft"}},
+      {"text": {"de": "Abgewetztes Diebeswerkzeug", "en": "Worn set of thieves' tools"}},
+      {"text": {"de": "Drei Fackeln und Zunderkästchen", "en": "Three torches and a tinderbox"}},
+      {"text": {"de": "Gut erhaltener Dolch", "en": "Well-kept dagger"}},
+      {"text": {"de": "Köcher mit [2W10] Pfeilen", "en": "Quiver with [2d10] arrows"}},
+      {"text": {"de": "Heilerausrüstung, halb verbraucht", "en": "Healer's kit, half used"}},
+      {"text": {"de": "Laterne mit einem Rest Öl", "en": "Lantern with a little oil left"}},
+      {"text": {"de": "Rationen für [1W4+1] Tage", "en": "Rations for [1d4+1] days"}},
+      {"text": {"de": "Kletterhaken", "en": "Grappling hook"}},
+      {"text": {"de": "Brechstange", "en": "Crowbar"}},
+      {"text": {"de": "Wetterfester Umhang", "en": "Weatherproof cloak"}},
+      {"text": {"de": "Flasche starker Schnaps", "en": "Bottle of strong spirits"}}
+    ] }
+  ],
+  "generators": {
+    "loot": {
+      "variants": [
+        {
+          "key": "pocket-1",
+          "label": {
+            "de": "Taschen, Stufe 1–4",
+            "en": "Pockets, levels 1–4"
+          },
+          "lines": [
+            {
+              "table": "coins-1",
+              "money": true
+            },
+            {
+              "table": "trinkets",
+              "chance": 50
+            },
+            {
+              "table": "gear",
+              "chance": 40
+            },
+            {
+              "table": "magic-common",
+              "chance": 5
+            }
+          ]
+        },
+        {
+          "key": "pocket-2",
+          "label": {
+            "de": "Taschen, Stufe 5–10",
+            "en": "Pockets, levels 5–10"
+          },
+          "lines": [
+            {
+              "table": "coins-2",
+              "money": true
+            },
+            {
+              "table": "trinkets",
+              "chance": 40
+            },
+            {
+              "table": "valuables-1",
+              "chance": 30
+            },
+            {
+              "table": "magic-common",
+              "chance": 15
+            }
+          ]
+        },
+        {
+          "key": "pocket-3",
+          "label": {
+            "de": "Taschen, Stufe 11–16",
+            "en": "Pockets, levels 11–16"
+          },
+          "lines": [
+            {
+              "table": "coins-3",
+              "money": true
+            },
+            {
+              "table": "valuables-2",
+              "chance": 40
+            },
+            {
+              "table": "magic-uncommon",
+              "chance": 15
+            }
+          ]
+        },
+        {
+          "key": "pocket-4",
+          "label": {
+            "de": "Taschen, Stufe 17–20",
+            "en": "Pockets, levels 17–20"
+          },
+          "lines": [
+            {
+              "table": "coins-4",
+              "money": true
+            },
+            {
+              "table": "valuables-3",
+              "chance": 40
+            },
+            {
+              "table": "magic-rare",
+              "chance": 15
+            }
+          ]
+        },
+        {
+          "key": "hoard-1",
+          "label": {
+            "de": "Hort, Stufe 1–4",
+            "en": "Hoard, levels 1–4"
+          },
+          "lines": [
+            {
+              "table": "hoard-1",
+              "money": true
+            },
+            {
+              "table": "valuables-1",
+              "times": "1W4+1"
+            },
+            {
+              "table": "gear",
+              "chance": 50
+            },
+            {
+              "table": "magic-common",
+              "times": "1W2"
+            },
+            {
+              "table": "magic-uncommon",
+              "chance": 50
+            }
+          ]
+        },
+        {
+          "key": "hoard-2",
+          "label": {
+            "de": "Hort, Stufe 5–10",
+            "en": "Hoard, levels 5–10"
+          },
+          "lines": [
+            {
+              "table": "hoard-2",
+              "money": true
+            },
+            {
+              "table": "valuables-2",
+              "times": "1W6+1"
+            },
+            {
+              "table": "magic-common",
+              "times": "1W3"
+            },
+            {
+              "table": "magic-uncommon",
+              "times": "1W2"
+            },
+            {
+              "table": "magic-rare",
+              "chance": 35
+            }
+          ]
+        },
+        {
+          "key": "hoard-3",
+          "label": {
+            "de": "Hort, Stufe 11–16",
+            "en": "Hoard, levels 11–16"
+          },
+          "lines": [
+            {
+              "table": "hoard-3",
+              "money": true
+            },
+            {
+              "table": "valuables-3",
+              "times": "1W6+1"
+            },
+            {
+              "table": "magic-uncommon",
+              "times": "1W2"
+            },
+            {
+              "table": "magic-rare",
+              "times": "1W2"
+            },
+            {
+              "table": "magic-very-rare",
+              "chance": 40
+            }
+          ]
+        },
+        {
+          "key": "hoard-4",
+          "label": {
+            "de": "Hort, Stufe 17–20",
+            "en": "Hoard, levels 17–20"
+          },
+          "lines": [
+            {
+              "table": "hoard-4",
+              "money": true
+            },
+            {
+              "table": "valuables-4",
+              "times": "1W4+1"
+            },
+            {
+              "table": "magic-rare",
+              "times": "1W2"
+            },
+            {
+              "table": "magic-very-rare",
+              "times": "1W2"
+            },
+            {
+              "table": "magic-legendary",
+              "chance": 50
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

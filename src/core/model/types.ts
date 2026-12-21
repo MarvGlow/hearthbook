@@ -14,6 +14,39 @@ export interface Thread {
   createdInSession?: Id;
 }
 
+/** What a table result says about the item it can become (name, short text, values of the item template). */
+export interface TableItemHint {
+  name?: string;
+  summary?: string;
+  /** Item key of the type's template → value, e.g. { rarity: "Selten" }. */
+  values?: Record<string, string>;
+}
+
+export interface RandomTableRow {
+  id: Id;
+  /** Result; may contain "[2W6 × 10]" (rolled) and "{{table:<id>}}" (roll on another table). */
+  text: string;
+  /** Tables without `dice`: how often the row comes up compared to the others. Missing means 1. */
+  weight?: number;
+  /** Tables with `dice`: the numbers this row covers. A missing `to` means only `from`. */
+  from?: number;
+  to?: number;
+  item?: TableItemHint;
+}
+
+/** Stage 6 (ZG1): a table the game master made, kept at the campaign or the library. */
+export interface RandomTable {
+  id: Id;
+  name: string;
+  /** e.g. "W100": rows have number ranges. Missing: rows have weights. */
+  dice?: string;
+  rows: RandomTableRow[];
+  /** Table this one was copied from. */
+  sourceId?: Id;
+  createdAt: string;
+  updatedAt: string;
+}
+
 export interface Campaign {
   id: Id;
   name: string;
@@ -37,6 +70,8 @@ export interface Campaign {
   originId?: Id;
   /** Stage 5: current values of the profile's party resources (Wilderfeast: Harmonie), by key. */
   partyResources?: Record<string, number>;
+  /** Stage 6 (ZG1): the campaign's own random tables. */
+  tables?: RandomTable[];
 }
 
 /**
@@ -131,6 +166,8 @@ export interface Library {
   id: Id;
   profileId: string;
   name: string;
+  /** Stage 6 (ZG1): random tables usable in every campaign of the system. */
+  tables?: RandomTable[];
   createdAt: string;
   updatedAt: string;
 }

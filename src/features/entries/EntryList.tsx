@@ -18,6 +18,7 @@ export function EntryList() {
   const entryId = useUi((s) => s.entryId);
   const openEntry = useUi((s) => s.openEntry);
   const setNewEntryOpen = useUi((s) => s.setNewEntryOpen);
+  const setGeneratorTab = useUi((s) => s.setGeneratorTab);
   const [filter, setFilter] = useState('');
   const [type, setType] = useState('');
   const [tags, setTags] = useState<string[]>([]);
@@ -75,6 +76,11 @@ export function EntryList() {
       {tab === 'world' && (
         <button type="button" className="button entry-list__new" onClick={() => setNewEntryOpen(true)} title="Strg+N">
           {t('entries.newEntry')}
+        </button>
+      )}
+      {tab === 'world' && (
+        <button type="button" className="button entry-list__new" onClick={() => setGeneratorTab('npc')}>
+          {t('generators.open')}
         </button>
       )}
 

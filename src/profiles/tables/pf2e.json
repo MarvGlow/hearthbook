@@ -1,0 +1,274 @@
+{
+  "tables": [
+    {"key": "coins-pocket", "name": {"de": "Münzen: Taschen", "en": "Coins: pockets"}, "rows": [
+      {"text": {"de": "[3W6] KM und [2W4] SM", "en": "[3d6] cp and [2d4] sp"}, "weight": 3},
+      {"text": {"de": "[3W6] SM", "en": "[3d6] sp"}, "weight": 3},
+      {"text": {"de": "[1W4] GM", "en": "[1d4] gp"}, "weight": 1}
+    ] },
+    {"key": "coins-1", "name": {"de": "Münzen, Stufe 1–4", "en": "Coins, levels 1–4"}, "rows": [
+      {"text": {"de": "[2W6 × 10] SM und [1W4+2] GM", "en": "[2d6 × 10] sp and [1d4+2] gp"}},
+      {"text": {"de": "[3W6] GM", "en": "[3d6] gp"}}
+    ] },
+    {"key": "coins-2", "name": {"de": "Münzen, Stufe 5–8", "en": "Coins, levels 5–8"}, "rows": [
+      {"text": {"de": "[2W6 × 10] GM", "en": "[2d6 × 10] gp"}},
+      {"text": {"de": "[1W6 × 100] SM und [1W6 × 10] GM", "en": "[1d6 × 100] sp and [1d6 × 10] gp"}}
+    ] },
+    {"key": "coins-3", "name": {"de": "Münzen, Stufe 9–12", "en": "Coins, levels 9–12"}, "rows": [
+      {"text": {"de": "[4W6 × 20] GM", "en": "[4d6 × 20] gp"}},
+      {"text": {"de": "[3W6 × 10] GM und [2W6] PM", "en": "[3d6 × 10] gp and [2d6] pp"}}
+    ] },
+    {"key": "coins-4", "name": {"de": "Münzen, Stufe 13–16", "en": "Coins, levels 13–16"}, "rows": [
+      {"text": {"de": "[4W6 × 100] GM", "en": "[4d6 × 100] gp"}},
+      {"text": {"de": "[2W6 × 100] GM und [2W6 × 10] PM", "en": "[2d6 × 100] gp and [2d6 × 10] pp"}}
+    ] },
+    {"key": "coins-5", "name": {"de": "Münzen, Stufe 17–20", "en": "Coins, levels 17–20"}, "rows": [
+      {"text": {"de": "[3W6 × 1000] GM", "en": "[3d6 × 1000] gp"}},
+      {"text": {"de": "[2W6 × 100] PM", "en": "[2d6 × 100] pp"}}
+    ] },
+    {"key": "valuables-1", "name": {"de": "Wertsachen: klein", "en": "Valuables: small"}, "rows": [
+      {"text": {"de": "Kupferbrosche in Eichelform (1 GM)", "en": "Copper brooch in the shape of an acorn (1 gp)"}, "item": {"name": {"de": "Kupferbrosche in Eichelform", "en": "Copper brooch in the shape of an acorn"}, "values": {"price": {"de": "1 GM", "en": "1 gp"}}}},
+      {"text": {"de": "Geschnitzte Pfeife aus Horn (2 GM)", "en": "Carved horn pipe (2 gp)"}, "item": {"name": {"de": "Geschnitzte Pfeife aus Horn", "en": "Carved horn pipe"}, "values": {"price": {"de": "2 GM", "en": "2 gp"}}}},
+      {"text": {"de": "Bernsteinanhänger (4 GM)", "en": "Amber pendant (4 gp)"}, "item": {"name": {"de": "Bernsteinanhänger", "en": "Amber pendant"}, "values": {"price": {"de": "4 GM", "en": "4 gp"}}}},
+      {"text": {"de": "Silberner Löffel mit Wappen (2 GM)", "en": "Silver spoon with a coat of arms (2 gp)"}, "item": {"name": {"de": "Silberner Löffel mit Wappen", "en": "Silver spoon with a coat of arms"}, "values": {"price": {"de": "2 GM", "en": "2 gp"}}}},
+      {"text": {"de": "Rosenquarz (5 GM)", "en": "Rose quartz (5 gp)"}, "item": {"name": {"de": "Rosenquarz", "en": "Rose quartz"}, "values": {"price": {"de": "5 GM", "en": "5 gp"}}}},
+      {"text": {"de": "Fein gewebter Gürtel (3 GM)", "en": "Finely woven belt (3 gp)"}, "item": {"name": {"de": "Fein gewebter Gürtel", "en": "Finely woven belt"}, "values": {"price": {"de": "3 GM", "en": "3 gp"}}}},
+      {"text": {"de": "Bemalte Holzmaske (3 GM)", "en": "Painted wooden mask (3 gp)"}, "item": {"name": {"de": "Bemalte Holzmaske", "en": "Painted wooden mask"}, "values": {"price": {"de": "3 GM", "en": "3 gp"}}}},
+      {"text": {"de": "Zinnfigur mit Emaille (4 GM)", "en": "Pewter figure with enamel (4 gp)"}, "item": {"name": {"de": "Zinnfigur mit Emaille", "en": "Pewter figure with enamel"}, "values": {"price": {"de": "4 GM", "en": "4 gp"}}}}
+    ] },
+    {"key": "valuables-2", "name": {"de": "Wertsachen: ordentlich", "en": "Valuables: solid"}, "rows": [
+      {"text": {"de": "Silberkette mit Jade (40 GM)", "en": "Silver chain with jade (40 gp)"}, "item": {"name": {"de": "Silberkette mit Jade", "en": "Silver chain with jade"}, "values": {"price": {"de": "40 GM", "en": "40 gp"}}}},
+      {"text": {"de": "Kleines Ölbild einer Hafenstadt (30 GM)", "en": "Small oil painting of a port town (30 gp)"}, "item": {"name": {"de": "Kleines Ölbild einer Hafenstadt", "en": "Small oil painting of a port town"}, "values": {"price": {"de": "30 GM", "en": "30 gp"}}}},
+      {"text": {"de": "Granat, sauber geschliffen (50 GM)", "en": "Garnet, neatly cut (50 gp)"}, "item": {"name": {"de": "Granat, sauber geschliffen", "en": "Garnet, neatly cut"}, "values": {"price": {"de": "50 GM", "en": "50 gp"}}}},
+      {"text": {"de": "Schachspiel aus zweierlei Holz (35 GM)", "en": "Chess set of two kinds of wood (35 gp)"}, "item": {"name": {"de": "Schachspiel aus zweierlei Holz", "en": "Chess set of two kinds of wood"}, "values": {"price": {"de": "35 GM", "en": "35 gp"}}}},
+      {"text": {"de": "Vergoldeter Räucherkessel (60 GM)", "en": "Gilded censer (60 gp)"}, "item": {"name": {"de": "Vergoldeter Räucherkessel", "en": "Gilded censer"}, "values": {"price": {"de": "60 GM", "en": "60 gp"}}}},
+      {"text": {"de": "Seidenes Festgewand (45 GM)", "en": "Silk festival robe (45 gp)"}, "item": {"name": {"de": "Seidenes Festgewand", "en": "Silk festival robe"}, "values": {"price": {"de": "45 GM", "en": "45 gp"}}}}
+    ] },
+    {"key": "valuables-3", "name": {"de": "Wertsachen: kostbar", "en": "Valuables: precious"}, "rows": [
+      {"text": {"de": "Goldener Armreif mit Topasen (350 GM)", "en": "Gold bangle with topazes (350 gp)"}, "item": {"name": {"de": "Goldener Armreif mit Topasen", "en": "Gold bangle with topazes"}, "values": {"price": {"de": "350 GM", "en": "350 gp"}}}},
+      {"text": {"de": "Smaragd in Tränenform (400 GM)", "en": "Teardrop emerald (400 gp)"}, "item": {"name": {"de": "Smaragd in Tränenform", "en": "Teardrop emerald"}, "values": {"price": {"de": "400 GM", "en": "400 gp"}}}},
+      {"text": {"de": "Silberne Laute (300 GM)", "en": "Silver lute (300 gp)"}, "item": {"name": {"de": "Silberne Laute", "en": "Silver lute"}, "values": {"price": {"de": "300 GM", "en": "300 gp"}}}},
+      {"text": {"de": "Mosaikschale mit Perlmutt (320 GM)", "en": "Mosaic bowl with mother-of-pearl (320 gp)"}, "item": {"name": {"de": "Mosaikschale mit Perlmutt", "en": "Mosaic bowl with mother-of-pearl"}, "values": {"price": {"de": "320 GM", "en": "320 gp"}}}},
+      {"text": {"de": "Zeremonienhelm mit Goldhörnern (500 GM)", "en": "Ceremonial helmet with golden horns (500 gp)"}, "item": {"name": {"de": "Zeremonienhelm mit Goldhörnern", "en": "Ceremonial helmet with golden horns"}, "values": {"price": {"de": "500 GM", "en": "500 gp"}}}}
+    ] },
+    {"key": "valuables-4", "name": {"de": "Wertsachen: königlich", "en": "Valuables: royal"}, "rows": [
+      {"text": {"de": "Krone aus Weißgold (5.000 GM)", "en": "White gold crown (5,000 gp)"}, "item": {"name": {"de": "Krone aus Weißgold", "en": "White gold crown"}, "values": {"price": {"de": "5.000 GM", "en": "5,000 gp"}}}},
+      {"text": {"de": "Sternrubin (3.500 GM)", "en": "Star ruby (3,500 gp)"}, "item": {"name": {"de": "Sternrubin", "en": "Star ruby"}, "values": {"price": {"de": "3.500 GM", "en": "3,500 gp"}}}},
+      {"text": {"de": "Lebensgroße Falkenstatue aus Silber (4.000 GM)", "en": "Life-sized silver falcon (4,000 gp)"}, "item": {"name": {"de": "Lebensgroße Falkenstatue aus Silber", "en": "Life-sized silver falcon"}, "values": {"price": {"de": "4.000 GM", "en": "4,000 gp"}}}},
+      {"text": {"de": "Mantel mit Diamantknöpfen (4.500 GM)", "en": "Coat with diamond buttons (4,500 gp)"}, "item": {"name": {"de": "Mantel mit Diamantknöpfen", "en": "Coat with diamond buttons"}, "values": {"price": {"de": "4.500 GM", "en": "4,500 gp"}}}}
+    ] },
+    {"key": "consumables-1", "name": {"de": "Verbrauchsgüter, Stufe 1–4", "en": "Consumables, levels 1–4"}, "rows": [
+      {"text": {"de": "Minderer Heiltrank (Stufe 1, 4 GM)", "en": "Minor Healing Potion (level 1, 4 gp)"}, "weight": 3, "item": {"name": {"de": "Minderer Heiltrank", "en": "Minor Healing Potion"}, "values": {"level": "1", "price": {"de": "4 GM", "en": "4 gp"}}}},
+      {"text": {"de": "Geringer Heiltrank (Stufe 3, 12 GM)", "en": "Lesser Healing Potion (level 3, 12 gp)"}, "weight": 2, "item": {"name": {"de": "Geringer Heiltrank", "en": "Lesser Healing Potion"}, "values": {"level": "3", "price": {"de": "12 GM", "en": "12 gp"}}}},
+      {"text": {"de": "Schriftrolle mit einem Zauber des 1. Rangs (Stufe 1, 4 GM)", "en": "Scroll of a 1st-rank spell (level 1, 4 gp)"}, "weight": 2, "item": {"name": {"de": "Schriftrolle mit einem Zauber des 1. Rangs", "en": "Scroll of a 1st-rank spell"}, "values": {"level": "1", "price": {"de": "4 GM", "en": "4 gp"}}}},
+      {"text": {"de": "Schriftrolle mit einem Zauber des 2. Rangs (Stufe 3, 12 GM)", "en": "Scroll of a 2nd-rank spell (level 3, 12 gp)"}, "item": {"name": {"de": "Schriftrolle mit einem Zauber des 2. Rangs", "en": "Scroll of a 2nd-rank spell"}, "values": {"level": "3", "price": {"de": "12 GM", "en": "12 gp"}}}},
+      {"text": {"de": "Weihwasser (Stufe 1, 3 GM)", "en": "Holy Water (level 1, 3 gp)"}, "item": {"name": {"de": "Weihwasser", "en": "Holy Water"}, "values": {"level": "1", "price": {"de": "3 GM", "en": "3 gp"}}}},
+      {"text": {"de": "Geringes Alchemistenfeuer (Stufe 1, 3 GM)", "en": "Lesser Alchemist's Fire (level 1, 3 gp)"}, "item": {"name": {"de": "Geringes Alchemistenfeuer", "en": "Lesser Alchemist's Fire"}, "values": {"level": "1", "price": {"de": "3 GM", "en": "3 gp"}}}},
+      {"text": {"de": "Geringes Gegengift (Stufe 1, 3 GM)", "en": "Lesser Antidote (level 1, 3 gp)"}, "item": {"name": {"de": "Geringes Gegengift", "en": "Lesser Antidote"}, "values": {"level": "1", "price": {"de": "3 GM", "en": "3 gp"}}}},
+      {"text": {"de": "Geringes Seuchenmittel (Stufe 1, 3 GM)", "en": "Lesser Antiplague (level 1, 3 gp)"}, "item": {"name": {"de": "Geringes Seuchenmittel", "en": "Lesser Antiplague"}, "values": {"level": "1", "price": {"de": "3 GM", "en": "3 gp"}}}}
+    ] },
+    {"key": "consumables-2", "name": {"de": "Verbrauchsgüter, Stufe 5–8", "en": "Consumables, levels 5–8"}, "rows": [
+      {"text": {"de": "Mäßiger Heiltrank (Stufe 6, 50 GM)", "en": "Moderate Healing Potion (level 6, 50 gp)"}, "weight": 3, "item": {"name": {"de": "Mäßiger Heiltrank", "en": "Moderate Healing Potion"}, "values": {"level": "6", "price": {"de": "50 GM", "en": "50 gp"}}}},
+      {"text": {"de": "Schriftrolle mit einem Zauber des 3. Rangs (Stufe 5, 30 GM)", "en": "Scroll of a 3rd-rank spell (level 5, 30 gp)"}, "weight": 2, "item": {"name": {"de": "Schriftrolle mit einem Zauber des 3. Rangs", "en": "Scroll of a 3rd-rank spell"}, "values": {"level": "5", "price": {"de": "30 GM", "en": "30 gp"}}}},
+      {"text": {"de": "Schriftrolle mit einem Zauber des 4. Rangs (Stufe 7, 70 GM)", "en": "Scroll of a 4th-rank spell (level 7, 70 gp)"}, "item": {"name": {"de": "Schriftrolle mit einem Zauber des 4. Rangs", "en": "Scroll of a 4th-rank spell"}, "values": {"level": "7", "price": {"de": "70 GM", "en": "70 gp"}}}}
+    ] },
+    {"key": "consumables-3", "name": {"de": "Verbrauchsgüter, Stufe 9–12", "en": "Consumables, levels 9–12"}, "rows": [
+      {"text": {"de": "Starker Heiltrank (Stufe 12, 400 GM)", "en": "Greater Healing Potion (level 12, 400 gp)"}, "weight": 2, "item": {"name": {"de": "Starker Heiltrank", "en": "Greater Healing Potion"}, "values": {"level": "12", "price": {"de": "400 GM", "en": "400 gp"}}}},
+      {"text": {"de": "Schriftrolle mit einem Zauber des 5. Rangs (Stufe 9, 150 GM)", "en": "Scroll of a 5th-rank spell (level 9, 150 gp)"}, "weight": 2, "item": {"name": {"de": "Schriftrolle mit einem Zauber des 5. Rangs", "en": "Scroll of a 5th-rank spell"}, "values": {"level": "9", "price": {"de": "150 GM", "en": "150 gp"}}}},
+      {"text": {"de": "Schriftrolle mit einem Zauber des 6. Rangs (Stufe 11, 300 GM)", "en": "Scroll of a 6th-rank spell (level 11, 300 gp)"}, "item": {"name": {"de": "Schriftrolle mit einem Zauber des 6. Rangs", "en": "Scroll of a 6th-rank spell"}, "values": {"level": "11", "price": {"de": "300 GM", "en": "300 gp"}}}}
+    ] },
+    {"key": "consumables-4", "name": {"de": "Verbrauchsgüter, Stufe 13–16", "en": "Consumables, levels 13–16"}, "rows": [
+      {"text": {"de": "Starker Heiltrank (Stufe 12, 400 GM)", "en": "Greater Healing Potion (level 12, 400 gp)"}, "item": {"name": {"de": "Starker Heiltrank", "en": "Greater Healing Potion"}, "values": {"level": "12", "price": {"de": "400 GM", "en": "400 gp"}}}},
+      {"text": {"de": "Schriftrolle mit einem Zauber des 7. Rangs (Stufe 13, 600 GM)", "en": "Scroll of a 7th-rank spell (level 13, 600 gp)"}, "item": {"name": {"de": "Schriftrolle mit einem Zauber des 7. Rangs", "en": "Scroll of a 7th-rank spell"}, "values": {"level": "13", "price": {"de": "600 GM", "en": "600 gp"}}}},
+      {"text": {"de": "Schriftrolle mit einem Zauber des 8. Rangs (Stufe 15, 1.300 GM)", "en": "Scroll of an 8th-rank spell (level 15, 1,300 gp)"}, "item": {"name": {"de": "Schriftrolle mit einem Zauber des 8. Rangs", "en": "Scroll of an 8th-rank spell"}, "values": {"level": "15", "price": {"de": "1.300 GM", "en": "1,300 gp"}}}}
+    ] },
+    {"key": "consumables-5", "name": {"de": "Verbrauchsgüter, Stufe 17–20", "en": "Consumables, levels 17–20"}, "rows": [
+      {"text": {"de": "Mächtiger Heiltrank (Stufe 18, 5.000 GM)", "en": "Major Healing Potion (level 18, 5,000 gp)"}, "item": {"name": {"de": "Mächtiger Heiltrank", "en": "Major Healing Potion"}, "values": {"level": "18", "price": {"de": "5.000 GM", "en": "5,000 gp"}}}},
+      {"text": {"de": "Schriftrolle mit einem Zauber des 9. Rangs (Stufe 17, 3.000 GM)", "en": "Scroll of a 9th-rank spell (level 17, 3,000 gp)"}, "item": {"name": {"de": "Schriftrolle mit einem Zauber des 9. Rangs", "en": "Scroll of a 9th-rank spell"}, "values": {"level": "17", "price": {"de": "3.000 GM", "en": "3,000 gp"}}}},
+      {"text": {"de": "Schriftrolle mit einem Zauber des 10. Rangs (Stufe 19, 8.000 GM)", "en": "Scroll of a 10th-rank spell (level 19, 8,000 gp)"}, "item": {"name": {"de": "Schriftrolle mit einem Zauber des 10. Rangs", "en": "Scroll of a 10th-rank spell"}, "values": {"level": "19", "price": {"de": "8.000 GM", "en": "8,000 gp"}}}}
+    ] },
+    {"key": "permanent-1", "name": {"de": "Dauerhaftes, Stufe 1–4", "en": "Permanent items, levels 1–4"}, "rows": [
+      {"text": {"de": "Rune: Waffenpotenz +1 (Stufe 2, 35 GM)", "en": "Weapon Potency Rune +1 (level 2, 35 gp)"}, "item": {"name": {"de": "Rune: Waffenpotenz +1", "en": "Weapon Potency Rune +1"}, "values": {"level": "2", "price": {"de": "35 GM", "en": "35 gp"}}}},
+      {"text": {"de": "Rune: Durchschlagend (Stufe 4, 65 GM)", "en": "Striking Rune (level 4, 65 gp)"}, "item": {"name": {"de": "Rune: Durchschlagend", "en": "Striking Rune"}, "values": {"level": "4", "price": {"de": "65 GM", "en": "65 gp"}}}},
+      {"text": {"de": "Zauberstab mit einem Zauber des 1. Rangs (Stufe 3, 60 GM)", "en": "Wand of a 1st-rank spell (level 3, 60 gp)"}, "item": {"name": {"de": "Zauberstab mit einem Zauber des 1. Rangs", "en": "Wand of a 1st-rank spell"}, "values": {"level": "3", "price": {"de": "60 GM", "en": "60 gp"}}}},
+      {"text": {"de": "Geräumiger Beutel, Typ I (Stufe 4, 75 GM)", "en": "Spacious Pouch, Type I (level 4, 75 gp)"}, "item": {"name": {"de": "Geräumiger Beutel, Typ I", "en": "Spacious Pouch, Type I"}, "values": {"level": "4", "price": {"de": "75 GM", "en": "75 gp"}}}},
+      {"text": {"de": "Immerlichtkristall (Stufe 1, 15 GM)", "en": "Everlight Crystal (level 1, 15 gp)"}, "item": {"name": {"de": "Immerlichtkristall", "en": "Everlight Crystal"}, "values": {"level": "1", "price": {"de": "15 GM", "en": "15 gp"}}}}
+    ] },
+    {"key": "permanent-2", "name": {"de": "Dauerhaftes, Stufe 5–8", "en": "Permanent items, levels 5–8"}, "rows": [
+      {"text": {"de": "Rune: Rüstungspotenz +1 (Stufe 5, 160 GM)", "en": "Armor Potency Rune +1 (level 5, 160 gp)"}, "item": {"name": {"de": "Rune: Rüstungspotenz +1", "en": "Armor Potency Rune +1"}, "values": {"level": "5", "price": {"de": "160 GM", "en": "160 gp"}}}},
+      {"text": {"de": "Rune: Widerstandsfähig (Stufe 8, 340 GM)", "en": "Resilient Rune (level 8, 340 gp)"}, "item": {"name": {"de": "Rune: Widerstandsfähig", "en": "Resilient Rune"}, "values": {"level": "8", "price": {"de": "340 GM", "en": "340 gp"}}}},
+      {"text": {"de": "Zauberstab mit einem Zauber des 2. Rangs (Stufe 5, 160 GM)", "en": "Wand of a 2nd-rank spell (level 5, 160 gp)"}, "item": {"name": {"de": "Zauberstab mit einem Zauber des 2. Rangs", "en": "Wand of a 2nd-rank spell"}, "values": {"level": "5", "price": {"de": "160 GM", "en": "160 gp"}}}},
+      {"text": {"de": "Zauberstab mit einem Zauber des 3. Rangs (Stufe 7, 360 GM)", "en": "Wand of a 3rd-rank spell (level 7, 360 gp)"}, "item": {"name": {"de": "Zauberstab mit einem Zauber des 3. Rangs", "en": "Wand of a 3rd-rank spell"}, "values": {"level": "7", "price": {"de": "360 GM", "en": "360 gp"}}}},
+      {"text": {"de": "Geräumiger Beutel, Typ II (Stufe 7, 300 GM)", "en": "Spacious Pouch, Type II (level 7, 300 gp)"}, "item": {"name": {"de": "Geräumiger Beutel, Typ II", "en": "Spacious Pouch, Type II"}, "values": {"level": "7", "price": {"de": "300 GM", "en": "300 gp"}}}}
+    ] },
+    {"key": "permanent-3", "name": {"de": "Dauerhaftes, Stufe 9–12", "en": "Permanent items, levels 9–12"}, "rows": [
+      {"text": {"de": "Rune: Waffenpotenz +2 (Stufe 10, 935 GM)", "en": "Weapon Potency Rune +2 (level 10, 935 gp)"}, "item": {"name": {"de": "Rune: Waffenpotenz +2", "en": "Weapon Potency Rune +2"}, "values": {"level": "10", "price": {"de": "935 GM", "en": "935 gp"}}}},
+      {"text": {"de": "Rune: Stark durchschlagend (Stufe 12, 1.065 GM)", "en": "Greater Striking Rune (level 12, 1,065 gp)"}, "item": {"name": {"de": "Rune: Stark durchschlagend", "en": "Greater Striking Rune"}, "values": {"level": "12", "price": {"de": "1.065 GM", "en": "1,065 gp"}}}},
+      {"text": {"de": "Rune: Rüstungspotenz +2 (Stufe 11, 1.060 GM)", "en": "Armor Potency Rune +2 (level 11, 1,060 gp)"}, "item": {"name": {"de": "Rune: Rüstungspotenz +2", "en": "Armor Potency Rune +2"}, "values": {"level": "11", "price": {"de": "1.060 GM", "en": "1,060 gp"}}}},
+      {"text": {"de": "Zauberstab mit einem Zauber des 4. Rangs (Stufe 9, 700 GM)", "en": "Wand of a 4th-rank spell (level 9, 700 gp)"}, "item": {"name": {"de": "Zauberstab mit einem Zauber des 4. Rangs", "en": "Wand of a 4th-rank spell"}, "values": {"level": "9", "price": {"de": "700 GM", "en": "700 gp"}}}},
+      {"text": {"de": "Geräumiger Beutel, Typ III (Stufe 11, 1.200 GM)", "en": "Spacious Pouch, Type III (level 11, 1,200 gp)"}, "item": {"name": {"de": "Geräumiger Beutel, Typ III", "en": "Spacious Pouch, Type III"}, "values": {"level": "11", "price": {"de": "1.200 GM", "en": "1,200 gp"}}}}
+    ] },
+    {"key": "permanent-4", "name": {"de": "Dauerhaftes, Stufe 13–16", "en": "Permanent items, levels 13–16"}, "rows": [
+      {"text": {"de": "Rune: Stark widerstandsfähig (Stufe 14, 3.440 GM)", "en": "Greater Resilient Rune (level 14, 3,440 gp)"}, "item": {"name": {"de": "Rune: Stark widerstandsfähig", "en": "Greater Resilient Rune"}, "values": {"level": "14", "price": {"de": "3.440 GM", "en": "3,440 gp"}}}},
+      {"text": {"de": "Rune: Waffenpotenz +3 (Stufe 16, 8.935 GM)", "en": "Weapon Potency Rune +3 (level 16, 8,935 gp)"}, "item": {"name": {"de": "Rune: Waffenpotenz +3", "en": "Weapon Potency Rune +3"}, "values": {"level": "16", "price": {"de": "8.935 GM", "en": "8,935 gp"}}}},
+      {"text": {"de": "Zauberstab mit einem Zauber des 6. Rangs (Stufe 13, 3.000 GM)", "en": "Wand of a 6th-rank spell (level 13, 3,000 gp)"}, "item": {"name": {"de": "Zauberstab mit einem Zauber des 6. Rangs", "en": "Wand of a 6th-rank spell"}, "values": {"level": "13", "price": {"de": "3.000 GM", "en": "3,000 gp"}}}},
+      {"text": {"de": "Geräumiger Beutel, Typ IV (Stufe 13, 2.400 GM)", "en": "Spacious Pouch, Type IV (level 13, 2,400 gp)"}, "item": {"name": {"de": "Geräumiger Beutel, Typ IV", "en": "Spacious Pouch, Type IV"}, "values": {"level": "13", "price": {"de": "2.400 GM", "en": "2,400 gp"}}}}
+    ] },
+    {"key": "permanent-5", "name": {"de": "Dauerhaftes, Stufe 17–20", "en": "Permanent items, levels 17–20"}, "rows": [
+      {"text": {"de": "Rune: Rüstungspotenz +3 (Stufe 18, 20.560 GM)", "en": "Armor Potency Rune +3 (level 18, 20,560 gp)"}, "item": {"name": {"de": "Rune: Rüstungspotenz +3", "en": "Armor Potency Rune +3"}, "values": {"level": "18", "price": {"de": "20.560 GM", "en": "20,560 gp"}}}},
+      {"text": {"de": "Rune: Mächtig durchschlagend (Stufe 19, 31.065 GM)", "en": "Major Striking Rune (level 19, 31,065 gp)"}, "item": {"name": {"de": "Rune: Mächtig durchschlagend", "en": "Major Striking Rune"}, "values": {"level": "19", "price": {"de": "31.065 GM", "en": "31,065 gp"}}}},
+      {"text": {"de": "Zauberstab mit einem Zauber des 8. Rangs (Stufe 17, 15.000 GM)", "en": "Wand of an 8th-rank spell (level 17, 15,000 gp)"}, "item": {"name": {"de": "Zauberstab mit einem Zauber des 8. Rangs", "en": "Wand of an 8th-rank spell"}, "values": {"level": "17", "price": {"de": "15.000 GM", "en": "15,000 gp"}}}}
+    ] }
+  ],
+  "generators": {
+    "loot": {
+      "variants": [
+        {
+          "key": "pocket",
+          "label": {
+            "de": "Taschen",
+            "en": "Pockets"
+          },
+          "lines": [
+            {
+              "table": "coins-pocket",
+              "money": true
+            },
+            {
+              "table": "trinkets",
+              "chance": 60
+            },
+            {
+              "table": "valuables-1",
+              "chance": 15
+            }
+          ]
+        },
+        {
+          "key": "treasure-1",
+          "label": {
+            "de": "Schatz, Stufe 1–4",
+            "en": "Treasure, levels 1–4"
+          },
+          "lines": [
+            {
+              "table": "coins-1",
+              "money": true
+            },
+            {
+              "table": "valuables-1",
+              "times": "1W2"
+            },
+            {
+              "table": "consumables-1",
+              "times": "1W2"
+            },
+            {
+              "table": "permanent-1",
+              "chance": 50
+            }
+          ]
+        },
+        {
+          "key": "treasure-2",
+          "label": {
+            "de": "Schatz, Stufe 5–8",
+            "en": "Treasure, levels 5–8"
+          },
+          "lines": [
+            {
+              "table": "coins-2",
+              "money": true
+            },
+            {
+              "table": "valuables-2",
+              "times": "1W2"
+            },
+            {
+              "table": "consumables-2",
+              "times": "1W2"
+            },
+            {
+              "table": "permanent-2",
+              "chance": 50
+            }
+          ]
+        },
+        {
+          "key": "treasure-3",
+          "label": {
+            "de": "Schatz, Stufe 9–12",
+            "en": "Treasure, levels 9–12"
+          },
+          "lines": [
+            {
+              "table": "coins-3",
+              "money": true
+            },
+            {
+              "table": "valuables-3",
+              "times": "1W2"
+            },
+            {
+              "table": "consumables-3",
+              "times": "1W2"
+            },
+            {
+              "table": "permanent-3",
+              "chance": 50
+            }
+          ]
+        },
+        {
+          "key": "treasure-4",
+          "label": {
+            "de": "Schatz, Stufe 13–16",
+            "en": "Treasure, levels 13–16"
+          },
+          "lines": [
+            {
+              "table": "coins-4",
+              "money": true
+            },
+            {
+              "table": "valuables-3",
+              "times": "1W2"
+            },
+            {
+              "table": "consumables-4",
+              "times": "1W2"
+            },
+            {
+              "table": "permanent-4",
+              "chance": 50
+            }
+          ]
+        },
+        {
+          "key": "treasure-5",
+          "label": {
+            "de": "Schatz, Stufe 17–20",
+            "en": "Treasure, levels 17–20"
+          },
+          "lines": [
+            {
+              "table": "coins-5",
+              "money": true
+            },
+            {
+              "table": "valuables-4",
+              "times": "1W2"
+            },
+            {
+              "table": "consumables-5",
+              "times": "1W2"
+            },
+            {
+              "table": "permanent-5",
+              "chance": 50
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

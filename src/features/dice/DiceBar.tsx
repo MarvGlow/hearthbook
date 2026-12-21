@@ -35,8 +35,9 @@ function prefersReducedMotion(): boolean {
  * T5, W1–W5: bar at the bottom of "Am Tisch" with quick dice, formulas, the last rolls and,
  * if the profile defines them, advantage/disadvantage and a dice pool.
  * `inline`: inside a panel instead of fixed at the bottom (player mode, SP6).
+ * `generators`: button for loot, people and random tables (game master, ZG5).
  */
-export function DiceBar({ inline = false }: { inline?: boolean } = {}) {
+export function DiceBar({ inline = false, generators = false }: { inline?: boolean; generators?: boolean } = {}) {
   const { t, i18n } = useTranslation();
   const { profile } = useCampaign();
   const rolls = useUi((s) => s.rolls);
@@ -102,6 +103,7 @@ export function DiceBar({ inline = false }: { inline?: boolean } = {}) {
   }
 
   const describe = (r: RollResult) => {
+    if (r.resultText !== undefined) return r.resultText;
     const parts = [describeRoll(r)];
     if (r.mode) parts.push(t(r.mode === 'advantage' ? 'dice.withAdvantage' : 'dice.withDisadvantage'));
     if (r.pool) parts.push(t('dice.successes', { count: r.total }));
@@ -178,6 +180,11 @@ export function DiceBar({ inline = false }: { inline?: boolean } = {}) {
           <span className="muted small">{t('dice.successOn', { value: pool.successOn })}</span>
         </form>
       )}
+      {generators && (
+        <button type="button" className="button" onClick={() => useUi.getState().setGeneratorTab('loot')}>
+          {t('generators.open')}
+        </button>
+      )}
       <form
         className="dice-bar__formula"
         onSubmit={(event) => {
@@ -214,8 +221,8 @@ export function DiceBar({ inline = false }: { inline?: boolean } = {}) {
           </span>
         ) : last ? (
           <>
-            <span className="dice-bar__total">{last.total}</span>
-            <span className="small">
+            {last.resultText === undefined && <span className="dice-bar__total">{last.total}</span>}
+            <span className="small dice-bar__last" title={last.resultText}>
               <span className="dice-bar__formula-text">{localizeDie(last.formula, i18n.language)}</span>{' '}
               <span className="muted">{describe(last)}</span>
             </span>
@@ -243,7 +250,8 @@ export function DiceBar({ inline = false }: { inline?: boolean } = {}) {
             <ol className="dice-bar__list panel" aria-label={t('dice.historyLabel')}>
               {rolls.map((r, index) => (
                 <li key={`${r.at}-${index}`}>
-                  <strong>{r.total}</strong> <span className="small">{localizeDie(r.formula, i18n.language)}</span>{' '}
+                  {r.resultText === undefined && <strong>{r.total} </strong>}
+                  <span className="small">{localizeDie(r.formula, i18n.language)}</span>{' '}
                   <span className="muted small">{describe(r)}</span>
                 </li>
               ))}
