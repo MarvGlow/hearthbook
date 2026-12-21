@@ -89,7 +89,7 @@ interface PoolDiceDef { poolDie: string; actionDice: string[]; successOn: number
 - **`EntryTypeTemplate.statusOptions`:** Schnellwahl für den Status eines Eintrags (Cthulhu-Hinweis: „offen“/„gefunden“). Kartenfeld `status` zeigt ihn in Listen.
 - **`combat.extras`:** Zahl pro Kämpfer mit Grenzen, optional nur für eine Seite (Wilderfeast: Strides 0–4 für die Gruppe). **`combat.target`:** Gegner wählen ein Ziel aus der Gruppe (Monster-Ziel).
 - **Werte mit langen Namen** (z. B. Fertigkeiten) erscheinen beim Bearbeiten als Liste statt als Kacheln.
-- **`BlockDef.itemText`** (Ressourcen): Jedes Item hat eine Beschreibung, solange es heil ist. Ist es gebrochen, steht dort stattdessen der Text „Wenn zerstört“ (`brokenText`).
+- **`BlockDef.itemText`** (Ressourcen): Jedes Item hat eine Beschreibung, solange es heil ist. Ist es gebrochen, steht dort stattdessen der Text „Wenn gebrochen“ (`brokenText`).
 - **`BlockDef.sharesDamage`** (Ressourcen-Teile): Schaden an einem Teil senkt die Haupt-Ressource (Kondition) um denselben Betrag, auch wenn das Teil schon zerstört ist. Heilen eines Teils heilt die Haupt-Ressource nicht.
 - **`EntryTypeTemplate.classLevelLabel`:** anderer Name für das Feld „Klasse & Stufe“ (Cthulhu: „Beruf“, Wilderfeast: „Fachgebiet“).
 - **`partyResources`:** Werte, die der ganzen Gruppe gehören (Wilderfeast: Harmonie, Maximum 3). Sie stehen in der Gruppenleiste am Tisch und im Status des Spielercharakters; gespeichert in `Campaign.partyResources`.
