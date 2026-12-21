@@ -24,6 +24,7 @@ import {
   setTarget,
   sortCombatants,
   startCombat,
+  canFight,
   type Translate,
 } from './combat';
 import { CombatHelpers } from '../helpers/registry';
@@ -111,7 +112,7 @@ export function CombatTracker({ session, combat, scene }: { session: SessionReco
 
   const pinnedFoes = (scene?.pinnedEntryIds ?? [])
     .map((id) => byId.get(id))
-    .filter((e): e is KnownEntry => e !== undefined && e.type !== 'player-character' && !e.archived);
+    .filter((e): e is KnownEntry => e !== undefined && e.type !== 'player-character' && canFight(profile, e.type) && !e.archived);
 
   return (
     <section className="stack combat" aria-labelledby={titleId}>
@@ -188,6 +189,8 @@ export function CombatTracker({ session, combat, scene }: { session: SessionReco
           label={t('combat.searchLabel')}
           placeholder={t('combat.searchPlaceholder')}
           exclude={[]}
+          accepts={(entry) => canFight(profile, entry.type)}
+          emptyHint={t('combat.searchEmpty')}
           onPick={(id) => {
             const entry = byId.get(id);
             if (entry) change((x) => addCombatant(x, entry, profile, lt));

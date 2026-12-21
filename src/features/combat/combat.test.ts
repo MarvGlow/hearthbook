@@ -1,10 +1,11 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import i18n from '../../core/i18n';
 import type { Entry } from '../../core/model/types';
-import { getProfile, localize } from '../../core/profiles/registry';
+import { BUNDLED_PROFILES, getProfile, localize } from '../../core/profiles/registry';
 import type { SystemProfile } from '../../core/profiles/types';
 import {
   addCombatant,
+  canFight,
   changeResource,
   isDefeated,
   letter,
@@ -181,5 +182,12 @@ describe('combat tracker', () => {
       ['Schnell', 17],
       ['Langsam', 10],
     ]);
+  });
+});
+
+describe('who can fight (K1)', () => {
+  it.each(BUNDLED_PROFILES.map((p) => [p.id, p] as const))('%s: only types with a stat block', (_id, profile) => {
+    const types = profile.types.map((x) => x.type).filter((type) => canFight(profile, type));
+    expect(types.sort()).toEqual(['creature', 'player-character']);
   });
 });
