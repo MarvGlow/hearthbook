@@ -275,7 +275,14 @@ p {
   gap: var(--space-2);
   padding: var(--space-2);
   min-width: 180px;
+  max-width: calc(100vw - 16px);
   box-shadow: 0 8px 24px rgb(0 0 0 / 0.35);
+}
+
+/* Not enough room on the left (narrow window): open to the right of the button. */
+.menu__items--start {
+  right: auto;
+  left: 0;
 }
 
 .menu__items .button {

@@ -1,6 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { placeMenu } from '../../core/ui/menu';
 import { db } from '../../core/db/database';
 import type { CampaignRecord } from '../../core/db/types';
 import type { Id } from '../../core/model/types';
@@ -81,7 +82,7 @@ export function StartScreen({ onOpenSettings }: Props) {
           </p>
         </div>
         <div className="campaign-card__actions">
-          <details className="menu">
+          <details className="menu" onToggle={placeMenu}>
             <summary className="button button--small">{t('common.more')}</summary>
             <div className="menu__items panel">
               <button type="button" className="button button--small" onClick={() => setRenaming(campaign)}>
