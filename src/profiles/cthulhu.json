@@ -1,7 +1,7 @@
 {
   "id": "cthulhu",
   "name": "Call of Cthulhu",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "formatVersion": 1,
   "license": {
     "text": {
@@ -14,12 +14,46 @@
     {
       "type": "player-character",
       "label": {"de": "Ermittler", "en": "Investigator"},
-      "classLevelLabel": {"de": "Beruf", "en": "Occupation"},
       "cardFields": ["playerName", "classLevel"],
       "compact": ["hp", "sanity", "derived", "conditions"],
-      "full": ["characteristics", "derived", "hp", "sanity", "skills", "conditions", "weapons", "backstory", "inventory", "cash", "goals"],
+      "full": [
+        "characteristics",
+        "derived",
+        "hp",
+        "sanity",
+        "skills",
+        "conditions",
+        "weapons",
+        "identity",
+        "backstory",
+        "ideology",
+        "people",
+        "places",
+        "possessions",
+        "traits",
+        "injuries",
+        "phobias",
+        "tomes",
+        "encounters",
+        "inventory",
+        "cash",
+        "goals"
+      ],
       "quickStats": ["hp", "san", "dex"],
+      "classLevelLabel": {"de": "Beruf", "en": "Occupation"},
       "blocks": [
+        {
+          "key": "identity",
+          "kind": "values",
+          "label": {"de": "Person", "en": "Personal details"},
+          "items": [
+            {"key": "age", "label": {"de": "Alter", "en": "Age"}, "format": "text"},
+            {"key": "sex", "label": {"de": "Geschlecht", "en": "Sex"}, "format": "text"},
+            {"key": "birthday", "label": {"de": "Geburtstag", "en": "Birthday"}, "format": "text"},
+            {"key": "residence", "label": {"de": "Wohnort", "en": "Residence"}, "format": "text"},
+            {"key": "birthplace", "label": {"de": "Geburtsort", "en": "Birthplace"}, "format": "text"}
+          ]
+        },
         {
           "key": "characteristics",
           "kind": "values",
@@ -66,71 +100,75 @@
           "kind": "values",
           "label": {"de": "Fertigkeiten", "en": "Skills"},
           "items": [
-            {"key": "accounting", "label": {"de": "Buchführung", "en": "Accounting"}, "format": "percent"},
             {"key": "anthropology", "label": {"de": "Anthropologie", "en": "Anthropology"}, "format": "percent"},
-            {"key": "appraise", "label": {"de": "Schätzen", "en": "Appraise"}, "format": "percent"},
             {"key": "archaeology", "label": {"de": "Archäologie", "en": "Archaeology"}, "format": "percent"},
-            {"key": "art", "label": {"de": "Kunst/Handwerk", "en": "Art/Craft"}, "format": "percent"},
-            {"key": "charm", "label": {"de": "Charme", "en": "Charm"}, "format": "percent"},
-            {"key": "climb", "label": {"de": "Klettern", "en": "Climb"}, "format": "percent"},
-            {"key": "creditRating", "label": {"de": "Finanzkraft", "en": "Credit Rating"}, "format": "percent"},
-            {"key": "mythos", "label": {"de": "Cthulhu-Mythos", "en": "Cthulhu Mythos"}, "format": "percent"},
-            {"key": "disguise", "label": {"de": "Verkleiden", "en": "Disguise"}, "format": "percent"},
             {"key": "dodge", "label": {"de": "Ausweichen", "en": "Dodge"}, "format": "percent"},
-            {"key": "drive", "label": {"de": "Auto fahren", "en": "Drive Auto"}, "format": "percent"},
-            {"key": "electricalRepair", "label": {"de": "Elektrische Reparaturen", "en": "Electrical Repair"}, "format": "percent"},
-            {"key": "fastTalk", "label": {"de": "Überreden", "en": "Fast Talk"}, "format": "percent"},
-            {"key": "fighting", "label": {"de": "Nahkampf (Handgemenge)", "en": "Fighting (Brawl)"}, "format": "percent"},
-            {"key": "handgun", "label": {"de": "Schusswaffen (Faustfeuerwaffe)", "en": "Firearms (Handgun)"}, "format": "percent"},
-            {"key": "rifle", "label": {"de": "Schusswaffen (Gewehr/Schrotflinte)", "en": "Firearms (Rifle/Shotgun)"}, "format": "percent"},
-            {"key": "firstAid", "label": {"de": "Erste Hilfe", "en": "First Aid"}, "format": "percent"},
-            {"key": "history", "label": {"de": "Geschichtskenntnisse", "en": "History"}, "format": "percent"},
-            {"key": "intimidate", "label": {"de": "Einschüchtern", "en": "Intimidate"}, "format": "percent"},
-            {"key": "jump", "label": {"de": "Springen", "en": "Jump"}, "format": "percent"},
-            {"key": "ownLanguage", "label": {"de": "Muttersprache", "en": "Language (Own)"}, "format": "percent"},
-            {"key": "otherLanguage", "label": {"de": "Fremdsprache", "en": "Language (Other)"}, "format": "percent"},
-            {"key": "law", "label": {"de": "Rechtswesen", "en": "Law"}, "format": "percent"},
+            {"key": "drive", "label": {"de": "Autofahren", "en": "Drive Auto"}, "format": "percent"},
             {"key": "library", "label": {"de": "Bibliotheksnutzung", "en": "Library Use"}, "format": "percent"},
+            {"key": "accounting", "label": {"de": "Buchführung", "en": "Accounting"}, "format": "percent"},
+            {"key": "charm", "label": {"de": "Charme", "en": "Charm"}, "format": "percent"},
+            {"key": "mythos", "label": {"de": "Cthulhu-Mythos", "en": "Cthulhu Mythos"}, "format": "percent"},
+            {"key": "intimidate", "label": {"de": "Einschüchtern", "en": "Intimidate"}, "format": "percent"},
+            {"key": "electricalRepair", "label": {"de": "Elektrische Reparaturen", "en": "Electrical Repair"}, "format": "percent"},
+            {"key": "firstAid", "label": {"de": "Erste Hilfe", "en": "First Aid"}, "format": "percent"},
+            {"key": "handgun", "label": {"de": "Fernkampf (Faustfeuerwaffe)", "en": "Firearms (Handgun)"}, "format": "percent"},
+            {"key": "rifle", "label": {"de": "Fernkampf (Gewehr/Flinte)", "en": "Firearms (Rifle/Shotgun)"}, "format": "percent"},
+            {"key": "creditRating", "label": {"de": "Finanzkraft", "en": "Credit Rating"}, "format": "percent"},
+            {"key": "otherLanguage", "label": {"de": "Fremdsprache", "en": "Language (Other)"}, "format": "percent"},
+            {"key": "history", "label": {"de": "Geschichte", "en": "History"}, "format": "percent"},
+            {"key": "art", "label": {"de": "Handwerk/Kunst", "en": "Art/Craft"}, "format": "percent"},
             {"key": "listen", "label": {"de": "Horchen", "en": "Listen"}, "format": "percent"},
-            {"key": "locksmith", "label": {"de": "Schließtechnik", "en": "Locksmith"}, "format": "percent"},
+            {"key": "sleightOfHand", "label": {"de": "Kaschieren", "en": "Sleight of Hand"}, "format": "percent"},
+            {"key": "climb", "label": {"de": "Klettern", "en": "Climb"}, "format": "percent"},
             {"key": "mechanicalRepair", "label": {"de": "Mechanische Reparaturen", "en": "Mechanical Repair"}, "format": "percent"},
             {"key": "medicine", "label": {"de": "Medizin", "en": "Medicine"}, "format": "percent"},
+            {"key": "ownLanguage", "label": {"de": "Muttersprache", "en": "Language (Own)"}, "format": "percent"},
+            {"key": "fighting", "label": {"de": "Nahkampf (Handgemenge)", "en": "Fighting (Brawl)"}, "format": "percent"},
             {"key": "naturalWorld", "label": {"de": "Naturkunde", "en": "Natural World"}, "format": "percent"},
-            {"key": "navigate", "label": {"de": "Orientierung", "en": "Navigate"}, "format": "percent"},
-            {"key": "occult", "label": {"de": "Okkultismus", "en": "Occult"}, "format": "percent"},
-            {"key": "persuade", "label": {"de": "Überzeugen", "en": "Persuade"}, "format": "percent"},
-            {"key": "psychology", "label": {"de": "Psychologie", "en": "Psychology"}, "format": "percent"},
-            {"key": "psychoanalysis", "label": {"de": "Psychoanalyse", "en": "Psychoanalysis"}, "format": "percent"},
-            {"key": "ride", "label": {"de": "Reiten", "en": "Ride"}, "format": "percent"},
             {"key": "science", "label": {"de": "Naturwissenschaft", "en": "Science"}, "format": "percent"},
-            {"key": "sleightOfHand", "label": {"de": "Fingerfertigkeit", "en": "Sleight of Hand"}, "format": "percent"},
-            {"key": "spotHidden", "label": {"de": "Verborgenes erkennen", "en": "Spot Hidden"}, "format": "percent"},
-            {"key": "stealth", "label": {"de": "Heimlichkeit", "en": "Stealth"}, "format": "percent"},
-            {"key": "survival", "label": {"de": "Überleben", "en": "Survival"}, "format": "percent"},
+            {"key": "occult", "label": {"de": "Okkultismus", "en": "Occult"}, "format": "percent"},
+            {"key": "navigate", "label": {"de": "Orientierung", "en": "Navigate"}, "format": "percent"},
+            {"key": "psychoanalysis", "label": {"de": "Psychoanalyse", "en": "Psychoanalysis"}, "format": "percent"},
+            {"key": "psychology", "label": {"de": "Psychologie", "en": "Psychology"}, "format": "percent"},
+            {"key": "law", "label": {"de": "Rechtswesen", "en": "Law"}, "format": "percent"},
+            {"key": "ride", "label": {"de": "Reiten", "en": "Ride"}, "format": "percent"},
+            {"key": "locksmith", "label": {"de": "Schließtechnik", "en": "Locksmith"}, "format": "percent"},
+            {"key": "operateHeavyMachinery", "label": {"de": "Schweres Gerät", "en": "Operate Heavy Machinery"}, "format": "percent"},
             {"key": "swim", "label": {"de": "Schwimmen", "en": "Swim"}, "format": "percent"},
+            {"key": "jump", "label": {"de": "Springen", "en": "Jump"}, "format": "percent"},
+            {"key": "track", "label": {"de": "Spurensuche", "en": "Track"}, "format": "percent"},
+            {"key": "pilot", "label": {"de": "Steuern", "en": "Pilot"}, "format": "percent"},
+            {"key": "survival", "label": {"de": "Überlebenskunst", "en": "Survival"}, "format": "percent"},
+            {"key": "fastTalk", "label": {"de": "Überreden", "en": "Fast Talk"}, "format": "percent"},
+            {"key": "persuade", "label": {"de": "Überzeugen", "en": "Persuade"}, "format": "percent"},
+            {"key": "stealth", "label": {"de": "Verborgen bleiben", "en": "Stealth"}, "format": "percent"},
+            {"key": "spotHidden", "label": {"de": "Verborgenes erkennen", "en": "Spot Hidden"}, "format": "percent"},
+            {"key": "disguise", "label": {"de": "Verkleiden", "en": "Disguise"}, "format": "percent"},
             {"key": "throw", "label": {"de": "Werfen", "en": "Throw"}, "format": "percent"},
-            {"key": "track", "label": {"de": "Spurensuche", "en": "Track"}, "format": "percent"}
+            {"key": "appraise", "label": {"de": "Werte schätzen", "en": "Appraise"}, "format": "percent"}
           ]
         },
         {"key": "conditions", "kind": "conditions", "label": {"de": "Zustände", "en": "Conditions"}},
         {"key": "weapons", "kind": "abilities", "label": {"de": "Waffen", "en": "Weapons"}},
-        {
-          "key": "backstory",
-          "kind": "text",
-          "label": {
-            "de": "Hintergrund: Beschreibung, Weltanschauung, wichtige Personen, Orte, Besitz",
-            "en": "Backstory: description, ideology, significant people, places, possessions"
-          }
-        },
+        {"key": "backstory", "kind": "text", "label": {"de": "Beschreibung", "en": "Personal description"}},
+        {"key": "ideology", "kind": "text", "label": {"de": "Glaube/Weltsicht", "en": "Ideology/beliefs"}},
+        {"key": "people", "kind": "text", "label": {"de": "Wichtige Personen", "en": "Significant people"}},
+        {"key": "places", "kind": "text", "label": {"de": "Bedeutsame Orte", "en": "Meaningful locations"}},
+        {"key": "possessions", "kind": "text", "label": {"de": "Gehüteter Besitz", "en": "Treasured possessions"}},
+        {"key": "traits", "kind": "text", "label": {"de": "Wesenszüge", "en": "Traits"}},
+        {"key": "injuries", "kind": "text", "label": {"de": "Verletzungen & Narben", "en": "Injuries & scars"}},
+        {"key": "phobias", "kind": "text", "label": {"de": "Phobien & Verhaltensstörungen", "en": "Phobias & manias"}},
+        {"key": "tomes", "kind": "text", "label": {"de": "Obskure Bücher, Zauber & magische Artefakte", "en": "Arcane tomes, spells & artifacts"}},
+        {"key": "encounters", "kind": "text", "label": {"de": "Begegnungen mit fremdartigen Wesen", "en": "Encounters with strange entities"}},
         {"key": "inventory", "kind": "counters", "label": {"de": "Ausrüstung", "en": "Gear"}},
         {
           "key": "cash",
           "kind": "values",
-          "label": {"de": "Vermögen", "en": "Wealth"},
+          "label": {"de": "Geld & Anlagenbesitz", "en": "Cash & assets"},
           "items": [
-            {"key": "spendingLevel", "label": {"de": "Ausgabenniveau", "en": "Spending Level"}, "format": "text"},
-            {"key": "cashOnHand", "label": {"de": "Bargeld", "en": "Cash"}, "format": "text"},
-            {"key": "assets", "label": {"de": "Vermögenswerte", "en": "Assets"}, "format": "text"}
+            {"key": "spendingLevel", "label": {"de": "Finanzielle Schmerzgrenze", "en": "Spending Level"}, "format": "text"},
+            {"key": "cashOnHand", "label": {"de": "Barschaft", "en": "Cash"}, "format": "text"},
+            {"key": "assets", "label": {"de": "Geldanlagen", "en": "Assets"}, "format": "text"}
           ]
         },
         {"key": "goals", "kind": "text", "label": {"de": "Ziele & Haken", "en": "Goals & hooks"}}
@@ -348,7 +386,7 @@
       },
       {
         "key": "dying",
-        "label": {"de": "Sterbend", "en": "Dying"},
+        "label": {"de": "Im Sterben", "en": "Dying"},
         "short": {
           "de": "Bei 0 TP mit schwerer Wunde: jede Runde Konstitutionsprobe, bis Erste Hilfe hilft.",
           "en": "At 0 HP with a major wound: Constitution roll each round until first aid helps."
@@ -377,7 +415,7 @@
       },
       {
         "key": "temporaryInsanity",
-        "label": {"de": "Zeitweiliger Wahnsinn", "en": "Temporary Insanity"},
+        "label": {"de": "Umnachtet", "en": "Temporary Insanity"},
         "short": {
           "de": "Nach 5 oder mehr Stabilitätsverlust auf einmal und misslungener Intelligenzprobe; einige Stunden.",
           "en": "After losing 5 or more Sanity at once and failing an Intelligence roll; a few hours."
@@ -385,15 +423,20 @@
       },
       {
         "key": "indefiniteInsanity",
-        "label": {"de": "Unbestimmter Wahnsinn", "en": "Indefinite Insanity"},
+        "label": {"de": "Geistesgestört", "en": "Indefinite Insanity"},
         "short": {
           "de": "Nach einem Fünftel der Stabilität an einem Tag verloren; hält Monate an.",
           "en": "After losing a fifth of Sanity in one day; lasts for months."
         }
       },
       {
+        "key": "permanentInsanity",
+        "label": {"de": "Wahnsinnig", "en": "Permanent Insanity"},
+        "short": {"de": "Bei 0 Stabilität; der Ermittler ist für immer verloren.", "en": "At 0 Sanity; the investigator is lost for good."}
+      },
+      {
         "key": "phobia",
-        "label": {"de": "Phobie / Manie", "en": "Phobia / Mania"},
+        "label": {"de": "Phobie / Verhaltensstörung", "en": "Phobia / Mania"},
         "short": {
           "de": "Eine bleibende Angst oder Zwangshandlung aus einem Wahnsinnsanfall.",
           "en": "A lasting fear or compulsion from a bout of madness."
@@ -419,7 +462,7 @@
       },
       {
         "key": "fightBack",
-        "label": {"de": "Zurückschlagen", "en": "Fight Back"},
+        "label": {"de": "Gegenschlag", "en": "Fight Back"},
         "short": {
           "de": "Reaktion auf einen Nahkampfangriff: selbst angreifen; wer besser abschneidet, trifft.",
           "en": "Response to a melee attack: strike back; whoever does better hits."
@@ -427,7 +470,7 @@
       },
       {
         "key": "maneuver",
-        "label": {"de": "Manöver", "en": "Maneuver"},
+        "label": {"de": "Kampfmanöver", "en": "Maneuver"},
         "short": {
           "de": "Entwaffnen, Umwerfen, Festhalten; die Statur entscheidet, ob es geht.",
           "en": "Disarm, knock down, hold; build decides whether it's possible."

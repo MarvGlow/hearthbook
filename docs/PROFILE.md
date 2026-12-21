@@ -95,7 +95,7 @@ interface PoolDiceDef { poolDie: string; actionDice: string[]; successOn: number
 - **`partyResources`:** Werte, die der ganzen Gruppe gehören (Wilderfeast: Harmonie, Maximum 3). Sie stehen in der Gruppenleiste am Tisch und im Status des Spielercharakters; gespeichert in `Campaign.partyResources`.
 - **`pool.replacing`:** Aktionswürfel, die einen Poolwürfel ersetzen (Wilderfeast: Wild werden, W20 statt eines W6). Der Aktionswürfel zählt **nie** als Erfolg, er zeigt nur, wie gut ein Erfolg ist.
 - **Wilderfeast 1.1.0** ist mit dem Material des Nutzers abgestimmt: feste Stile (Mächtig, Präzise, Schnell, Trickreich) und zwölf Fertigkeiten, Kondition, Werkzeug und Segmente mit Beständigkeit, Techniken, Eigenschaften, Zustände, Kampfoptionen, Harmonie und Schritte 0–4. Es enthält nur Namen und Struktur, keine Regeltexte. Der Festmahl-Vergleich ordnet feste Werte über ihren Schlüssel zu und lässt Werte weg, die beide Seiten leer lassen.
-- **Cthulhu** enthält nur Struktur und Begriffe der 7. Edition, keine Regeltexte.
+- **Call of Cthulhu 1.1.0** ist mit dem deutschen Ermittlerbogen (Pegasus) abgeglichen: Fertigkeiten heißen und stehen wie dort, dazu Steuern und Schweres Gerät; Angaben zur Person; Hintergrund in den Feldern des Bogens; Geld & Anlagenbesitz; Zustände wie auf dem Bogen (Schwere Wunde, Im Sterben, Bewusstlos, Umnachtet, Geistesgestört, Wahnsinnig); Kampfoptionen Gegenschlag und Kampfmanöver. Nur Namen und Struktur, keine Grundwerte der Fertigkeiten und keine Regeltexte.
 
 ## Beispiel: D&D 5e (2024) – gekürzt
 
