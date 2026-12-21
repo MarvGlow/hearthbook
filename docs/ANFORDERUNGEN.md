@@ -185,15 +185,16 @@ Jede Anforderung hat eine ID, eine Priorität und die Ausbaustufe, in der sie ge
 
 | ID | Anforderung | Prio | Stufe |
 |---|---|---|---|
-| BN1 | Eine Kampagne hat beliebig viele Netze, jedes mit Namen (z. B. „Fraktionen der Nebelküste“) | Muss | 7 |
+| BN1 | Jede Kampagne hat **ein** Beziehungsnetz für alles; Filter nach Typ, Tag und verknüpftem Eintrag (z. B. einer Fraktion) blenden Knoten aus | Muss | 7 |
 | BN2 | Knoten sind immer Einträge: per Suche aufs Netz ziehen und frei verschieben; ein unbekannter Name legt wie bei @ einen Eintrag an (Typ Notiz) | Muss | 7 |
 | BN3 | Beziehungen zwischen zwei Einträgen mit kurzer Beschriftung, optional mit Richtung und Farbe; Verknüpfungen laufen über IDs | Muss | 7 |
 | BN4 | Beziehungen erscheinen im Eintrag unter „Verknüpft mit“ und zählen für „Erwähnt in“ | Muss | 7 |
 | BN5 | Vorhandene @-Verknüpfungen zwischen den Knoten lassen sich als dünne Linien einblenden | Soll | 7 |
-| BN6 | Am Tisch nur ansehen; Netze werden beim Vorbereiten und Nachbereiten bearbeitet | Muss | 7 |
-| BN7 | Spielermodus: eigene Netze in der Spielerkampagne (eigene Vermutungen) | Muss | 7 |
-| BN8 | Spieler-Paket: ein Netz kann mit, nur mit den ausgewählten Einträgen und den Beziehungen zwischen ihnen | Soll | 7 |
+| BN6 | Am Tisch nur ansehen; das Netz wird beim Vorbereiten und Nachbereiten bearbeitet | Muss | 7 |
+| BN7 | Spielermodus: eigenes Netz in der Spielerkampagne (eigene Vermutungen) | Muss | 7 |
+| BN8 | Spieler-Paket: das Netz kann mit, nur mit den ausgewählten Einträgen und den Beziehungen zwischen ihnen | Soll | 7 |
 | BN9 | Zoom und Verschieben mit Maus, Touch und Stift (wie Karten), per Tastatur bedienbar | Muss | 7 |
+| BN10 | Gespeicherte Ansichten: eine Filter-Auswahl mit Namen (z. B. „Der Mordfall“) für einen schnellen Wechsel; Positionen der Knoten gelten für alle Ansichten | Soll | 7 |
 
 ## 16. Musik
 
