@@ -264,3 +264,9 @@
   text-align: center;
   font-weight: 600;
 }
+
+.combatant__target {
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-critical);
+}

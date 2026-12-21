@@ -38,6 +38,7 @@ export function FeastWilderfeast({ scene }: SceneHelperProps) {
           onClose={() => setOpen(false)}
           title={t('feast.title')}
           wide
+          closeOnBackdrop
           actions={
             <button type="button" className="button" onClick={() => setOpen(false)}>
               {t('common.close')}

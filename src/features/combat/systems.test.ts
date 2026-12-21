@@ -106,6 +106,8 @@ describe('combat with the stage 5 profiles', () => {
     combat = nextTurn(combat, t);
     expect(combat.round).toBe(2);
     expect(combat.combatants[0]!.acted).toBe(false);
+    // The monster picks a new target each round.
+    expect(combat.combatants[1]!.targetId).toBeUndefined();
   });
 
   it('Call of Cthulhu: fixed order by DEX', () => {
