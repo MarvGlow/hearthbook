@@ -95,7 +95,7 @@ Jede Anforderung hat eine ID, eine Priorität und die Ausbaustufe, in der sie ge
 | P2 | Szenen innerhalb einer Sitzung anlegen, sortieren, umbenennen | Muss | 2 |
 | P3 | Plan pro Szene (Stichpunkte, Text mit @-Verknüpfungen) | Muss | 2 |
 | P4 | Einträge an Szenen anpinnen und lösen | Muss | 2 |
-| P5 | Musik-Szene pro Szene zuordnen | Später | 7 |
+| P5 | Musik-Szene pro Szene zuordnen | Später | 8 |
 
 ## 8. Am Tisch
 
@@ -181,17 +181,32 @@ Jede Anforderung hat eine ID, eine Priorität und die Ausbaustufe, in der sie ge
 | KA5 | Nebel: Bereiche auf- und zudecken | Muss | 6 |
 | KA6 | Zoom und Verschieben mit Maus, Touch und Stift | Muss | 6 |
 
-## 15. Musik
+## 15. Beziehungsnetz
 
 | ID | Anforderung | Prio | Stufe |
 |---|---|---|---|
-| MU1 | Musik-Szene = ein Musikstück/Playlist + Ambiente-Schichten + Effekt-Knöpfe | Muss | 7 |
-| MU2 | Dateien aus dem Kampagnenordner (nur Windows); Überblendung beim Szenenwechsel | Muss | 7 |
-| MU3 | Steuerung in der Leiste unten am Tisch | Muss | 7 |
+| BN1 | Jede Kampagne hat **ein** Beziehungsnetz für alles; Filter nach Typ, Tag und verknüpftem Eintrag (z. B. einer Fraktion) blenden Knoten aus | Muss | 7 |
+| BN2 | Knoten sind immer Einträge: per Suche aufs Netz ziehen und frei verschieben; ein unbekannter Name legt wie bei @ einen Eintrag an (Typ Notiz) | Muss | 7 |
+| BN3 | Beziehungen zwischen zwei Einträgen mit kurzer Beschriftung, optional mit Richtung und Farbe; Verknüpfungen laufen über IDs | Muss | 7 |
+| BN4 | Beziehungen erscheinen im Eintrag unter „Verknüpft mit“ und zählen für „Erwähnt in“ | Muss | 7 |
+| BN5 | Vorhandene @-Verknüpfungen zwischen den Knoten lassen sich als dünne Linien einblenden | Soll | 7 |
+| BN6 | Am Tisch nur ansehen; das Netz wird beim Vorbereiten und Nachbereiten bearbeitet | Muss | 7 |
+| BN7 | Spielermodus: eigenes Netz in der Spielerkampagne (eigene Vermutungen) | Muss | 7 |
+| BN8 | Spieler-Paket: das Netz kann mit, nur mit den ausgewählten Einträgen und den Beziehungen zwischen ihnen | Soll | 7 |
+| BN9 | Zoom und Verschieben mit Maus, Touch und Stift (wie Karten), per Tastatur bedienbar | Muss | 7 |
+| BN10 | Gespeicherte Ansichten: eine Filter-Auswahl mit Namen (z. B. „Der Mordfall“) für einen schnellen Wechsel; Positionen der Knoten gelten für alle Ansichten | Soll | 7 |
 
-## 16. Zeit
+## 16. Musik
 
 | ID | Anforderung | Prio | Stufe |
 |---|---|---|---|
-| Z1 | Zeitleiste der Ereignisse (aus Sitzungen und übernommenen Änderungen) | Muss | 8 |
-| Z2 | Kampagnenkalender mit eigenen Monatsnamen | Soll | 8 |
+| MU1 | Musik-Szene = ein Musikstück/Playlist + Ambiente-Schichten + Effekt-Knöpfe | Muss | 8 |
+| MU2 | Dateien aus dem Kampagnenordner (nur Windows); Überblendung beim Szenenwechsel | Muss | 8 |
+| MU3 | Steuerung in der Leiste unten am Tisch | Muss | 8 |
+
+## 17. Zeit
+
+| ID | Anforderung | Prio | Stufe |
+|---|---|---|---|
+| Z1 | Zeitleiste der Ereignisse (aus Sitzungen und übernommenen Änderungen) | Muss | 9 |
+| Z2 | Kampagnenkalender mit eigenen Monatsnamen | Soll | 9 |

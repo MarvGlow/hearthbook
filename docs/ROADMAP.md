@@ -2,7 +2,7 @@
 
 Jede Stufe endet mit einem **Test am echten Gerät** durch den Nutzer. Erst wenn alle Abnahmekriterien abgehakt sind, beginnt die nächste Stufe. Anforderungs-IDs verweisen auf `ANFORDERUNGEN.md`.
 
-Reihenfolge: **0 Grundgerüst → 1 Datenkern → 2 Sitzungen & Am Tisch → 3 Kampf, Würfel & Glossar → 4 Spielermodus → 5 Weitere Profile & Versionierung → 6 Karten → 7 Musik → 8 Zeitleiste & Kalender**
+Reihenfolge: **0 Grundgerüst → 1 Datenkern → 2 Sitzungen & Am Tisch → 3 Kampf, Würfel & Glossar → 4 Spielermodus → 5 Weitere Profile & Versionierung → 6 Karten → 7 Beziehungsnetz → 8 Musik → 9 Zeitleiste & Kalender**
 
 ---
 
@@ -122,7 +122,26 @@ Umfang: KA1–KA6. Bilder und PDF-Seiten (einmalig mit pdf.js umgewandelt), Auss
 
 ---
 
-## Stufe 7 – Musik
+## Stufe 7 – Beziehungsnetz
+
+**Ziel:** Orte, Personen, Fraktionen und Gegebenheiten auf einer eigenen Zeichenfläche verknüpfen und darstellen, als Meister und als Spieler.
+
+Umfang: BN1–BN10. Ein Netz pro Kampagne mit Filtern und gespeicherten Ansichten, Knoten aus Einträgen, beschriftete Beziehungen, eingeblendete @-Verknüpfungen, Zoom und Verschieben aus Stufe 6, Spieler-Paket.
+
+**Abnahme**
+- [ ] Ich ziehe fünf Einträge auf das Netz der Kampagne und ordne sie frei an; nach Neustart liegen sie noch dort.
+- [ ] Ein Filter nach Typ oder Tag blendet Einträge aus; ich speichere ihn als Ansicht und wechsle mit einem Klick zurück.
+- [ ] Ich verbinde zwei Einträge mit „Vater von“; die Beziehung steht in beiden Einträgen unter „Verknüpft mit“.
+- [ ] Nach dem Umbenennen eines Eintrags stimmen Knoten und Beziehungen.
+- [ ] Vorhandene @-Verknüpfungen lassen sich ein- und ausblenden.
+- [ ] Am Tisch sehe ich das Netz, kann es aber nicht verändern.
+- [ ] Als Spieler pflege ich ein eigenes Netz mit meinen Vermutungen.
+- [ ] Das Netz kommt im Spieler-Paket mit, nur mit den ausgewählten Einträgen.
+- [ ] Bedienung mit Maus, Finger und Stift funktioniert auf Windows und dem iPad.
+
+---
+
+## Stufe 8 – Musik
 
 Umfang: MU1–MU3, P5. Musik-Szenen mit Ambiente-Schichten und Effekten aus dem Kampagnenordner (nur Windows), Überblendung, Steuerung in der Leiste am Tisch.
 
@@ -132,7 +151,7 @@ Umfang: MU1–MU3, P5. Musik-Szenen mit Ambiente-Schichten und Effekten aus dem 
 
 ---
 
-## Stufe 8 – Zeitleiste & Kalender
+## Stufe 9 – Zeitleiste & Kalender
 
 Umfang: Z1, Z2.
 
