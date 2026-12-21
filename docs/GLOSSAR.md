@@ -41,3 +41,5 @@ Diese Begriffe werden überall gleich verwendet: in der Oberfläche (Deutsch), i
 | Spieler-Paket | `PlayerPackage` | Paket mit ausgewählten Inhalten für Spieler (Pregens, Handouts, Karten). |
 | Charakter-Karte | `CharacterCard` (`.hearthchar`) | Kleine Datei eines Spielers mit den Meister-Feldern seines Charakters. |
 | Archivieren | `archive` | Eintrag aus Listen und Suche entfernen, Verknüpfungen bleiben, wiederherstellbar. |
+| Zufallstabelle | `RandomTable` | Liste von Ergebnissen mit Gewicht oder Würfelbereich; aus dem Profil oder selbst angelegt. |
+| Generator | `Generator` | Würfelt über eine oder mehrere Zufallstabellen ein Ergebnis zusammen, z. B. Beute (Loot-Generator) oder einen NSC (NPC-Generator). |

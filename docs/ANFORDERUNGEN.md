@@ -95,7 +95,7 @@ Jede Anforderung hat eine ID, eine Priorität und die Ausbaustufe, in der sie ge
 | P2 | Szenen innerhalb einer Sitzung anlegen, sortieren, umbenennen | Muss | 2 |
 | P3 | Plan pro Szene (Stichpunkte, Text mit @-Verknüpfungen) | Muss | 2 |
 | P4 | Einträge an Szenen anpinnen und lösen | Muss | 2 |
-| P5 | Musik-Szene pro Szene zuordnen | Später | 7 |
+| P5 | Musik-Szene pro Szene zuordnen | Später | 8 |
 
 ## 8. Am Tisch
 
@@ -170,28 +170,38 @@ Jede Anforderung hat eine ID, eine Priorität und die Ausbaustufe, in der sie ge
 | R8 | Cthulhu: Hinweise mit Status gefunden/offen, Stabilitätswert, Fortschrittsuhren | Muss | 5 |
 | R9 | Profil-Editor in der App | Später | – |
 
-## 14. Karten
+## 14. Zufallstabellen & Generatoren
 
 | ID | Anforderung | Prio | Stufe |
 |---|---|---|---|
-| KA1 | Karte = Bild aus dem Ordner oder eine PDF-Seite, beim Einbinden einmalig in ein Bild umgewandelt | Muss | 6 |
-| KA2 | Ausschnitte aus einer großen Karte als eigene Karten | Soll | 6 |
-| KA3 | Pins mit Verknüpfung zu Einträgen | Muss | 6 |
-| KA4 | Ebenen (ein-/ausblendbar), z. B. Meister- und Spielerfassung derselben Karte | Muss | 6 |
-| KA5 | Nebel: Bereiche auf- und zudecken | Muss | 6 |
-| KA6 | Zoom und Verschieben mit Maus, Touch und Stift | Muss | 6 |
+| ZG1 | Zufallstabellen als Daten: das Profil bringt Tabellen mit, der Meister legt eigene in der Kampagne oder Bibliothek an; Einträge mit Gewicht oder Würfelbereich, Verweise auf andere Tabellen und Würfelformeln (z. B. „2W6 × 10 GM“) | Muss | 6 |
+| ZG2 | Loot-Generator: würfelt Beute (Münzen und Gegenstände) nach den Tabellen des Profils; Ergebnis in die Nachbereitung (Belohnung) übernehmen oder als neuen Gegenstand anlegen | Muss | 6 |
+| ZG3 | NPC-Generator: würfelt Name, Auftreten, Eigenheit und Motiv; Ergebnis als neue Person anlegen (bestehende Einträge werden nie verändert) | Muss | 6 |
+| ZG4 | Mitgelieferte Inhalte nur, wo die Lizenz es erlaubt (D&D: SRD 5.1/5.2, CC-BY-4.0; PF2e: ORC); für Cthulhu und Wilderfeast eigene, erfundene Tabellen | Muss | 6 |
+| ZG5 | Generatoren am Tisch und beim Vorbereiten erreichbar; Ergebnisse erscheinen im Würfelverlauf | Soll | 6 |
 
-## 15. Musik
-
-| ID | Anforderung | Prio | Stufe |
-|---|---|---|---|
-| MU1 | Musik-Szene = ein Musikstück/Playlist + Ambiente-Schichten + Effekt-Knöpfe | Muss | 7 |
-| MU2 | Dateien aus dem Kampagnenordner (nur Windows); Überblendung beim Szenenwechsel | Muss | 7 |
-| MU3 | Steuerung in der Leiste unten am Tisch | Muss | 7 |
-
-## 16. Zeit
+## 15. Karten
 
 | ID | Anforderung | Prio | Stufe |
 |---|---|---|---|
-| Z1 | Zeitleiste der Ereignisse (aus Sitzungen und übernommenen Änderungen) | Muss | 8 |
-| Z2 | Kampagnenkalender mit eigenen Monatsnamen | Soll | 8 |
+| KA1 | Karte = Bild aus dem Ordner oder eine PDF-Seite, beim Einbinden einmalig in ein Bild umgewandelt | Muss | 7 |
+| KA2 | Ausschnitte aus einer großen Karte als eigene Karten | Soll | 7 |
+| KA3 | Pins mit Verknüpfung zu Einträgen | Muss | 7 |
+| KA4 | Ebenen (ein-/ausblendbar), z. B. Meister- und Spielerfassung derselben Karte | Muss | 7 |
+| KA5 | Nebel: Bereiche auf- und zudecken | Muss | 7 |
+| KA6 | Zoom und Verschieben mit Maus, Touch und Stift | Muss | 7 |
+
+## 16. Musik
+
+| ID | Anforderung | Prio | Stufe |
+|---|---|---|---|
+| MU1 | Musik-Szene = ein Musikstück/Playlist + Ambiente-Schichten + Effekt-Knöpfe | Muss | 8 |
+| MU2 | Dateien aus dem Kampagnenordner (nur Windows); Überblendung beim Szenenwechsel | Muss | 8 |
+| MU3 | Steuerung in der Leiste unten am Tisch | Muss | 8 |
+
+## 17. Zeit
+
+| ID | Anforderung | Prio | Stufe |
+|---|---|---|---|
+| Z1 | Zeitleiste der Ereignisse (aus Sitzungen und übernommenen Änderungen) | Muss | 9 |
+| Z2 | Kampagnenkalender mit eigenen Monatsnamen | Soll | 9 |

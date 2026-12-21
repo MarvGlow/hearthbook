@@ -146,7 +146,7 @@ interface Scene {
   title: string;
   plan: RichText;
   pinnedEntryIds: Id[];
-  musicSceneId?: Id;            // ab Stufe 7
+  musicSceneId?: Id;            // ab Stufe 8
   playedAt?: string;
 }
 
