@@ -38,3 +38,22 @@ export function SceneHelpers({ session, scene }: SceneHelperProps) {
     </>
   );
 }
+
+/** Helpers that also help during a fight; they appear below "Kampf beenden". */
+const COMBAT_HELPER_KEYS: ReadonlySet<string> = new Set(['feast-wilderfeast']);
+
+/** The profile's helpers for a running combat, e.g. the feast comparison. */
+export function CombatHelpers({ session, scene }: SceneHelperProps) {
+  const { profile } = useCampaign();
+  const helpers = (profile?.helpers ?? []).flatMap((key) => {
+    const Helper = COMBAT_HELPER_KEYS.has(key) ? SCENE_HELPERS[key] : undefined;
+    return Helper ? [{ key, Helper }] : [];
+  });
+  return (
+    <>
+      {helpers.map(({ key, Helper }) => (
+        <Helper key={key} session={session} scene={scene} />
+      ))}
+    </>
+  );
+}

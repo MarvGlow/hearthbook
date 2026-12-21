@@ -14,7 +14,19 @@ export function SearchDialog() {
   const open = useUi((s) => s.searchOpen);
   const setOpen = useUi((s) => s.setSearchOpen);
   return (
-    <Dialog open={open} onClose={() => setOpen(false)} title={t('search.title')} wide className="search">
+    <Dialog
+      open={open}
+      onClose={() => setOpen(false)}
+      title={t('search.title')}
+      wide
+      className="search"
+      closeOnBackdrop
+      actions={
+        <button type="button" className="button" onClick={() => setOpen(false)}>
+          {t('common.close')}
+        </button>
+      }
+    >
       <SearchPanel onClose={() => setOpen(false)} />
     </Dialog>
   );

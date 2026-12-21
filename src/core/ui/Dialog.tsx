@@ -10,10 +10,12 @@ interface Props {
   actions?: ReactNode;
   wide?: boolean;
   className?: string;
+  /** A click next to the dialog closes it (for dialogs without input to lose, e.g. the search). */
+  closeOnBackdrop?: boolean;
 }
 
 /** Native <dialog>: Esc closes it and focus stays inside while open (G8). */
-export function Dialog({ open, onClose, title, children, actions, wide, className }: Props) {
+export function Dialog({ open, onClose, title, children, actions, wide, className, closeOnBackdrop }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
 
@@ -30,6 +32,13 @@ export function Dialog({ open, onClose, title, children, actions, wide, classNam
       className={`dialog panel${wide ? ' dialog--wide' : ''}${className ? ` ${className}` : ''}`}
       aria-labelledby={titleId}
       onClose={onClose}
+      onClick={(event) => {
+        // A click on the backdrop reaches the <dialog> itself, outside its box.
+        if (!closeOnBackdrop || event.target !== ref.current) return;
+        const box = ref.current.getBoundingClientRect();
+        const inside = event.clientX >= box.left && event.clientX <= box.right && event.clientY >= box.top && event.clientY <= box.bottom;
+        if (!inside) onClose();
+      }}
       onCancel={(event) => {
         event.preventDefault();
         onClose();
