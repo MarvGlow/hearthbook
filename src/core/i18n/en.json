@@ -701,5 +701,16 @@
       "above": "Above extreme: very likely deadly."
     },
     "source": "XP from the Pathfinder 2e encounter rules (game mechanics under the ORC License)."
+  },
+  "feast": {
+    "title": "Feast comparison",
+    "empty": "Pin a monster to this scene and create a Wilder, then Hearthbook compares the two.",
+    "monster": "Monster",
+    "wilder": "Wilder",
+    "name": "Value",
+    "ahead": "(monster higher)",
+    "onlyMonster": "Only the monster has:",
+    "nothing": "Monster and Wilder have no styles or skills with the same name yet.",
+    "hint": "Red: the monster has more levels here. Free values are matched by the same name."
   }
 }

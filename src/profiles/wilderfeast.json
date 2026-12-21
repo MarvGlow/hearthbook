@@ -1,0 +1,184 @@
+{
+  "id": "wilderfeast",
+  "name": "Wilderfeast",
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "license": {
+    "text": {
+      "de": "Nur Struktur für Wilderfeast. Keine Regeltexte; Styles, Skills, Traits und Monster trägst du selbst ein. Hearthbook ist kein offizielles Wilderfeast-Produkt.",
+      "en": "Structure only for Wilderfeast. No rule texts; you enter styles, skills, traits and monsters yourself. Hearthbook is not an official Wilderfeast product."
+    }
+  },
+  "presets": {"modules": ["entries", "sessions", "combat", "dice"], "accent": "#8fb04a"},
+  "types": [
+    {
+      "type": "player-character",
+      "label": {"de": "Wilder", "en": "Wilder"},
+      "cardFields": ["playerName", "classLevel"],
+      "compact": ["stamina", "styles", "conditions"],
+      "full": ["stamina", "tools", "styles", "skills", "traits", "conditions", "inventory", "goals"],
+      "blocks": [
+        {
+          "key": "stamina",
+          "kind": "resources",
+          "label": {"de": "Ausdauer", "en": "Stamina"},
+          "items": [{"key": "stamina", "label": {"de": "Ausdauer", "en": "Stamina"}}]
+        },
+        {"key": "tools", "kind": "resources", "label": {"de": "Werkzeug", "en": "Tools"}, "repeatable": true, "brokenText": true},
+        {"key": "styles", "kind": "values", "label": {"de": "Styles", "en": "Styles"}},
+        {"key": "skills", "kind": "values", "label": {"de": "Skills", "en": "Skills"}},
+        {"key": "traits", "kind": "abilities", "label": {"de": "Traits", "en": "Traits"}},
+        {"key": "conditions", "kind": "conditions", "label": {"de": "Zustände", "en": "Conditions"}},
+        {"key": "inventory", "kind": "counters", "label": {"de": "Vorräte & Zutaten", "en": "Supplies & ingredients"}},
+        {"key": "goals", "kind": "text", "label": {"de": "Ziele & Haken", "en": "Goals & hooks"}}
+      ]
+    },
+    {
+      "type": "person",
+      "label": {"de": "Person", "en": "Person"},
+      "cardFields": ["role"],
+      "compact": ["role", "behavior"],
+      "full": ["role", "behavior", "wants"],
+      "blocks": [
+        {"key": "role", "kind": "text", "label": {"de": "Rolle", "en": "Role"}},
+        {"key": "behavior", "kind": "text", "label": {"de": "Auftreten", "en": "Manner"}},
+        {"key": "wants", "kind": "text", "label": {"de": "Will", "en": "Wants"}}
+      ]
+    },
+    {
+      "type": "place",
+      "label": {"de": "Ort", "en": "Place"},
+      "cardFields": ["region"],
+      "compact": ["region", "senses"],
+      "full": ["region", "senses", "features"],
+      "blocks": [
+        {"key": "region", "kind": "text", "label": {"de": "Lage", "en": "Location"}},
+        {"key": "senses", "kind": "text", "label": {"de": "Eindruck", "en": "Impression"}},
+        {"key": "features", "kind": "text", "label": {"de": "Besonderheiten", "en": "Features"}}
+      ]
+    },
+    {
+      "type": "creature",
+      "label": {"de": "Monster", "en": "Monster"},
+      "cardFields": [],
+      "compact": ["stamina", "parts", "conditions", "traits:2", "behavior"],
+      "full": ["stamina", "parts", "styles", "skills", "traits", "conditions", "behavior", "habitat"],
+      "blocks": [
+        {
+          "key": "stamina",
+          "kind": "resources",
+          "label": {"de": "Ausdauer", "en": "Stamina"},
+          "items": [{"key": "stamina", "label": {"de": "Ausdauer", "en": "Stamina"}}]
+        },
+        {"key": "parts", "kind": "resources", "label": {"de": "Teile", "en": "Parts"}, "repeatable": true, "brokenText": true},
+        {"key": "styles", "kind": "values", "label": {"de": "Styles", "en": "Styles"}},
+        {"key": "skills", "kind": "values", "label": {"de": "Skills", "en": "Skills"}},
+        {"key": "traits", "kind": "abilities", "label": {"de": "Traits", "en": "Traits"}},
+        {"key": "conditions", "kind": "conditions", "label": {"de": "Zustände", "en": "Conditions"}},
+        {"key": "behavior", "kind": "text", "label": {"de": "Verhalten", "en": "Behavior"}},
+        {"key": "habitat", "kind": "text", "label": {"de": "Lebensraum", "en": "Habitat"}}
+      ]
+    },
+    {
+      "type": "item",
+      "label": {"de": "Gegenstand / Zutat", "en": "Item / ingredient"},
+      "cardFields": [],
+      "compact": ["details", "properties"],
+      "full": ["details", "properties", "charges"],
+      "blocks": [
+        {
+          "key": "details",
+          "kind": "values",
+          "label": {"de": "Angaben", "en": "Details"},
+          "items": [
+            {"key": "source", "label": {"de": "Herkunft", "en": "Source"}, "format": "text"},
+            {"key": "value", "label": {"de": "Wert", "en": "Value"}, "format": "text"}
+          ]
+        },
+        {"key": "properties", "kind": "abilities", "label": {"de": "Eigenschaften", "en": "Properties"}},
+        {"key": "charges", "kind": "counters", "label": {"de": "Ladungen", "en": "Charges"}}
+      ]
+    },
+    {
+      "type": "clue",
+      "label": {"de": "Hinweis", "en": "Clue"},
+      "cardFields": ["where"],
+      "compact": ["where", "reveals"],
+      "full": ["where", "reveals"],
+      "blocks": [
+        {"key": "where", "kind": "text", "label": {"de": "Fundort", "en": "Found at"}},
+        {"key": "reveals", "kind": "text", "label": {"de": "Weist hin auf", "en": "Points to"}}
+      ]
+    },
+    {
+      "type": "faction",
+      "label": {"de": "Fraktion", "en": "Faction"},
+      "cardFields": ["goal"],
+      "compact": ["goal", "standing"],
+      "full": ["goal", "methods", "standing"],
+      "blocks": [
+        {"key": "goal", "kind": "text", "label": {"de": "Ziel", "en": "Goal"}},
+        {"key": "methods", "kind": "text", "label": {"de": "Mittel", "en": "Methods"}},
+        {"key": "standing", "kind": "counters", "label": {"de": "Ansehen & Uhren", "en": "Standing & clocks"}}
+      ]
+    },
+    {"type": "note", "label": {"de": "Notiz", "en": "Note"}, "cardFields": [], "compact": [], "full": [], "blocks": []}
+  ],
+  "glossary": [
+    {
+      "key": "stride",
+      "term": {"de": "Stride", "en": "Stride"},
+      "short": {
+        "de": "Abstand zum Monster in Stufen von 0 (direkt dran) bis 4 (weit weg).",
+        "en": "Distance to the monster in steps from 0 (right there) to 4 (far away)."
+      },
+      "color": "neutral"
+    },
+    {
+      "key": "part",
+      "term": {"de": "Teil", "en": "Part"},
+      "short": {
+        "de": "Ein Körperteil des Monsters mit eigener Haltbarkeit; bei 0 ist es gebrochen und zeigt seinen anderen Text.",
+        "en": "A body part of the monster with its own durability; at 0 it is broken and shows its other text."
+      },
+      "color": "neutral"
+    },
+    {
+      "key": "harmony",
+      "term": {"de": "Harmonie", "en": "Harmony"},
+      "short": {"de": "Gemeinsame Ressource der ganzen Gruppe.", "en": "A resource shared by the whole party."},
+      "color": "neutral"
+    },
+    {
+      "key": "success",
+      "term": {"de": "Erfolg", "en": "Success"},
+      "short": {"de": "Jeder Würfel mit 5 oder mehr zählt als ein Erfolg.", "en": "Every die showing 5 or more counts as one success."},
+      "color": "neutral"
+    }
+  ],
+  "lists": {
+    "conditions": [
+      {
+        "key": "wounded",
+        "label": {"de": "Verwundet", "en": "Wounded"},
+        "short": {"de": "Stufe 1 bis 3; jede Stufe wiegt schwerer.", "en": "Level 1 to 3; each level weighs more."},
+        "maxLevel": 3
+      },
+      {
+        "key": "frightened",
+        "label": {"de": "Verängstigt", "en": "Frightened"},
+        "short": {"de": "Mit Stufe; je höher, desto mehr hält die Angst zurück.", "en": "With a level; the higher, the more fear holds you back."},
+        "maxLevel": 6
+      }
+    ]
+  },
+  "actionEconomy": [{"key": "action", "label": {"de": "Aktion", "en": "Action"}, "count": 3}],
+  "turnModel": {"kind": "free", "label": {"de": "Hat gehandelt", "en": "Has acted"}},
+  "dice": {"quick": ["W6", "W8", "W20"], "formulaSyntax": "standard", "pool": {"poolDie": "W6", "actionDice": ["W8", "W20"], "successOn": 5}},
+  "ruleLinks": [],
+  "helpers": ["feast-wilderfeast"],
+  "combat": {
+    "extras": [{"key": "strides", "label": {"de": "Strides", "en": "Strides"}, "min": 0, "max": 4, "side": "party"}],
+    "target": {"label": {"de": "Ziel des Monsters", "en": "Monster's target"}}
+  }
+}

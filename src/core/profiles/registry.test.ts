@@ -4,7 +4,7 @@ import { BUNDLED_PROFILES, getProfile, localize, validateProfile } from './regis
 
 describe('bundled profiles', () => {
   it('ships every planned system', () => {
-    expect(BUNDLED_PROFILES.map((p) => p.id).sort()).toEqual(['cthulhu', 'custom', 'dnd-2014', 'dnd-2024', 'pf2e']);
+    expect(BUNDLED_PROFILES.map((p) => p.id).sort()).toEqual(['cthulhu', 'custom', 'dnd-2014', 'dnd-2024', 'pf2e', 'wilderfeast']);
   });
 
   it.each(BUNDLED_PROFILES.map((p) => [p.id, p] as const))('%s only refers to blocks it defines', (_id, profile) => {

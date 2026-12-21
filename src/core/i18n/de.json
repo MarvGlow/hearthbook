@@ -701,5 +701,16 @@
       "above": "Über Extrem: sehr wahrscheinlich tödlich."
     },
     "source": "EP nach den Begegnungsregeln von Pathfinder 2e (Spielmechanik unter der ORC-Lizenz)."
+  },
+  "feast": {
+    "title": "Festmahl-Vergleich",
+    "empty": "Pinne ein Monster an diese Szene und lege einen Wilder an, dann vergleicht Hearthbook beide.",
+    "monster": "Monster",
+    "wilder": "Wilder",
+    "name": "Wert",
+    "ahead": "(Monster höher)",
+    "onlyMonster": "Nur das Monster hat:",
+    "nothing": "Monster und Wilder haben noch keine Styles oder Skills mit gleichem Namen.",
+    "hint": "Rot: Hier hat das Monster mehr Stufen. Freie Werte werden über den gleichen Namen verglichen."
   }
 }
