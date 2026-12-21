@@ -4,6 +4,7 @@ import { newId } from '../../../core/model/ids';
 import type { BlockValue } from '../../../core/model/types';
 import type { BlockDef, ConditionDef } from '../../../core/profiles/types';
 import { useLocalize } from '../../../core/profiles/useLocalize';
+import { Clock } from './Clock';
 import { DraftInput, DraftTextarea } from './DraftInput';
 import { parseValue, toInt } from './parse';
 import './blocks.css';
@@ -126,6 +127,14 @@ function BlockBody({ def, value, conditions, onChange }: Props) {
                       onClick={() => onChange({ ...value, items: value.items.filter((_, i) => i !== index) })}
                     />
                   )}
+                  {def.brokenText && (
+                    <DraftTextarea
+                      value={item.brokenText ?? ''}
+                      label={`${name || t('blocks.label')}: ${t('blocks.brokenText')}`}
+                      placeholder={t('blocks.brokenText')}
+                      onCommit={(v) => set(index, { brokenText: v.trim() ? v : undefined })}
+                    />
+                  )}
                 </div>
               );
             })}
@@ -231,9 +240,25 @@ function BlockBody({ def, value, conditions, onChange }: Props) {
                     placeholder={t('blocks.max')}
                     onCommit={(v) => {
                       const max = toInt(v, 0) || undefined;
-                      set(index, { max, segments: max, value: max ? Math.min(item.value, max) : item.value });
+                      const clock = def.clock || item.segments !== undefined;
+                      set(index, {
+                        max,
+                        segments: clock ? max : undefined,
+                        value: max ? Math.min(item.value, max) : item.value,
+                      });
                     }}
                   />
+                  {item.max ? (
+                    <label className="block__clock-toggle small">
+                      <input
+                        type="checkbox"
+                        checked={item.segments !== undefined}
+                        onChange={(event) => set(index, { segments: event.target.checked ? item.max : undefined })}
+                      />
+                      {item.segments !== undefined && <Clock value={item.value} segments={item.segments} />}
+                      {t('blocks.clock')}
+                    </label>
+                  ) : null}
                   <RemoveButton onClick={() => onChange({ ...value, items: value.items.filter((_, i) => i !== index) })} />
                 </div>
               );

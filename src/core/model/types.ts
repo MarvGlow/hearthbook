@@ -195,6 +195,9 @@ export interface CombatantResource {
   current: number;
   max: number;
   broken?: boolean;
+  /** Stage 5 (Wilderfeast parts): the resource is a part; its text shows once it is broken. */
+  part?: boolean;
+  brokenText?: string;
 }
 
 /** One fighter in a running combat. Running values never go back into the entry (K8). */
@@ -211,7 +214,10 @@ export interface Combatant {
   acted?: boolean;
   resources: CombatantResource[];
   conditions: { key: string; level: number }[];
+  /** Stage 5 (K6): profile values per combatant, e.g. { strides: 2 }. */
   extra?: Record<string, number>;
+  /** Stage 5 (K6): the combatant this one is after, e.g. a monster's target. */
+  targetId?: Id;
 }
 
 /** The running combat at the table (session state, K1–K8). */

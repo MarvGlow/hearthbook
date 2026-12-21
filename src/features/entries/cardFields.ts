@@ -7,7 +7,7 @@ import type { EntryTypeTemplate, LocalizedText } from '../../core/profiles/types
  * Keys come from the template: pc fields, item keys of values/resources or text block keys.
  */
 export function cardFieldTexts(
-  entry: Pick<Entry, 'blocks' | 'pc'>,
+  entry: Pick<Entry, 'blocks' | 'pc'> & { status?: string },
   template: EntryTypeTemplate | undefined,
   lt: (text: LocalizedText | undefined) => string,
 ): string[] {
@@ -17,6 +17,10 @@ export function cardFieldTexts(
     if (key === 'playerName' || key === 'classLevel') {
       const value = entry.pc?.[key]?.trim();
       if (value) out.push(value);
+      continue;
+    }
+    if (key === 'status') {
+      if (entry.status?.trim()) out.push(entry.status.trim());
       continue;
     }
     const block = template.blocks.find((b) => b.key === key);

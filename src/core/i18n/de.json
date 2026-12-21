@@ -220,7 +220,8 @@
     "deleteLibraryEntry": "Aus der Bibliothek löschen",
     "createdFromMention": "Leerer Eintrag, angelegt über eine @-Verknüpfung.",
     "lastChange": "Zuletzt:",
-    "statusPlaceholder": "z. B. geflohen, bei Brom"
+    "statusPlaceholder": "z. B. geflohen, bei Brom",
+    "statusChoice": "Status wählen"
   },
   "links": {
     "linkedWith": "Verknüpft mit",
@@ -264,7 +265,10 @@
     "decrease": "{{label}} verringern",
     "increase": "{{label}} erhöhen",
     "empty": "Noch nichts eingetragen.",
-    "moreItems": "+ {{count}} weitere"
+    "moreItems": "+ {{count}} weitere",
+    "brokenText": "Wenn gebrochen",
+    "broken": "gebrochen",
+    "clock": "Uhr"
   },
   "media": {
     "image": "Bild",
@@ -501,7 +505,11 @@
       "down": "fällt auf 0",
       "condition": "{{label}}",
       "conditionLevel": "{{label}} {{level}}",
-      "conditionEnds": "{{label}} endet"
+      "conditionEnds": "{{label}} endet",
+      "extra": "{{label}} jetzt {{value}}",
+      "target": "hat jetzt {{name}} im Visier",
+      "noTarget": "hat kein Ziel mehr",
+      "broken": "{{label}} gebrochen"
     },
     "summary": {
       "in": "Kampf in „{{scene}}“",
@@ -509,7 +517,12 @@
       "rounds_other": "{{count}} Runden",
       "foes_one": "{{defeated}} von {{count}} Gegner besiegt",
       "foes_other": "{{defeated}} von {{count}} Gegnern besiegt"
-    }
+    },
+    "partBroken": "{{label}} gebrochen",
+    "targetShort": "Ziel: {{name}}",
+    "noTarget": "Kein Ziel",
+    "extraDown": "{{label}} verringern",
+    "extraUp": "{{label}} erhöhen"
   },
   "glossary": {
     "open": "Kurzinfo zu {{term}}",

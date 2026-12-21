@@ -66,3 +66,8 @@ export function formatModifier(value: number | string): string {
   if (n < 0) return `−${Math.abs(n)}`;
   return '0';
 }
+
+/** A part (Wilderfeast) is broken once its durability with a maximum is down to 0. */
+export function isBroken(item: { current: number; max: number }): boolean {
+  return item.max > 0 && item.current <= 0;
+}

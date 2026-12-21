@@ -220,7 +220,8 @@
     "deleteLibraryEntry": "Delete from library",
     "createdFromMention": "Empty entry, created from an @ link.",
     "lastChange": "Last:",
-    "statusPlaceholder": "e.g. fled, with Brom"
+    "statusPlaceholder": "e.g. fled, with Brom",
+    "statusChoice": "Choose status"
   },
   "links": {
     "linkedWith": "Linked with",
@@ -264,7 +265,10 @@
     "decrease": "Decrease {{label}}",
     "increase": "Increase {{label}}",
     "empty": "Nothing entered yet.",
-    "moreItems": "+ {{count}} more"
+    "moreItems": "+ {{count}} more",
+    "brokenText": "When broken",
+    "broken": "broken",
+    "clock": "Clock"
   },
   "media": {
     "image": "Image",
@@ -501,7 +505,11 @@
       "down": "drops to 0",
       "condition": "{{label}}",
       "conditionLevel": "{{label}} {{level}}",
-      "conditionEnds": "{{label}} ends"
+      "conditionEnds": "{{label}} ends",
+      "extra": "{{label}} now {{value}}",
+      "target": "now targets {{name}}",
+      "noTarget": "no longer has a target",
+      "broken": "{{label}} broken"
     },
     "summary": {
       "in": "Combat in “{{scene}}”",
@@ -509,7 +517,12 @@
       "rounds_other": "{{count}} rounds",
       "foes_one": "{{defeated}} of {{count}} opponent defeated",
       "foes_other": "{{defeated}} of {{count}} opponents defeated"
-    }
+    },
+    "partBroken": "{{label}} broken",
+    "targetShort": "Target: {{name}}",
+    "noTarget": "No target",
+    "extraDown": "Decrease {{label}}",
+    "extraUp": "Increase {{label}}"
   },
   "glossary": {
     "open": "Quick info on {{term}}",

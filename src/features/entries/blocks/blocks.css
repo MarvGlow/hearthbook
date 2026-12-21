@@ -122,3 +122,38 @@
 .block-view__text {
   white-space: pre-wrap;
 }
+
+/* Stage 5 (R8): progress clocks. */
+.clock {
+  flex: none;
+  vertical-align: middle;
+}
+
+.clock__face {
+  fill: var(--color-raised);
+  stroke: var(--color-line-strong);
+  stroke-width: 1.5;
+}
+
+.clock__filled {
+  fill: var(--color-accent);
+}
+
+.clock__line {
+  stroke: var(--color-line-strong);
+  stroke-width: 1;
+}
+
+.block__broken {
+  margin: 0;
+  padding: var(--space-2);
+  border-left: 3px solid var(--color-critical);
+  background: var(--color-raised);
+}
+
+.block__clock-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+}

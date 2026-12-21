@@ -19,6 +19,10 @@ export interface BlockDef {
   /** Fixed items. Without items, the user names the items freely (profile "Eigenes"). */
   items?: BlockItemDef[];
   repeatable?: boolean;
+  /** Resources (stage 5, Wilderfeast parts): each item has a text that shows once it is broken (at 0). */
+  brokenText?: boolean;
+  /** Counters (stage 5, R8): new items are progress clocks with segments. */
+  clock?: boolean;
 }
 
 export interface EntryTypeTemplate {
@@ -35,6 +39,8 @@ export interface EntryTypeTemplate {
   quickStats?: string[];
   /** Player characters (stage 4): block keys a character card carries to the game master. Missing means all blocks. */
   characterCard?: string[];
+  /** Stage 5 (R8): quick choices for the status of an entry, e.g. a clue "offen" / "gefunden". */
+  statusOptions?: LocalizedText[];
 }
 
 export interface GlossaryTerm {
@@ -78,6 +84,22 @@ export interface RuleLinkDef {
   language?: string;
 }
 
+/** Stage 5 (K6): a number per combatant, e.g. Wilderfeast distance in strides (0–4). */
+export interface CombatExtraDef {
+  key: string;
+  label: LocalizedText;
+  min: number;
+  max: number;
+  /** Which side has the value; missing means everyone. */
+  side?: 'party' | 'foe';
+}
+
+export interface CombatRulesDef {
+  extras?: CombatExtraDef[];
+  /** Stage 5 (K6): opponents name a target from the party, e.g. the Wilder a monster hunts. */
+  target?: { label: LocalizedText };
+}
+
 export interface SystemProfile {
   id: string;
   name: string;
@@ -94,4 +116,6 @@ export interface SystemProfile {
   dice: { quick: string[]; formulaSyntax: 'standard'; pool?: PoolDiceDef; advantage?: AdvantageDef };
   ruleLinks: RuleLinkDef[];
   helpers?: string[];
+  /** Stage 5: extra values and targets in the combat tracker. */
+  combat?: CombatRulesDef;
 }

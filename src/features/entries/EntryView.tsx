@@ -254,6 +254,7 @@ export function EntryCompact({ entry }: { entry: Entry }) {
 /** Detail level "full" (I6): everything, editable in place (E3). */
 function EntryFull({ entry }: { entry: KnownEntry }) {
   const { t, i18n } = useTranslation();
+  const lt = useLocalize();
   const { campaign, profile, sessions } = useCampaign();
   const template = getTemplate(profile, entry.type);
   const conditions = profile?.lists.conditions ?? [];
@@ -315,6 +316,13 @@ function EntryFull({ entry }: { entry: KnownEntry }) {
                 onCommit={(status) => void updateEntry(entry.id, { status: status.trim() || undefined })}
               />
             </label>
+          )}
+          {!isLibrary && template?.statusOptions && template.statusOptions.length > 0 && (
+            <StatusChoice
+              options={template.statusOptions.map((o) => lt(o))}
+              status={entry.status}
+              onChange={(status) => void updateEntry(entry.id, { status })}
+            />
           )}
           <TagEditor tags={entry.tags} onChange={(tags) => void updateEntry(entry.id, { tags })} />
         </div>
@@ -436,6 +444,34 @@ function EntryFull({ entry }: { entry: KnownEntry }) {
           void archiveEntry(entry.id);
         }}
       />
+    </div>
+  );
+}
+
+/** Stage 5 (R8): quick choices for the status from the template, e.g. a clue "offen" / "gefunden". */
+function StatusChoice({
+  options,
+  status,
+  onChange,
+}: {
+  options: string[];
+  status: string | undefined;
+  onChange: (status: string | undefined) => void;
+}) {
+  const { t } = useTranslation();
+  return (
+    <div className="row" role="group" aria-label={t('entries.statusChoice')}>
+      {options.map((option) => (
+        <button
+          key={option}
+          type="button"
+          className="button button--small"
+          aria-pressed={status === option}
+          onClick={() => onChange(status === option ? undefined : option)}
+        >
+          {option}
+        </button>
+      ))}
     </div>
   );
 }

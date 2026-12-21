@@ -36,6 +36,8 @@ export function parseLevelKey(raw: string): { key: string; limit?: number } {
 }
 
 export const PC_FIELDS = ['playerName', 'classLevel'] as const;
+/** Card field for the status of an entry (stage 5, e.g. a clue "gefunden"). */
+export const STATUS_FIELD = 'status';
 
 /** Checks that a profile only refers to blocks it defines. Returns readable problems, empty if fine. */
 export function validateProfile(profile: SystemProfile): string[] {
@@ -56,7 +58,7 @@ export function validateProfile(profile: SystemProfile): string[] {
     }
     for (const key of template.cardFields) {
       const known =
-        (PC_FIELDS as readonly string[]).includes(key) || itemKeys.has(key) || blockKeys.has(key);
+        (PC_FIELDS as readonly string[]).includes(key) || key === STATUS_FIELD || itemKeys.has(key) || blockKeys.has(key);
       if (!known) problems.push(`${template.type}: unknown card field ${key}`);
     }
     for (const key of template.characterCard ?? []) {
@@ -64,6 +66,14 @@ export function validateProfile(profile: SystemProfile): string[] {
     }
     for (const key of template.quickStats ?? []) {
       if (!itemKeys.has(key)) problems.push(`${template.type}: unknown quick stat ${key}`);
+    }
+  }
+  const valueKey = profile.turnModel.valueKey;
+  if (profile.turnModel.kind === 'fixed') {
+    for (const type of ['player-character', 'creature']) {
+      const template = profile.types.find((t) => t.type === type);
+      const found = template?.blocks.some((b) => b.kind === 'values' && b.items?.some((i) => i.key === valueKey));
+      if (!found) problems.push(`${type}: turn model value ${valueKey ?? '?'} missing`);
     }
   }
   return problems;

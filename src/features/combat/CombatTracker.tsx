@@ -7,16 +7,21 @@ import { useUi } from '../../core/ui/store';
 import { useCampaign, type KnownEntry } from '../campaign/CampaignContext';
 import { DraftInput } from '../entries/blocks/DraftInput';
 import { EntryPicker } from '../sessions/EntryPicker';
+import { isBroken } from '../../core/model/blocks';
 import {
   addCombatant,
   changeResource,
+  combatExtras,
   isDefeated,
+  mainResource,
   nextTurn,
   removeCombatant,
   setActed,
   setConditionLevel,
   setOrder,
+  setExtra,
   setResource,
+  setTarget,
   sortCombatants,
   startCombat,
   type Translate,
@@ -136,6 +141,7 @@ export function CombatTracker({ session, combat, scene }: { session: SessionReco
         <SelectedCombatant
           key={selected.id}
           combatant={selected}
+          combat={combat}
           wantFocus={focusId === selected.id}
           onFocused={() => setFocusId(null)}
           onChange={change}
@@ -218,8 +224,11 @@ function CombatantRow({ combatant: c, combat, turnLabel, isActive, isSelected, o
   const { t } = useTranslation();
   const lt = useLocalize();
   const { profile } = useCampaign();
-  const main = c.resources.find((r) => r.max > 0) ?? c.resources[0];
+  const main = mainResource(c);
   const defeated = isDefeated(c);
+  const extras = combatExtras(profile, c.side).map((x) => `${lt(x.label)} ${c.extra?.[x.key] ?? x.min}`);
+  const target = c.targetId ? combat.combatants.find((x) => x.id === c.targetId) : undefined;
+  const broken = c.resources.filter((r) => r.part && isBroken(r)).map((r) => t('combat.partBroken', { label: r.label }));
   const ratio = main && main.max > 0 ? main.current / main.max : 1;
   const defs = new Map((profile?.lists.conditions ?? []).map((d) => [d.key, d]));
   const conditionNames = c.conditions.map((x) => {
@@ -271,9 +280,18 @@ function CombatantRow({ combatant: c, combat, turnLabel, isActive, isSelected, o
             />
           </span>
         )}
-        {(isActive || state || conditionNames.length > 0) && (
+        {(isActive || state || conditionNames.length > 0 || extras.length > 0 || target || broken.length > 0) && (
           <span className="small combatant__tags">
-            {[isActive ? t('combat.actingNow') : '', state ?? '', conditionNames.join(', ')].filter(Boolean).join(' · ')}
+            {[
+              isActive ? t('combat.actingNow') : '',
+              state ?? '',
+              ...extras,
+              target ? t('combat.targetShort', { name: target.name }) : '',
+              ...broken,
+              conditionNames.join(', '),
+            ]
+              .filter(Boolean)
+              .join(' · ')}
           </span>
         )}
       </button>
@@ -283,6 +301,7 @@ function CombatantRow({ combatant: c, combat, turnLabel, isActive, isSelected, o
 
 interface SelectedProps {
   combatant: Combatant;
+  combat: Combat;
   wantFocus: boolean;
   onFocused: () => void;
   onChange: (fn: (c: Combat) => Combat) => void;
@@ -290,14 +309,18 @@ interface SelectedProps {
 }
 
 /** K4: damage, healing and conditions of the selected combatant, each in at most two clicks. */
-function SelectedCombatant({ combatant: c, wantFocus, onFocused, onChange, onRemove }: SelectedProps) {
+function SelectedCombatant({ combatant: c, combat, wantFocus, onFocused, onChange, onRemove }: SelectedProps) {
   const { t } = useTranslation();
   const tr = useTranslate();
   const lt = useLocalize();
   const { profile } = useCampaign();
   const amountRef = useRef<HTMLInputElement>(null);
   const [amount, setAmount] = useState('');
-  const [resourceKey, setResourceKey] = useState(c.resources.find((r) => r.max > 0)?.key ?? c.resources[0]?.key);
+  const [resourceKey, setResourceKey] = useState(mainResource(c)?.key ?? c.resources[0]?.key);
+  const extras = combatExtras(profile, c.side);
+  const targetDef = c.side === 'foe' ? profile?.combat?.target : undefined;
+  const targets = combat.combatants.filter((x) => x.side === 'party');
+  const brokenParts = c.resources.filter((r) => r.part && isBroken(r));
   const resource = c.resources.find((r) => r.key === resourceKey) ?? c.resources[0];
   const conditionDefs = profile?.lists.conditions ?? [];
   const defs = new Map(conditionDefs.map((d) => [d.key, d]));
@@ -401,6 +424,51 @@ function SelectedCombatant({ combatant: c, wantFocus, onFocused, onChange, onRem
             </div>
           )}
         </>
+      )}
+
+      {brokenParts.map((r) => (
+        <p key={r.key} className="block__broken small">
+          <strong>{t('combat.partBroken', { label: r.label })}</strong>
+          {r.brokenText ? `: ${r.brokenText}` : ''}
+        </p>
+      ))}
+
+      {extras.map((x) => {
+        const label = lt(x.label);
+        const value = c.extra?.[x.key] ?? x.min;
+        const set = (n: number) => onChange((y) => setExtra(y, c.id, x, n, tr, label));
+        return (
+          <div key={x.key} className="row combat__extra" role="group" aria-label={label}>
+            <span className="label">{label}</span>
+            <button type="button" className="button button--small" aria-label={t('combat.extraDown', { label })} disabled={value <= x.min} onClick={() => set(value - 1)}>
+              −
+            </button>
+            <span className="combat__extra-value" aria-live="polite">
+              {value}
+            </span>
+            <button type="button" className="button button--small" aria-label={t('combat.extraUp', { label })} disabled={value >= x.max} onClick={() => set(value + 1)}>
+              +
+            </button>
+          </div>
+        );
+      })}
+
+      {targetDef && (
+        <label className="field">
+          <span className="label">{lt(targetDef.label)}</span>
+          <select
+            className="select"
+            value={c.targetId ?? ''}
+            onChange={(event) => onChange((y) => setTarget(y, c.id, event.target.value || undefined, tr))}
+          >
+            <option value="">{t('combat.noTarget')}</option>
+            {targets.map((x) => (
+              <option key={x.id} value={x.id}>
+                {x.name}
+              </option>
+            ))}
+          </select>
+        </label>
       )}
 
       <div className="stack combat__conditions">

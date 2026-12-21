@@ -31,8 +31,8 @@ export function CharacterTab({ character }: { character: KnownEntry }) {
   return (
     <div className="stack player__stack">
       <section className="panel stack" aria-label={t('player.status')}>
-        {resourceBlocks(profile, character.type).map((def) => (
-          <ResourceTracks key={def.key} character={character} def={def} />
+        {resourceBlocks(profile, character.type).map((def, index) => (
+          <ResourceTracks key={def.key} character={character} def={def} hideEmpty={index > 0} />
         ))}
         {quickDefs.length > 0 && (
           <div className="row">
@@ -60,14 +60,17 @@ export function CharacterTab({ character }: { character: KnownEntry }) {
 }
 
 /** SP2: one bar per resource with +/− and a field for larger amounts (damage, healing). */
-function ResourceTracks({ character, def }: { character: KnownEntry; def: BlockDef }) {
+function ResourceTracks({ character, def, hideEmpty }: { character: KnownEntry; def: BlockDef; hideEmpty: boolean }) {
   const lt = useLocalize();
   const value = blockValueFor(character.blocks, def);
   if (value.kind !== 'resources') return null;
+  // Unused tracks (e.g. spell slots of levels the character does not have) stay out of the way;
+  // the first block (hit points) always shows, so a new character can start there.
+  const items = hideEmpty ? value.items.filter((i) => i.max !== 0 || i.current !== 0) : value.items;
   const labels = new Map((def.items ?? []).map((i) => [i.key, i]));
   return (
     <>
-      {value.items.map((item) => {
+      {items.map((item) => {
         const itemDef = labels.get(item.key);
         const name = itemDef ? lt(itemDef.label) : item.label || lt(def.label);
         const short = itemDef ? lt(itemDef.short ?? itemDef.label) : name;
