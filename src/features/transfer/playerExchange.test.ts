@@ -193,8 +193,17 @@ describe('character card (X6)', () => {
     expect(card.formatVersion).toBe(1);
     expect(card.profile.id).toBe('dnd-2024');
     expect(card.character).toMatchObject({ originId: ilva.id, name: 'Ilva', playerName: 'Anna', classLevel: 'Waldläuferin 4' });
-    // Only the profile's card blocks: no inventory, no goals; never the notes.
-    expect(Object.keys(card.character.blocks).sort()).toEqual(['abilities', 'conditions', 'defense', 'features', 'hp', 'senses']);
+    // The whole sheet (a playable character), but never the notes.
+    expect(Object.keys(card.character.blocks).sort()).toEqual([
+      'abilities',
+      'conditions',
+      'defense',
+      'features',
+      'goals',
+      'hp',
+      'inventory',
+      'senses',
+    ]);
     expect(serialize(card)).not.toContain('Meine Notiz');
 
     const parsed = parseCharacterCard(serialize(card));

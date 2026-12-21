@@ -12,7 +12,6 @@
       "cardFields": ["playerName", "classLevel"],
       "compact": ["stats", "resources", "conditions"],
       "full": ["stats", "resources", "conditions", "abilities", "counters", "inventory", "goals"],
-      "characterCard": ["stats", "resources", "conditions", "abilities", "counters"],
       "blocks": [
         { "key": "stats", "kind": "values", "label": { "de": "Werte", "en": "Values" } },
         { "key": "resources", "kind": "resources", "label": { "de": "Ressourcen", "en": "Resources" } },

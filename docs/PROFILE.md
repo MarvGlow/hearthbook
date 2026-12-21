@@ -75,7 +75,7 @@ interface PoolDiceDef { poolDie: string; actionDice: string[]; successOn: number
 
 - **Aktions-Tracker (SP3):** `actionEconomy` liefert die Marker; `count` wiederholt einen Marker (PF2e: Aktion × 3). Ohne `actionEconomy` erscheint kein Tracker.
 - **Handlungskarten (SP4):** `lists.actions`; Antippen zeigt `short`, optional `cost`, und die Such-Links (`ruleLinks`, Begriff in der Sprache der Quelle).
-- **Charakter-Karte (X6):** `characterCard` in der Vorlage `player-character` nennt die Bausteine, die eine Charakter-Karte zum Meister trägt. Fehlt die Liste, sind es alle Bausteine.
+- **Charakter-Karte (X6):** `characterCard` in der Vorlage `player-character` nennt die Bausteine, die eine Charakter-Karte zum Meister trägt. Fehlt die Liste, sind es alle Bausteine (ganzer, spielbarer Bogen) – so bei D&D 2024 und „Eigenes“.
 - **Inventar (SP5):** Baustein `inventory` (Zähler) in der Vorlage `player-character` von D&D 2024 und „Eigenes“.
 - **Spielerbogen:** Oben stehen alle Ressourcen-Bausteine der Vorlage mit +/−, die Werte-Bausteine aus `compact` als Schnellwerte und der Zustände-Baustein; darunter der ganze Bogen aus `full`.
 
