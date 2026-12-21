@@ -1,0 +1,95 @@
+.generators__choose {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3);
+}
+
+.generators__choose .field {
+  flex: 1 1 240px;
+}
+
+.generators__results,
+.generators__npc {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.generators__result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-button);
+}
+
+.generators__text {
+  flex: 1 1 220px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.generators__npc dt {
+  flex: 0 0 110px;
+}
+
+.tables__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tables__preview {
+  margin: 0;
+  padding-left: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.tables__rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tables__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.tables__row .tables__number {
+  flex: 0 0 76px;
+  width: 76px;
+}
+
+.tables__row .tables__text {
+  flex: 1 1 200px;
+  width: auto;
+}
+
+.input.tables__dice {
+  width: 8em;
+}
+
+.tables__hint {
+  flex-basis: 100%;
+}
+
+.tables__error {
+  color: var(--color-critical);
+}

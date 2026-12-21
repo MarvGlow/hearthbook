@@ -4,13 +4,15 @@ import { FILE_FORMAT_VERSION, FILE_FORMATS, type FileFormat } from '../../core/d
 import { upgradeFile } from '../../core/db/upgrade';
 import { remapLinks, toRichText } from '../../core/links/richText';
 import { newId, nowIso } from '../../core/model/ids';
-import type { Campaign, Entry, Id, MediaRef, Session } from '../../core/model/types';
+import type { Campaign, Entry, Id, MediaRef, RandomTable, Session } from '../../core/model/types';
 import { getProfile } from '../../core/profiles/registry';
 import { saving } from '../../core/ui/saveStatus';
 import { fromCampaignRecord, toCampaignRecord } from '../campaigns/campaignRepo';
 import { fromRecord, toRecord } from '../entries/entryRepo';
 import { emptyRecap } from '../sessions/sessionRepo';
-import { ensureLibrary } from '../library/libraryRepo';
+import { ensureLibrary, libraryIdFor } from '../library/libraryRepo';
+import { referencedTables, withReferenced } from '../../core/tables/tables';
+import { mergeLibraryTables, normalizeTables } from '../generators/tableRepo';
 
 export const APP_LABEL = 'Hearthbook 0.1';
 
@@ -28,6 +30,8 @@ export interface CampaignFile {
   entries: Entry[];
   sessions: Session[];
   libraryEntries: CarriedLibraryEntry[];
+  /** Stage 6: library tables the campaign's own tables roll on. */
+  libraryTables?: RandomTable[];
   media: MediaRef[];
 }
 
@@ -52,6 +56,10 @@ export async function buildCampaignFile(campaignId: Id): Promise<CampaignFile> {
   const sessionRecords = await db.sessions.where('campaignId').equals(campaignId).toArray();
   const sessions = sessionsForFile(sessionRecords);
   const profile = getProfile(record.profileId);
+  const libraryTables = (await db.libraries.get(libraryIdFor(record.profileId)))?.tables ?? [];
+  const carriedTables = withReferenced((record.tables ?? []).flatMap(referencedTables), (id) =>
+    libraryTables.find((t) => t.id === id),
+  );
   return {
     format: FILE_FORMATS.campaign,
     formatVersion: FILE_FORMAT_VERSION,
@@ -61,6 +69,7 @@ export async function buildCampaignFile(campaignId: Id): Promise<CampaignFile> {
     entries,
     sessions,
     libraryEntries,
+    ...(carriedTables.length ? { libraryTables: carriedTables } : {}),
     media: usedMedia([...entries, ...libraryEntries]),
   };
 }
@@ -254,8 +263,10 @@ export async function importCampaignFile(file: CampaignFile, mode: ImportMode = 
           await db.entries.put(toRecord(normalizeEntry(entry), library.id));
         }
       }
+      await mergeLibraryTables(file.profile.id, file.libraryTables);
       await db.campaigns.put({
         ...toCampaignRecord({ ...campaign, archived: campaign.archived === true }),
+        ...(campaign.tables ? { tables: normalizeTables(campaign.tables) } : {}),
         openThreads: campaign.openThreads ?? [],
         settings: campaign.settings ?? { libraryIds: [] },
         lastOpenedAt: campaign.lastOpenedAt,

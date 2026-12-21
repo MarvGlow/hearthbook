@@ -1,10 +1,11 @@
 import { db } from '../../core/db/database';
 import { FILE_FORMAT_VERSION, FILE_FORMATS } from '../../core/db/format';
-import type { Entry, Id } from '../../core/model/types';
+import type { Entry, Id, RandomTable } from '../../core/model/types';
 import { getProfile } from '../../core/profiles/registry';
 import { saving } from '../../core/ui/saveStatus';
 import { fromRecord, toRecord } from '../entries/entryRepo';
 import { ensureLibrary, libraryIdFor } from '../library/libraryRepo';
+import { mergeLibraryTables } from '../generators/tableRepo';
 import { APP_LABEL, checkFile } from './campaignFile';
 
 export interface LibraryFile {
@@ -13,11 +14,14 @@ export interface LibraryFile {
   app: string;
   profile: { id: string; version?: string };
   entries: Entry[];
+  /** Stage 6 (ZG1) */
+  tables?: RandomTable[];
 }
 
 /** X4: the library of one system as its own file. */
 export async function buildLibraryFile(profileId: string): Promise<LibraryFile> {
   const records = await db.entries.where('campaignId').equals(libraryIdFor(profileId)).toArray();
+  const tables = (await db.libraries.get(libraryIdFor(profileId)))?.tables ?? [];
   records.sort((a, b) => a.name.localeCompare(b.name));
   return {
     format: FILE_FORMATS.library,
@@ -25,6 +29,7 @@ export async function buildLibraryFile(profileId: string): Promise<LibraryFile> 
     app: APP_LABEL,
     profile: { id: profileId, version: getProfile(profileId)?.version },
     entries: records.map(fromRecord),
+    ...(tables.length ? { tables } : {}),
   };
 }
 
@@ -47,5 +52,6 @@ export async function importLibraryFile(file: LibraryFile): Promise<{ libraryId:
       }
     }),
   );
-  return { libraryId: library.id, added, updated };
+  const tables = await mergeLibraryTables(file.profile.id, file.tables);
+  return { libraryId: library.id, added: added + tables.added, updated: updated + tables.updated };
 }

@@ -114,6 +114,53 @@ export interface CombatRulesDef {
   target?: { label: LocalizedText };
 }
 
+export interface ProfileTableRow {
+  /** May contain "[2W6 × 10]" and "{{table:<key>}}" (another table of the profile). */
+  text: LocalizedText;
+  weight?: number;
+  from?: number;
+  to?: number;
+  /** Set if the result can become an item with more than its text. */
+  item?: { name?: LocalizedText; summary?: LocalizedText; values?: Record<string, LocalizedText> };
+}
+
+/** Stage 6 (ZG1): a random table that comes with the profile. */
+export interface ProfileTable {
+  key: string;
+  name: LocalizedText;
+  dice?: string;
+  rows: ProfileTableRow[];
+}
+
+/** One roll of the loot generator: `times` rolls on a table, with a chance in percent. */
+export interface LootLineDef {
+  table: string;
+  /** Number or formula, e.g. "1W4". Missing means once. */
+  times?: string;
+  chance?: number;
+  /** Money cannot become an item entry. */
+  money?: boolean;
+}
+
+/** Stage 6 (ZG2) */
+export interface LootGeneratorDef {
+  /** What the game master chooses, e.g. "Hort, Stufe 1–4". */
+  variants: { key: string; label: LocalizedText; lines: LootLineDef[] }[];
+}
+
+/** Stage 6 (ZG3) */
+export interface NpcGeneratorDef {
+  /** `target`: "name", "summary" or the key of a text block of the person template. */
+  fields: { key: string; label: LocalizedText; table: string; target: string }[];
+  /** Other tables for some fields, e.g. names and people that belong together. */
+  variants?: { key: string; label: LocalizedText; tables: Record<string, string> }[];
+}
+
+export interface GeneratorsDef {
+  loot?: LootGeneratorDef;
+  npc?: NpcGeneratorDef;
+}
+
 export interface SystemProfile {
   id: string;
   name: string;
@@ -134,4 +181,7 @@ export interface SystemProfile {
   partyResources?: { key: string; label: LocalizedText; max: number; start?: number }[];
   /** Stage 5: extra values and targets in the combat tracker. */
   combat?: CombatRulesDef;
+  /** Stage 6: random tables and the generators that roll on them. */
+  tables?: ProfileTable[];
+  generators?: GeneratorsDef;
 }

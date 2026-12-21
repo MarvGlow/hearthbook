@@ -1,0 +1,99 @@
+{
+  "tables": [
+    {"key": "money-small", "name": {"de": "Geld: wenig", "en": "Money: a little"}, "rows": [
+      {"text": {"de": "[2W6] Münzen", "en": "[2d6] coins"}},
+      {"text": {"de": "[4W6] kleine Münzen", "en": "[4d6] small coins"}}
+    ] },
+    {"key": "money-large", "name": {"de": "Geld: viel", "en": "Money: a lot"}, "rows": [
+      {"text": {"de": "[3W6 × 10] Münzen", "en": "[3d6 × 10] coins"}},
+      {"text": {"de": "[2W6 × 50] Münzen und ein Schuldschein", "en": "[2d6 × 50] coins and a promissory note"}}
+    ] },
+    {"key": "useful", "name": {"de": "Nützliches", "en": "Useful things"}, "rows": [
+      {"text": {"de": "Seil und Haken", "en": "Rope and hook"}},
+      {"text": {"de": "Verbandszeug", "en": "Bandages"}},
+      {"text": {"de": "Werkzeugtasche", "en": "Tool bag"}},
+      {"text": {"de": "Lichtquelle, fast wie neu", "en": "Light source, almost like new"}},
+      {"text": {"de": "Vorräte für [1W4+1] Tage", "en": "Provisions for [1d4+1] days"}},
+      {"text": {"de": "Karte der Umgebung", "en": "Map of the area"}},
+      {"text": {"de": "Warme Decke", "en": "Warm blanket"}},
+      {"text": {"de": "Gutes Messer", "en": "Good knife"}},
+      {"text": {"de": "Fernglas mit Kratzern", "en": "Scratched spyglass"}},
+      {"text": {"de": "Wasserschlauch", "en": "Waterskin"}}
+    ] },
+    {"key": "precious", "name": {"de": "Wertvolles", "en": "Valuables"}, "rows": [
+      {"text": {"de": "Silberner Anhänger", "en": "Silver pendant"}},
+      {"text": {"de": "Kunstvoll gearbeiteter Dolch", "en": "Finely crafted dagger"}},
+      {"text": {"de": "Kleines Gemälde in einem schweren Rahmen", "en": "Small painting in a heavy frame"}},
+      {"text": {"de": "Edelstein ohne Fassung", "en": "Unset gemstone"}},
+      {"text": {"de": "Seltenes Buch", "en": "Rare book"}},
+      {"text": {"de": "Goldener Siegelring", "en": "Gold signet ring"}},
+      {"text": {"de": "Statuette aus dunklem Glas", "en": "Figurine of dark glass"}},
+      {"text": {"de": "Alte Urkunde mit Siegel", "en": "Old deed with a seal"}}
+    ] }
+  ],
+  "generators": {
+    "loot": {
+      "variants": [
+        {
+          "key": "pocket",
+          "label": {
+            "de": "Taschen",
+            "en": "Pockets"
+          },
+          "lines": [
+            {
+              "table": "money-small",
+              "money": true
+            },
+            {
+              "table": "trinkets",
+              "times": "1W2"
+            }
+          ]
+        },
+        {
+          "key": "cache",
+          "label": {
+            "de": "Versteck",
+            "en": "Cache"
+          },
+          "lines": [
+            {
+              "table": "money-small",
+              "money": true
+            },
+            {
+              "table": "useful",
+              "times": "1W3"
+            },
+            {
+              "table": "precious",
+              "chance": 40
+            }
+          ]
+        },
+        {
+          "key": "treasure",
+          "label": {
+            "de": "Schatz",
+            "en": "Treasure"
+          },
+          "lines": [
+            {
+              "table": "money-large",
+              "money": true
+            },
+            {
+              "table": "precious",
+              "times": "1W3+1"
+            },
+            {
+              "table": "trinkets",
+              "chance": 50
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

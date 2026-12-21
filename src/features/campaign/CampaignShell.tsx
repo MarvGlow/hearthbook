@@ -11,6 +11,7 @@ import { NewEntryDialog } from '../entries/NewEntryDialog';
 import { SearchDialog } from '../search/SearchDialog';
 import { PhaseSwitcher } from '../shell/PhaseSwitcher';
 import { SaveHint } from '../shell/SaveHint';
+import { GeneratorDialog } from '../generators/GeneratorDialog';
 import { DiceBar } from '../dice/DiceBar';
 import { RecapView } from '../recap/RecapView';
 import { EntryDrawer } from '../sessions/EntryDrawer';
@@ -134,13 +135,14 @@ export function CampaignShell({ onOpenSettings }: Props) {
       {phase === 'table' && (
         <>
           <TableView />
-          <DiceBar />
+          <DiceBar generators />
         </>
       )}
       {phase === 'recap' && <RecapView />}
 
       <SearchDialog />
       <NewEntryDialog />
+      <GeneratorDialog />
     </div>
   );
 }

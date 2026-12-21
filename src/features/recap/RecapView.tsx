@@ -274,6 +274,9 @@ function Rewards({ session }: { session: SessionRecord }) {
           onCommit={(rewards) => void updateRecap(session.id, { rewards })}
         />
       </label>
+      <button type="button" className="button button--small" onClick={() => useUi.getState().setGeneratorTab('loot')}>
+        {t('generators.rollLoot')}
+      </button>
       <label className="field">
         <span className="small">{t('recap.timeLabel')}</span>
         <DraftInput

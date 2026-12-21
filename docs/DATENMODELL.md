@@ -360,3 +360,26 @@ Felder, die beim Bauen von Stufe 5 dazugekommen sind (nichts wurde umbenannt ode
 - Hinweis-Status (Cthulhu) steht im vorhandenen Feld `Entry.status`.
 - Ressourcen-Items können `text?` tragen (Beschreibung eines Werkzeugs oder Segments, solange es heil ist). `CombatantResource.sharesDamage?` gibt Schaden an einem Teil an die Haupt-Ressource weiter.
 - `Campaign.partyResources?: Record<string, number>` – Gruppenwerte nach Schlüssel aus dem Profil (z. B. `{ harmony: 2 }`). Fehlt der Wert, gilt der Startwert bzw. das Maximum aus dem Profil.
+
+## Ergänzungen in Stufe 6
+
+Neue Felder; die Formatversion bleibt 2, weil ältere Dateien ohne diese Felder unverändert gültig sind.
+
+```ts
+interface RandomTable {
+  id: Id;
+  name: string;                 // ohne eckige Klammern
+  dice?: string;                // z. B. "W100": Zeilen haben Würfelbereiche. Fehlt: Zeilen haben ein Gewicht
+  rows: { id: Id; text: string; weight?: number; from?: number; to?: number; item?: TableItemHint }[];
+  sourceId?: Id;                // Tabelle, von der diese kopiert wurde
+  createdAt: string; updatedAt: string;
+}
+interface TableItemHint { name?: string; summary?: string; values?: Record<string, string> }  // z. B. { rarity: "Selten" }
+```
+
+- `Campaign.tables?` und `Library.tables?` – eigene Zufallstabellen (ZG1). Tabellen des Profils werden nicht gespeichert, ihre ID ist `profile:<Schlüssel>`.
+- **Text einer Zeile:** `[2W6 × 10]` würfelt eine Zahl. Ein Verweis auf eine andere Tabelle steht als `{{table:<id>}}` im Text und erscheint beim Bearbeiten als `[Name]`. Umbenennen zerstört also keinen Verweis; nach dem Löschen einer Tabelle bleibt ihr Name als Klartext.
+- Eine Bibliothekstabelle verweist nie in eine Kampagne: Beim Kopieren kommen die benötigten Kampagnentabellen mit, bereits kopierte (`sourceId`) werden wiederverwendet.
+- Kampagnendatei: `libraryTables?` enthält die Bibliothekstabellen, auf die Tabellen der Kampagne verweisen. Bibliotheksdatei: `tables?`. Beim Import gewinnt die neuere Fassung.
+- Ergebnisse werden nur zu **neuen** Einträgen oder zu einer Zeile in `Recap.rewards`. Gewürfelte Ergebnisse stehen im Würfelverlauf der laufenden Sitzung (`RollResult.resultText`), nicht in Dateien.
+- Spieler-Pakete enthalten keine Zufallstabellen.

@@ -15,6 +15,10 @@ export type PrepareView = 'world' | 'session';
 export const PLAYER_TABS = ['character', 'journal', 'people', 'dice'] as const;
 export type PlayerTab = (typeof PLAYER_TABS)[number];
 
+/** Stage 6: tabs of the dialog "Generatoren & Tabellen". */
+export const GENERATOR_TABS = ['loot', 'npc', 'tables'] as const;
+export type GeneratorTab = (typeof GENERATOR_TABS)[number];
+
 const HISTORY_LIMIT = 50;
 export const RECENT_LIMIT = 12;
 
@@ -77,6 +81,9 @@ interface UiState {
   setSearchOpen: (open: boolean) => void;
   newEntryOpen: boolean;
   setNewEntryOpen: (open: boolean) => void;
+  /** Open tab of the generator dialog; null while it is closed (ZG5). */
+  generatorTab: GeneratorTab | null;
+  setGeneratorTab: (tab: GeneratorTab | null) => void;
 }
 
 const campaignReset = {
@@ -94,6 +101,7 @@ const campaignReset = {
   sidebarTab: 'world' as SidebarTab,
   searchOpen: false,
   newEntryOpen: false,
+  generatorTab: null,
   playerTab: 'character' as PlayerTab,
 };
 
@@ -185,4 +193,6 @@ export const useUi = create<UiState>()((set, get) => ({
   setSearchOpen: (searchOpen) => set({ searchOpen }),
   newEntryOpen: false,
   setNewEntryOpen: (newEntryOpen) => set({ newEntryOpen }),
+  generatorTab: null,
+  setGeneratorTab: (generatorTab) => set({ generatorTab }),
 }));

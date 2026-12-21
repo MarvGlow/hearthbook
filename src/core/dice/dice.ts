@@ -81,6 +81,8 @@ export interface RollResult {
   at: string;
   mode?: AdvantageMode;
   pool?: PoolOutcome;
+  /** Stage 6 (ZG5): result of a random table or generator; `formula` is its name, the total is not shown. */
+  resultText?: string;
 }
 
 /** A random whole number from 1 to `sides`; injectable for tests. */
@@ -181,6 +183,25 @@ export function rollPool(
 export function roll(formula: string, die: DieRoller = cryptoDie): RollResult | null {
   const terms = parseFormula(formula);
   return terms ? rollTerms(formatFormula(terms, 'de'), terms, die) : null;
+}
+
+export interface Amount {
+  terms: FormulaTerm[];
+  factor: number;
+}
+
+export const MAX_FACTOR = 1_000_000;
+
+/** A formula with an optional factor: "2W6 × 10" (also "x" and "*"); null if it is not one. */
+export function parseAmount(input: string): Amount | null {
+  const match = /^(.*?)(?:\s*[×x*]\s*(\d+))?\s*$/i.exec(input.trim());
+  const terms = parseFormula(match?.[1] ?? '');
+  const factor = match?.[2] === undefined ? 1 : Number.parseInt(match[2], 10);
+  return terms && factor >= 1 && factor <= MAX_FACTOR ? { terms, factor } : null;
+}
+
+export function rollAmount(amount: Amount, die: DieRoller = cryptoDie): number {
+  return rollTerms('', amount.terms, die).total * amount.factor;
 }
 
 /** Writes a formula the way the language writes dice: "2W6+3" (de) or "2d6+3" (en). */

@@ -176,7 +176,7 @@ Jede Anforderung hat eine ID, eine Priorität und die Ausbaustufe, in der sie ge
 |---|---|---|---|
 | ZG1 | Zufallstabellen als Daten: das Profil bringt Tabellen mit, der Meister legt eigene in der Kampagne oder Bibliothek an; Einträge mit Gewicht oder Würfelbereich, Verweise auf andere Tabellen und Würfelformeln (z. B. „2W6 × 10 GM“) | Muss | 6 |
 | ZG2 | Loot-Generator: würfelt Beute (Münzen und Gegenstände) nach den Tabellen des Profils; Ergebnis in die Nachbereitung (Belohnung) übernehmen oder als neuen Gegenstand anlegen | Muss | 6 |
-| ZG3 | NPC-Generator: würfelt Name, Auftreten, Eigenheit und Motiv; Ergebnis als neue Person anlegen (bestehende Einträge werden nie verändert) | Muss | 6 |
+| ZG3 | NPC-Generator: würfelt Name, Rolle, Aussehen, Eigenheit und Motiv; Ergebnis als neue Person anlegen (bestehende Einträge werden nie verändert) | Muss | 6 |
 | ZG4 | Mitgelieferte Inhalte nur, wo die Lizenz es erlaubt (D&D: SRD 5.1/5.2, CC-BY-4.0; PF2e: ORC); für Cthulhu und Wilderfeast eigene, erfundene Tabellen | Muss | 6 |
 | ZG5 | Generatoren am Tisch und beim Vorbereiten erreichbar; Ergebnisse erscheinen im Würfelverlauf | Soll | 6 |
 

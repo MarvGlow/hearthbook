@@ -57,6 +57,15 @@
   }
 }
 
+/* Results of generators can be long: two lines, the full text is in the history. */
+.dice-bar__last {
+  display: -webkit-box;
+  max-width: 44ch;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
 .dice-bar__error {
   color: var(--color-critical);
 }
@@ -70,6 +79,9 @@
   right: 0;
   bottom: calc(100% + 8px);
   min-width: 240px;
+  max-width: min(420px, calc(100vw - 32px));
+  max-height: 60dvh;
+  overflow-y: auto;
   margin: 0;
   padding: var(--space-3) var(--space-3) var(--space-3) var(--space-6);
   display: flex;

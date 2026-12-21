@@ -1,0 +1,435 @@
+{
+  "tables": [
+    {"key": "names-english", "name": {"de": "Namen: englischsprachig", "en": "Names: English-speaking"}, "rows": [
+      {"text": "{{table:first-english}} {{table:last-english}}"}
+    ] },
+    {"key": "first-english", "name": {"de": "Vornamen: englischsprachig", "en": "First names: English-speaking"}, "rows": [
+      {"text": "Ada"},
+      {"text": "Albert"},
+      {"text": "Beatrice"},
+      {"text": "Chester"},
+      {"text": "Clara"},
+      {"text": "Cyril"},
+      {"text": "Dorothy"},
+      {"text": "Edgar"},
+      {"text": "Edith"},
+      {"text": "Ernest"},
+      {"text": "Florence"},
+      {"text": "Franklin"},
+      {"text": "Harriet"},
+      {"text": "Harold"},
+      {"text": "Hazel"},
+      {"text": "Herbert"},
+      {"text": "Ida"},
+      {"text": "Leonard"},
+      {"text": "Mabel"},
+      {"text": "Milton"},
+      {"text": "Nora"},
+      {"text": "Oscar"},
+      {"text": "Pearl"},
+      {"text": "Ralph"},
+      {"text": "Ruth"},
+      {"text": "Silas"},
+      {"text": "Theodore"},
+      {"text": "Violet"},
+      {"text": "Walter"},
+      {"text": "Winifred"}
+    ] },
+    {"key": "last-english", "name": {"de": "Nachnamen: englischsprachig", "en": "Surnames: English-speaking"}, "rows": [
+      {"text": "Abernathy"},
+      {"text": "Ashdown"},
+      {"text": "Blackwood"},
+      {"text": "Calloway"},
+      {"text": "Colby"},
+      {"text": "Crane"},
+      {"text": "Dunmore"},
+      {"text": "Ellery"},
+      {"text": "Fairchild"},
+      {"text": "Garrison"},
+      {"text": "Hargreave"},
+      {"text": "Holloway"},
+      {"text": "Kingsley"},
+      {"text": "Lockhart"},
+      {"text": "Merriweather"},
+      {"text": "Norwood"},
+      {"text": "Pemberton"},
+      {"text": "Pruitt"},
+      {"text": "Quimby"},
+      {"text": "Sutter"},
+      {"text": "Thackeray"},
+      {"text": "Underhill"},
+      {"text": "Wexler"},
+      {"text": "Whitlock"}
+    ] },
+    {"key": "names-german", "name": {"de": "Namen: deutschsprachig", "en": "Names: German-speaking"}, "rows": [
+      {"text": "{{table:first-german}} {{table:last-german}}"}
+    ] },
+    {"key": "first-german", "name": {"de": "Vornamen: deutschsprachig", "en": "First names: German-speaking"}, "rows": [
+      {"text": "Anton"},
+      {"text": "Berta"},
+      {"text": "Bruno"},
+      {"text": "Charlotte"},
+      {"text": "Emil"},
+      {"text": "Elfriede"},
+      {"text": "Erich"},
+      {"text": "Frieda"},
+      {"text": "Georg"},
+      {"text": "Gertrud"},
+      {"text": "Heinrich"},
+      {"text": "Hermine"},
+      {"text": "Hugo"},
+      {"text": "Johanna"},
+      {"text": "Karl"},
+      {"text": "Käthe"},
+      {"text": "Ludwig"},
+      {"text": "Luise"},
+      {"text": "Max"},
+      {"text": "Magda"},
+      {"text": "Otto"},
+      {"text": "Paula"},
+      {"text": "Richard"},
+      {"text": "Rosa"},
+      {"text": "Theodor"},
+      {"text": "Wilhelmine"}
+    ] },
+    {"key": "last-german", "name": {"de": "Nachnamen: deutschsprachig", "en": "Surnames: German-speaking"}, "rows": [
+      {"text": "Ahlers"},
+      {"text": "Brandt"},
+      {"text": "Dietrich"},
+      {"text": "Eberling"},
+      {"text": "Falkenau"},
+      {"text": "Gerlach"},
+      {"text": "Hartung"},
+      {"text": "Imhoff"},
+      {"text": "Kessler"},
+      {"text": "Kronenberg"},
+      {"text": "Lindner"},
+      {"text": "Mertens"},
+      {"text": "Neumeister"},
+      {"text": "Overbeck"},
+      {"text": "Petersen"},
+      {"text": "Reuter"},
+      {"text": "Sandrock"},
+      {"text": "Scholl"},
+      {"text": "Tiedemann"},
+      {"text": "Vossberg"},
+      {"text": "Wieland"},
+      {"text": "Ziegler"}
+    ] },
+    {"key": "names-french", "name": {"de": "Namen: französischsprachig", "en": "Names: French-speaking"}, "rows": [
+      {"text": "{{table:first-french}} {{table:last-french}}"}
+    ] },
+    {"key": "first-french", "name": {"de": "Vornamen: französischsprachig", "en": "First names: French-speaking"}, "rows": [
+      {"text": "Adèle"},
+      {"text": "Armand"},
+      {"text": "Blanche"},
+      {"text": "Clément"},
+      {"text": "Colette"},
+      {"text": "Édouard"},
+      {"text": "Émile"},
+      {"text": "Germaine"},
+      {"text": "Gustave"},
+      {"text": "Hélène"},
+      {"text": "Jules"},
+      {"text": "Léon"},
+      {"text": "Lucienne"},
+      {"text": "Marcel"},
+      {"text": "Marguerite"},
+      {"text": "Odette"},
+      {"text": "Raoul"},
+      {"text": "Simone"},
+      {"text": "Théo"},
+      {"text": "Yvonne"}
+    ] },
+    {"key": "last-french", "name": {"de": "Nachnamen: französischsprachig", "en": "Surnames: French-speaking"}, "rows": [
+      {"text": "Aubert"},
+      {"text": "Beaumont"},
+      {"text": "Chastain"},
+      {"text": "Delacourt"},
+      {"text": "Fournier"},
+      {"text": "Garnier"},
+      {"text": "Lacombe"},
+      {"text": "Marchand"},
+      {"text": "Moreau"},
+      {"text": "Perrault"},
+      {"text": "Renard"},
+      {"text": "Rousselle"},
+      {"text": "Tessier"},
+      {"text": "Vautrin"}
+    ] },
+    {"key": "npc-role", "name": {"de": "Beruf", "en": "Occupation"}, "rows": [
+      {"text": {"de": "schreibt für die Lokalzeitung", "en": "writes for the local newspaper"}},
+      {"text": {"de": "arbeitet im Archiv der Universität", "en": "works in the university archive"}},
+      {"text": {"de": "fährt Taxi, meist nachts", "en": "drives a taxi, mostly at night"}},
+      {"text": {"de": "führt eine Pension", "en": "runs a boarding house"}},
+      {"text": {"de": "betreibt ein Antiquariat", "en": "runs an antiquarian bookshop"}},
+      {"text": {"de": "arbeitet im Leichenschauhaus", "en": "works at the morgue"}},
+      {"text": {"de": "unterrichtet Latein an einer Privatschule", "en": "teaches Latin at a private school"}},
+      {"text": {"de": "hat früher bei der Polizei gearbeitet", "en": "used to work for the police"}},
+      {"text": {"de": "legt im Hafen Schiffe an und fragt nichts", "en": "moors ships in the harbour and asks no questions"}},
+      {"text": {"de": "spielt Klavier in einem Nachtlokal", "en": "plays the piano in a nightclub"}},
+      {"text": {"de": "verwaltet einen Friedhof", "en": "looks after a cemetery"}},
+      {"text": {"de": "verkauft Versicherungen an der Haustür", "en": "sells insurance door to door"}},
+      {"text": {"de": "vermittelt Telefongespräche", "en": "connects telephone calls"}},
+      {"text": {"de": "pflegt Kranke in einem Sanatorium", "en": "nurses patients in a sanatorium"}},
+      {"text": {"de": "repariert Uhren und feine Mechanik", "en": "repairs clocks and fine mechanisms"}},
+      {"text": {"de": "entwickelt Fotografien", "en": "develops photographs"}},
+      {"text": {"de": "handelt mit Kunst zweifelhafter Herkunft", "en": "deals in art of doubtful origin"}},
+      {"text": {"de": "predigt in einer kleinen Gemeinde", "en": "preaches to a small congregation"}},
+      {"text": {"de": "arbeitet als Hauspersonal in einer Villa", "en": "works as domestic staff in a mansion"}},
+      {"text": {"de": "forscht an Meeresgetier", "en": "studies sea creatures"}}
+    ] },
+    {"key": "npc-look", "name": {"de": "Aussehen", "en": "Appearance"}, "rows": [
+      {"text": {"de": "Tadelloser Anzug, abgekaute Fingernägel.", "en": "Immaculate suit, bitten fingernails."}},
+      {"text": {"de": "Dunkle Ringe unter den Augen, riecht nach Kaffee.", "en": "Dark rings under the eyes, smells of coffee."}},
+      {"text": {"de": "Trägt Handschuhe, auch im Haus.", "en": "Wears gloves, even indoors."}},
+      {"text": {"de": "Runde Brille mit einem gesprungenen Glas.", "en": "Round glasses with one cracked lens."}},
+      {"text": {"de": "Mantel voller Hundehaare.", "en": "Coat covered in dog hair."}},
+      {"text": {"de": "Hinkt leicht, spricht aber nie darüber.", "en": "Has a slight limp but never talks about it."}},
+      {"text": {"de": "Auffallend blass, mit klarer, tiefer Stimme.", "en": "Strikingly pale, with a clear, deep voice."}},
+      {"text": {"de": "Altmodische Kleidung in Schwarz.", "en": "Old-fashioned clothes in black."}},
+      {"text": {"de": "Tabakflecken an den Fingern, freundliches Lächeln.", "en": "Tobacco-stained fingers, friendly smile."}},
+      {"text": {"de": "Sonnengebräunt, als käme gerade ein Schiff an.", "en": "Sunburnt, as if fresh off a ship."}},
+      {"text": {"de": "Teures Parfüm, billige Schuhe.", "en": "Expensive perfume, cheap shoes."}},
+      {"text": {"de": "Zittert leicht und verbirgt die Hände.", "en": "Trembles slightly and hides both hands."}},
+      {"text": {"de": "Kräftig gebaut, mit Ölflecken am Kragen.", "en": "Heavily built, with oil stains on the collar."}},
+      {"text": {"de": "Trägt eine Taschenuhr, die stehen geblieben ist.", "en": "Carries a pocket watch that has stopped."}},
+      {"text": {"de": "Haar mit viel Pomade, Blick zu wach.", "en": "Hair thick with pomade, eyes too alert."}},
+      {"text": {"de": "Unauffällig, man vergisst das Gesicht sofort.", "en": "Unremarkable, the face is forgotten at once."}},
+      {"text": {"de": "Silberne Halskette mit einem unbekannten Zeichen.", "en": "Silver necklace with an unknown sign."}},
+      {"text": {"de": "Schal bis übers Kinn, auch im Sommer.", "en": "Scarf pulled over the chin, even in summer."}}
+    ] },
+    {"key": "npc-quirk", "name": {"de": "Eigenheit", "en": "Quirk"}, "rows": [
+      {"text": {"de": "Dreht sich bei jedem Geräusch um.", "en": "Turns around at every noise."}},
+      {"text": {"de": "Spricht von einer verstorbenen Person, als lebte sie noch.", "en": "Speaks of a dead person as if they were still alive."}},
+      {"text": {"de": "Meidet den Blick aufs Meer.", "en": "Avoids looking at the sea."}},
+      {"text": {"de": "Lässt nachts alle Lampen brennen.", "en": "Leaves every lamp on at night."}},
+      {"text": {"de": "Zitiert ständig aus einem Buch, das niemand kennt.", "en": "Constantly quotes a book nobody knows."}},
+      {"text": {"de": "Verschließt jede Tür zweimal.", "en": "Locks every door twice."}},
+      {"text": {"de": "Hat für alles eine vernünftige Erklärung.", "en": "Has a rational explanation for everything."}},
+      {"text": {"de": "Führt Selbstgespräche auf Latein.", "en": "Mutters to themselves in Latin."}},
+      {"text": {"de": "Zeichnet beim Zuhören Spiralen.", "en": "Draws spirals while listening."}},
+      {"text": {"de": "Trinkt Tee, der längst kalt ist.", "en": "Drinks tea that went cold long ago."}},
+      {"text": {"de": "Schreibt nie etwas auf und warnt andere davor.", "en": "Never writes anything down and warns others not to."}},
+      {"text": {"de": "Lacht nie, erzählt aber dauernd Witze.", "en": "Never laughs but keeps telling jokes."}},
+      {"text": {"de": "Sammelt Zeitungsausschnitte über Vermisste.", "en": "Collects newspaper cuttings about missing people."}},
+      {"text": {"de": "Erträgt keine Spiegel im Raum.", "en": "Cannot stand mirrors in the room."}},
+      {"text": {"de": "Fragt jeden nach den Träumen der letzten Nacht.", "en": "Asks everyone about last night's dreams."}},
+      {"text": {"de": "Hält Katzen für die einzigen ehrlichen Zeugen.", "en": "Considers cats the only honest witnesses."}},
+      {"text": {"de": "Wechselt das Thema, sobald der Keller erwähnt wird.", "en": "Changes the subject as soon as the cellar is mentioned."}},
+      {"text": {"de": "Schaut ständig auf die Uhr.", "en": "Keeps checking the time."}}
+    ] },
+    {"key": "npc-motive", "name": {"de": "Motiv", "en": "Motive"}, "rows": [
+      {"text": {"de": "Will wissen, was mit der Schwester im Sanatorium geschah.", "en": "Wants to know what happened to a sister in the sanatorium."}},
+      {"text": {"de": "Sucht den Käufer eines gestohlenen Manuskripts.", "en": "Is looking for the buyer of a stolen manuscript."}},
+      {"text": {"de": "Möchte ein geerbtes Haus um jeden Preis loswerden.", "en": "Wants to get rid of an inherited house at any price."}},
+      {"text": {"de": "Hat etwas gesehen und hofft, es war Einbildung.", "en": "Saw something and hopes it was imagination."}},
+      {"text": {"de": "Schuldet den falschen Leuten Geld.", "en": "Owes money to the wrong people."}},
+      {"text": {"de": "Will den Ruf der Familie retten.", "en": "Wants to save the family's reputation."}},
+      {"text": {"de": "Braucht den Beweis für eine belächelte Theorie.", "en": "Needs proof for a theory everyone laughs at."}},
+      {"text": {"de": "Will verhindern, dass ein Grab geöffnet wird.", "en": "Wants to stop a grave from being opened."}},
+      {"text": {"de": "Deckt eine Person, die sich seltsam verändert hat.", "en": "Covers for someone who has changed strangely."}},
+      {"text": {"de": "Hofft auf eine große Schlagzeile.", "en": "Hopes for a big headline."}},
+      {"text": {"de": "Will eine Expedition finanzieren.", "en": "Wants to fund an expedition."}},
+      {"text": {"de": "Versucht, einem alten Zirkel zu entkommen.", "en": "Is trying to escape an old circle."}},
+      {"text": {"de": "Will die Wahrheit, egal was sie kostet.", "en": "Wants the truth, whatever it costs."}},
+      {"text": {"de": "Sucht jemanden, der alte Schriften lesen kann.", "en": "Is looking for someone who can read old scripts."}},
+      {"text": {"de": "Möchte noch einmal mit den Toten sprechen.", "en": "Wants to speak with the dead once more."}},
+      {"text": {"de": "Will nur die Nacht überstehen.", "en": "Just wants to get through the night."}}
+    ] },
+    {"key": "cash", "name": {"de": "Bargeld", "en": "Cash"}, "rows": [
+      {"text": {"de": "[2W6] Dollar in kleinen Scheinen", "en": "[2d6] dollars in small notes"}, "weight": 3},
+      {"text": {"de": "[3W10] Dollar in einem Umschlag", "en": "[3d10] dollars in an envelope"}, "weight": 2},
+      {"text": {"de": "[1W10] Dollar und eine Handvoll Münzen", "en": "[1d10] dollars and a handful of coins"}, "weight": 2},
+      {"text": {"de": "Ein leeres Portemonnaie", "en": "An empty wallet"}, "weight": 1}
+    ] },
+    {"key": "cash-hidden", "name": {"de": "Verstecktes Geld", "en": "Hidden money"}, "rows": [
+      {"text": {"de": "[2W10 × 10] Dollar, mit Gummiband gebündelt", "en": "[2d10 × 10] dollars, held by a rubber band"}, "weight": 2},
+      {"text": {"de": "[1W6 × 100] Dollar in alten Banknoten", "en": "[1d6 × 100] dollars in old banknotes"}, "weight": 1},
+      {"text": {"de": "Ausländische Münzen im Wert von etwa [5W10] Dollar", "en": "Foreign coins worth about [5d10] dollars"}, "weight": 1}
+    ] },
+    {"key": "pockets", "name": {"de": "Tascheninhalt", "en": "Pocket contents"}, "rows": [
+      {"text": {"de": "Streichholzbriefchen eines Nachtlokals", "en": "Matchbook from a nightclub"}},
+      {"text": {"de": "Zugfahrkarte, nur die Hinfahrt", "en": "Train ticket, one way only"}},
+      {"text": {"de": "Zerlesener Brief ohne Unterschrift", "en": "Well-worn letter without a signature"}},
+      {"text": {"de": "Taschenmesser mit Initialen", "en": "Pocket knife with initials"}},
+      {"text": {"de": "Rezept für ein starkes Schlafmittel", "en": "Prescription for a strong sleeping draught"}},
+      {"text": {"de": "Fotografie einer Gruppe, ein Gesicht ist zerkratzt", "en": "Photograph of a group, one face scratched out"}},
+      {"text": {"de": "Schlüssel mit der Nummer [1W100]", "en": "Key with the number [1d100]"}},
+      {"text": {"de": "Notizbuch, die letzten Seiten herausgerissen", "en": "Notebook, its last pages torn out"}},
+      {"text": {"de": "Pfandschein über eine Taschenuhr", "en": "Pawn ticket for a pocket watch"}},
+      {"text": {"de": "Visitenkarte, auf der Rückseite eine Uhrzeit", "en": "Business card with a time written on the back"}},
+      {"text": {"de": "Halbe Tafel Schokolade und eine Kinokarte", "en": "Half a bar of chocolate and a cinema ticket"}},
+      {"text": {"de": "Kleine Flasche ohne Etikett", "en": "Small bottle without a label"}}
+    ] },
+    {"key": "study", "name": {"de": "Arbeitszimmer", "en": "Study"}, "rows": [
+      {"text": {"de": "Schreibmaschine, auf dem Farbband ist der letzte Brief lesbar", "en": "Typewriter with the last letter legible on its ribbon"}},
+      {"text": {"de": "Stadtplan mit [1W4+2] markierten Häusern", "en": "City map with [1d4+2] marked houses"}},
+      {"text": {"de": "Vergrößerungsglas mit silbernem Griff", "en": "Magnifying glass with a silver handle"}},
+      {"text": {"de": "Kontobuch mit regelmäßigen Zahlungen an ein Kürzel", "en": "Ledger with regular payments to a set of initials"}},
+      {"text": {"de": "Verschlossene Kassette, innen klappert etwas", "en": "Locked cash box, something rattles inside"}},
+      {"text": {"de": "Tagebuch, das mitten im Satz endet", "en": "Diary that ends in the middle of a sentence"}},
+      {"text": {"de": "Kamera mit einem belichteten Film", "en": "Camera with an exposed film"}},
+      {"text": {"de": "Stapel ungeöffneter Telegramme", "en": "Stack of unopened telegrams"}},
+      {"text": {"de": "Wörterbuch einer ausgestorbenen Sprache", "en": "Dictionary of an extinct language"}},
+      {"text": {"de": "Alter Dienstrevolver in Öltuch", "en": "Old service revolver wrapped in oilcloth"}},
+      {"text": {"de": "Grundriss eines Hauses mit einem Raum zu viel", "en": "Floor plan of a house with one room too many"}},
+      {"text": {"de": "Taschenlampe mit frischen Batterien", "en": "Torch with fresh batteries"}}
+    ] },
+    {"key": "occult", "name": {"de": "Okkultes", "en": "Occult finds"}, "rows": [
+      {"text": {"de": "Steinfigur, die sich feucht anfühlt", "en": "Stone figure that feels damp"}},
+      {"text": {"de": "Kerzen aus dunklem Wachs, halb heruntergebrannt", "en": "Candles of dark wax, half burnt down"}},
+      {"text": {"de": "Handgeschriebene Abschrift eines Rituals, eine Seite fehlt", "en": "Handwritten copy of a ritual, one page missing"}},
+      {"text": {"de": "Kutte mit eingenähtem Zeichen", "en": "Robe with a sign sewn into it"}},
+      {"text": {"de": "Messer aus einem unbekannten Metall", "en": "Knife of an unknown metal"}},
+      {"text": {"de": "Sternkarte mit einem Stern, den es nicht gibt", "en": "Star chart with a star that does not exist"}},
+      {"text": {"de": "Glas mit etwas Eingelegtem, das kein Tier ist", "en": "Jar with something preserved that is no animal"}},
+      {"text": {"de": "Mitgliederliste, nur Vornamen", "en": "List of members, first names only"}},
+      {"text": {"de": "Schallplatte mit einem Gesang ohne Atempausen", "en": "Record of a chant without a pause for breath"}},
+      {"text": {"de": "Amulett, das nachts wärmer wird", "en": "Amulet that grows warmer at night"}},
+      {"text": {"de": "Kreide und Schnur für einen großen Kreis", "en": "Chalk and string for a large circle"}},
+      {"text": {"de": "Kalender, ein Datum ist rot umrandet", "en": "Calendar with one date circled in red"}}
+    ] }
+  ],
+  "generators": {
+    "loot": {
+      "variants": [
+        {
+          "key": "pockets",
+          "label": {
+            "de": "Taschen einer Person",
+            "en": "A person's pockets"
+          },
+          "lines": [
+            {
+              "table": "cash",
+              "money": true
+            },
+            {
+              "table": "pockets",
+              "times": "1W3"
+            }
+          ]
+        },
+        {
+          "key": "study",
+          "label": {
+            "de": "Arbeitszimmer",
+            "en": "Study"
+          },
+          "lines": [
+            {
+              "table": "study",
+              "times": "1W3+1"
+            },
+            {
+              "table": "cash-hidden",
+              "chance": 30,
+              "money": true
+            }
+          ]
+        },
+        {
+          "key": "cult",
+          "label": {
+            "de": "Versteck eines Kults",
+            "en": "Cult hideout"
+          },
+          "lines": [
+            {
+              "table": "occult",
+              "times": "1W3+1"
+            },
+            {
+              "table": "pockets",
+              "chance": 50
+            },
+            {
+              "table": "cash-hidden",
+              "chance": 50,
+              "money": true
+            }
+          ]
+        }
+      ]
+    },
+    "npc": {
+      "fields": [
+        {
+          "key": "name",
+          "label": "Name",
+          "table": "names-english",
+          "target": "name"
+        },
+        {
+          "key": "role",
+          "label": {
+            "de": "Beruf",
+            "en": "Occupation"
+          },
+          "table": "npc-role",
+          "target": "role"
+        },
+        {
+          "key": "look",
+          "label": {
+            "de": "Aussehen",
+            "en": "Appearance"
+          },
+          "table": "npc-look",
+          "target": "summary"
+        },
+        {
+          "key": "quirk",
+          "label": {
+            "de": "Eigenheit",
+            "en": "Quirk"
+          },
+          "table": "npc-quirk",
+          "target": "behavior"
+        },
+        {
+          "key": "motive",
+          "label": {
+            "de": "Motiv",
+            "en": "Motive"
+          },
+          "table": "npc-motive",
+          "target": "wants"
+        }
+      ],
+      "variants": [
+        {
+          "key": "english",
+          "label": {
+            "de": "Englischsprachig",
+            "en": "English-speaking"
+          },
+          "tables": {
+            "name": "names-english"
+          }
+        },
+        {
+          "key": "german",
+          "label": {
+            "de": "Deutschsprachig",
+            "en": "German-speaking"
+          },
+          "tables": {
+            "name": "names-german"
+          }
+        },
+        {
+          "key": "french",
+          "label": {
+            "de": "Französischsprachig",
+            "en": "French-speaking"
+          },
+          "tables": {
+            "name": "names-french"
+          }
+        }
+      ]
+    }
+  }
+}

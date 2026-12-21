@@ -1,7 +1,7 @@
 {
   "id": "custom",
   "name": "Eigenes",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "presets": { "modules": ["entries", "sessions", "combat", "dice"], "accent": "#6fa3c7" },
 

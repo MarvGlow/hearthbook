@@ -1,0 +1,476 @@
+{
+  "tables": [
+    {"key": "names-human", "name": {"de": "Namen: Menschen", "en": "Names: humans"}, "rows": [
+      {"text": "{{table:first-human}} {{table:last-human}}"}
+    ] },
+    {"key": "first-human", "name": {"de": "Vornamen: Menschen", "en": "First names: humans"}, "rows": [
+      {"text": "Adala"},
+      {"text": "Albrun"},
+      {"text": "Bertwin"},
+      {"text": "Brida"},
+      {"text": "Corvin"},
+      {"text": "Dagna"},
+      {"text": "Edric"},
+      {"text": "Eilika"},
+      {"text": "Falk"},
+      {"text": "Gerlinde"},
+      {"text": "Hanno"},
+      {"text": "Hedda"},
+      {"text": "Isolde"},
+      {"text": "Jorik"},
+      {"text": "Kaspar"},
+      {"text": "Levke"},
+      {"text": "Lothar"},
+      {"text": "Marit"},
+      {"text": "Merten"},
+      {"text": "Nele"},
+      {"text": "Odila"},
+      {"text": "Osric"},
+      {"text": "Pernilla"},
+      {"text": "Quirin"},
+      {"text": "Runa"},
+      {"text": "Sieglind"},
+      {"text": "Tamme"},
+      {"text": "Tilda"},
+      {"text": "Ulf"},
+      {"text": "Wenzel"}
+    ] },
+    {"key": "last-human", "name": {"de": "Nachnamen: Menschen", "en": "Surnames: humans"}, "rows": [
+      {"text": {"de": "Achterdeck", "en": "Afterdeck"}},
+      {"text": {"de": "Birkenfels", "en": "Birchcliff"}},
+      {"text": {"de": "Dornhag", "en": "Thornhedge"}},
+      {"text": {"de": "Eichgrund", "en": "Oakhollow"}},
+      {"text": {"de": "Federkiel", "en": "Featherquill"}},
+      {"text": {"de": "Grauwasser", "en": "Greywater"}},
+      {"text": {"de": "Haferkamp", "en": "Oatfield"}},
+      {"text": {"de": "Holzapfel", "en": "Crabapple"}},
+      {"text": {"de": "Kaltenbach", "en": "Coldbrook"}},
+      {"text": {"de": "Krummnagel", "en": "Bentnail"}},
+      {"text": {"de": "Lindhorst", "en": "Lindenrook"}},
+      {"text": {"de": "Mühlrad", "en": "Millwheel"}},
+      {"text": {"de": "Nebelthau", "en": "Mistdew"}},
+      {"text": {"de": "Rabenstein", "en": "Ravenstone"}},
+      {"text": {"de": "Rotdorn", "en": "Redthorn"}},
+      {"text": {"de": "Salzmann", "en": "Salter"}},
+      {"text": {"de": "Silberling", "en": "Silverling"}},
+      {"text": {"de": "Steinbeiß", "en": "Stonebite"}},
+      {"text": {"de": "Torfstecher", "en": "Peatcutter"}},
+      {"text": {"de": "Weidenbusch", "en": "Willowbush"}},
+      {"text": {"de": "Windischer", "en": "Windward"}},
+      {"text": {"de": "Zinnober", "en": "Cinnabar"}}
+    ] },
+    {"key": "names-elf", "name": {"de": "Namen: Elfen", "en": "Names: elves"}, "rows": [
+      {"text": "{{table:first-elf}} {{table:last-elf}}"}
+    ] },
+    {"key": "first-elf", "name": {"de": "Vornamen: Elfen", "en": "First names: elves"}, "rows": [
+      {"text": "Aelith"},
+      {"text": "Belanor"},
+      {"text": "Caerwen"},
+      {"text": "Daeril"},
+      {"text": "Elyanthe"},
+      {"text": "Faelar"},
+      {"text": "Galathil"},
+      {"text": "Ilvarin"},
+      {"text": "Isenya"},
+      {"text": "Kaelis"},
+      {"text": "Lorael"},
+      {"text": "Maerith"},
+      {"text": "Naeven"},
+      {"text": "Orilas"},
+      {"text": "Phaedriel"},
+      {"text": "Sylvane"},
+      {"text": "Taenor"},
+      {"text": "Ithiel"},
+      {"text": "Vaelis"},
+      {"text": "Yselle"}
+    ] },
+    {"key": "last-elf", "name": {"de": "Hausnamen: Elfen", "en": "House names: elves"}, "rows": [
+      {"text": {"de": "Abendtau", "en": "Eveningdew"}},
+      {"text": {"de": "Blattflüstern", "en": "Leafwhisper"}},
+      {"text": {"de": "Dämmerlied", "en": "Duskenlied"}},
+      {"text": {"de": "Fernlicht", "en": "Farlight"}},
+      {"text": {"de": "Herbstwind", "en": "Autumnwind"}},
+      {"text": {"de": "Mondquell", "en": "Moonspring"}},
+      {"text": {"de": "Nachtfarn", "en": "Nightfern"}},
+      {"text": {"de": "Silberzweig", "en": "Silverbough"}},
+      {"text": {"de": "Sommerregen", "en": "Summerrain"}},
+      {"text": {"de": "Sternensaat", "en": "Starseed"}},
+      {"text": {"de": "Tiefenklar", "en": "Deepclear"}},
+      {"text": {"de": "Weißbirke", "en": "Whitebirch"}}
+    ] },
+    {"key": "names-dwarf", "name": {"de": "Namen: Zwerge", "en": "Names: dwarves"}, "rows": [
+      {"text": "{{table:first-dwarf}} {{table:last-dwarf}}"}
+    ] },
+    {"key": "first-dwarf", "name": {"de": "Vornamen: Zwerge", "en": "First names: dwarves"}, "rows": [
+      {"text": "Agda"},
+      {"text": "Barrik"},
+      {"text": "Bruni"},
+      {"text": "Dolgra"},
+      {"text": "Durmar"},
+      {"text": "Ebba"},
+      {"text": "Fundar"},
+      {"text": "Gerdra"},
+      {"text": "Grumbar"},
+      {"text": "Helka"},
+      {"text": "Hroldan"},
+      {"text": "Ingrun"},
+      {"text": "Korrik"},
+      {"text": "Magna"},
+      {"text": "Orsik"},
+      {"text": "Ragnild"},
+      {"text": "Storn"},
+      {"text": "Thordis"},
+      {"text": "Ulfgrim"},
+      {"text": "Yrsa"}
+    ] },
+    {"key": "last-dwarf", "name": {"de": "Sippennamen: Zwerge", "en": "Clan names: dwarves"}, "rows": [
+      {"text": {"de": "Aschebart", "en": "Ashbeard"}},
+      {"text": {"de": "Breitschild", "en": "Broadshield"}},
+      {"text": {"de": "Eisenkrug", "en": "Irontankard"}},
+      {"text": {"de": "Erzader", "en": "Orevein"}},
+      {"text": {"de": "Funkenschlag", "en": "Sparkstrike"}},
+      {"text": {"de": "Glutstein", "en": "Emberstone"}},
+      {"text": "Hammerfall"},
+      {"text": {"de": "Kupferkessel", "en": "Copperkettle"}},
+      {"text": {"de": "Runenhauer", "en": "Runecarver"}},
+      {"text": {"de": "Schieferstirn", "en": "Slatebrow"}},
+      {"text": {"de": "Stollenwacht", "en": "Tunnelguard"}},
+      {"text": {"de": "Tiefgräber", "en": "Deepdelver"}}
+    ] },
+    {"key": "names-small", "name": {"de": "Namen: Halblinge und Gnome", "en": "Names: halflings and gnomes"}, "rows": [
+      {"text": "{{table:first-small}} {{table:last-small}}"}
+    ] },
+    {"key": "first-small", "name": {"de": "Vornamen: Halblinge und Gnome", "en": "First names: halflings and gnomes"}, "rows": [
+      {"text": "Bixa"},
+      {"text": "Dilla"},
+      {"text": "Fenno"},
+      {"text": "Finnick"},
+      {"text": "Glimma"},
+      {"text": "Hobb"},
+      {"text": "Jossi"},
+      {"text": "Kleo"},
+      {"text": "Linni"},
+      {"text": "Milo"},
+      {"text": "Nackle"},
+      {"text": "Olli"},
+      {"text": {"de": "Pimpernell", "en": "Pimpernel"}},
+      {"text": "Pock"},
+      {"text": "Rosalind"},
+      {"text": "Tibbo"},
+      {"text": {"de": "Tricksi", "en": "Trixie"}},
+      {"text": "Wendel"},
+      {"text": "Wilma"},
+      {"text": "Zook"}
+    ] },
+    {"key": "last-small", "name": {"de": "Nachnamen: Halblinge und Gnome", "en": "Surnames: halflings and gnomes"}, "rows": [
+      {"text": {"de": "Apfelwange", "en": "Applecheek"}},
+      {"text": {"de": "Brotkruste", "en": "Breadcrust"}},
+      {"text": {"de": "Flinkfinger", "en": "Nimblefingers"}},
+      {"text": {"de": "Gutfass", "en": "Goodbarrel"}},
+      {"text": {"de": "Hügelan", "en": "Uphill"}},
+      {"text": {"de": "Käselaib", "en": "Cheesewheel"}},
+      {"text": {"de": "Kesselpfiff", "en": "Kettlewhistle"}},
+      {"text": {"de": "Knopfloch", "en": "Buttonhole"}},
+      {"text": {"de": "Murmelbach", "en": "Marblebrook"}},
+      {"text": {"de": "Pfeifenkraut", "en": "Pipeweed"}},
+      {"text": {"de": "Schraubenzieher", "en": "Screwturner"}},
+      {"text": {"de": "Sonnenbank", "en": "Sunnybench"}}
+    ] },
+    {"key": "names-orc", "name": {"de": "Namen: Orks", "en": "Names: orcs"}, "rows": [
+      {"text": "{{table:first-orc}} {{table:last-orc}}"}
+    ] },
+    {"key": "first-orc", "name": {"de": "Vornamen: Orks", "en": "First names: orcs"}, "rows": [
+      {"text": "Arrak"},
+      {"text": "Baggra"},
+      {"text": "Drosh"},
+      {"text": "Enka"},
+      {"text": "Ghorra"},
+      {"text": "Grash"},
+      {"text": "Hurka"},
+      {"text": "Karguk"},
+      {"text": "Marrga"},
+      {"text": "Nurz"},
+      {"text": "Oshka"},
+      {"text": "Rukh"},
+      {"text": "Shagra"},
+      {"text": "Torgh"},
+      {"text": "Urza"},
+      {"text": "Varga"},
+      {"text": "Yarosh"},
+      {"text": "Zugra"}
+    ] },
+    {"key": "last-orc", "name": {"de": "Beinamen: Orks", "en": "Bynames: orcs"}, "rows": [
+      {"text": {"de": "Ambossfaust", "en": "Anvilfist"}},
+      {"text": {"de": "Donnerstimme", "en": "Thundervoice"}},
+      {"text": {"de": "Einzahn", "en": "Onetooth"}},
+      {"text": {"de": "Grollhorn", "en": "Grudgehorn"}},
+      {"text": {"de": "Langschritt", "en": "Longstride"}},
+      {"text": {"de": "Narbenherz", "en": "Scarheart"}},
+      {"text": {"de": "Rauchauge", "en": "Smoke-Eye"}},
+      {"text": {"de": "Steinbrecher", "en": "Stonebreaker"}},
+      {"text": {"de": "Wolfsfreund", "en": "Wolf-Friend"}},
+      {"text": {"de": "Zweiklinge", "en": "Twinblade"}}
+    ] },
+    {"key": "kin-human", "name": {"de": "Volk: Menschen", "en": "Ancestry: humans"}, "rows": [
+      {"text": {"de": "Mensch", "en": "Human"}}
+    ] },
+    {"key": "kin-elf", "name": {"de": "Volk: Elfen", "en": "Ancestry: elves"}, "rows": [
+      {"text": {"de": "Elfisch", "en": "Elven"}}
+    ] },
+    {"key": "kin-dwarf", "name": {"de": "Volk: Zwerge", "en": "Ancestry: dwarves"}, "rows": [
+      {"text": {"de": "Zwergisch", "en": "Dwarven"}}
+    ] },
+    {"key": "kin-small", "name": {"de": "Volk: Halblinge und Gnome", "en": "Ancestry: halflings and gnomes"}, "rows": [
+      {"text": {"de": "Halbling", "en": "Halfling"}},
+      {"text": {"de": "Gnomisch", "en": "Gnomish"}}
+    ] },
+    {"key": "kin-orc", "name": {"de": "Volk: Orks", "en": "Ancestry: orcs"}, "rows": [
+      {"text": {"de": "Orkisch", "en": "Orcish"}}
+    ] },
+    {"key": "npc-role", "name": {"de": "Rolle", "en": "Role"}, "rows": [
+      {"text": {"de": "führt ein Gasthaus", "en": "runs an inn"}},
+      {"text": {"de": "schmiedet Werkzeug und Hufeisen", "en": "forges tools and horseshoes"}},
+      {"text": {"de": "steht am Stadttor Wache", "en": "stands guard at the town gate"}},
+      {"text": {"de": "fährt auf einem Flusskahn", "en": "works on a river barge"}},
+      {"text": {"de": "handelt mit Stoffen und Garn", "en": "trades in cloth and yarn"}},
+      {"text": {"de": "sammelt Heilkräuter und braut Tees", "en": "gathers healing herbs and brews teas"}},
+      {"text": {"de": "schreibt Briefe für andere", "en": "writes letters for others"}},
+      {"text": {"de": "pflegt einen kleinen Schrein", "en": "tends a small shrine"}},
+      {"text": {"de": "züchtet Maultiere", "en": "breeds mules"}},
+      {"text": {"de": "gräbt Brunnen", "en": "digs wells"}},
+      {"text": {"de": "singt in Schenken", "en": "sings in taverns"}},
+      {"text": {"de": "treibt Schulden ein", "en": "collects debts"}},
+      {"text": {"de": "zeichnet Karten der Umgebung", "en": "draws maps of the area"}},
+      {"text": {"de": "backt Brot für das ganze Viertel", "en": "bakes bread for the whole quarter"}},
+      {"text": {"de": "führt Reisende durch die Wildnis", "en": "guides travellers through the wilds"}},
+      {"text": {"de": "verwaltet das Archiv", "en": "keeps the archive"}},
+      {"text": {"de": "flickt Netze am Hafen", "en": "mends nets at the harbour"}},
+      {"text": {"de": "unterrichtet Kinder im Lesen", "en": "teaches children to read"}},
+      {"text": {"de": "verkauft Kerzen und Lampenöl", "en": "sells candles and lamp oil"}},
+      {"text": {"de": "schmuggelt kleine, teure Dinge", "en": "smuggles small, expensive things"}},
+      {"text": {"de": "hütet Ziegen am Hang", "en": "herds goats on the hillside"}},
+      {"text": {"de": "dient im Haus einer reichen Familie", "en": "serves in the house of a wealthy family"}},
+      {"text": {"de": "hat früher in einem Heer gedient", "en": "used to serve in an army"}},
+      {"text": {"de": "begräbt die Toten", "en": "buries the dead"}},
+      {"text": {"de": "sucht in Ruinen nach Brauchbarem", "en": "searches ruins for anything useful"}}
+    ] },
+    {"key": "npc-look", "name": {"de": "Aussehen", "en": "Appearance"}, "rows": [
+      {"text": {"de": "Hochgewachsen, mit wettergegerbter Haut und ruhigem Blick.", "en": "Tall, with weathered skin and a calm gaze."}},
+      {"text": {"de": "Klein und drahtig, ständig in Bewegung.", "en": "Small and wiry, always on the move."}},
+      {"text": {"de": "Silbergraues Haar, streng zu einem Knoten gebunden.", "en": "Silver-grey hair, tied into a severe knot."}},
+      {"text": {"de": "Tintenflecken an den Fingern und auf den Ärmeln.", "en": "Ink stains on fingers and sleeves."}},
+      {"text": {"de": "Eine alte Brandnarbe zieht sich über den Unterarm.", "en": "An old burn scar runs along the forearm."}},
+      {"text": {"de": "Breite Schultern, leise Stimme.", "en": "Broad shoulders, quiet voice."}},
+      {"text": {"de": "Trägt einen Mantel, der zwei Nummern zu groß ist.", "en": "Wears a coat two sizes too large."}},
+      {"text": {"de": "Auffallend saubere Stiefel, egal bei welchem Wetter.", "en": "Strikingly clean boots, whatever the weather."}},
+      {"text": {"de": "Ein Auge ist milchig weiß, das andere hellwach.", "en": "One eye is milky white, the other wide awake."}},
+      {"text": {"de": "Viele dünne Zöpfe mit bunten Holzperlen.", "en": "Many thin braids with colourful wooden beads."}},
+      {"text": {"de": "Riecht nach Rauch und Rosmarin.", "en": "Smells of smoke and rosemary."}},
+      {"text": {"de": "Sommersprossen und eine schiefe Nase, mehrmals gebrochen.", "en": "Freckles and a crooked nose, broken more than once."}},
+      {"text": {"de": "Kleidung aus lauter Flicken, sorgfältig vernäht.", "en": "Clothes made of patches, carefully stitched."}},
+      {"text": {"de": "Lehnt sich auf einen geschnitzten Gehstock.", "en": "Leans on a carved walking stick."}},
+      {"text": {"de": "Rundes Gesicht, das beim Lachen rot anläuft.", "en": "A round face that turns red with laughter."}},
+      {"text": {"de": "Schmale Hände mit zu vielen Ringen.", "en": "Slender hands with too many rings."}},
+      {"text": {"de": "Kurz geschorenes Haar und ein Schlüsselbund am Gürtel.", "en": "Close-cropped hair and a ring of keys on the belt."}},
+      {"text": {"de": "Bewegt sich so lautlos, dass andere erschrecken.", "en": "Moves so silently that others are startled."}},
+      {"text": {"de": "Ein verblasstes Tuch in den Farben einer alten Einheit.", "en": "A faded scarf in the colours of an old company."}},
+      {"text": {"de": "Mehlstaub im Haar, auch weit weg von jeder Mühle.", "en": "Flour in the hair, even far from any mill."}},
+      {"text": {"de": "Hager, mit tiefen Schatten unter den Augen.", "en": "Gaunt, with deep shadows under the eyes."}},
+      {"text": {"de": "Ein goldener Zahn blitzt bei jedem Satz.", "en": "A gold tooth flashes with every sentence."}},
+      {"text": {"de": "Trägt immer eine frische Blume am Kragen.", "en": "Always wears a fresh flower at the collar."}},
+      {"text": {"de": "Kräftige Stimme, die jeden Raum füllt.", "en": "A strong voice that fills any room."}}
+    ] },
+    {"key": "npc-quirk", "name": {"de": "Eigenheit", "en": "Quirk"}, "rows": [
+      {"text": {"de": "Zählt leise mit, wenn andere reden.", "en": "Counts quietly while others talk."}},
+      {"text": {"de": "Beendet fremde Sätze, meistens falsch.", "en": "Finishes other people's sentences, usually wrongly."}},
+      {"text": {"de": "Setzt sich nie mit dem Rücken zur Tür.", "en": "Never sits with their back to the door."}},
+      {"text": {"de": "Spricht mit Tieren, als wären es alte Bekannte.", "en": "Talks to animals as if they were old friends."}},
+      {"text": {"de": "Verschenkt ungefragt Essen.", "en": "Hands out food without being asked."}},
+      {"text": {"de": "Schwört bei erfundenen Heiligen.", "en": "Swears by made-up saints."}},
+      {"text": {"de": "Merkt sich jedes Gesicht, aber keinen Namen.", "en": "Remembers every face but no names."}},
+      {"text": {"de": "Feilscht aus Prinzip, auch um Geschenke.", "en": "Haggles on principle, even over presents."}},
+      {"text": {"de": "Summt immer dieselbe Melodie, wenn es ernst wird.", "en": "Always hums the same tune when things get serious."}},
+      {"text": {"de": "Lacht im falschen Moment.", "en": "Laughs at the wrong moment."}},
+      {"text": {"de": "Berührt Türrahmen vor dem Hindurchgehen.", "en": "Touches door frames before walking through."}},
+      {"text": {"de": "Hält Regen für ein schlechtes Zeichen.", "en": "Thinks rain is a bad omen."}},
+      {"text": {"de": "Beantwortet Fragen mit Gegenfragen.", "en": "Answers questions with questions."}},
+      {"text": {"de": "Schreibt alles in ein winziges Heft.", "en": "Writes everything into a tiny notebook."}},
+      {"text": {"de": "Kann nicht lügen, ohne an den Ohrring zu fassen.", "en": "Cannot lie without touching an earring."}},
+      {"text": {"de": "Übertreibt jede Geschichte um das Doppelte.", "en": "Makes every story twice as big."}},
+      {"text": {"de": "Hat zu allem ein Sprichwort.", "en": "Has a proverb for everything."}},
+      {"text": {"de": "Isst nur, was selbst gekocht wurde.", "en": "Only eats what they cooked themselves."}},
+      {"text": {"de": "Schaut immer wieder zum Himmel.", "en": "Keeps glancing at the sky."}},
+      {"text": {"de": "Flüstert, sobald Geld erwähnt wird.", "en": "Whispers as soon as money is mentioned."}},
+      {"text": {"de": "Sammelt Knöpfe von Fremden.", "en": "Collects buttons from strangers."}},
+      {"text": {"de": "Duzt alle, auch den Adel.", "en": "Is on first-name terms with everyone, even nobles."}},
+      {"text": {"de": "Räumt auf, was andere liegen lassen.", "en": "Tidies up what others leave lying around."}},
+      {"text": {"de": "Wettet auf alles.", "en": "Bets on anything."}}
+    ] },
+    {"key": "npc-motive", "name": {"de": "Motiv", "en": "Motive"}, "rows": [
+      {"text": {"de": "Will eine alte Schuld begleichen, bevor es jemand merkt.", "en": "Wants to settle an old debt before anyone notices."}},
+      {"text": {"de": "Sucht ein verschwundenes Geschwister.", "en": "Is looking for a missing sibling."}},
+      {"text": {"de": "Will endlich ernst genommen werden.", "en": "Wants to be taken seriously at last."}},
+      {"text": {"de": "Spart für ein eigenes Schiff.", "en": "Is saving up for a ship of their own."}},
+      {"text": {"de": "Schützt jemanden, der sich versteckt.", "en": "Protects someone in hiding."}},
+      {"text": {"de": "Will ein Familienerbstück zurückkaufen.", "en": "Wants to buy back a family heirloom."}},
+      {"text": {"de": "Hat Angst, dass die Vergangenheit bekannt wird.", "en": "Is afraid the past will come out."}},
+      {"text": {"de": "Möchte das Viertel sicherer machen.", "en": "Wants to make the neighbourhood safer."}},
+      {"text": {"de": "Braucht dringend ein seltenes Heilmittel.", "en": "Urgently needs a rare remedy."}},
+      {"text": {"de": "Will beweisen, dass eine alte Legende wahr ist.", "en": "Wants to prove that an old legend is true."}},
+      {"text": {"de": "Plant Rache an einem früheren Geschäftspartner.", "en": "Plans revenge on a former business partner."}},
+      {"text": {"de": "Will die Stadt verlassen, traut sich aber nicht.", "en": "Wants to leave town but does not dare to."}},
+      {"text": {"de": "Sammelt Beweise gegen eine mächtige Person.", "en": "Collects evidence against someone powerful."}},
+      {"text": {"de": "Möchte vor dem Winter noch heiraten.", "en": "Wants to marry before winter."}},
+      {"text": {"de": "Hofft auf eine Einladung in bessere Kreise.", "en": "Hopes for an invitation to better circles."}},
+      {"text": {"de": "Hat ein Versprechen an eine sterbende Person gegeben.", "en": "Made a promise to someone who was dying."}},
+      {"text": {"de": "Will ein Rezept geheim halten.", "en": "Wants to keep a recipe secret."}},
+      {"text": {"de": "Sucht Leute für eine gefährliche Reise.", "en": "Is looking for people for a dangerous journey."}},
+      {"text": {"de": "Will Frieden zwischen zwei Familien stiften.", "en": "Wants to make peace between two families."}},
+      {"text": {"de": "Wird erpresst und braucht Hilfe.", "en": "Is being blackmailed and needs help."}},
+      {"text": {"de": "Will wissen, wer nachts am alten Turm Licht macht.", "en": "Wants to know who lights a lamp at the old tower at night."}},
+      {"text": {"de": "Möchte ein Lied schreiben, das bleibt.", "en": "Wants to write a song that lasts."}},
+      {"text": {"de": "Sucht eine Nachfolge für die eigene Werkstatt.", "en": "Is looking for someone to take over the workshop."}},
+      {"text": {"de": "Will nur in Ruhe gelassen werden.", "en": "Just wants to be left alone."}}
+    ] },
+    {"key": "trinkets", "name": {"de": "Kleinkram", "en": "Trinkets"}, "rows": [
+      {"text": {"de": "Kupferner Fingerhut mit eingeritztem Auge", "en": "Copper thimble with an eye scratched into it"}},
+      {"text": {"de": "Halbe Spielkarte, sauber durchgeschnitten", "en": "Half a playing card, cut cleanly"}},
+      {"text": {"de": "Schlüssel ohne Bart", "en": "Key without a bit"}},
+      {"text": {"de": "Fläschchen mit blauem Sand", "en": "Vial of blue sand"}},
+      {"text": {"de": "Brief ohne Absender, das Siegel ist ungebrochen", "en": "Letter without a sender, its seal unbroken"}},
+      {"text": {"de": "Holzpferdchen, dem ein Bein fehlt", "en": "Little wooden horse missing a leg"}},
+      {"text": {"de": "Knochenwürfel, der nie eine Drei zeigt", "en": "Bone die that never shows a three"}},
+      {"text": {"de": "Getrocknete Blüte in Wachspapier", "en": "Dried blossom in wax paper"}},
+      {"text": {"de": "Kleine Glocke ohne Klöppel", "en": "Small bell without a clapper"}},
+      {"text": {"de": "Liste mit sieben Namen, fünf davon durchgestrichen", "en": "List of seven names, five of them crossed out"}},
+      {"text": {"de": "Zahn eines unbekannten Tieres an einer Schnur", "en": "Tooth of an unknown animal on a string"}},
+      {"text": {"de": "Handspiegel mit einem Sprung", "en": "Hand mirror with a crack"}},
+      {"text": {"de": "Zinnfigur einer gekrönten Eule", "en": "Pewter figure of a crowned owl"}},
+      {"text": {"de": "Stück Kreide, das auf Stein nicht haftet", "en": "Piece of chalk that leaves no mark on stone"}},
+      {"text": {"de": "Kompass, der nach Südwesten zeigt", "en": "Compass that points south-west"}},
+      {"text": {"de": "Haarlocke, mit rotem Faden gebunden", "en": "Lock of hair tied with red thread"}},
+      {"text": {"de": "Pfeife, die nach Seetang riecht", "en": "Pipe that smells of seaweed"}},
+      {"text": {"de": "Zerknitterte Skizze einer Brücke", "en": "Crumpled sketch of a bridge"}},
+      {"text": {"de": "Münze aus einem Reich, das niemand kennt", "en": "Coin from a realm nobody knows"}},
+      {"text": {"de": "Glasmurmel mit einer eingeschlossenen Feder", "en": "Glass marble with a feather trapped inside"}},
+      {"text": {"de": "Schachfigur aus schwarzem Stein", "en": "Chess piece of black stone"}},
+      {"text": {"de": "Notenblatt, dem der letzte Takt fehlt", "en": "Sheet of music missing its last bar"}},
+      {"text": {"de": "Eintrittsmarke für ein längst geschlossenes Theater", "en": "Token for a theatre that closed long ago"}},
+      {"text": {"de": "Winziges Buch mit leeren Seiten", "en": "Tiny book with blank pages"}}
+    ] }
+  ],
+  "generators": {
+    "npc": {
+      "fields": [
+        {
+          "key": "name",
+          "label": "Name",
+          "table": "names-human",
+          "target": "name"
+        },
+        {
+          "key": "kin",
+          "label": {
+            "de": "Volk",
+            "en": "Ancestry"
+          },
+          "table": "kin-human",
+          "target": "body"
+        },
+        {
+          "key": "role",
+          "label": {
+            "de": "Rolle",
+            "en": "Role"
+          },
+          "table": "npc-role",
+          "target": "role"
+        },
+        {
+          "key": "look",
+          "label": {
+            "de": "Aussehen",
+            "en": "Appearance"
+          },
+          "table": "npc-look",
+          "target": "summary"
+        },
+        {
+          "key": "quirk",
+          "label": {
+            "de": "Eigenheit",
+            "en": "Quirk"
+          },
+          "table": "npc-quirk",
+          "target": "behavior"
+        },
+        {
+          "key": "motive",
+          "label": {
+            "de": "Motiv",
+            "en": "Motive"
+          },
+          "table": "npc-motive",
+          "target": "wants"
+        }
+      ],
+      "variants": [
+        {
+          "key": "human",
+          "label": {
+            "de": "Menschen",
+            "en": "Humans"
+          },
+          "tables": {
+            "name": "names-human",
+            "kin": "kin-human"
+          }
+        },
+        {
+          "key": "elf",
+          "label": {
+            "de": "Elfen",
+            "en": "Elves"
+          },
+          "tables": {
+            "name": "names-elf",
+            "kin": "kin-elf"
+          }
+        },
+        {
+          "key": "dwarf",
+          "label": {
+            "de": "Zwerge",
+            "en": "Dwarves"
+          },
+          "tables": {
+            "name": "names-dwarf",
+            "kin": "kin-dwarf"
+          }
+        },
+        {
+          "key": "small",
+          "label": {
+            "de": "Halblinge und Gnome",
+            "en": "Halflings and gnomes"
+          },
+          "tables": {
+            "name": "names-small",
+            "kin": "kin-small"
+          }
+        },
+        {
+          "key": "orc",
+          "label": {
+            "de": "Orks",
+            "en": "Orcs"
+          },
+          "tables": {
+            "name": "names-orc",
+            "kin": "kin-orc"
+          }
+        }
+      ]
+    }
+  }
+}

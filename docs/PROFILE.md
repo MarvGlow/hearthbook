@@ -99,6 +99,15 @@ interface PoolDiceDef { poolDie: string; actionDice: string[]; successOn: number
 - **Wilderfeast 1.1.0** ist mit dem Material des Nutzers abgestimmt: feste Stile (Mächtig, Präzise, Schnell, Trickreich) und zwölf Fertigkeiten, Kondition, Werkzeug und Segmente mit Beständigkeit, Techniken, Eigenschaften, Zustände, Kampfoptionen, Harmonie und Schritte 0–4. Es enthält nur Namen und Struktur, keine Regeltexte. Der Festmahl-Vergleich ordnet feste Werte über ihren Schlüssel zu und lässt Werte weg, die beide Seiten leer lassen.
 - **Call of Cthulhu 1.1.0** ist mit dem deutschen Ermittlerbogen (Pegasus) abgeglichen: Fertigkeiten heißen und stehen wie dort, dazu Steuern und Schweres Gerät; Angaben zur Person; Hintergrund in den Feldern des Bogens; Geld & Anlagenbesitz; Zustände wie auf dem Bogen (Schwere Wunde, Im Sterben, Bewusstlos, Umnachtet, Geistesgestört, Wahnsinnig); Kampfoptionen Gegenschlag und Kampfmanöver. Nur Namen und Struktur, keine Grundwerte der Fertigkeiten und keine Regeltexte.
 
+### Ergänzungen in Stufe 6
+
+- **`tables`** (ZG1): Zufallstabellen mit `key`, `name`, optional `dice` und `rows`. Eine Zeile hat `text` und wahlweise `weight` oder `from`/`to`. Im Text würfelt `[2W6 × 10]` eine Zahl, `{{table:<Schlüssel>}}` würfelt auf einer anderen Tabelle des Profils weiter. `item` ergänzt, was ein Gegenstand daraus übernimmt (`name`, `summary`, `values` nach den Schlüsseln der Vorlage „Gegenstand“).
+- **`generators.loot`** (ZG2): `variants` sind die Auswahl (z. B. „Hort, Stufe 1–4“). Jede Zeile in `lines` würfelt auf `table`, `times`-mal (Zahl oder Formel), mit `chance` in Prozent; `money` markiert Geld, aus dem kein Gegenstand wird.
+- **`generators.npc`** (ZG3): `fields` mit Tabelle und Ziel (`name`, `summary` oder ein Text-Baustein der Vorlage „Person“; gibt es ihn nicht, landet der Text im ausführlichen Text). `variants` tauschen Tabellen aus, z. B. Namen und Volk passend zueinander.
+- Die Tabellen liegen unter `src/profiles/tables/` und werden in `src/core/profiles/registry.ts` an die Profile gehängt, weil sich Systeme Tabellen teilen (`fantasy.json`: D&D, PF2e, Eigenes; `dnd.json`: beide D&D-Fassungen).
+- **Herkunft der Inhalte (ZG4):** Namen, Personen, Kleinkram, Wertsachen und Geldmengen sind erfunden. Magische Gegenstände bei D&D: nur Namen und Seltenheit aus dem SRD (CC-BY-4.0). PF2e: Namen, Stufen und Preise von Gegenständen (ORC), deutsche Namen selbst übersetzt. Cthulhu und Wilderfeast: vollständig erfunden.
+- `validateProfile` prüft, dass Generatoren und Tabellen nur auf vorhandene Tabellen und Gegenstandswerte verweisen.
+
 ## Beispiel: D&D 5e (2024) – gekürzt
 
 Begriffe in der deutschen Fassung; Werte und Regeln für mitgelieferte Inhalte aus dem **SRD 5.2** (CC-BY-4.0).

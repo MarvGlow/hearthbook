@@ -4,16 +4,37 @@ import dnd2014 from '../../profiles/dnd-2014.json';
 import dnd2024 from '../../profiles/dnd-2024.json';
 import pf2e from '../../profiles/pf2e.json';
 import wilderfeast from '../../profiles/wilderfeast.json';
-import type { BlockDef, EntryTypeTemplate, LocalizedText, SystemProfile } from './types';
+import cthulhuTables from '../../profiles/tables/cthulhu.json';
+import dndTables from '../../profiles/tables/dnd.json';
+import fantasyTables from '../../profiles/tables/fantasy.json';
+import generalTables from '../../profiles/tables/general.json';
+import pf2eTables from '../../profiles/tables/pf2e.json';
+import wilderfeastTables from '../../profiles/tables/wilderfeast.json';
+import type { BlockDef, EntryTypeTemplate, GeneratorsDef, LocalizedText, LootGeneratorDef, NpcGeneratorDef, ProfileTable, SystemProfile } from './types';
+
+/** Random tables and generators in a file of their own, so systems can share them (stage 6). */
+interface TableSet {
+  tables: ProfileTable[];
+  generators: GeneratorsDef;
+}
+
+function withTables(profile: unknown, ...sets: unknown[]): SystemProfile {
+  const all = sets as TableSet[];
+  return {
+    ...(profile as SystemProfile),
+    tables: all.flatMap((set) => set.tables),
+    generators: Object.assign({}, ...all.map((set) => set.generators)) as GeneratorsDef,
+  };
+}
 
 /** Profiles that ship with the app (docs/PROFILE.md). Imported profiles come later (R9). */
 export const BUNDLED_PROFILES: SystemProfile[] = [
-  dnd2024 as SystemProfile,
-  dnd2014 as SystemProfile,
-  pf2e as SystemProfile,
-  cthulhu as SystemProfile,
-  wilderfeast as SystemProfile,
-  custom as SystemProfile,
+  withTables(dnd2024, dndTables, fantasyTables),
+  withTables(dnd2014, dndTables, fantasyTables),
+  withTables(pf2e, pf2eTables, fantasyTables),
+  withTables(cthulhu, cthulhuTables),
+  withTables(wilderfeast, wilderfeastTables),
+  withTables(custom, generalTables, fantasyTables),
 ];
 
 export function getProfile(id: string): SystemProfile | undefined {
@@ -85,6 +106,41 @@ export function validateProfile(profile: SystemProfile): string[] {
       const template = profile.types.find((t) => t.type === type);
       const found = template?.blocks.some((b) => b.kind === 'values' && b.items?.some((i) => i.key === valueKey));
       if (!found) problems.push(`${type}: turn model value ${valueKey ?? '?'} missing`);
+    }
+  }
+  problems.push(...tableProblems(profile));
+  return problems;
+}
+
+/** Every table a generator of the profile uses, for checking the profile. */
+function generatorTableKeys(loot: LootGeneratorDef | undefined, npc: NpcGeneratorDef | undefined): string[] {
+  return [
+    ...(loot?.variants.flatMap((v) => v.lines.map((l) => l.table)) ?? []),
+    ...(npc?.fields.map((f) => f.table) ?? []),
+    ...(npc?.variants?.flatMap((v) => Object.values(v.tables)) ?? []),
+  ];
+}
+
+function tableProblems(profile: SystemProfile): string[] {
+  const problems: string[] = [];
+  const keys = new Set<string>();
+  for (const table of profile.tables ?? []) {
+    if (keys.has(table.key)) problems.push(`table ${table.key}: duplicate`);
+    keys.add(table.key);
+  }
+  for (const key of generatorTableKeys(profile.generators?.loot, profile.generators?.npc)) {
+    if (!keys.has(key)) problems.push(`generator: unknown table ${key}`);
+  }
+  const itemKeys = new Set(getTemplate(profile, 'item')?.blocks.flatMap((b) => (b.items ?? []).map((i) => i.key)) ?? []);
+  for (const table of profile.tables ?? []) {
+    for (const row of table.rows) {
+      const texts = typeof row.text === 'string' ? [row.text] : Object.values(row.text);
+      for (const match of texts.join(' ').matchAll(/\{\{table:([^}\s]+)\}\}/g)) {
+        if (!keys.has(match[1] ?? '')) problems.push(`table ${table.key}: unknown table ${match[1]}`);
+      }
+      for (const key of Object.keys(row.item?.values ?? {})) {
+        if (!itemKeys.has(key)) problems.push(`table ${table.key}: unknown item value ${key}`);
+      }
     }
   }
   return problems;
