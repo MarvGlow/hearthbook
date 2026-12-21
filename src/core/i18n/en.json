@@ -119,7 +119,7 @@
       "invalidJson": "The file is not a Hearthbook file or it is damaged.",
       "wrongFormat": "The file does not have the expected format.",
       "newerVersion": "The file comes from a newer Hearthbook version (format {{version}}). Please update the app.",
-      "olderVersion": "The file comes from an older Hearthbook version (format {{version}}). Older formats can only be read from a later version on.",
+      "olderVersion": "The file comes from a very old Hearthbook version (format {{version}}) that can no longer be upgraded.",
       "missingProfile": "The file needs the system profile “{{profileId}}”, which is not installed in this app.",
       "notAPackage": "This is not a Hearthbook package."
     }

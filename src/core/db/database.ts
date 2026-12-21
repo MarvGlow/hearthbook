@@ -1,4 +1,5 @@
 import Dexie, { type EntityTable } from 'dexie';
+import { blocksV1toV2 } from './upgrade';
 import type {
   CampaignRecord,
   EntryRecord,
@@ -44,6 +45,17 @@ export class HearthbookDatabase extends Dexie {
       entries: 'id, campaignId, type, name, archived, *tags, *linkIds, [campaignId+archived]',
       media: 'id, campaignId, path',
     });
+    // Stage 5 (X8, file format 2): counters keep `segments` only as progress clocks.
+    this.version(3)
+      .stores({})
+      .upgrade((tx) =>
+        tx
+          .table('entries')
+          .toCollection()
+          .modify((entry: { blocks?: unknown }) => {
+            entry.blocks = blocksV1toV2(entry.blocks) as EntryRecord['blocks'];
+          }),
+      );
   }
 }
 

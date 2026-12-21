@@ -119,7 +119,7 @@
       "invalidJson": "Die Datei ist keine Hearthbook-Datei oder beschädigt.",
       "wrongFormat": "Die Datei hat nicht das erwartete Format.",
       "newerVersion": "Die Datei stammt aus einer neueren Hearthbook-Version (Format {{version}}). Bitte aktualisiere die App.",
-      "olderVersion": "Die Datei stammt aus einer älteren Hearthbook-Version (Format {{version}}). Ältere Formate können erst ab einer späteren Version gelesen werden.",
+      "olderVersion": "Die Datei stammt aus einer sehr alten Hearthbook-Version (Format {{version}}), die sich nicht mehr hochrüsten lässt.",
       "missingProfile": "Die Datei braucht das Systemprofil „{{profileId}}“, das in dieser App nicht installiert ist.",
       "notAPackage": "Das ist kein Hearthbook-Paket."
     }

@@ -1,6 +1,7 @@
 import { db } from '../../core/db/database';
 import type { EntryRecord, SessionRecord } from '../../core/db/types';
-import { FILE_FORMAT_VERSION, FILE_FORMATS } from '../../core/db/format';
+import { FILE_FORMAT_VERSION, FILE_FORMATS, type FileFormat } from '../../core/db/format';
+import { upgradeFile } from '../../core/db/upgrade';
 import { remapLinks, toRichText } from '../../core/links/richText';
 import { newId, nowIso } from '../../core/model/ids';
 import type { Campaign, Entry, Id, MediaRef, Session } from '../../core/model/types';
@@ -89,13 +90,14 @@ export type FileProblem =
   | { code: 'olderVersion'; version: number }
   | { code: 'missingProfile'; profileId: string };
 
-export type ParseResult<T> = { ok: true; file: T } | { ok: false; problem: FileProblem };
+/** `upgradedFrom`: the file had an older format version and was upgraded on reading (X8). */
+export type ParseResult<T> = { ok: true; file: T; upgradedFrom?: number } | { ok: false; problem: FileProblem };
 
 /**
  * X7: checks format, format version and profile before anything is imported.
- * Older versions are refused until upgrading is built (stage 5, D9).
+ * X8: an older format version is upgraded step by step to the current one.
  */
-export function checkFile<T>(text: string, expected: string): ParseResult<T> {
+export function checkFile<T>(text: string, expected: FileFormat): ParseResult<T> {
   let raw: unknown;
   try {
     raw = JSON.parse(text);
@@ -111,10 +113,12 @@ export function checkFile<T>(text: string, expected: string): ParseResult<T> {
   }
   const version = typeof value.formatVersion === 'number' ? value.formatVersion : NaN;
   if (!(version <= FILE_FORMAT_VERSION)) return { ok: false, problem: { code: 'newerVersion', version } };
-  if (version < FILE_FORMAT_VERSION) return { ok: false, problem: { code: 'olderVersion', version } };
+  const upgraded = upgradeFile(raw as Record<string, unknown>, expected);
+  if (!upgraded.ok) return { ok: false, problem: { code: 'olderVersion', version } };
   const profileId = typeof value.profile?.id === 'string' ? value.profile.id : '';
   if (!getProfile(profileId)) return { ok: false, problem: { code: 'missingProfile', profileId } };
-  return { ok: true, file: raw as T };
+  const file = upgraded.file as T;
+  return version < FILE_FORMAT_VERSION ? { ok: true, file, upgradedFrom: version } : { ok: true, file };
 }
 
 export const parseCampaignFile = (text: string) => checkFile<CampaignFile>(text, FILE_FORMATS.campaign);

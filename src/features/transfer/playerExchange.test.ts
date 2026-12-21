@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { db } from '../../core/db/database';
+import { FILE_FORMAT_VERSION } from '../../core/db/format';
 import { extractLinks, linkMarker, toRichText } from '../../core/links/richText';
 import { getProfile } from '../../core/profiles/registry';
 import { resetDatabase } from '../../test/db';
@@ -190,7 +191,7 @@ describe('character card (X6)', () => {
     });
     const card = buildCharacterCard(fromRecord((await db.entries.get(myIlva.id))!), dnd!);
     expect(card.format).toBe('hearthbook.character');
-    expect(card.formatVersion).toBe(1);
+    expect(card.formatVersion).toBe(FILE_FORMAT_VERSION);
     expect(card.profile.id).toBe('dnd-2024');
     expect(card.character).toMatchObject({ originId: ilva.id, name: 'Ilva', playerName: 'Anna', classLevel: 'Waldläuferin 4' });
     // The whole sheet (a playable character), but never the notes.
@@ -208,7 +209,7 @@ describe('character card (X6)', () => {
 
     const parsed = parseCharacterCard(serialize(card));
     expect(parsed.ok).toBe(true);
-    expect(parseCharacterCard(serialize({ ...card, formatVersion: 2 })).ok).toBe(false);
+    expect(parseCharacterCard(serialize({ ...card, formatVersion: 3 })).ok).toBe(false);
     expect(parseCharacterCard(serialize({ ...card, profile: { id: 'unknown' } })).ok).toBe(false);
   });
 
