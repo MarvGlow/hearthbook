@@ -1,7 +1,7 @@
 {
   "id": "cthulhu",
   "name": "Call of Cthulhu",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "formatVersion": 1,
   "license": {
     "text": {
@@ -14,6 +14,7 @@
     {
       "type": "player-character",
       "label": {"de": "Ermittler", "en": "Investigator"},
+      "classLevelLabel": {"de": "Beruf", "en": "Occupation"},
       "cardFields": ["playerName", "classLevel"],
       "compact": ["hp", "sanity", "derived", "conditions"],
       "full": ["characteristics", "derived", "hp", "sanity", "skills", "conditions", "weapons", "backstory", "inventory", "cash", "goals"],

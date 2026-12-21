@@ -5,6 +5,7 @@ import { DETAIL_LEVELS, type BlockValue, type Entry } from '../../core/model/typ
 import { getBlockDef, getTemplate, parseLevelKey, typeLabel } from '../../core/profiles/registry';
 import { toRichText } from '../../core/links/richText';
 import { useLocalize } from '../../core/profiles/useLocalize';
+import { useClassLevelLabel } from './useClassLevelLabel';
 import { ConfirmDialog } from '../../core/ui/Dialog';
 import { useUi } from '../../core/ui/store';
 import { relativeTime } from '../../core/ui/time';
@@ -256,6 +257,7 @@ function EntryFull({ entry }: { entry: KnownEntry }) {
   const { t, i18n } = useTranslation();
   const lt = useLocalize();
   const { campaign, profile, sessions } = useCampaign();
+  const classLevel = useClassLevelLabel(profile);
   const template = getTemplate(profile, entry.type);
   const conditions = profile?.lists.conditions ?? [];
   const [archiving, setArchiving] = useState(false);
@@ -298,10 +300,10 @@ function EntryFull({ entry }: { entry: KnownEntry }) {
                 />
               </label>
               <label className="field">
-                <span className="label">{t('entries.classLevel')}</span>
+                <span className="label">{classLevel.label}</span>
                 <DraftInput
                   value={entry.pc.classLevel}
-                  placeholder={t('entries.classLevelPlaceholder')}
+                  placeholder={classLevel.placeholder}
                   onCommit={(classLevel) => void updateEntry(entry.id, { pc: { classLevel } })}
                 />
               </label>
