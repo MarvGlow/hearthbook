@@ -5,9 +5,9 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-3) var(--space-4);
-  padding-bottom: max(var(--space-3), env(safe-area-inset-bottom));
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  padding-bottom: max(var(--space-2), env(safe-area-inset-bottom));
   box-shadow: 0 -6px 20px rgb(0 0 0 / 0.25);
 }
 
@@ -119,4 +119,70 @@
   bottom: auto;
   top: calc(100% + 8px);
   z-index: 6;
+}
+
+/* At the table everything sits in one row: joined dice, short result, full touch height. */
+.dice-bar.panel .button {
+  min-height: var(--touch-min);
+  padding: 0 var(--space-3);
+}
+
+.dice-bar.panel .dice-bar__quick,
+.dice-bar.panel .dice-bar__mode {
+  flex-wrap: nowrap;
+  gap: 0;
+}
+
+.dice-bar.panel :is(.dice-bar__quick, .dice-bar__mode) .button {
+  min-width: var(--touch-min);
+  border-radius: 0;
+}
+
+.dice-bar.panel :is(.dice-bar__quick, .dice-bar__mode) .button + .button {
+  margin-left: -1px;
+}
+
+.dice-bar.panel :is(.dice-bar__quick, .dice-bar__mode) .button:first-child {
+  border-start-start-radius: var(--radius-button);
+  border-end-start-radius: var(--radius-button);
+}
+
+.dice-bar.panel :is(.dice-bar__quick, .dice-bar__mode) .button:last-child {
+  border-start-end-radius: var(--radius-button);
+  border-end-end-radius: var(--radius-button);
+}
+
+/* The border and focus ring of the active button stay above its neighbours. */
+.dice-bar.panel :is(.dice-bar__quick, .dice-bar__mode) .button:is(:hover, :focus-visible) {
+  position: relative;
+  z-index: 1;
+}
+
+.dice-bar.panel .dice-bar__formula .input {
+  width: 7.5em;
+}
+
+.dice-bar.panel .dice-bar__result {
+  flex: 1 1 150px;
+  min-width: 0;
+  margin-right: 0;
+}
+
+.dice-bar.panel .dice-bar__last {
+  line-height: 1.3;
+}
+
+.dice-bar.panel .dice-bar__pool {
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
+.dice-bar.panel .dice-bar__pool .select {
+  width: 8.5em;
+}
+
+@media (max-width: 1400px) {
+  .dice-bar.panel .dice-bar__success-on {
+    display: none;
+  }
 }

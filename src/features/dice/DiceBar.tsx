@@ -174,16 +174,11 @@ export function DiceBar({ inline = false, generators = false }: { inline?: boole
               </select>
             </>
           )}
-          <button type="submit" className="button">
+          <button type="submit" className="button" title={t('dice.successOn', { value: pool.successOn })}>
             {t('dice.rollPool')}
           </button>
-          <span className="muted small">{t('dice.successOn', { value: pool.successOn })}</span>
+          <span className="muted small dice-bar__success-on">{t('dice.successOn', { value: pool.successOn })}</span>
         </form>
-      )}
-      {generators && (
-        <button type="button" className="button" onClick={() => useUi.getState().setGeneratorTab('loot')}>
-          {t('generators.open')}
-        </button>
       )}
       <form
         className="dice-bar__formula"
@@ -219,6 +214,10 @@ export function DiceBar({ inline = false, generators = false }: { inline?: boole
           <span className="dice-bar__total dice-bar__total--rolling" aria-hidden="true">
             {rolling}
           </span>
+        ) : error ? (
+          <span id={`${formulaId}-error`} className="dice-bar__error small">
+            {t('dice.invalid')}
+          </span>
         ) : last ? (
           <>
             {last.resultText === undefined && <span className="dice-bar__total">{last.total}</span>}
@@ -229,11 +228,6 @@ export function DiceBar({ inline = false, generators = false }: { inline?: boole
           </>
         ) : (
           <span className="muted small">{t('dice.noRolls')}</span>
-        )}
-        {error && (
-          <span id={`${formulaId}-error`} className="dice-bar__error small">
-            {t('dice.invalid')}
-          </span>
         )}
       </div>
       {rolls.length > 1 && (
@@ -258,6 +252,11 @@ export function DiceBar({ inline = false, generators = false }: { inline?: boole
             </ol>
           )}
         </div>
+      )}
+      {generators && (
+        <button type="button" className="button" onClick={() => useUi.getState().setGeneratorTab('loot')}>
+          {t('generators.open')}
+        </button>
       )}
     </section>
   );

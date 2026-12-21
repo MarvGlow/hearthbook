@@ -747,6 +747,8 @@
     "openCreated": "Angelegt – öffnen",
     "openCreatedLabel": "Angelegt – öffnen: {{name}}",
     "unnamed": "Ohne Namen",
+    "toNote": "Als Notiz in die Szene",
+    "noteDone": "In der Szene notiert ✓",
     "toReward": "In die Belohnung von Sitzung {{number}}",
     "rewardDone": "In Sitzung {{number}} eingetragen ✓",
     "noSession": "Für die Belohnung brauchst du zuerst eine Sitzung."

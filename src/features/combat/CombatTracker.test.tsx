@@ -101,7 +101,10 @@ describe('combat at the table (stage 3)', () => {
     // K5: next turn, rounds.
     await userEvent.click(within(tracker).getByRole('button', { name: 'Nächster Zug' }));
     await waitFor(async () => expect((await db.sessions.get(session.id))?.combat?.activeIndex).toBe(1));
-    expect(within(tracker).getByRole('button', { name: 'Ilva auswählen' }).closest('li')).toHaveAttribute('aria-current', 'step');
+    // The view follows the database a moment later.
+    await waitFor(() =>
+      expect(within(tracker).getByRole('button', { name: 'Ilva auswählen' }).closest('li')).toHaveAttribute('aria-current', 'step'),
+    );
 
     // K4: damage in two clicks: tap the row (focuses the amount), type, tap "Schaden".
     await userEvent.click(within(tracker).getByRole('button', { name: 'Schilfkobold A auswählen' }));

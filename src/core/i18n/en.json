@@ -747,6 +747,8 @@
     "openCreated": "Created – open",
     "openCreatedLabel": "Created – open: {{name}}",
     "unnamed": "Unnamed",
+    "toNote": "Add as note to the scene",
+    "noteDone": "Noted in the scene ✓",
     "toReward": "Add to the rewards of session {{number}}",
     "rewardDone": "Added to session {{number}} ✓",
     "noSession": "You need a session first to add rewards."

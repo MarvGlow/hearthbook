@@ -5,6 +5,7 @@ import { rollTable, type TableRoll } from '../../core/tables/tables';
 import { useCampaign } from '../campaign/CampaignContext';
 import { EntryCreated, type CreatedEntry } from './EntryCreated';
 import { createItem } from './generatorRepo';
+import { NoteButton } from './NoteButton';
 import { RewardButton } from './RewardButton';
 import { TableEditor } from './TableEditor';
 import { copyTable, createTable } from './tableRepo';
@@ -119,6 +120,7 @@ function TableRoller({ table }: { table: RandomTable }) {
   const [roll, setRoll] = useState<TableRoll | null>(null);
   const [created, setCreated] = useState<CreatedEntry | null>(null);
   const [rewarded, setRewarded] = useState(false);
+  const [noted, setNoted] = useState(false);
 
   return (
     <div className="stack" aria-live="polite">
@@ -132,6 +134,7 @@ function TableRoller({ table }: { table: RandomTable }) {
             setRoll(result);
             setCreated(null);
             setRewarded(false);
+            setNoted(false);
             recordRoll(table.name, result.text || t('tables.noResult', { number: result.rolled ?? 0 }));
           }}
         >
@@ -160,6 +163,7 @@ function TableRoller({ table }: { table: RandomTable }) {
                   {t('generators.asItem')}
                 </button>
               )}
+              <NoteButton title={table.name} text={roll.text} done={noted} onDone={() => setNoted(true)} />
               <RewardButton text={roll.text} done={rewarded} onDone={() => setRewarded(true)} />
             </span>
           )}

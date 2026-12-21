@@ -66,6 +66,41 @@
   gap: var(--space-2);
 }
 
+/* The header stays in one row on tablets and laptops (e.g. Surface): the title gives way, not the buttons. */
+@media (min-width: 1100px) {
+  .shell__header {
+    flex-wrap: nowrap;
+    gap: var(--space-3);
+    padding-block: var(--space-2);
+  }
+
+  .shell__header > :not(.shell__title) {
+    flex-shrink: 0;
+  }
+
+  .shell__title {
+    flex: 1 1 0;
+    min-width: 0;
+    gap: 0;
+  }
+
+  .shell__title > :not(.save-hint--error) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 1500px) {
+  .shell__search {
+    min-width: 0;
+  }
+
+  .shell__search-hint {
+    display: none;
+  }
+}
+
 /* Narrow windows stack the columns with the content on top. */
 .shell__columns {
   flex: 1;
