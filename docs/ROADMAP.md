@@ -104,9 +104,9 @@ Umfang: SP1–SP7 · Spieler-Paket (X5) · Charakter-Karte (X6, S4).
 Umfang: Profile D&D 2014, PF2e, Cthulhu, Wilderfeast **gemeinsam mit dem Nutzer und seinem Material** (R6) · Begegnungsrechner D&D 2014 und PF2e (R5) · Wilderfeast: Teile, Strides, Monster-Ziel, Festmahl-Vergleich (K6, R7) · Cthulhu: Hinweise, Stabilität, Uhren (R8) · Hochrüsten älterer Dateiformate (X8).
 
 **Abnahme**
-- [ ] Je System eine Testkampagne mit Kreatur bzw. Monster, SC und einem Kampf.
-- [ ] Ein Wilderfeast-Monster hat mehrere Teile mit eigener Haltbarkeit; ein gebrochenes Teil zeigt seinen anderen Text.
-- [ ] Eine Kampagnendatei aus Stufe 4 wird nach einem Formatwechsel automatisch hochgerüstet.
+- [x] Je System eine Testkampagne mit Kreatur bzw. Monster, SC und einem Kampf.
+- [x] Ein Wilderfeast-Monster hat mehrere Teile mit eigener Haltbarkeit; ein gebrochenes Teil zeigt seinen anderen Text.
+- [x] Eine Kampagnendatei aus Stufe 4 wird nach einem Formatwechsel automatisch hochgerüstet.
 
 ---
 
