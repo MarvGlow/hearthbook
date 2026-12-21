@@ -14,6 +14,8 @@ Diese Begriffe werden überall gleich verwendet: in der Oberfläche (Deutsch), i
 | Kern-Baustein | `Block` | Werte, Ressourcen, Zustände, Fähigkeiten, Zähler & Uhren (plus Eintrag und Verknüpfung als Grundlage). |
 | Detailstufe | `DetailLevel` (`card` / `compact` / `full`) | Karte, Kompakt, Voll. |
 | Verknüpfung | `Link` | Verbindung zwischen zwei Einträgen über ID, im Text als `@Name` geschrieben. |
+| Beziehungsnetz / Netz | `RelationBoard` | Zeichenfläche einer Kampagne, auf der Einträge als Knoten frei angeordnet und mit Beziehungen verbunden werden. |
+| Beziehung | `Relation` | Beschriftete Linie zwischen zwei Einträgen in einem Netz (z. B. „Vater von“), über IDs, optional mit Richtung. |
 | Erwähnt in | `Backlinks` | Wo ein Eintrag verknüpft, angepinnt oder in Live-Notizen genannt ist. |
 | Spielercharakter (SC) | `PlayerCharacter` | Eintragstyp für die Figuren der Spieler; speist Gruppe und Kampf-Tracker. |
 | Sitzung | `Session` | Ein Spielabend mit Szenen, Live-Notizen, Kämpfen und Nachbereitung. |

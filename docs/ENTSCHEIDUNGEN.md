@@ -62,6 +62,7 @@ Alles, was in der Planung festgelegt wurde. Gestrichenes bleibt gestrichen, bis 
 | A6 | Nachbereitung in sechs Abschnitten: Rückblick · Änderungen an der Welt · Ereignisse & Kämpfe · Offene Fäden & Hinweise · Belohnung & Zeit · Für die nächste Sitzung |
 | A7 | Würfel in der App mit Animation und Formeln |
 | A8 | Karten: Pins, Ebenen und Nebel – als Objekte auf einem Bild bzw. einer umgewandelten PDF-Seite |
+| A9 | **Beziehungsnetz** als eigene Stufe nach den Karten. Knoten sind immer Einträge (Gegebenheiten sind Hinweise oder Notizen, kein neuer Grundtyp); Beziehungen sind beschriftete Verknüpfungen über IDs. Am Tisch nur ansehen. Ins Spieler-Paket nur mit den ausgewählten Einträgen |
 
 ## Bewusst gestrichen
 
