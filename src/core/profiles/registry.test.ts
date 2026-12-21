@@ -3,8 +3,8 @@ import { ENTRY_BASE_TYPES } from '../model/types';
 import { BUNDLED_PROFILES, getProfile, localize, validateProfile } from './registry';
 
 describe('bundled profiles', () => {
-  it('ships "Eigenes" and D&D 2024', () => {
-    expect(BUNDLED_PROFILES.map((p) => p.id).sort()).toEqual(['custom', 'dnd-2024']);
+  it('ships every planned system', () => {
+    expect(BUNDLED_PROFILES.map((p) => p.id).sort()).toEqual(['custom', 'dnd-2014', 'dnd-2024']);
   });
 
   it.each(BUNDLED_PROFILES.map((p) => [p.id, p] as const))('%s only refers to blocks it defines', (_id, profile) => {

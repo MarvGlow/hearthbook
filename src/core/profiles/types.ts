@@ -21,6 +21,8 @@ export interface BlockDef {
   repeatable?: boolean;
   /** Resources (stage 5, Wilderfeast parts): each item has a text that shows once it is broken (at 0). */
   brokenText?: boolean;
+  /** Resources (stage 5): false keeps the block out of the combat tracker (e.g. spell slots, hit dice). */
+  inCombat?: boolean;
   /** Counters (stage 5, R8): new items are progress clocks with segments. */
   clock?: boolean;
 }

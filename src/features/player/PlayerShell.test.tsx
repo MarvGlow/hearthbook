@@ -54,10 +54,13 @@ describe('player mode', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Trefferpunkte um 1 senken' }));
     expect(await screen.findByText('23 / 28')).toBeInTheDocument();
     await userEvent.type(screen.getByLabelText('Betrag für Trefferpunkte'), '30');
-    await userEvent.click(screen.getByRole('button', { name: 'Abziehen' }));
+    await userEvent.click(screen.getAllByRole('button', { name: 'Abziehen' })[0]!);
     expect(await screen.findByText('0 / 28')).toBeInTheDocument();
     await waitFor(async () =>
-      expect((await db.entries.get(ilva))?.blocks.hp).toEqual({ kind: 'resources', items: [{ key: 'hp', current: 0, max: 28 }] }),
+      expect((await db.entries.get(ilva))?.blocks.hp).toMatchObject({
+        kind: 'resources',
+        items: expect.arrayContaining([{ key: 'hp', current: 0, max: 28 }]),
+      }),
     );
 
     // SP3: markers from the profile, "Zug beenden" makes them free again.

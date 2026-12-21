@@ -54,8 +54,10 @@ export function buildCombatant(
   const conditions: Combatant['conditions'] = [];
   for (const def of template?.blocks ?? []) {
     const value = blockValueFor(entry.blocks, def);
-    if (value.kind === 'resources') {
+    if (value.kind === 'resources' && def.inCombat !== false) {
       for (const item of value.items) {
+        // Unused tracks (e.g. temporary hit points of 0) stay out, except the very first resource.
+        if (resources.length > 0 && item.max === 0 && item.current === 0) continue;
         const itemDef = def.items?.find((i) => i.key === item.key);
         const label = itemDef ? lt(itemDef.short ?? itemDef.label) : (item.label ?? item.key);
         // A creature starts unhurt; a player character keeps its current value, if one is entered.
