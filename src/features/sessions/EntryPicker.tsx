@@ -2,7 +2,7 @@ import { useId, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Id } from '../../core/model/types';
 import { typeLabel } from '../../core/profiles/registry';
-import { useCampaign } from '../campaign/CampaignContext';
+import { useCampaign, type KnownEntry } from '../campaign/CampaignContext';
 import { searchEntries } from '../search/searchEntries';
 
 interface Props {
@@ -10,11 +10,15 @@ interface Props {
   placeholder: string;
   /** Ids not to offer (e.g. already pinned). */
   exclude: Id[];
+  /** Offers only these entries; without it, all. */
+  accepts?: (entry: KnownEntry) => boolean;
+  /** Shown when nothing fits what was typed. */
+  emptyHint?: string;
   onPick: (id: Id) => void;
 }
 
 /** Finds an entry of the campaign by name and picks it (P4: pin an entry to a scene). */
-export function EntryPicker({ label, placeholder, exclude, onPick }: Props) {
+export function EntryPicker({ label, placeholder, exclude, accepts, emptyHint, onPick }: Props) {
   const { i18n } = useTranslation();
   const { entries, byId, profile } = useCampaign();
   const inputId = useId();
@@ -22,8 +26,11 @@ export function EntryPicker({ label, placeholder, exclude, onPick }: Props) {
   const [query, setQuery] = useState('');
   const [active, setActive] = useState(0);
   const results = useMemo(
-    () => searchEntries(query, entries, (id) => byId.get(id)?.name, 8).filter((e) => !exclude.includes(e.id)),
-    [query, entries, byId, exclude],
+    () =>
+      searchEntries(query, accepts ? entries.filter(accepts) : entries, (id) => byId.get(id)?.name, 8).filter(
+        (e) => !exclude.includes(e.id),
+      ),
+    [query, entries, byId, exclude, accepts],
   );
 
   function pick(id: Id) {
@@ -68,6 +75,11 @@ export function EntryPicker({ label, placeholder, exclude, onPick }: Props) {
           }
         }}
       />
+      {emptyHint && query.trim() && results.length === 0 && (
+        <p className="muted small" role="status">
+          {emptyHint}
+        </p>
+      )}
       {results.length > 0 && (
         <ul id={listId} role="listbox" className="suggestions panel" aria-label={label}>
           {results.map((entry, index) => (

@@ -42,6 +42,14 @@ export function entryValue(entry: CombatEntry, profile: SystemProfile | undefine
   return toNumber(entryItemValue(entry, profile, key));
 }
 
+/**
+ * K1: only types with a stat block can fight, i.e. those whose template has resources for combat
+ * (hit points, stamina). Places, clues, items and people without values stay out.
+ */
+export function canFight(profile: SystemProfile | undefined, type: string): boolean {
+  return getTemplate(profile, type)?.blocks.some((b) => b.kind === 'resources' && b.inCombat !== false) ?? false;
+}
+
 /** Resources and conditions of an entry as a combatant starts with them (K3). */
 export function buildCombatant(
   entry: CombatEntry,

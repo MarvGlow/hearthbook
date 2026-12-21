@@ -113,7 +113,7 @@ Jede Anforderung hat eine ID, eine Priorität und die Ausbaustufe, in der sie ge
 
 | ID | Anforderung | Prio | Stufe |
 |---|---|---|---|
-| K1 | Beim Start werden alle Spielercharaktere übernommen; Gegner aus angepinnten Kreaturen oder per Suche hinzufügen (auch mehrfach, z. B. „Kobold A/B“) | Muss | 3 |
+| K1 | Beim Start werden alle Spielercharaktere übernommen; Gegner aus angepinnten Kreaturen oder per Suche hinzufügen (auch mehrfach, z. B. „Kobold A/B“); angeboten werden nur Typen mit Statblock (Kampf-Ressourcen in der Vorlage), also keine Orte, Personen oder Gegenstände | Muss | 3 |
 | K2 | Zugmodell aus dem Profil: Initiative einmal eintragen und sortieren (D&D, PF2e), frei mit Haken „hat gehandelt“ (Wilderfeast), feste Reihenfolge nach Wert (Cthulhu) | Muss | 3 |
 | K3 | Pro Kämpfer: Ressourcenleisten (mehrere möglich, z. B. Teile bei Wilderfeast), Zustände mit Stufen, Auswahl zeigt Kompakt-Stufe | Muss | 3 |
 | K4 | Schnellknöpfe für Schaden/Heilung, Zustände ein/aus | Muss | 3 |

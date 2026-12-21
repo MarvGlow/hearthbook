@@ -208,4 +208,25 @@ describe('combat at the table (stage 3)', () => {
     expect(await within(panel).findByText('800 EP')).toBeInTheDocument();
     expect(within(panel).getByText('Budget in EP: Niedrig 300 · Mittel 450 · Hoch 800')).toBeInTheDocument();
   });
+
+  it('offers only entries with a stat block as foes', async () => {
+    const { campaign, session, scene } = await seed();
+    const place = await createEntry(campaign.id, dnd, { type: 'place', name: 'Schilfinsel' });
+    await pinEntry(session.id, scene.id, place.id);
+    act(() => {
+      useUi.getState().openCampaign(campaign.id);
+      useUi.getState().setPhase('table');
+    });
+    render(<App notice={false} />);
+    await userEvent.click(await screen.findByRole('button', { name: 'Kampf starten' }));
+    const add = await screen.findByRole('region', { name: 'Gegner hinzufügen' });
+    expect(within(add).getByRole('button', { name: /Schilfkobold/ })).toBeInTheDocument();
+    expect(within(add).queryByRole('button', { name: /Schilfinsel/ })).not.toBeInTheDocument();
+
+    const search = within(add).getByRole('combobox', { name: 'Kämpfer suchen' });
+    await userEvent.type(search, 'Schilf');
+    expect(within(add).getAllByRole('option').map((o) => o.textContent)).toEqual([expect.stringContaining('Schilfkobold')]);
+    await userEvent.type(search, 'insel');
+    expect(within(add).getByRole('status')).toHaveTextContent('Nichts gefunden');
+  });
 });
