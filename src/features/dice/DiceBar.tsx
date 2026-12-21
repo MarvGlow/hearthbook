@@ -8,6 +8,7 @@ import {
   formatFormula,
   localizeDie,
   parseFormula,
+  poolDiceCount,
   range,
   rollPool,
   rollTerms,
@@ -74,9 +75,9 @@ export function DiceBar({ inline = false }: { inline?: boolean } = {}) {
   function rollThePool() {
     if (!pool) return;
     const poolSides = dieSides(pool.poolDie) ?? 6;
-    const count = Math.max(1, Number.parseInt(poolCount, 10) || 1);
+    const count = poolDiceCount(Number.parseInt(poolCount, 10) || 1, actionDie, pool.replacing);
     const result = rollPool(count, poolSides, pool.successOn, actionDie ? dieSides(actionDie) : undefined, cryptoDie);
-    present(result, 0, count + (actionDie ? 1 : 0));
+    present(result, 0, count);
   }
 
   function present(result: RollResult, min: number, max: number) {
@@ -162,7 +163,9 @@ export function DiceBar({ inline = false }: { inline?: boolean } = {}) {
               <select id={actionDieId} className="select" value={actionDie} onChange={(event) => setActionDie(event.target.value)}>
                 {pool.actionDice.map((d) => (
                   <option key={d} value={d}>
-                    + {localizeDie(d, i18n.language)}
+                    {pool.replacing?.includes(d)
+                      ? t('dice.replacingDie', { die: localizeDie(d, i18n.language), pool: localizeDie(pool.poolDie, i18n.language) })
+                      : `+ ${localizeDie(d, i18n.language)}`}
                   </option>
                 ))}
                 <option value="">{t('dice.noActionDie')}</option>

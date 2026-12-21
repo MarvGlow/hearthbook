@@ -7,6 +7,7 @@ import {
   formatFormula,
   localizeDie,
   parseFormula,
+  poolDiceCount,
   range,
   roll,
   rollPool,
@@ -106,9 +107,9 @@ describe('advantage and disadvantage (W3)', () => {
 });
 
 describe('dice pool (W3)', () => {
-  it('counts every die at or above the success value, the action die included', () => {
+  it('counts every pool die at or above the success value; the action die never counts', () => {
     const result = rollPool(4, 6, 5, 8, fixed(6, 2, 5, 1, 7));
-    expect(result.total).toBe(3);
+    expect(result.total).toBe(2);
     expect(result.pool).toEqual({ successOn: 5, poolRolls: [6, 2, 5, 1], poolSides: 6, actionRoll: 7, actionSides: 8 });
     expect(result.formula).toBe('4W6+W8');
     expect(describeRoll(result)).toBe('[6, 2, 5, 1] + [7]');
@@ -118,5 +119,20 @@ describe('dice pool (W3)', () => {
     const result = rollPool(2, 6, 5, undefined, fixed(5, 4));
     expect(result.total).toBe(1);
     expect(result.pool?.actionRoll).toBeUndefined();
+  });
+});
+
+describe('action die replacing a pool die (stage 5)', () => {
+  it('a listed action die takes the place of one pool die', () => {
+    expect(poolDiceCount(4, 'W20', ['W20'])).toBe(3);
+    expect(poolDiceCount(4, 'W8', ['W20'])).toBe(4);
+    expect(poolDiceCount(4, undefined, ['W20'])).toBe(4);
+    expect(poolDiceCount(1, 'W20', ['W20'])).toBe(0);
+  });
+
+  it('the action die never counts as a success', () => {
+    const result = rollPool(2, 6, 5, 20, fixed(5, 2, 20));
+    expect(result.total).toBe(1);
+    expect(result.pool?.actionRoll).toBe(20);
   });
 });
