@@ -1,3 +1,4 @@
+import cthulhu from '../../profiles/cthulhu.json';
 import custom from '../../profiles/custom.json';
 import dnd2014 from '../../profiles/dnd-2014.json';
 import dnd2024 from '../../profiles/dnd-2024.json';
@@ -9,6 +10,7 @@ export const BUNDLED_PROFILES: SystemProfile[] = [
   dnd2024 as SystemProfile,
   dnd2014 as SystemProfile,
   pf2e as SystemProfile,
+  cthulhu as SystemProfile,
   custom as SystemProfile,
 ];
 

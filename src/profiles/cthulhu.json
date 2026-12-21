@@ -1,0 +1,466 @@
+{
+  "id": "cthulhu",
+  "name": "Call of Cthulhu (7. Ed.)",
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "license": {
+    "text": {
+      "de": "Nur Struktur und Begriffe für Call of Cthulhu (Chaosium Inc.). Kurzbeschreibungen in eigenen Worten, keine Regeltexte; Werte und Monster trägst du selbst ein. Hearthbook ist kein Produkt von Chaosium.",
+      "en": "Structure and terms only for Call of Cthulhu (Chaosium Inc.). Short descriptions in our own words, no rule texts; you enter values and monsters yourself. Hearthbook is not a Chaosium product."
+    }
+  },
+  "presets": {"modules": ["entries", "sessions", "combat", "dice"], "accent": "#4f9a8a"},
+  "types": [
+    {
+      "type": "player-character",
+      "label": {"de": "Ermittler", "en": "Investigator"},
+      "cardFields": ["playerName", "classLevel"],
+      "compact": ["hp", "sanity", "derived", "conditions"],
+      "full": ["characteristics", "derived", "hp", "sanity", "skills", "conditions", "weapons", "backstory", "inventory", "cash", "goals"],
+      "quickStats": ["hp", "san", "dex"],
+      "blocks": [
+        {
+          "key": "characteristics",
+          "kind": "values",
+          "label": {"de": "Eigenschaften", "en": "Characteristics"},
+          "items": [
+            {"key": "str", "label": {"de": "Stärke", "en": "Strength"}, "short": {"de": "ST", "en": "STR"}, "format": "number"},
+            {"key": "con", "label": {"de": "Konstitution", "en": "Constitution"}, "short": {"de": "KO", "en": "CON"}, "format": "number"},
+            {"key": "siz", "label": {"de": "Größe", "en": "Size"}, "short": {"de": "GR", "en": "SIZ"}, "format": "number"},
+            {"key": "dex", "label": {"de": "Geschicklichkeit", "en": "Dexterity"}, "short": {"de": "GE", "en": "DEX"}, "format": "number"},
+            {"key": "app", "label": {"de": "Erscheinung", "en": "Appearance"}, "short": {"de": "ER", "en": "APP"}, "format": "number"},
+            {"key": "int", "label": {"de": "Intelligenz", "en": "Intelligence"}, "short": {"de": "IN", "en": "INT"}, "format": "number"},
+            {"key": "pow", "label": {"de": "Mana", "en": "Power"}, "short": {"de": "MA", "en": "POW"}, "format": "number"},
+            {"key": "edu", "label": {"de": "Bildung", "en": "Education"}, "short": {"de": "BI", "en": "EDU"}, "format": "number"}
+          ]
+        },
+        {
+          "key": "derived",
+          "kind": "values",
+          "label": {"de": "Abgeleitete Werte", "en": "Derived values"},
+          "items": [
+            {"key": "move", "label": {"de": "Bewegungsweite", "en": "Move Rate"}, "short": {"de": "BW", "en": "MOV"}, "format": "number"},
+            {"key": "build", "label": {"de": "Statur", "en": "Build"}, "short": {"de": "Statur", "en": "Build"}, "format": "text"},
+            {"key": "db", "label": {"de": "Schadensbonus", "en": "Damage Bonus"}, "short": {"de": "SB", "en": "DB"}, "format": "text"}
+          ]
+        },
+        {
+          "key": "hp",
+          "kind": "resources",
+          "label": {"de": "Trefferpunkte", "en": "Hit Points"},
+          "items": [{"key": "hp", "label": {"de": "Trefferpunkte", "en": "Hit Points"}, "short": {"de": "TP", "en": "HP"}}]
+        },
+        {
+          "key": "sanity",
+          "kind": "resources",
+          "label": {"de": "Stabilität, Magie & Glück", "en": "Sanity, magic & luck"},
+          "items": [
+            {"key": "san", "label": {"de": "Stabilität", "en": "Sanity"}, "short": {"de": "STA", "en": "SAN"}},
+            {"key": "mp", "label": {"de": "Magiepunkte", "en": "Magic Points"}, "short": {"de": "MP", "en": "MP"}},
+            {"key": "luck", "label": {"de": "Glück", "en": "Luck"}, "short": {"de": "Glück", "en": "Luck"}}
+          ]
+        },
+        {
+          "key": "skills",
+          "kind": "values",
+          "label": {"de": "Fertigkeiten", "en": "Skills"},
+          "items": [
+            {"key": "accounting", "label": {"de": "Buchführung", "en": "Accounting"}, "format": "percent"},
+            {"key": "anthropology", "label": {"de": "Anthropologie", "en": "Anthropology"}, "format": "percent"},
+            {"key": "appraise", "label": {"de": "Schätzen", "en": "Appraise"}, "format": "percent"},
+            {"key": "archaeology", "label": {"de": "Archäologie", "en": "Archaeology"}, "format": "percent"},
+            {"key": "art", "label": {"de": "Kunst/Handwerk", "en": "Art/Craft"}, "format": "percent"},
+            {"key": "charm", "label": {"de": "Charme", "en": "Charm"}, "format": "percent"},
+            {"key": "climb", "label": {"de": "Klettern", "en": "Climb"}, "format": "percent"},
+            {"key": "creditRating", "label": {"de": "Finanzkraft", "en": "Credit Rating"}, "format": "percent"},
+            {"key": "mythos", "label": {"de": "Cthulhu-Mythos", "en": "Cthulhu Mythos"}, "format": "percent"},
+            {"key": "disguise", "label": {"de": "Verkleiden", "en": "Disguise"}, "format": "percent"},
+            {"key": "dodge", "label": {"de": "Ausweichen", "en": "Dodge"}, "format": "percent"},
+            {"key": "drive", "label": {"de": "Auto fahren", "en": "Drive Auto"}, "format": "percent"},
+            {"key": "electricalRepair", "label": {"de": "Elektrische Reparaturen", "en": "Electrical Repair"}, "format": "percent"},
+            {"key": "fastTalk", "label": {"de": "Überreden", "en": "Fast Talk"}, "format": "percent"},
+            {"key": "fighting", "label": {"de": "Nahkampf (Handgemenge)", "en": "Fighting (Brawl)"}, "format": "percent"},
+            {"key": "handgun", "label": {"de": "Schusswaffen (Faustfeuerwaffe)", "en": "Firearms (Handgun)"}, "format": "percent"},
+            {"key": "rifle", "label": {"de": "Schusswaffen (Gewehr/Schrotflinte)", "en": "Firearms (Rifle/Shotgun)"}, "format": "percent"},
+            {"key": "firstAid", "label": {"de": "Erste Hilfe", "en": "First Aid"}, "format": "percent"},
+            {"key": "history", "label": {"de": "Geschichtskenntnisse", "en": "History"}, "format": "percent"},
+            {"key": "intimidate", "label": {"de": "Einschüchtern", "en": "Intimidate"}, "format": "percent"},
+            {"key": "jump", "label": {"de": "Springen", "en": "Jump"}, "format": "percent"},
+            {"key": "ownLanguage", "label": {"de": "Muttersprache", "en": "Language (Own)"}, "format": "percent"},
+            {"key": "otherLanguage", "label": {"de": "Fremdsprache", "en": "Language (Other)"}, "format": "percent"},
+            {"key": "law", "label": {"de": "Rechtswesen", "en": "Law"}, "format": "percent"},
+            {"key": "library", "label": {"de": "Bibliotheksnutzung", "en": "Library Use"}, "format": "percent"},
+            {"key": "listen", "label": {"de": "Horchen", "en": "Listen"}, "format": "percent"},
+            {"key": "locksmith", "label": {"de": "Schließtechnik", "en": "Locksmith"}, "format": "percent"},
+            {"key": "mechanicalRepair", "label": {"de": "Mechanische Reparaturen", "en": "Mechanical Repair"}, "format": "percent"},
+            {"key": "medicine", "label": {"de": "Medizin", "en": "Medicine"}, "format": "percent"},
+            {"key": "naturalWorld", "label": {"de": "Naturkunde", "en": "Natural World"}, "format": "percent"},
+            {"key": "navigate", "label": {"de": "Orientierung", "en": "Navigate"}, "format": "percent"},
+            {"key": "occult", "label": {"de": "Okkultismus", "en": "Occult"}, "format": "percent"},
+            {"key": "persuade", "label": {"de": "Überzeugen", "en": "Persuade"}, "format": "percent"},
+            {"key": "psychology", "label": {"de": "Psychologie", "en": "Psychology"}, "format": "percent"},
+            {"key": "psychoanalysis", "label": {"de": "Psychoanalyse", "en": "Psychoanalysis"}, "format": "percent"},
+            {"key": "ride", "label": {"de": "Reiten", "en": "Ride"}, "format": "percent"},
+            {"key": "science", "label": {"de": "Naturwissenschaft", "en": "Science"}, "format": "percent"},
+            {"key": "sleightOfHand", "label": {"de": "Fingerfertigkeit", "en": "Sleight of Hand"}, "format": "percent"},
+            {"key": "spotHidden", "label": {"de": "Verborgenes erkennen", "en": "Spot Hidden"}, "format": "percent"},
+            {"key": "stealth", "label": {"de": "Heimlichkeit", "en": "Stealth"}, "format": "percent"},
+            {"key": "survival", "label": {"de": "Überleben", "en": "Survival"}, "format": "percent"},
+            {"key": "swim", "label": {"de": "Schwimmen", "en": "Swim"}, "format": "percent"},
+            {"key": "throw", "label": {"de": "Werfen", "en": "Throw"}, "format": "percent"},
+            {"key": "track", "label": {"de": "Spurensuche", "en": "Track"}, "format": "percent"}
+          ]
+        },
+        {"key": "conditions", "kind": "conditions", "label": {"de": "Zustände", "en": "Conditions"}},
+        {"key": "weapons", "kind": "abilities", "label": {"de": "Waffen", "en": "Weapons"}},
+        {
+          "key": "backstory",
+          "kind": "text",
+          "label": {
+            "de": "Hintergrund: Beschreibung, Weltanschauung, wichtige Personen, Orte, Besitz",
+            "en": "Backstory: description, ideology, significant people, places, possessions"
+          }
+        },
+        {"key": "inventory", "kind": "counters", "label": {"de": "Ausrüstung", "en": "Gear"}},
+        {
+          "key": "cash",
+          "kind": "values",
+          "label": {"de": "Vermögen", "en": "Wealth"},
+          "items": [
+            {"key": "spendingLevel", "label": {"de": "Ausgabenniveau", "en": "Spending Level"}, "format": "text"},
+            {"key": "cashOnHand", "label": {"de": "Bargeld", "en": "Cash"}, "format": "text"},
+            {"key": "assets", "label": {"de": "Vermögenswerte", "en": "Assets"}, "format": "text"}
+          ]
+        },
+        {"key": "goals", "kind": "text", "label": {"de": "Ziele & Haken", "en": "Goals & hooks"}}
+      ]
+    },
+    {
+      "type": "person",
+      "label": {"de": "Person", "en": "Person"},
+      "cardFields": ["role"],
+      "compact": ["role", "behavior"],
+      "full": ["role", "behavior", "wants"],
+      "blocks": [
+        {"key": "role", "kind": "text", "label": {"de": "Rolle", "en": "Role"}},
+        {"key": "behavior", "kind": "text", "label": {"de": "Auftreten", "en": "Manner"}},
+        {"key": "wants", "kind": "text", "label": {"de": "Will", "en": "Wants"}}
+      ]
+    },
+    {
+      "type": "place",
+      "label": {"de": "Ort", "en": "Place"},
+      "cardFields": ["region"],
+      "compact": ["region", "senses"],
+      "full": ["region", "senses", "features"],
+      "blocks": [
+        {"key": "region", "kind": "text", "label": {"de": "Lage", "en": "Location"}},
+        {"key": "senses", "kind": "text", "label": {"de": "Eindruck", "en": "Impression"}},
+        {"key": "features", "kind": "text", "label": {"de": "Besonderheiten", "en": "Features"}}
+      ]
+    },
+    {
+      "type": "creature",
+      "label": {"de": "Kreatur", "en": "Creature"},
+      "cardFields": ["sanLoss"],
+      "compact": ["combat", "hp", "conditions", "attacks:2", "behavior"],
+      "full": ["characteristics", "combat", "hp", "attacks", "powers", "conditions", "behavior", "habitat"],
+      "blocks": [
+        {
+          "key": "characteristics",
+          "kind": "values",
+          "label": {"de": "Eigenschaften", "en": "Characteristics"},
+          "items": [
+            {"key": "str", "label": {"de": "Stärke", "en": "Strength"}, "short": {"de": "ST", "en": "STR"}, "format": "number"},
+            {"key": "con", "label": {"de": "Konstitution", "en": "Constitution"}, "short": {"de": "KO", "en": "CON"}, "format": "number"},
+            {"key": "siz", "label": {"de": "Größe", "en": "Size"}, "short": {"de": "GR", "en": "SIZ"}, "format": "number"},
+            {"key": "dex", "label": {"de": "Geschicklichkeit", "en": "Dexterity"}, "short": {"de": "GE", "en": "DEX"}, "format": "number"},
+            {"key": "app", "label": {"de": "Erscheinung", "en": "Appearance"}, "short": {"de": "ER", "en": "APP"}, "format": "number"},
+            {"key": "int", "label": {"de": "Intelligenz", "en": "Intelligence"}, "short": {"de": "IN", "en": "INT"}, "format": "number"},
+            {"key": "pow", "label": {"de": "Mana", "en": "Power"}, "short": {"de": "MA", "en": "POW"}, "format": "number"},
+            {"key": "edu", "label": {"de": "Bildung", "en": "Education"}, "short": {"de": "BI", "en": "EDU"}, "format": "number"}
+          ]
+        },
+        {
+          "key": "combat",
+          "kind": "values",
+          "label": {"de": "Kampfwerte", "en": "Combat"},
+          "items": [
+            {
+              "key": "sanLoss",
+              "label": {"de": "Stabilitätsverlust", "en": "Sanity Loss"},
+              "short": {"de": "STA-Verlust", "en": "SAN loss"},
+              "format": "text"
+            },
+            {"key": "armor", "label": {"de": "Panzerung", "en": "Armor"}, "format": "text"},
+            {"key": "attacksPerRound", "label": {"de": "Angriffe pro Runde", "en": "Attacks per round"}, "format": "text"},
+            {"key": "move", "label": {"de": "Bewegungsweite", "en": "Move Rate"}, "short": {"de": "BW", "en": "MOV"}, "format": "number"},
+            {"key": "db", "label": {"de": "Schadensbonus", "en": "Damage Bonus"}, "short": {"de": "SB", "en": "DB"}, "format": "text"},
+            {"key": "dodge", "label": {"de": "Ausweichen", "en": "Dodge"}, "format": "percent"}
+          ]
+        },
+        {
+          "key": "hp",
+          "kind": "resources",
+          "label": {"de": "Trefferpunkte & Magie", "en": "Hit points & magic"},
+          "items": [
+            {"key": "hp", "label": {"de": "Trefferpunkte", "en": "Hit Points"}, "short": {"de": "TP", "en": "HP"}},
+            {"key": "mp", "label": {"de": "Magiepunkte", "en": "Magic Points"}, "short": {"de": "MP", "en": "MP"}}
+          ]
+        },
+        {"key": "attacks", "kind": "abilities", "label": {"de": "Angriffe", "en": "Attacks"}},
+        {"key": "powers", "kind": "abilities", "label": {"de": "Fähigkeiten & Zauber", "en": "Powers & spells"}},
+        {"key": "conditions", "kind": "conditions", "label": {"de": "Zustände", "en": "Conditions"}},
+        {"key": "behavior", "kind": "text", "label": {"de": "Verhalten", "en": "Behavior"}},
+        {"key": "habitat", "kind": "text", "label": {"de": "Wo es lauert", "en": "Where it lurks"}}
+      ]
+    },
+    {
+      "type": "item",
+      "label": {"de": "Gegenstand", "en": "Item"},
+      "cardFields": [],
+      "compact": ["details", "properties"],
+      "full": ["details", "properties", "charges"],
+      "blocks": [
+        {
+          "key": "details",
+          "kind": "values",
+          "label": {"de": "Angaben", "en": "Details"},
+          "items": [
+            {"key": "cost", "label": {"de": "Preis", "en": "Cost"}, "format": "text"},
+            {"key": "era", "label": {"de": "Epoche", "en": "Era"}, "format": "text"}
+          ]
+        },
+        {"key": "properties", "kind": "abilities", "label": {"de": "Eigenschaften", "en": "Properties"}},
+        {"key": "charges", "kind": "counters", "label": {"de": "Ladungen", "en": "Charges"}}
+      ]
+    },
+    {
+      "type": "clue",
+      "label": {"de": "Hinweis", "en": "Clue"},
+      "cardFields": ["status", "where"],
+      "compact": ["where", "reveals"],
+      "full": ["where", "reveals"],
+      "blocks": [
+        {"key": "where", "kind": "text", "label": {"de": "Fundort & wie man ihn findet", "en": "Where and how to find it"}},
+        {"key": "reveals", "kind": "text", "label": {"de": "Weist hin auf", "en": "Points to"}}
+      ],
+      "statusOptions": [{"de": "offen", "en": "open"}, {"de": "gefunden", "en": "found"}]
+    },
+    {
+      "type": "faction",
+      "label": {"de": "Fraktion / Kult", "en": "Faction / cult"},
+      "cardFields": ["goal"],
+      "compact": ["goal", "clocks"],
+      "full": ["goal", "methods", "clocks"],
+      "blocks": [
+        {"key": "goal", "kind": "text", "label": {"de": "Ziel", "en": "Goal"}},
+        {"key": "methods", "kind": "text", "label": {"de": "Mittel", "en": "Methods"}},
+        {"key": "clocks", "kind": "counters", "label": {"de": "Fortschrittsuhren", "en": "Progress clocks"}, "clock": true}
+      ]
+    },
+    {"type": "note", "label": {"de": "Notiz", "en": "Note"}, "cardFields": [], "compact": [], "full": [], "blocks": []}
+  ],
+  "glossary": [
+    {
+      "key": "bonusDie",
+      "term": {"de": "Bonuswürfel", "en": "Bonus Die"},
+      "short": {
+        "de": "Einen zusätzlichen Zehnerwürfel werfen und den besseren (niedrigeren) nehmen.",
+        "en": "Roll an extra tens die and keep the better (lower) one."
+      },
+      "color": "neutral"
+    },
+    {
+      "key": "penaltyDie",
+      "term": {"de": "Strafwürfel", "en": "Penalty Die"},
+      "short": {
+        "de": "Einen zusätzlichen Zehnerwürfel werfen und den schlechteren (höheren) nehmen.",
+        "en": "Roll an extra tens die and keep the worse (higher) one."
+      },
+      "color": "neutral"
+    },
+    {
+      "key": "hardSuccess",
+      "term": {"de": "Schwieriger Erfolg", "en": "Hard Success"},
+      "short": {"de": "Ergebnis höchstens die Hälfte des Werts.", "en": "Result at most half the value."},
+      "color": "neutral"
+    },
+    {
+      "key": "extremeSuccess",
+      "term": {"de": "Extremer Erfolg", "en": "Extreme Success"},
+      "short": {"de": "Ergebnis höchstens ein Fünftel des Werts.", "en": "Result at most a fifth of the value."},
+      "color": "neutral"
+    },
+    {
+      "key": "fumble",
+      "term": {"de": "Patzer", "en": "Fumble"},
+      "short": {"de": "Eine 100 – oder ab 96, wenn der Wert unter 50 liegt.", "en": "A 100 – or 96 and up when the value is below 50."},
+      "color": "neutral"
+    },
+    {
+      "key": "pushingRoll",
+      "term": {"de": "Probe forcieren", "en": "Pushing the Roll"},
+      "short": {
+        "de": "Eine misslungene Probe einmal wiederholen; misslingt sie erneut, wird es schlimmer.",
+        "en": "Retry a failed roll once; failing again makes things worse."
+      },
+      "color": "neutral"
+    },
+    {
+      "key": "sanityRoll",
+      "term": {"de": "Stabilitätsprobe", "en": "Sanity Roll"},
+      "short": {
+        "de": "W100 gegen die aktuelle Stabilität; Verlust je nach Erfolg oder Misserfolg.",
+        "en": "d100 against current Sanity; loss depends on success or failure."
+      },
+      "color": "neutral"
+    },
+    {
+      "key": "spendLuck",
+      "term": {"de": "Glück einsetzen", "en": "Spending Luck"},
+      "short": {
+        "de": "Glückspunkte ausgeben, um ein Ergebnis knapp zum Erfolg zu machen.",
+        "en": "Spend Luck points to turn a near miss into a success."
+      },
+      "color": "neutral"
+    },
+    {
+      "key": "dexOrder",
+      "term": {"de": "Reihenfolge nach GE", "en": "DEX order"},
+      "short": {
+        "de": "Im Kampf handeln alle nach Geschicklichkeit, die höchste zuerst; gezogene Schusswaffen zählen mit GE +50.",
+        "en": "In combat everyone acts by Dexterity, highest first; readied firearms count as DEX +50."
+      },
+      "color": "neutral"
+    }
+  ],
+  "lists": {
+    "conditions": [
+      {
+        "key": "majorWound",
+        "label": {"de": "Schwere Wunde", "en": "Major Wound"},
+        "short": {
+          "de": "Ein einzelner Treffer von mindestens halben TP; Konstitutionsprobe, sonst bewusstlos.",
+          "en": "A single hit of at least half the HP; Constitution roll or fall unconscious."
+        }
+      },
+      {
+        "key": "dying",
+        "label": {"de": "Sterbend", "en": "Dying"},
+        "short": {
+          "de": "Bei 0 TP mit schwerer Wunde: jede Runde Konstitutionsprobe, bis Erste Hilfe hilft.",
+          "en": "At 0 HP with a major wound: Constitution roll each round until first aid helps."
+        }
+      },
+      {
+        "key": "unconscious",
+        "label": {"de": "Bewusstlos", "en": "Unconscious"},
+        "short": {"de": "Ohne Bewusstsein; kann nicht handeln.", "en": "Knocked out; can't act."}
+      },
+      {
+        "key": "prone",
+        "label": {"de": "Liegend", "en": "Prone"},
+        "short": {
+          "de": "Am Boden; Nahkampfangriffe gegen dich erhalten einen Bonuswürfel.",
+          "en": "On the ground; melee attacks against you gain a bonus die."
+        }
+      },
+      {
+        "key": "boutOfMadness",
+        "label": {"de": "Wahnsinnsanfall", "en": "Bout of Madness"},
+        "short": {
+          "de": "Für kurze Zeit übernimmt der Wahnsinn; die Spielleitung bestimmt das Verhalten.",
+          "en": "Madness takes over for a short time; the keeper decides what happens."
+        }
+      },
+      {
+        "key": "temporaryInsanity",
+        "label": {"de": "Zeitweiliger Wahnsinn", "en": "Temporary Insanity"},
+        "short": {
+          "de": "Nach 5 oder mehr Stabilitätsverlust auf einmal und misslungener Intelligenzprobe; einige Stunden.",
+          "en": "After losing 5 or more Sanity at once and failing an Intelligence roll; a few hours."
+        }
+      },
+      {
+        "key": "indefiniteInsanity",
+        "label": {"de": "Unbestimmter Wahnsinn", "en": "Indefinite Insanity"},
+        "short": {
+          "de": "Nach einem Fünftel der Stabilität an einem Tag verloren; hält Monate an.",
+          "en": "After losing a fifth of Sanity in one day; lasts for months."
+        }
+      },
+      {
+        "key": "phobia",
+        "label": {"de": "Phobie / Manie", "en": "Phobia / Mania"},
+        "short": {
+          "de": "Eine bleibende Angst oder Zwangshandlung aus einem Wahnsinnsanfall.",
+          "en": "A lasting fear or compulsion from a bout of madness."
+        }
+      }
+    ],
+    "actions": [
+      {
+        "key": "attack",
+        "label": {"de": "Angreifen", "en": "Attack"},
+        "short": {
+          "de": "Nahkampf oder Schusswaffe; vergleichende Probe gegen die Reaktion des Ziels.",
+          "en": "Melee or firearm; opposed against the target's response."
+        }
+      },
+      {
+        "key": "dodge",
+        "label": {"de": "Ausweichen", "en": "Dodge"},
+        "short": {
+          "de": "Reaktion auf einen Nahkampfangriff: Ausweichen gegen den Angriff.",
+          "en": "Response to a melee attack: Dodge against the attack."
+        }
+      },
+      {
+        "key": "fightBack",
+        "label": {"de": "Zurückschlagen", "en": "Fight Back"},
+        "short": {
+          "de": "Reaktion auf einen Nahkampfangriff: selbst angreifen; wer besser abschneidet, trifft.",
+          "en": "Response to a melee attack: strike back; whoever does better hits."
+        }
+      },
+      {
+        "key": "maneuver",
+        "label": {"de": "Manöver", "en": "Maneuver"},
+        "short": {
+          "de": "Entwaffnen, Umwerfen, Festhalten; die Statur entscheidet, ob es geht.",
+          "en": "Disarm, knock down, hold; build decides whether it's possible."
+        }
+      },
+      {
+        "key": "diveForCover",
+        "label": {"de": "In Deckung hechten", "en": "Dive for Cover"},
+        "short": {
+          "de": "Gegen Schüsse: Ausweichen, um Schüsse mit einem Strafwürfel zu belegen.",
+          "en": "Against gunfire: Dodge to give shots a penalty die."
+        }
+      },
+      {
+        "key": "flee",
+        "label": {"de": "Fliehen", "en": "Flee"},
+        "short": {"de": "Weglaufen; wer schneller ist, entkommt oder holt ein.", "en": "Run away; the faster one escapes or catches up."}
+      },
+      {
+        "key": "castSpell",
+        "label": {"de": "Zauber wirken", "en": "Cast a Spell"},
+        "short": {"de": "Kostet Magiepunkte, oft auch Stabilität.", "en": "Costs magic points, often Sanity too."}
+      },
+      {
+        "key": "other",
+        "label": {"de": "Etwas anderes", "en": "Something else"},
+        "short": {
+          "de": "Tür aufbrechen, Buch lesen, um Hilfe rufen: eine passende Fertigkeitsprobe.",
+          "en": "Break a door, read a book, call for help: a fitting skill roll."
+        }
+      }
+    ]
+  },
+  "turnModel": {"kind": "fixed", "valueKey": "dex", "label": {"de": "GE", "en": "DEX"}},
+  "dice": {"quick": ["W100", "W10", "W8", "W6", "W4", "W3"], "formulaSyntax": "standard"},
+  "ruleLinks": []
+}
