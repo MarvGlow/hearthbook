@@ -1,12 +1,14 @@
 import custom from '../../profiles/custom.json';
 import dnd2014 from '../../profiles/dnd-2014.json';
 import dnd2024 from '../../profiles/dnd-2024.json';
+import pf2e from '../../profiles/pf2e.json';
 import type { BlockDef, EntryTypeTemplate, LocalizedText, SystemProfile } from './types';
 
 /** Profiles that ship with the app (docs/PROFILE.md). Imported profiles come later (R9). */
 export const BUNDLED_PROFILES: SystemProfile[] = [
   dnd2024 as SystemProfile,
   dnd2014 as SystemProfile,
+  pf2e as SystemProfile,
   custom as SystemProfile,
 ];
 
