@@ -41,9 +41,20 @@ function BlockBody({ def, value, conditions, onChange }: Props) {
         onChange({ ...value, items: value.items.map((item, i) => (i === index ? { ...item, ...patch } : item)) });
       // Short names (STÄ, RK) fit on tiles; long ones (skills) go into a list of name and value.
       const longNames = [...labels.values()].some((name) => name.length > 7);
+      // Text fields (personality, ingredients) need the room more than their names do.
+      const textKeys = new Set((def.items ?? []).filter((i) => i.format === 'text').map((i) => i.key));
+      // Only text fields: name above a wide input.
+      const allText = textKeys.size > 0 && textKeys.size === (def.items ?? []).length;
+      const layout = free
+        ? 'block__rows'
+        : allText
+          ? 'block__fields'
+          : longNames
+            ? 'block__tiles block__tiles--list'
+            : 'block__tiles';
       return (
         <>
-          <div className={free ? 'block__rows' : longNames ? 'block__tiles block__tiles--list' : 'block__tiles'}>
+          <div className={layout}>
             {value.items.map((item, index) =>
               free || !labels.has(item.key) ? (
                 <div key={item.key} className="block__row">
@@ -62,7 +73,11 @@ function BlockBody({ def, value, conditions, onChange }: Props) {
                   <RemoveButton onClick={() => onChange({ ...value, items: value.items.filter((_, i) => i !== index) })} />
                 </div>
               ) : (
-                <label key={item.key} className="block__tile" title={fullLabels.get(item.key)}>
+                <label
+                  key={item.key}
+                  className={textKeys.has(item.key) ? 'block__tile block__tile--text' : 'block__tile'}
+                  title={fullLabels.get(item.key)}
+                >
                   <span className="block__tile-label">{labels.get(item.key)}</span>
                   <DraftInput
                     className="input block__tile-input"
@@ -76,7 +91,7 @@ function BlockBody({ def, value, conditions, onChange }: Props) {
           </div>
           {free && (
             <AddButton
-              label={t('blocks.addValue')}
+              label={def.addLabel ? lt(def.addLabel) : t('blocks.addValue')}
               onClick={() => onChange({ ...value, items: [...value.items, { key: newId(), label: '', value: '' }] })}
             />
           )}
@@ -151,7 +166,7 @@ function BlockBody({ def, value, conditions, onChange }: Props) {
           </div>
           {(free || def.repeatable) && (
             <AddButton
-              label={t('blocks.addResource')}
+              label={def.addLabel ? lt(def.addLabel) : t('blocks.addResource')}
               onClick={() =>
                 onChange({ ...value, items: [...value.items, { key: newId(), label: '', current: 0, max: 0 }] })
               }
@@ -198,7 +213,7 @@ function BlockBody({ def, value, conditions, onChange }: Props) {
             ))}
           </div>
           <AddButton
-            label={t('blocks.addAbility')}
+            label={def.addLabel ? lt(def.addLabel) : t('blocks.addAbility')}
             onClick={() => onChange({ ...value, items: [...value.items, { name: '', text: '' }] })}
           />
         </>
@@ -275,7 +290,7 @@ function BlockBody({ def, value, conditions, onChange }: Props) {
             })}
           </div>
           <AddButton
-            label={t('blocks.addCounter')}
+            label={def.addLabel ? lt(def.addLabel) : t('blocks.addCounter')}
             onClick={() => onChange({ ...value, items: [...value.items, { key: newId(), label: '', value: 0 }] })}
           />
         </>
