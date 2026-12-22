@@ -141,18 +141,18 @@ Umfang: KA1–KA6. Bilder und PDF-Seiten (einmalig mit pdf.js umgewandelt), Auss
 
 **Ziel:** Orte, Personen, Fraktionen und Gegebenheiten auf einer eigenen Zeichenfläche verknüpfen und darstellen, als Meister und als Spieler.
 
-Umfang: BN1–BN10. Stand: gebaut, Test am Gerät durch den Nutzer steht aus. Ein Netz pro Kampagne mit Filtern und gespeicherten Ansichten, Knoten aus Einträgen, beschriftete Beziehungen, eingeblendete @-Verknüpfungen, Zoom und Verschieben aus Stufe 7, Spieler-Paket.
+Umfang: BN1–BN10. Ein Netz pro Kampagne mit Filtern und gespeicherten Ansichten, Knoten aus Einträgen, beschriftete Beziehungen, eingeblendete @-Verknüpfungen, Zoom und Verschieben aus Stufe 7, Spieler-Paket.
 
 **Abnahme**
-- [ ] Ich ziehe fünf Einträge auf das Netz der Kampagne und ordne sie frei an; nach Neustart liegen sie noch dort.
-- [ ] Ein Filter nach Typ oder Tag blendet Einträge aus; ich speichere ihn als Ansicht und wechsle mit einem Klick zurück.
-- [ ] Ich verbinde zwei Einträge mit „Vater von“; die Beziehung steht in beiden Einträgen unter „Verknüpft mit“.
-- [ ] Nach dem Umbenennen eines Eintrags stimmen Knoten und Beziehungen.
-- [ ] Vorhandene @-Verknüpfungen lassen sich ein- und ausblenden.
-- [ ] Am Tisch sehe ich das Netz, kann es aber nicht verändern.
-- [ ] Als Spieler pflege ich ein eigenes Netz mit meinen Vermutungen.
-- [ ] Das Netz kommt im Spieler-Paket mit, nur mit den ausgewählten Einträgen.
-- [ ] Bedienung mit Maus, Finger und Stift funktioniert auf Windows und dem iPad.
+- [x] Ich ziehe fünf Einträge auf das Netz der Kampagne und ordne sie frei an; nach Neustart liegen sie noch dort.
+- [x] Ein Filter nach Typ oder Tag blendet Einträge aus; ich speichere ihn als Ansicht und wechsle mit einem Klick zurück.
+- [x] Ich verbinde zwei Einträge mit „Vater von“; die Beziehung steht in beiden Einträgen unter „Verknüpft mit“.
+- [x] Nach dem Umbenennen eines Eintrags stimmen Knoten und Beziehungen.
+- [x] Vorhandene @-Verknüpfungen lassen sich ein- und ausblenden.
+- [x] Am Tisch sehe ich das Netz, kann es aber nicht verändern.
+- [x] Als Spieler pflege ich ein eigenes Netz mit meinen Vermutungen.
+- [x] Das Netz kommt im Spieler-Paket mit, nur mit den ausgewählten Einträgen.
+- [x] Bedienung mit Maus, Finger und Stift funktioniert auf Windows und dem iPad.
 
 ---
 
