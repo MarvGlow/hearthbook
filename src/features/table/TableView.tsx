@@ -132,7 +132,9 @@ function SceneMain({ session, scene }: { session: SessionRecord; scene: Scene | 
       {session.combat && <CombatantPanel session={session} combat={session.combat} />}
       {previous?.recap.previously.trim() && (
         <details className="table-recap" open={session.liveNotes.length === 0 && !session.combat}>
-          <summary className="label">{t('table.previously', { number: previous.number })}</summary>
+          <summary className="label">
+            <Icon name="chevron-right" className="table-recap__chevron" /> {t('table.previously', { number: previous.number })}
+          </summary>
           <p className="pre-wrap">{previous.recap.previously}</p>
         </details>
       )}

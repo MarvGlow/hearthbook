@@ -50,7 +50,7 @@ Dunkles Design ist Standard, helles Design wählbar. Werte für Dunkel (aus dem 
 - Icons ergänzen Text. Allein stehen sie nur bei eindeutigen Knöpfen (schließen, Pfeile, neu würfeln, Suche auf schmalen Fenstern), dann mit `aria-label`.
 - Jeder Eintragstyp hat sein festes Icon, überall dasselbe: Gruppen, Suche, Angepinnt, Netz, Verknüpfungen. Eigene Typen bekommen ein neutrales Schild.
 - Ein Icon erbt Schriftgröße und Farbe des Textes. Gut und schlecht unterscheiden sich durch Pfeil **und** Farbe.
-- Reicht der Platz nicht, verschwinden zuerst Icons neben Text, nicht der Text (Kopf und Würfelleiste bis 1340 px).
+- Reicht der Platz nicht, verschwinden zuerst Icons neben Text, nicht der Text (Kopf und Würfelleiste bis 1340 px). Bei der Suche steht bis 1500 px nur die Lupe, damit der Kampagnenname ganz zu lesen ist.
 
 ### Zustände
 
@@ -74,7 +74,7 @@ Dunkles Design ist Standard, helles Design wählbar. Werte für Dunkel (aus dem 
 ```
 
 - Der **Phasen-Umschalter** (Vorbereiten · Am Tisch · Nachbereiten) bestimmt, was Mitte und rechts zeigen.
-- Die Kopfleiste bleibt ab 1100 px Breite in einer Zeile; lange Kampagnennamen werden gekürzt, nicht die Knöpfe umgebrochen.
+- Die Kopfleiste bleibt ab 1001 px (iPad quer) Breite in einer Zeile; lange Kampagnennamen werden gekürzt, nicht die Knöpfe umgebrochen.
 - Spalten brechen bei schmalen Fenstern um (Inhalt zuerst).
 
 ### Startbildschirm

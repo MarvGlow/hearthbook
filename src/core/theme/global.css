@@ -286,7 +286,7 @@ p {
   left: 0;
 }
 
-.menu__items .button {
+.menu .menu__items .button {
   justify-content: flex-start;
   text-align: left;
 }

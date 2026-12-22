@@ -402,6 +402,12 @@
   margin: 0;
 }
 
+/* Two icons in front: closer together, so "Spielercharakter · 4" stays in one line. */
+.entry-list__toggle.label {
+  gap: 6px;
+  letter-spacing: 0.05em;
+}
+
 .entry-list__type {
   color: var(--color-accent-text);
 }

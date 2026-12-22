@@ -67,7 +67,7 @@
 }
 
 /* The header stays in one row on tablets and laptops (e.g. Surface): the title gives way, not the buttons. */
-@media (min-width: 1100px) {
+@media (min-width: 1001px) {
   .shell__header {
     flex-wrap: nowrap;
     gap: var(--space-3);
@@ -102,12 +102,31 @@
 }
 
 /* Tablets and small laptops: the icons make room for the name of the campaign. */
-@media (min-width: 1100px) and (max-width: 1340px) {
+@media (min-width: 1001px) and (max-width: 1340px) {
   .phase-switcher .icon,
   .shell__header > .menu > summary .icon {
     display: none;
   }
+}
 
+/* iPad landscape: tighter buttons keep the header in one row. */
+@media (min-width: 1001px) and (max-width: 1100px) {
+  .shell__header .button {
+    padding-inline: var(--space-3);
+  }
+
+  .shell__header,
+  .phase-switcher {
+    gap: 6px;
+  }
+
+  .shell__title {
+    padding-inline: var(--space-1);
+  }
+}
+
+/* Up to laptops (e.g. Surface) the magnifier stands alone, so the name of the campaign is not cut off. */
+@media (min-width: 1001px) and (max-width: 1500px) {
   .shell__search {
     padding: 0 var(--space-3);
   }

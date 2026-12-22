@@ -274,6 +274,7 @@ export function CombatantPanel({ session, combat }: { session: SessionRecord; co
         />
         {entry && <EntryCompact entry={entry} />}
       </div>
+      <CombatantConditions key={`conditions:${selected.id}`} combatant={selected} onChange={change} />
     </section>
   );
 }
@@ -397,7 +398,32 @@ interface SelectedProps {
   onRemove: () => void;
 }
 
-/** K4: damage, healing and conditions of the selected combatant, each in at most two clicks. */
+/** Conditions below values and entry over the full width, so the tiles need few rows. */
+function CombatantConditions({ combatant: c, onChange }: Pick<SelectedProps, 'combatant' | 'onChange'>) {
+  const { t } = useTranslation();
+  const tr = useTranslate();
+  const lt = useLocalize();
+  const { profile } = useCampaign();
+  const conditionDefs = profile?.lists.conditions ?? [];
+  const defs = new Map(conditionDefs.map((d) => [d.key, d]));
+
+  return (
+    <div className="combat__conditions">
+      <span className="label">{t('combat.conditions')}</span>
+      <ConditionPicker
+        name={c.name}
+        active={c.conditions}
+        conditions={conditionDefs}
+        onSet={(key, level) => {
+          const def = defs.get(key);
+          onChange((y) => setConditionLevel(y, c.id, key, level, def ? lt(def.label) : key, tr, def?.maxLevel));
+        }}
+      />
+    </div>
+  );
+}
+
+/** K4: damage and healing of the selected combatant, each in at most two clicks. */
 function SelectedCombatant({ combatant: c, combat, wantFocus, onFocused, onChange, onRemove }: SelectedProps) {
   const { t } = useTranslation();
   const tr = useTranslate();
@@ -411,8 +437,6 @@ function SelectedCombatant({ combatant: c, combat, wantFocus, onFocused, onChang
   const targets = combat.combatants.filter((x) => x.side === 'party');
   const brokenParts = c.resources.filter((r) => r.part && isBroken(r));
   const resource = c.resources.find((r) => r.key === resourceKey) ?? c.resources[0];
-  const conditionDefs = profile?.lists.conditions ?? [];
-  const defs = new Map(conditionDefs.map((d) => [d.key, d]));
 
   useEffect(() => {
     if (!wantFocus) return;
@@ -559,19 +583,6 @@ function SelectedCombatant({ combatant: c, combat, wantFocus, onFocused, onChang
           </select>
         </label>
       )}
-
-      <div className="stack combat__conditions">
-        <span className="label">{t('combat.conditions')}</span>
-        <ConditionPicker
-          name={c.name}
-          active={c.conditions}
-          conditions={conditionDefs}
-          onSet={(key, level) => {
-            const def = defs.get(key);
-            onChange((y) => setConditionLevel(y, c.id, key, level, def ? lt(def.label) : key, tr, def?.maxLevel));
-          }}
-        />
-      </div>
 
       <button type="button" className="button button--small button--ghost combat__remove" onClick={onRemove}>
         {t('combat.remove')}

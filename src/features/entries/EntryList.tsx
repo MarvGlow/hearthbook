@@ -82,7 +82,7 @@ export function EntryList() {
       )}
       {tab === 'world' && (
         <button type="button" className="button entry-list__new" onClick={() => setGeneratorTab('npc')}>
-          <Icon name="dice" /> {t('generators.open')}
+          <Icon name="sparkles" /> {t('generators.open')}
         </button>
       )}
 
