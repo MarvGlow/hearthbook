@@ -3,6 +3,8 @@ import { useUi } from '../../core/ui/store';
 import type { KnownEntry } from '../campaign/CampaignContext';
 import { plainText } from '../../core/links/richText';
 import { useCampaign } from '../campaign/CampaignContext';
+import { relationsOf } from '../../core/board/board';
+import { EntryRelations } from '../board/BoardPlaces';
 import { SceneHelpers } from '../helpers/registry';
 import { useBacklinks, useMapMentions, useOutgoingLinks, useSessionMentions } from './useBacklinks';
 
@@ -15,7 +17,9 @@ export function LinksPanel({ entry }: { entry: KnownEntry | undefined }) {
   const mentions = useSessionMentions(entry?.id ?? '');
   const maps = useMapMentions(entry?.id ?? '');
   const openMap = useUi((s) => s.openMap);
-  const { byId, sessions } = useCampaign();
+  const openBoard = useUi((s) => s.openBoard);
+  const { byId, campaign, sessions } = useCampaign();
+  const onBoard = campaign.board?.nodes.some((n) => n.entryId === entry?.id) ?? false;
 
   if (!entry) {
     return (
@@ -44,8 +48,9 @@ export function LinksPanel({ entry }: { entry: KnownEntry | undefined }) {
         <h2 id="linked-title" className="label">
           {t('links.linkedWith')}
         </h2>
+        <EntryRelations entry={entry} />
         {outgoing.length === 0 ? (
-          <p className="muted small">{t('links.noLinks')}</p>
+          relationsOf(campaign.board, entry.id).length === 0 && <p className="muted small">{t('links.noLinks')}</p>
         ) : (
           <div className="row">
             {outgoing.map((target) => (
@@ -65,7 +70,7 @@ export function LinksPanel({ entry }: { entry: KnownEntry | undefined }) {
         <h2 id="mentioned-title" className="label">
           {t('links.mentionedIn')}
         </h2>
-        {backlinks.length === 0 && mentions.length === 0 && maps.length === 0 ? (
+        {backlinks.length === 0 && mentions.length === 0 && maps.length === 0 && !onBoard ? (
           <p className="muted small">{t('links.noBacklinks')}</p>
         ) : (
           <ul className="plain-list">
@@ -76,6 +81,13 @@ export function LinksPanel({ entry }: { entry: KnownEntry | undefined }) {
                 </button>
               </li>
             ))}
+            {onBoard && (
+              <li>
+                <button type="button" className="link" onClick={() => openBoard(entry.id)}>
+                  {t('board.title')}
+                </button>
+              </li>
+            )}
             {maps.map((map) => (
               <li key={map.id}>
                 <button type="button" className="link" onClick={() => openMap(map.id)}>

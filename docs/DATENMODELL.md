@@ -413,3 +413,27 @@ type FogStroke =
 - **Bilder:** PDF-Seiten (längere Seite 4096 px) und Ausschnitte werden als eigene Dateien unter `medien/karten/` gespeichert, ohne Ordnerzugriff im App-Speicher. Die PDF selbst wird nicht kopiert. Beim Löschen einer Karte bleiben die Bilddateien.
 - **Verknüpfungen:** Pins speichern IDs und zählen für „Erwähnt in“. Nach dem Löschen eines Eintrags behält der Pin den letzten Namen als Beschriftung.
 - **Spieler-Paket:** Eine Karte kommt als **ein** Bild mit (nur Ebenen „Für Spieler“, zugedeckte Bereiche übermalt), dazu die sichtbaren Pins dieser Ebenen. Pins zu nicht gewählten Einträgen behalten nur den Namen. Die Karten-ID bleibt gleich, damit ein späteres Paket die Karte ersetzt.
+
+## Ergänzungen in Stufe 8
+
+Neue Felder; die Formatversion bleibt 2, weil ältere Dateien ohne diese Felder unverändert gültig sind.
+
+```ts
+interface RelationBoard { nodes: BoardNode[]; relations: Relation[]; views: BoardView[] }
+interface BoardNode { entryId: Id; x: number; y: number }   // Mitte des Knotens, in Pixeln bei Zoom 1
+interface Relation {
+  id: Id;
+  from: Id; to: Id;                    // Einträge, beide im Netz
+  label: string;                       // z. B. "Vater von"
+  directed: boolean;                   // mit Pfeil von `from` nach `to`
+  color?: 'red' | 'yellow' | 'green' | 'blue' | 'violet';   // fehlt: neutral
+}
+interface BoardView { id: Id; name: string; filter: BoardFilter }
+interface BoardFilter { types: string[]; tags: string[]; linkedTo?: Id }
+```
+
+- `Campaign.board?` – das eine Netz der Kampagne. Jeder Eintrag steht höchstens einmal darin.
+- **Filter:** einer der Typen, alle gewählten Tags (wie in der Eintragsliste) und `linkedTo` mit allem, was eine Beziehung oder @-Verknüpfung dorthin hat. Der gerade gewählte Filter und die eingeblendeten @-Verknüpfungen gelten nur, solange die Kampagne offen ist.
+- **Beziehungen** stehen in beiden Einträgen unter „Verknüpft mit“; das Netz selbst zählt für „Erwähnt in“.
+- **Entfernen:** Nimmt man einen Eintrag aus dem Netz oder löscht ihn endgültig, verschwinden seine Beziehungen. Archivierte Einträge bleiben im Netz und sind gekennzeichnet.
+- **Spieler-Paket:** Das Netz kommt nur auf Wunsch mit, nur mit den gewählten Einträgen und den Beziehungen zwischen ihnen. Gespeicherte Ansichten bleiben beim Meister, weil schon ihr Name etwas verraten kann. Bei einem späteren Paket bleiben Positionen, eigene Beziehungen und Ansichten des Spielers; Beziehungen des Meisters (gleiche ID) bekommen den neuen Stand.

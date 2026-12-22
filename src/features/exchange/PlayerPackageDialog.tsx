@@ -5,6 +5,7 @@ import type { Id } from '../../core/model/types';
 import { typeLabel } from '../../core/profiles/registry';
 import { Dialog } from '../../core/ui/Dialog';
 import { toast } from '../../core/ui/toast';
+import { useRelationText } from '../board/useBoard';
 import { useCampaign } from '../campaign/CampaignContext';
 import { exportPlayerPackage } from '../transfer/actions';
 import './exchange.css';
@@ -29,6 +30,8 @@ function PlayerPackageForm({ onClose }: { onClose: () => void }) {
   const { campaign, profile, entries } = useCampaign();
   const [chosen, setChosen] = useState<Set<Id>>(new Set());
   const [chosenMaps, setChosenMaps] = useState<Set<Id>>(new Set());
+  const [wantsBoard, setWantsBoard] = useState(false);
+  const relationText = useRelationText();
   const [filter, setFilter] = useState('');
   const [busy, setBusy] = useState(false);
 
@@ -56,13 +59,17 @@ function PlayerPackageForm({ onClose }: { onClose: () => void }) {
     });
 
   const maps = campaign.maps ?? [];
-  const total = chosen.size + chosenMaps.size;
+  const board = campaign.board;
+  const boardNodes = board?.nodes.filter((n) => chosen.has(n.entryId)) ?? [];
+  const boardRelations = board?.relations.filter((r) => chosen.has(r.from) && chosen.has(r.to)) ?? [];
+  const withBoard = wantsBoard && boardNodes.length > 0;
+  const total = chosen.size + chosenMaps.size + (withBoard ? 1 : 0);
 
   async function submit() {
     if (total === 0 || busy) return;
     setBusy(true);
     try {
-      const missing = await exportPlayerPackage(campaign.id, [...chosen], [...chosenMaps]);
+      const missing = await exportPlayerPackage(campaign.id, [...chosen], [...chosenMaps], withBoard);
       toast(
         missing.length
           ? t('playerPackage.doneMissing', { count: total, paths: missing.join(', ') })
@@ -137,6 +144,28 @@ function PlayerPackageForm({ onClose }: { onClose: () => void }) {
               );
             })}
             <p className="muted small">{t('playerPackage.mapsHint')}</p>
+          </fieldset>
+        )}
+        {board && board.nodes.length > 0 && (
+          <fieldset className="package-pick__group">
+            <legend className="label">{t('playerPackage.board')}</legend>
+            <label className="choice">
+              <input type="checkbox" disabled={boardNodes.length === 0} checked={withBoard} onChange={(event) => setWantsBoard(event.target.checked)} />
+              <span>
+                {t('playerPackage.boardInclude')}
+                {boardNodes.length === 0 && <span className="muted small"> · {t('playerPackage.boardNone')}</span>}
+              </span>
+            </label>
+            {withBoard && (
+              <div className="package-pick__all small">
+                <p className="muted">{boardRelations.length > 0 ? t('playerPackage.boardHint') : t('playerPackage.boardNoRelations')}</p>
+                <ul>
+                  {boardRelations.map((relation) => (
+                    <li key={relation.id}>{relationText(relation)}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </fieldset>
         )}
       </div>

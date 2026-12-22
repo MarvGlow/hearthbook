@@ -11,6 +11,7 @@ import { fromCampaignRecord, toCampaignRecord } from '../campaigns/campaignRepo'
 import { fromRecord, toRecord } from '../entries/entryRepo';
 import { emptyRecap } from '../sessions/sessionRepo';
 import { ensureLibrary, libraryIdFor } from '../library/libraryRepo';
+import { normalizeBoard, remapBoard } from '../../core/board/board';
 import { mapMedia, normalizeMaps, remapMaps } from '../../core/maps/maps';
 import { referencedTables, withReferenced } from '../../core/tables/tables';
 import { mergeLibraryTables, normalizeTables } from '../generators/tableRepo';
@@ -245,6 +246,7 @@ export async function importCampaignFile(file: CampaignFile, mode: ImportMode = 
     campaign = {
       ...campaign,
       ...(campaign.maps ? { maps: remapMaps(normalizeMaps(campaign.maps), remapped.map) } : {}),
+      ...(campaign.board ? { board: remapBoard(normalizeBoard(campaign.board), remapped.map) } : {}),
       openThreads: (campaign.openThreads ?? []).map((th) =>
         th.createdInSession ? { ...th, createdInSession: sessionId(th.createdInSession) } : th,
       ),
@@ -270,6 +272,7 @@ export async function importCampaignFile(file: CampaignFile, mode: ImportMode = 
       await db.campaigns.put({
         ...toCampaignRecord({ ...campaign, archived: campaign.archived === true }),
         ...(campaign.maps ? { maps: normalizeMaps(campaign.maps) } : {}),
+        ...(campaign.board ? { board: normalizeBoard(campaign.board) } : {}),
         ...(campaign.tables ? { tables: normalizeTables(campaign.tables) } : {}),
         openThreads: campaign.openThreads ?? [],
         settings: campaign.settings ?? { libraryIds: [] },

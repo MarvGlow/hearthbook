@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
-import { clampView, fitView, toContent, zoomAt, type Point, type Size, type View } from './viewport';
+import { clampView, fitView, toContent, zoomAt, type Content, type Point, type Size, type View } from './viewport';
 
 /** Drawing with one pointer (fog, cutting out). Points are in content coordinates. */
 export interface StrokeHandlers {
@@ -13,6 +13,8 @@ export interface StrokeHandlers {
 interface Options {
   /** With handlers one pointer draws; two fingers, the wheel and the middle mouse button still move the content. */
   stroke?: StrokeHandlers;
+  /** What is under the pointer can be dragged instead of the content (nodes of the board); null moves the content. */
+  grab?: (target: Element) => StrokeHandlers | null;
   /** A tap or click that did not move, not on a button. */
   onTap?: (at: Point) => void;
 }
@@ -24,24 +26,28 @@ export const ZOOM_STEP = 1.4;
 type Gesture = 'none' | 'undecided' | 'pan' | 'stroke' | 'pinch';
 
 /** KA6: zoom and pan with mouse, touch, pen and keyboard. Reused by every zoomable surface. */
-export function usePanZoom(content: Size, { stroke, onTap }: Options) {
+export function usePanZoom(content: Content, { stroke, grab, onTap }: Options) {
   const [element, setElement] = useState<HTMLDivElement | null>(null);
   const [frame, setFrame] = useState<Size>({ width: 0, height: 0 });
   /** null: the whole content fits the frame, also after the frame changed its size. */
   const [stored, setStored] = useState<View | null>(null);
   const pointers = useRef(new Map<number, Point & { type: string }>());
   const gesture = useRef<Gesture>('none');
+  /** The last touch went further than a tap. */
+  const moved = useRef(false);
   const start = useRef<Point>({ x: 0, y: 0 });
-  const { width, height } = content;
+  /** Set while something grabbed is dragged; it takes the place of `stroke`. */
+  const grabbed = useRef<StrokeHandlers | null>(null);
+  const { width, height, x: left = 0, y: top = 0, room, maxFit, maxScale } = content;
   const view = stored ? clampView(stored, content, frame) : fitView(content, frame);
 
   const change = useCallback(
-    (update: (view: View, content: Size, frame: Size) => View) =>
+    (update: (view: View, content: Content, frame: Size) => View) =>
       setStored((current) => {
-        const size = { width, height };
+        const size = { width, height, x: left, y: top, room, maxFit, maxScale };
         return update(current ? clampView(current, size, frame) : fitView(size, frame), size, frame);
       }),
-    [width, height, frame],
+    [width, height, left, top, room, maxFit, maxScale, frame],
   );
 
   useEffect(() => {
@@ -91,12 +97,14 @@ export function usePanZoom(content: Size, { stroke, onTap }: Options) {
     const at = pointIn(event);
     pointers.current.set(event.pointerId, { ...at, type: event.pointerType });
     if (known.length === 1) {
-      if (gesture.current === 'stroke') stroke?.cancel();
+      if (gesture.current === 'stroke') (grabbed.current ?? stroke)?.cancel();
       gesture.current = 'pinch';
       for (const id of pointers.current.keys()) capture(id);
       return;
     }
     start.current = at;
+    grabbed.current = null;
+    moved.current = false;
     if (event.button === 1) {
       event.preventDefault();
       gesture.current = 'pan';
@@ -106,6 +114,7 @@ export function usePanZoom(content: Size, { stroke, onTap }: Options) {
       capture(event.pointerId);
       stroke.start(toContent(view, at));
     } else {
+      grabbed.current = grab?.(event.target as Element) ?? null;
       gesture.current = 'undecided';
     }
   }
@@ -125,10 +134,18 @@ export function usePanZoom(content: Size, { stroke, onTap }: Options) {
       const dy = (at.y - before.y) / 2;
       change((v, c, f) => zoomAt({ ...v, x: v.x + dx, y: v.y + dy }, center, factor, c, f));
     } else if (gesture.current === 'stroke') {
-      stroke?.move(toContent(view, at));
+      (grabbed.current ?? stroke)?.move(toContent(view, at));
     } else if (gesture.current === 'pan') {
       change((v, c, f) => clampView({ ...v, x: v.x + at.x - before.x, y: v.y + at.y - before.y }, c, f));
     } else if (Math.hypot(at.x - start.current.x, at.y - start.current.y) > TAP_DISTANCE) {
+      moved.current = true;
+      if (grabbed.current) {
+        gesture.current = 'stroke';
+        capture(event.pointerId);
+        grabbed.current.start(toContent(view, start.current));
+        grabbed.current.move(toContent(view, at));
+        return;
+      }
       gesture.current = 'pan';
       capture(event.pointerId);
       const from = start.current;
@@ -144,8 +161,9 @@ export function usePanZoom(content: Size, { stroke, onTap }: Options) {
       return;
     }
     if (gesture.current === 'stroke') {
-      if (cancelled) stroke?.cancel();
-      else stroke?.end();
+      const handlers = grabbed.current ?? stroke;
+      if (cancelled) handlers?.cancel();
+      else handlers?.end();
     } else if (gesture.current === 'undecided' && !cancelled && !(event.target as Element).closest('button')) {
       onTap?.(toContent(view, pointIn(event)));
     }
@@ -156,6 +174,14 @@ export function usePanZoom(content: Size, { stroke, onTap }: Options) {
   const zoomBy = (factor: number) => change((v, c, f) => zoomAt(v, center, factor, c, f));
   const panBy = (dx: number, dy: number) => change((v, c, f) => clampView({ ...v, x: v.x + dx, y: v.y + dy }, c, f));
   const fit = () => setStored(null);
+  /** Keeps the view as it is, even if the content changes its size. */
+  const hold = () => setStored(view);
+  /** Content under a point of the window; null outside of the frame. */
+  const fromClient = (clientX: number, clientY: number): Point | null => {
+    const box = element?.getBoundingClientRect();
+    if (!box || clientX < box.left || clientX > box.right || clientY < box.top || clientY > box.bottom) return null;
+    return toContent(view, { x: clientX - box.left, y: clientY - box.top });
+  };
 
   function onKeyDown(event: KeyboardEvent) {
     // Buttons inside the frame (pins) have their own keys.
@@ -182,6 +208,12 @@ export function usePanZoom(content: Size, { stroke, onTap }: Options) {
     view,
     zoomBy,
     fit,
+    hold,
+    /** For the click that follows a drag: it is not a choice. */
+    wasMoved: () => moved.current,
+    fromClient,
+    /** Content in the middle of the frame. */
+    center: toContent(view, center),
     handlers: {
       onPointerDown,
       onPointerMove,

@@ -31,6 +31,7 @@ export function RecapView() {
   const { byId } = useCampaign();
   const session = useCurrentSession();
   const peekId = useUi((s) => s.peekId);
+  const openBoard = useUi((s) => s.openBoard);
   const peek = peekId ? byId.get(peekId) : undefined;
 
   if (!session) {
@@ -49,6 +50,9 @@ export function RecapView() {
           <div className="row recap__head">
             <span className="label">{t('recap.heading', { number: session.number })}</span>
             <SessionSelect allowNew={false} />
+            <button type="button" className="button button--small" onClick={() => openBoard()}>
+              {t('board.openBoard')}
+            </button>
           </div>
           <h2 id="recap-1">
             <label htmlFor="recap-previously">{t('recap.previously')}</label>

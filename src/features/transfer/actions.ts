@@ -59,11 +59,12 @@ export async function exportPackage(campaignId: Id): Promise<string[]> {
   return missing;
 }
 
-/** X5: exports a player package with the chosen entries and maps as a download. Returns paths of images that could not be found. */
+/** X5: exports a player package with the chosen entries, maps and board as a download. Returns paths of images that could not be found. */
 export async function exportPlayerPackage(
   campaignId: Id,
   chosenIds: readonly Id[],
   mapIds: readonly Id[] = [],
+  withBoard = false,
 ): Promise<string[]> {
   const folder = await getCampaignFolder(campaignId);
   if (folder && (await permissionOf(folder)) === 'prompt') await requestAccess(folder);
@@ -79,7 +80,7 @@ export async function exportPlayerPackage(
       rendered.push(map.id);
     } else missingMaps.push(...result.missing);
   }
-  const file = await buildPlayerPackageFile(campaignId, chosenIds, rendered);
+  const file = await buildPlayerPackageFile(campaignId, chosenIds, rendered, withBoard);
   const { zip, missing } = await buildPackage(file, campaignId, undefined, 'player', pictures);
   downloadBlob(
     new Blob([zip as BlobPart], { type: 'application/zip' }),

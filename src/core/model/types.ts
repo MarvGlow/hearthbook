@@ -102,6 +102,54 @@ export type FogStroke =
   /** points: x1, y1, x2, y2 …; radius is a share of the map's width. */
   | { kind: 'brush'; cover: boolean; radius: number; points: number[] };
 
+/** Stage 8: colors a relation can have; the theme turns them into values. */
+export const RELATION_COLORS = ['red', 'yellow', 'green', 'blue', 'violet'] as const;
+export type RelationColor = (typeof RELATION_COLORS)[number];
+
+/** Stage 8 (BN1): the one board of a campaign with entries as nodes and labeled relations. */
+export interface RelationBoard {
+  nodes: BoardNode[];
+  relations: Relation[];
+  /** BN10: saved filters. Positions are the same in every view. */
+  views: BoardView[];
+}
+
+/** An entry on the board; x and y are its center in board units (pixels at zoom 1), any sign. */
+export interface BoardNode {
+  entryId: Id;
+  x: number;
+  y: number;
+}
+
+/** BN3: a labeled line between two entries of the board. */
+export interface Relation {
+  id: Id;
+  from: Id;
+  to: Id;
+  /** e.g. "Vater von"; may be empty. */
+  label: string;
+  /** With an arrow from `from` to `to`. */
+  directed: boolean;
+  /** Missing: neutral. */
+  color?: RelationColor;
+}
+
+/** BN1: which nodes are shown. Empty lists and a missing entry filter nothing. */
+export interface BoardFilter {
+  /** One of these types. */
+  types: string[];
+  /** All of these tags, as in the entry list. */
+  tags: string[];
+  /** This entry and everything with a relation or a link to or from it. */
+  linkedTo?: Id;
+}
+
+export interface BoardView {
+  id: Id;
+  name: string;
+  filter: BoardFilter;
+}
+
 export interface Campaign {
   id: Id;
   name: string;
@@ -129,6 +177,8 @@ export interface Campaign {
   tables?: RandomTable[];
   /** Stage 7 (KA1): the maps of the campaign. */
   maps?: CampaignMap[];
+  /** Stage 8 (BN1): the relation board of the campaign. */
+  board?: RelationBoard;
 }
 
 /**

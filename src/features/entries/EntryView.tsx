@@ -263,7 +263,8 @@ function EntryFull({ entry }: { entry: KnownEntry }) {
   const [archiving, setArchiving] = useState(false);
   const mentioning = useBacklinks(entry.id);
   const onMaps = useMapMentions(entry.id);
-  const usage = [...mentioning.map((e) => e.name), ...onMaps.map((m) => t('maps.mention', { name: m.name }))];
+  const onBoard = campaign.board?.nodes.some((n) => n.entryId === entry.id) ?? false;
+  const usage = [...mentioning.map((e) => e.name), ...onMaps.map((m) => t('maps.mention', { name: m.name })), ...(onBoard ? [t('board.title')] : [])];
   const isLibrary = entry.container === 'library';
   const system = profile?.name ?? campaign.profileId;
 
