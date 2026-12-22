@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { ProfileIcon } from '../../../core/icons/Icon';
 import { formatModifier, isBlockEmpty, isBroken } from '../../../core/model/blocks';
 import type { BlockValue } from '../../../core/model/types';
 import type { BlockDef, ConditionDef } from '../../../core/profiles/types';
@@ -88,6 +89,7 @@ export function BlockView({ def, value, conditions, limit }: Props) {
             const condition = defs.get(item.key);
             return (
               <span key={item.key} className="chip chip--condition" title={condition ? lt(condition.short) : undefined}>
+                <ProfileIcon name={condition?.icon} />
                 {condition ? lt(condition.label) : item.key}
                 {condition?.maxLevel ? ` ${item.level}` : ''}
               </span>

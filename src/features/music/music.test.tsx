@@ -153,7 +153,7 @@ describe('at the table', () => {
     await waitFor(() => expect(audible()).toContain('hafen.mp3'));
     await userEvent.click(screen.getByRole('button', { name: 'Nachbereiten' }));
     expect(screen.getByRole('button', { name: 'Pause' })).toBeInTheDocument();
-    await userEvent.click(screen.getByRole('button', { name: /← Kampagnen/ }));
+    await userEvent.click(screen.getByRole('button', { name: 'Kampagnen' }));
     await waitFor(() => expect(audible()).toEqual([]));
   });
 });

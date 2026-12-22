@@ -396,8 +396,14 @@
   cursor: default;
 }
 
-.entry-list__chevron {
-  width: 12px;
+.entry-list__toggle > .icon {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+
+.entry-list__type {
+  color: var(--color-accent-text);
 }
 
 .mention-input {

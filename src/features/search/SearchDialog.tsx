@@ -1,5 +1,7 @@
 import { useId, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Icon } from '../../core/icons/Icon';
+import { typeIcon } from '../../core/icons/icons';
 import { glossaryTerms, ruleLinkUrl } from '../../core/profiles/glossary';
 import { typeLabel } from '../../core/profiles/registry';
 import { Dialog } from '../../core/ui/Dialog';
@@ -102,10 +104,13 @@ function SearchPanel({ onClose }: { onClose: () => void }) {
               onClick={() => choose(entry)}
               onMouseEnter={() => setActive(index)}
             >
-              <span className="search__name">{entry.name}</span>
-              <span className="muted small">
-                {typeLabel(profile, entry.type, i18n.language)}
-                {entry.container === 'library' ? ` · ${t('search.library')}` : ''}
+              <Icon name={typeIcon(entry.type)} className="icon--type" />
+              <span className="search__text">
+                <span className="search__name">{entry.name}</span>
+                <span className="muted small">
+                  {typeLabel(profile, entry.type, i18n.language)}
+                  {entry.container === 'library' ? ` · ${t('search.library')}` : ''}
+                </span>
               </span>
             </li>
           ))}
@@ -119,7 +124,7 @@ function SearchPanel({ onClose }: { onClose: () => void }) {
             const searchTerm = term ? term.termIn(link.language ?? i18n.language) : query.trim();
             return (
               <a key={link.urlTemplate} className="button button--small" href={ruleLinkUrl(link, searchTerm)} target="_blank" rel="noopener noreferrer">
-                {t('search.ruleSearch', { query: query.trim(), label: link.label })} ↗
+                {t('search.ruleSearch', { query: query.trim(), label: link.label })} <Icon name="external" />
               </a>
             );
           })}

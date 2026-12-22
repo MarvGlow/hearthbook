@@ -4,13 +4,30 @@
 
 .prepare-switch {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-2);
   margin-bottom: var(--space-3);
 }
 
-.prepare-switch > :last-child:nth-child(odd) {
-  grid-column: 1 / -1;
+/* Icon above the name, so six areas fit into two rows. */
+.prepare-switch > .button {
+  flex-direction: column;
+  gap: 2px;
+  min-height: 60px;
+  padding: 6px 2px;
+  font-size: 13px;
+  line-height: 1.15;
+}
+
+@media (min-width: 1001px) and (max-width: 1280px) {
+  .prepare-switch > .button {
+    font-size: 12px;
+  }
+}
+
+.prepare-switch .icon {
+  width: 20px;
+  height: 20px;
 }
 
 .session-select .select {

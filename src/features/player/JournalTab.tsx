@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Icon } from '../../core/icons/Icon';
 import { useCampaign } from '../campaign/CampaignContext';
 import { LinkText } from '../entries/LinkText';
 import { LinkTextField } from '../entries/LinkTextField';
@@ -43,7 +44,7 @@ function Quests() {
         title={t('common.remove')}
         onClick={() => void updateThread(campaign.id, quest.id, null)}
       >
-        ✕
+        <Icon name="close" />
       </button>
     </li>
   );

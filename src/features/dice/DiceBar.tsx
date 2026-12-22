@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Icon } from '../../core/icons/Icon';
 import {
   canApplyAdvantage,
   cryptoDie,
@@ -131,7 +132,7 @@ export function DiceBar({ inline = false, generators = false, lead }: { inline?:
               aria-pressed={mode === m}
               onClick={() => setMode((current) => (current === m ? null : m))}
             >
-              {t(`dice.${m}`)}
+              <Icon name={m === 'advantage' ? 'good' : 'bad'} /> {t(`dice.${m}`)}
             </button>
           ))}
         </div>
@@ -257,7 +258,7 @@ export function DiceBar({ inline = false, generators = false, lead }: { inline?:
       )}
       {generators && (
         <button type="button" className="button" onClick={() => useUi.getState().setGeneratorTab('loot')}>
-          {t('generators.open')}
+          <Icon name="sparkles" /> {t('generators.open')}
         </button>
       )}
     </section>

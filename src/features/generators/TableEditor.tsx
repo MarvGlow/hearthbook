@@ -1,5 +1,6 @@
 import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Icon } from '../../core/icons/Icon';
 import { parseFormula } from '../../core/dice/dice';
 import { newId } from '../../core/model/ids';
 import type { RandomTable, RandomTableRow } from '../../core/model/types';
@@ -186,7 +187,7 @@ export function TableEditor({ table, home, onDeleted }: Props) {
                   title={t('common.remove')}
                   onClick={() => change((tb) => ({ ...tb, rows: tb.rows.filter((r) => r.id !== row.id) }))}
                 >
-                  ✕
+                  <Icon name="close" />
                 </button>
                 {unknown.length > 0 && (
                   <span className="small tables__error tables__hint">{t('tables.unknown', { names: unknown.join(', ') })}</span>

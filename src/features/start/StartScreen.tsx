@@ -1,6 +1,8 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Icon } from '../../core/icons/Icon';
+import { isIconName } from '../../core/icons/icons';
 import { placeMenu } from '../../core/ui/menu';
 import { db } from '../../core/db/database';
 import type { CampaignRecord } from '../../core/db/types';
@@ -70,7 +72,7 @@ export function StartScreen({ onOpenSettings }: Props) {
     return (
       <li key={campaign.id} className="campaign-card panel">
         <span className="campaign-card__swatch" style={{ background: campaign.accent }} aria-hidden="true">
-          {campaign.name.charAt(0).toUpperCase()}
+          {isIconName(profile?.icon) ? <Icon name={profile.icon} /> : campaign.name.charAt(0).toUpperCase()}
         </span>
         <div className="campaign-card__text">
           <h3>{campaign.name}</h3>
@@ -88,17 +90,17 @@ export function StartScreen({ onOpenSettings }: Props) {
             <summary className="button button--small">{t('common.more')}</summary>
             <div className="menu__items panel">
               <button type="button" className="button button--small" onClick={() => setRenaming(campaign)}>
-                {t('common.rename')}
+                <Icon name="rename" /> {t('common.rename')}
               </button>
               <button
                 type="button"
                 className="button button--small"
                 onClick={() => void updateCampaign(campaign.id, { archived: campaign.archived ? 0 : 1 })}
               >
-                {campaign.archived ? t('start.restore') : t('start.archive')}
+                <Icon name={campaign.archived ? 'undo' : 'archive'} /> {campaign.archived ? t('start.restore') : t('start.archive')}
               </button>
               <button type="button" className="button button--small" onClick={() => setDeleting(campaign)}>
-                {t('common.delete')}
+                <Icon name="trash" /> {t('common.delete')}
               </button>
             </div>
           </details>
@@ -129,10 +131,10 @@ export function StartScreen({ onOpenSettings }: Props) {
           <ImportButton onImported={(id: Id) => openCampaign(id)} />
           <ImportButton variant="character" onImported={(id: Id) => openCampaign(id)} />
           <button type="button" className="button" onClick={() => setHelpOpen(true)}>
-            {t('transferHelp.open')}
+            <Icon name="help" /> {t('transferHelp.open')}
           </button>
           <button type="button" className="button" onClick={onOpenSettings}>
-            {t('header.settings')}
+            <Icon name="settings" /> {t('header.settings')}
           </button>
         </div>
       </header>
@@ -182,7 +184,7 @@ export function StartScreen({ onOpenSettings }: Props) {
                   {backupReminder && backupOverdue(c) && <strong className="start__overdue"> {t('start.backupOverdue')}</strong>}
                 </p>
                 <button type="button" className="button button--small" onClick={() => void backup(c)}>
-                  {t('start.backupNow')}
+                  <Icon name="save" /> {t('start.backupNow')}
                 </button>
               </div>
             ))}
@@ -197,7 +199,7 @@ export function StartScreen({ onOpenSettings }: Props) {
               <div key={l.id} className="row start__library">
                 <span>{t('start.libraryCount', { name: l.name, count: l.count })}</span>
                 <button type="button" className="button button--small" onClick={() => void backupLibrary(l.profileId)}>
-                  {t('start.exportLibrary')}
+                  <Icon name="export" /> {t('start.exportLibrary')}
                 </button>
               </div>
             ))}

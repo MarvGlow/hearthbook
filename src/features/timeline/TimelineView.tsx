@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Icon } from '../../core/icons/Icon';
 import { calendarReady, dateKey, formatDate, formatRange, hasDays } from '../../core/calendar/calendar';
 import type { GameDate, Id, TimelineEvent } from '../../core/model/types';
 import { buildEvent, buildTimeline, filterTimeline, itemsOn, wasPlayed, type Timeline, type TimelineItem } from '../../core/timeline/timeline';
@@ -77,7 +78,7 @@ export function TimelineSidebar() {
         {entryId ? (
           <button type="button" className="button button--small timeline-filter" title={t('timeline.filterClear')} onClick={() => setEntry(null)}>
             <span className="timeline-filter__name">{entry?.name ?? t('common.unknown')}</span>
-            <span aria-hidden="true">✕</span>
+            <Icon name="close" />
             <span className="visually-hidden">{t('timeline.filterClear')}</span>
           </button>
         ) : (
@@ -91,7 +92,7 @@ export function TimelineSidebar() {
         )}
       </section>
       <button type="button" className="button button--small" onClick={() => setSettings(true)}>
-        {t('calendar.settings')} …
+        <Icon name="settings" /> {t('calendar.settings')} …
       </button>
       <CalendarDialog open={settings} onClose={() => setSettings(false)} />
     </div>
@@ -281,7 +282,7 @@ function EventEditor({ event, suggestion }: { event: TimelineEvent; suggestion: 
           title={t('common.close')}
           onClick={() => useUi.getState().openEvent(null)}
         >
-          ✕
+          <Icon name="close" />
         </button>
       </header>
       <label className="field">

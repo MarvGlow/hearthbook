@@ -1,6 +1,7 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
+import { Icon } from '../../core/icons/Icon';
 import { create } from 'zustand';
 import { glossaryMatcher, glossaryTerms, ruleLinkUrl, type GlossarySegment, type ResolvedTerm } from '../../core/profiles/glossary';
 import type { SystemProfile } from '../../core/profiles/types';
@@ -155,7 +156,7 @@ function GlossaryPopover({ id, term, profile, anchor, onClose }: PopoverProps) {
       target="_blank"
       rel="noopener noreferrer"
     >
-      {profile.ruleLinks.length > 1 ? t('glossary.searchAt', { label: link.label }) : t('glossary.search')} ↗
+      {profile.ruleLinks.length > 1 ? t('glossary.searchAt', { label: link.label }) : t('glossary.search')} <Icon name="external" />
     </a>
   ));
 
@@ -178,7 +179,7 @@ function GlossaryPopover({ id, term, profile, anchor, onClose }: PopoverProps) {
           title={t('glossary.close')}
           onClick={() => onClose(true)}
         >
-          ✕
+          <Icon name="close" />
         </button>
       </div>
       {term.short && <p className="small">{term.short}</p>}

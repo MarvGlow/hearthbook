@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Icon } from '../../core/icons/Icon';
+import { typeIcon } from '../../core/icons/icons';
 import type { SessionRecord } from '../../core/db/types';
 import { newId } from '../../core/model/ids';
 import type { Id, LiveNote } from '../../core/model/types';
@@ -54,7 +56,7 @@ export function RecapView() {
             <span className="label">{t('recap.heading', { number: session.number })}</span>
             <SessionSelect allowNew={false} />
             <button type="button" className="button button--small" onClick={() => openBoard()}>
-              {t('board.openBoard')}
+              <Icon name="board" /> {t('board.openBoard')}
             </button>
           </div>
           <h2 id="recap-1">
@@ -114,7 +116,7 @@ function WorldChanges({ session }: { session: SessionRecord }) {
               )}
               <span className="muted small">
                 {' · '}
-                {entry ? typeLabel(profile, entry.type, i18n.language) : t('recap.looseHint')}
+                {entry && <Icon name={typeIcon(entry.type)} />} {entry ? typeLabel(profile, entry.type, i18n.language) : t('recap.looseHint')}
               </span>
             </h3>
             <ul className="plain-list">
@@ -190,7 +192,7 @@ function Events({ session }: { session: SessionRecord }) {
       <ul className="plain-list">
         {played.map((scene) => (
           <li key={scene.id}>
-            ✓ {t('recap.scenePlayed', { title: scene.title })}{' '}
+            <Icon name="check" /> {t('recap.scenePlayed', { title: scene.title })}{' '}
             <span className="muted small">
               {clockTime(scene.playedAt ?? '', i18n.language)} ·{' '}
               {t('recap.noteCount', { count: session.liveNotes.filter((n) => n.sceneId === scene.id).length })}
@@ -246,7 +248,7 @@ function Threads({ session }: { session: SessionRecord }) {
               title={t('common.remove')}
               onClick={() => void updateThread(campaign.id, thread.id, null)}
             >
-              ✕
+              <Icon name="close" />
             </button>
           </li>
         ))}
@@ -329,7 +331,7 @@ function NextTodos({ session }: { session: SessionRecord }) {
               title={t('common.remove')}
               onClick={() => void setTodos(session.id, (list) => list.filter((x) => x.id !== todo.id))}
             >
-              ✕
+              <Icon name="close" />
             </button>
           </li>
         ))}

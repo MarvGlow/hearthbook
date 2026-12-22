@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Icon } from '../../core/icons/Icon';
+import { typeIcon } from '../../core/icons/icons';
 import { getTemplate, typeLabel } from '../../core/profiles/registry';
 import { useLocalize } from '../../core/profiles/useLocalize';
 import { PromptDialog } from '../../core/ui/Dialog';
@@ -71,7 +73,10 @@ export function PeopleTab() {
         {otherGroups.length === 0 && <p className="empty-hint">{t('player.knownEmpty')}</p>}
         {otherGroups.map(([type, list]) => (
           <div key={type} className="stack">
-            <h3 className="label">{typeLabel(profile, type, i18n.language)}</h3>
+            <h3 className="label">
+              <Icon name={typeIcon(type)} />
+              {typeLabel(profile, type, i18n.language)}
+            </h3>
             <ul className="player-list">{list.map(row)}</ul>
           </div>
         ))}

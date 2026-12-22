@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Icon } from '../../core/icons/Icon';
 import type { MixedSound, MusicScene } from '../../core/model/types';
 import { useUi } from '../../core/ui/store';
 import { useCampaign } from '../campaign/CampaignContext';
@@ -59,7 +60,7 @@ export function MusicControl() {
         title={playing ? t('music.pause') : t('music.play')}
         onClick={() => (playing ? pause() : void play())}
       >
-        <PlayIcon playing={playing} />
+        <Icon name={playing ? 'pause' : 'play'} />
       </button>
       <button
         ref={toggle}
@@ -83,14 +84,6 @@ export function MusicControl() {
         </div>
       )}
     </div>
-  );
-}
-
-export function PlayIcon({ playing }: { playing: boolean }) {
-  return (
-    <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
-      {playing ? <path d="M3 2h4v12H3zM9 2h4v12H9z" /> : <path d="M4 2l10 6-10 6z" />}
-    </svg>
   );
 }
 

@@ -1,5 +1,6 @@
 import { useRef, useState, type PointerEvent, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Icon } from '../../core/icons/Icon';
 import { requestAccess } from '../../core/fs/folderAccess';
 import { addStroke, isCovered, rectBetween, roundPoint, type Rect } from '../../core/maps/maps';
 import { newId } from '../../core/model/ids';
@@ -221,7 +222,7 @@ export function MapWorkspace({ map, mode, renderCut, selectedPinId = null, onSel
           </div>
         )}
         <button type="button" className="button button--small map-tools__max" aria-pressed={maximized} onClick={() => setMaximized(!maximized)}>
-          {maximized ? t('maps.minimize') : t('maps.maximize')}
+          <Icon name={maximized ? 'minimize' : 'maximize'} /> {maximized ? t('maps.minimize') : t('maps.maximize')}
         </button>
       </div>
 
@@ -270,7 +271,7 @@ export function MapWorkspace({ map, mode, renderCut, selectedPinId = null, onSel
                 void saveFog(() => previous);
               }}
             >
-              {t('maps.undo')}
+              <Icon name="undo" /> {t('maps.undo')}
             </button>
           </div>
         </div>

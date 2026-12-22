@@ -1,5 +1,6 @@
-import { useId } from 'react';
+import { useId, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Icon } from '../../core/icons/Icon';
 import { MAX_MONTH_DAYS } from '../../core/calendar/calendar';
 import { CALENDAR_TEMPLATES, monthsFromTemplate } from '../../core/calendar/templates';
 import { newId } from '../../core/model/ids';
@@ -269,17 +270,17 @@ function NameList<T extends CalendarName>({ title, names, used, addLabel, build,
             {extra?.(item)}
             <span className="calendar-names__buttons">
               <RowButton label={t('sessions.moveUp', { name: item.name })} disabled={index === 0} onClick={() => move(item.id, -1)}>
-                ↑
+                <Icon name="up" />
               </RowButton>
               <RowButton label={t('sessions.moveDown', { name: item.name })} disabled={index === names.length - 1} onClick={() => move(item.id, 1)}>
-                ↓
+                <Icon name="down" />
               </RowButton>
               <RowButton
                 label={used.has(item.id) ? t('calendar.inUse', { name: item.name }) : t('calendar.remove', { name: item.name })}
                 disabled={used.has(item.id)}
                 onClick={() => onChange((list) => list.filter((n) => n.id !== item.id))}
               >
-                ✕
+                <Icon name="close" />
               </RowButton>
             </span>
           </li>
@@ -294,7 +295,7 @@ function NameList<T extends CalendarName>({ title, names, used, addLabel, build,
   );
 }
 
-function RowButton({ label, disabled, onClick, children }: { label: string; disabled: boolean; onClick: () => void; children: string }) {
+function RowButton({ label, disabled, onClick, children }: { label: string; disabled: boolean; onClick: () => void; children: ReactNode }) {
   return (
     <button type="button" className="button button--small button--ghost" aria-label={label} title={label} disabled={disabled} onClick={onClick}>
       {children}

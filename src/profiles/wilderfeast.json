@@ -1,8 +1,9 @@
 {
   "id": "wilderfeast",
   "name": "Wilderfeast",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "formatVersion": 1,
+  "icon": "utensils",
   "license": {
     "text": {
       "de": "Struktur und Begriffe für Wilderfeast nach dem Quickstart und den deutschen Charakterbögen. Kurztexte in eigenen Worten, keine Regeltexte; Monster und Werte trägst du selbst ein. Hearthbook ist kein offizielles Wilderfeast-Produkt.",
@@ -353,68 +354,106 @@
     "conditions": [
       {
         "key": "discordant",
+        "icon": "unlink",
         "label": {"de": "Uneinig", "en": "Discordant"},
         "short": {
           "de": "Gedanken und Instinkte liegen im Streit: Nachteil auf alle Proben, bis die Harmonie wieder über 0 steigt.",
           "en": "Thoughts and instincts clash: disadvantage on all tests until Harmony rises above 0."
-        }
+        },
+        "effects": [
+          {"area": "rolls", "tone": "bad", "text": {"de": "Alle Proben: Nachteil", "en": "All tests: disadvantage"}},
+          {"area": "other", "text": {"de": "Endet, wenn die Harmonie über 0 steigt", "en": "Ends when Harmony rises above 0"}}
+        ]
       },
       {
         "key": "exposed",
+        "icon": "shield-off",
         "label": {"de": "Enttarnt", "en": "Exposed"},
         "short": {
           "de": "Du erleidest doppelten Schaden; endet, wenn du abwehrst oder Schaden durch einen Angriff nimmst.",
           "en": "You take double damage; ends when you brace or take damage from an attack."
-        }
+        },
+        "effects": [
+          {"area": "damage", "tone": "bad", "text": {"de": "Doppelter Schaden", "en": "Double damage"}},
+          {"area": "other", "text": {"de": "Endet, wenn du abwehrst oder Schaden durch einen Angriff nimmst", "en": "Ends when you brace or take damage from an attack"}}
+        ]
       },
       {
         "key": "fatigued",
+        "icon": "battery-low",
         "label": {"de": "Erschöpft", "en": "Fatigued"},
         "short": {
           "de": "Maximale Kondition sinkt um 1 je Stufe; hebt sich mit Ausgeruht stufenweise auf.",
           "en": "Maximum stamina drops by 1 per level; cancels out with Rested level by level."
         },
-        "maxLevel": 10
+        "maxLevel": 10,
+        "effects": [
+          {"area": "damage", "tone": "bad", "text": {"de": "Maximale Kondition: −1 je Stufe", "en": "Maximum stamina: −1 per level"}},
+          {"area": "other", "text": {"de": "Hebt sich mit Ausgeruht stufenweise auf", "en": "Cancels out with Rested level by level"}}
+        ]
       },
       {
         "key": "frightened",
+        "icon": "scared",
         "label": {"de": "Verängstigt", "en": "Frightened"},
         "short": {
           "de": "Nach jeder Probe sinkt [A] um 1 je Stufe; mit 3 Kondition und einer Bekräftigung abschütteln.",
           "en": "After each test lower [A] by 1 per level; shake it off with 3 stamina and an Assurance."
         },
-        "maxLevel": 10
+        "maxLevel": 10,
+        "effects": [
+          {"area": "rolls", "tone": "bad", "text": {"de": "Nach jeder Probe [A]: −1 je Stufe", "en": "After each test [A]: −1 per level"}},
+          {"area": "other", "text": {"de": "3 Kondition und eine Bekräftigung schütteln den Zustand ab", "en": "3 stamina and an Assurance shake it off"}}
+        ]
       },
       {
         "key": "hidden",
+        "icon": "hat",
         "label": {"de": "Versteckt", "en": "Hidden"},
         "short": {
           "de": "Deine Angriffe mit Vorteil, Angriffe gegen dich mit Nachteil; du kannst nicht Ziel des Monsters werden. Endet nach deiner nächsten Probe.",
           "en": "Your attacks have advantage, attacks against you disadvantage; you can't become the monster's target. Ends after your next test."
-        }
+        },
+        "effects": [
+          {"area": "rolls", "tone": "good", "text": {"de": "Eigene Angriffe: Vorteil", "en": "Your attacks: advantage"}},
+          {"area": "target", "tone": "good", "text": {"de": "Nachteil für Angreifer", "en": "Attackers have disadvantage"}},
+          {"area": "target", "tone": "good", "text": {"de": "Kein Ziel für das Monster", "en": "Not a target for the monster"}},
+          {"area": "other", "text": {"de": "Endet nach deiner nächsten Probe", "en": "Ends after your next test"}}
+        ]
       },
       {
         "key": "rested",
+        "icon": "battery-full",
         "label": {"de": "Ausgeruht", "en": "Rested"},
         "short": {
           "de": "Maximale Kondition steigt um 1 je Stufe; hebt sich mit Erschöpft stufenweise auf.",
           "en": "Maximum stamina rises by 1 per level; cancels out with Fatigued level by level."
         },
-        "maxLevel": 10
+        "maxLevel": 10,
+        "effects": [
+          {"area": "damage", "tone": "good", "text": {"de": "Maximale Kondition: +1 je Stufe", "en": "Maximum stamina: +1 per level"}},
+          {"area": "other", "text": {"de": "Hebt sich mit Erschöpft stufenweise auf", "en": "Cancels out with Fatigued level by level"}}
+        ]
       },
       {
         "key": "wounded",
+        "icon": "bandage",
         "label": {"de": "Verletzt", "en": "Wounded"},
         "short": {
           "de": "Stufe 1: Zeichen von Schwäche. Stufe 2: keine Kondition mehr ausgeben. Stufe 3: am Ende – wer weitermacht, stirbt beim nächsten Schaden.",
           "en": "Level 1: signs of weakness. Level 2: can't spend stamina. Level 3: at your limit – pushing on means the next damage kills you."
         },
-        "maxLevel": 3
+        "maxLevel": 3,
+        "effects": [
+          {"area": "other", "tone": "bad", "text": {"de": "Zeichen von Schwäche", "en": "Signs of weakness"}},
+          {"area": "actions", "tone": "bad", "fromLevel": 2, "text": {"de": "Keine Kondition mehr ausgeben", "en": "Can't spend stamina"}},
+          {"area": "damage", "tone": "bad", "fromLevel": 3, "text": {"de": "Wer weitermacht, stirbt beim nächsten Schaden", "en": "Pushing on means the next damage kills you"}}
+        ]
       }
     ],
     "actions": [
       {
-        "key": "attack",
+        "key": "attack", "icon": "sword",
         "label": {"de": "Angriff", "en": "Attack"},
         "short": {
           "de": "Schlag oder Schuss mit einem Stil: Mächtig (2) [A]×2 Schaden, bei Fehlschlag enttarnt; Präzise (2) [A] Segment-Schaden; Schnell (1) [A] Schaden; Trickreich (1) [A] Segment-Schaden, bei Fehlschlag enttarnt. Jeder Angriff im Zug mit einem anderen Stil.",
@@ -423,19 +462,19 @@
         "cost": "1–2"
       },
       {
-        "key": "brace",
+        "key": "brace", "icon": "shield",
         "label": {"de": "Verteidigen", "en": "Brace"},
         "short": {"de": "Bis zu deinem nächsten Zug halbierst du jeden Schaden.", "en": "Until your next turn, halve all damage you take."},
         "cost": "2"
       },
       {
-        "key": "eat",
+        "key": "eat", "icon": "utensils",
         "label": {"de": "Essen", "en": "Eat"},
         "short": {"de": "Einen Snack aus der Speisekammer essen.", "en": "Eat a snack from your pantry."},
         "cost": "1"
       },
       {
-        "key": "improvise",
+        "key": "improvise", "icon": "lightbulb",
         "label": {"de": "Improvisieren", "en": "Improvise"},
         "short": {
           "de": "Etwas tun, das keine andere Option abdeckt; die Spielleitung legt Kosten und Probe fest.",
@@ -444,7 +483,7 @@
         "cost": "variabel"
       },
       {
-        "key": "move",
+        "key": "move", "icon": "person-running",
         "label": {"de": "Bewegen", "en": "Move"},
         "short": {
           "de": "Einen Schritt näher an das Monster oder weiter weg – oder dich einem Rudelmitglied auf 0 Schritten anschließen.",
@@ -453,7 +492,7 @@
         "cost": "1"
       },
       {
-        "key": "prepare",
+        "key": "prepare", "icon": "hourglass",
         "label": {"de": "Vorbereiten", "en": "Prepare"},
         "short": {
           "de": "Eine zusätzliche Aktion zu Beginn deines nächsten Zuges; einmal pro Zug.",
@@ -462,13 +501,13 @@
         "cost": "1"
       },
       {
-        "key": "taunt",
+        "key": "taunt", "icon": "megaphone",
         "label": {"de": "Provozieren", "en": "Taunt"},
         "short": {"de": "Innerhalb eines Schritts wirst du zum Ziel des Monsters.", "en": "Within 1 stride you become the monster's target."},
         "cost": "1"
       },
       {
-        "key": "help",
+        "key": "help", "icon": "hand-helping",
         "label": {"de": "Helfen", "en": "Help"},
         "short": {
           "de": "Im Zug eines anderen: beschreibe, wie eine Eigenschaft hilft, gib 1 Harmonie aus und gib Vorteil auf seine Probe.",
@@ -477,7 +516,7 @@
         "cost": "1 Harmonie"
       },
       {
-        "key": "useTrait",
+        "key": "useTrait", "icon": "sparkles",
         "label": {"de": "Eigenschaft nutzen", "en": "Use a Trait"},
         "short": {
           "de": "Kosten stehen bei der Eigenschaft: Aktionen, Erfolge, Kondition oder passiv.",

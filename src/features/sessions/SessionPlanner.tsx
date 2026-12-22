@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Icon } from '../../core/icons/Icon';
 import type { SessionRecord } from '../../core/db/types';
 import type { Scene } from '../../core/model/types';
 import { ConfirmDialog } from '../../core/ui/Dialog';
@@ -101,7 +102,7 @@ export function SessionSidebar() {
                     disabled={index === 0}
                     onClick={() => void moveScene(session.id, scene.id, -1)}
                   >
-                    ↑
+                    <Icon name="up" />
                   </button>
                   <button
                     type="button"
@@ -111,7 +112,7 @@ export function SessionSidebar() {
                     disabled={index === session.scenes.length - 1}
                     onClick={() => void moveScene(session.id, scene.id, 1)}
                   >
-                    ↓
+                    <Icon name="down" />
                   </button>
                 </span>
               </li>
@@ -255,7 +256,7 @@ function ScenePlan({ session, scene }: { session: SessionRecord; scene: Scene })
                 title={t('sessions.unpin', { name: entry.name })}
                 onClick={() => void unpinEntry(session.id, scene.id, entry.id)}
               >
-                ✕
+                <Icon name="close" />
               </button>
             </li>
           ))}
@@ -323,7 +324,7 @@ export function SessionContext() {
           <ul className="plain-list small">
             {todos.map((todo) => (
               <li key={todo.id} className={todo.done ? 'muted' : undefined}>
-                {todo.done ? '✓ ' : '• '}
+                {todo.done ? <Icon name="check" /> : '•'}{' '}
                 <LinkText text={todo.text} />
               </li>
             ))}

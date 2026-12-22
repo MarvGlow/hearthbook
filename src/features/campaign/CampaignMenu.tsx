@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Icon } from '../../core/icons/Icon';
 import { placeMenu } from '../../core/ui/menu';
 import { getRootHandle, pickDirectory, requestAccess, saveHandle, supportsFolderAccess } from '../../core/fs/folderAccess';
 import { toast } from '../../core/ui/toast';
@@ -47,7 +48,9 @@ export function CampaignMenu({ onOpenSettings, onChangeCharacter }: Props) {
   return (
     <>
       <details ref={details} className="menu" onToggle={placeMenu}>
-        <summary className="button">{t('header.campaignMenu')}</summary>
+        <summary className="button">
+          <Icon name="menu" /> {t('header.campaignMenu')}
+        </summary>
         <div className="menu__items panel">
           <button
             type="button"
@@ -62,7 +65,7 @@ export function CampaignMenu({ onOpenSettings, onChangeCharacter }: Props) {
               }
             }}
           >
-            {t('backup.saveFile')}
+            <Icon name="save" /> {t('backup.saveFile')}
           </button>
           <button
             type="button"
@@ -77,7 +80,7 @@ export function CampaignMenu({ onOpenSettings, onChangeCharacter }: Props) {
               }
             }}
           >
-            {t('backup.exportPackage')}
+            <Icon name="package" /> {t('backup.exportPackage')}
           </button>
           {!isPlayer && (
             <button
@@ -88,7 +91,7 @@ export function CampaignMenu({ onOpenSettings, onChangeCharacter }: Props) {
                 setPackageOpen(true);
               }}
             >
-              {t('playerPackage.menu')}
+              <Icon name="people" /> {t('playerPackage.menu')}
             </button>
           )}
           {!isPlayer && (
@@ -100,7 +103,7 @@ export function CampaignMenu({ onOpenSettings, onChangeCharacter }: Props) {
                 cardInput.current?.click();
               }}
             >
-              {t('start.importCharacter')}
+              <Icon name="character" /> {t('start.importCharacter')}
             </button>
           )}
           {isPlayer && campaign.characterId && (
@@ -121,7 +124,7 @@ export function CampaignMenu({ onOpenSettings, onChangeCharacter }: Props) {
                 }
               }}
             >
-              {t('characterCard.export')}
+              <Icon name="character" /> {t('characterCard.export')}
             </button>
           )}
           <button
@@ -132,7 +135,7 @@ export function CampaignMenu({ onOpenSettings, onChangeCharacter }: Props) {
               setHelpOpen(true);
             }}
           >
-            {t('transferHelp.open')}
+            <Icon name="help" /> {t('transferHelp.open')}
           </button>
           {isPlayer && onChangeCharacter && (
             <button
@@ -143,7 +146,7 @@ export function CampaignMenu({ onOpenSettings, onChangeCharacter }: Props) {
                 onChangeCharacter();
               }}
             >
-              {t('player.changeCharacter')}
+              <Icon name="people" /> {t('player.changeCharacter')}
             </button>
           )}
           {supportsFolderAccess() && (
@@ -165,7 +168,7 @@ export function CampaignMenu({ onOpenSettings, onChangeCharacter }: Props) {
                 }
               }}
             >
-              {t('backup.chooseFolder')}
+              <Icon name="folder" /> {t('backup.chooseFolder')}
             </button>
           )}
           {supportsFolderAccess() && (
@@ -181,7 +184,7 @@ export function CampaignMenu({ onOpenSettings, onChangeCharacter }: Props) {
               onOpenSettings();
             }}
           >
-            {t('header.settings')}
+            <Icon name="settings" /> {t('header.settings')}
           </button>
         </div>
       </details>

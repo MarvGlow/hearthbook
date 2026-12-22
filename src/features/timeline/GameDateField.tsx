@@ -1,5 +1,6 @@
 import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Icon } from '../../core/icons/Icon';
 import { dateFromParts, dayParts, firstDate } from '../../core/calendar/calendar';
 import type { CampaignCalendar, GameDate } from '../../core/model/types';
 import { DraftInput } from '../entries/blocks/DraftInput';
@@ -27,7 +28,7 @@ export function GameDateField({ label, calendar, value, suggestion, onChange, on
         </span>
         {value && onClear && (
           <button type="button" className="button button--small button--ghost" aria-label={t('calendar.clearDate')} title={t('calendar.clearDate')} onClick={onClear}>
-            ✕
+            <Icon name="close" />
           </button>
         )}
       </div>
