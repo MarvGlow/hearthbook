@@ -92,6 +92,7 @@ Titel, Aktionen (Neue Kampagne, Paket importieren, Charakter-Karte importieren, 
 
 - Vorbereiten: links Einträge, die noch nicht im Netz sind (ziehen oder antippen), daneben über zwei Spalten das Netz. Zwei Werkzeuge: **Anordnen** (Einträge ziehen, antippen öffnet ein kleines Feld) und **Verbinden** (vom einen zum anderen ziehen oder beide antippen). Danach Beschriftung, Farbe und Richtung.
 - Werkzeuge, Ansichten („Alles“ zuerst), Filter und @-Verknüpfungen stehen in einer Zeile über dem Netz. Der Filter klappt **über** dem Netz auf und nimmt ihm keine Höhe; zugeklappt zeigt der Knopf, wie viele Filter aktiv sind. Ein `*` zeigt, dass der Filter von der gespeicherten Ansicht abweicht.
+- Spielermodus: „+ Eintrag“ in der Zeile über dem Netz öffnet die Liste direkt neben dem Netz (auf dem Handy darüber), auch wenn das Netz das Fenster füllt. Bei leerem Netz ist sie von Anfang an offen; beim Verbinden macht sie dem Netz Platz.
 - Am Tisch ein Knopf „Beziehungsnetz“: ansehen, filtern, Ansicht wechseln, Eintrag als Vorschau öffnen. Nichts lässt sich verändern.
 - Nachbereiten: Knopf „Beziehungsnetz öffnen“ führt zum bearbeitbaren Netz.
 - Zoom und Verschieben wie bei Karten. Auf einem Eintrag verschieben die Pfeiltasten den Eintrag.

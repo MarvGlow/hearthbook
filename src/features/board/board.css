@@ -202,6 +202,32 @@ button.board-label {
   height: auto;
 }
 
+.board-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: var(--space-3);
+}
+
+/* Player mode: the entries to add, as high as the board. The list scrolls and never makes the board higher. */
+.board-side {
+  flex: 0 0 220px;
+  contain: size;
+  overflow-y: auto;
+}
+
+@media (max-width: 600px) {
+  .board-body {
+    flex-direction: column;
+  }
+
+  .board-side {
+    flex: none;
+    contain: none;
+    max-height: 212px;
+  }
+}
+
 .board-filter-host {
   display: contents;
 }

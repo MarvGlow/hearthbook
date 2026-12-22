@@ -244,4 +244,25 @@ describe('board view', () => {
     await userEvent.click(screen.getByRole('button', { name: '← Zurück' }));
     expect(await screen.findByRole('region', { name: 'Eintrag im Netz' })).toHaveTextContent('@Brom');
   });
+
+  it('offers the entries next to an empty board in player mode', async () => {
+    const campaign = await createCampaign({ name: 'Die Nebelküste', profileId: 'dnd-2024', role: 'player' });
+    const runa = await createCharacter(campaign.id, dnd, 'Runa');
+    useUi.getState().openCampaign(campaign.id);
+    render(<App notice={false} />);
+    await userEvent.click(await screen.findByRole('button', { name: 'Netz' }));
+    const workspace = (await frame()).closest<HTMLElement>('.board')!;
+    await userEvent.click(within(workspace).getByRole('button', { name: '„Runa“ aufs Netz setzen' }));
+    await userEvent.type(within(workspace).getByRole('searchbox', { name: /Eintrag suchen oder/ }), 'Der Fremde{Enter}');
+    await waitFor(async () => expect((await boardOf(campaign.id)).nodes).toHaveLength(2));
+    expect((await boardOf(campaign.id)).nodes[0]!.entryId).toBe(runa);
+
+    await userEvent.click(within(workspace).getByRole('button', { name: 'Liste schließen' }));
+    expect(screen.queryByRole('searchbox', { name: /Eintrag suchen oder/ })).not.toBeInTheDocument();
+    await userEvent.click(within(workspace).getByRole('button', { name: '+ Eintrag' }));
+    expect(within(workspace).getByRole('searchbox', { name: /Eintrag suchen oder/ })).toBeInTheDocument();
+    // Connecting needs the room.
+    await userEvent.click(within(workspace).getByRole('button', { name: 'Verbinden' }));
+    expect(screen.queryByRole('searchbox', { name: /Eintrag suchen oder/ })).not.toBeInTheDocument();
+  });
 });
