@@ -27,6 +27,7 @@ Dunkles Design ist Standard, helles Design wählbar. Werte für Dunkel (aus dem 
 | Aktiv-Hintergrund (Auswahl) | `#3a3222` |
 
 - Kontrast mindestens 4.5:1 für Text, auch für kleine graue Beschriftungen.
+- Links, Rahmen und die Auswahl tragen die **Farbe der Kampagne**. Als Text wird sie so weit aufgehellt (hell: abgedunkelt), bis sie auf jeder Fläche gut lesbar ist; der Auswahl-Hintergrund ist mit ihr getönt. Der Wert in der Tabelle gilt nur ohne Kampagne.
 - Farben, die unterschieden werden müssen, unterscheiden sich auch in der Helligkeit.
 - Glossar-Begriffe bekommen pro Art eine Farbe aus dem Profil (z. B. Zustände, Styles, Skills), nur als Textfarbe oder dezente Unterstreichung.
 - Helles Design: dieselben Rollen, eigene Werte; in Stufe 0 festlegen.
@@ -75,17 +76,18 @@ Dunkles Design ist Standard, helles Design wählbar. Werte für Dunkel (aus dem 
 
 - Der **Phasen-Umschalter** (Vorbereiten · Am Tisch · Nachbereiten) bestimmt, was Mitte und rechts zeigen.
 - Die Kopfleiste bleibt ab 1001 px (iPad quer) Breite in einer Zeile; lange Kampagnennamen werden gekürzt, nicht die Knöpfe umgebrochen.
+- Das **Menü** rechts oben ist gegliedert: Sichern, Weitergeben, darunter Einstellungen.
 - Spalten brechen bei schmalen Fenstern um (Inhalt zuerst).
 
 ### Startbildschirm
 
-Titel, Aktionen (Neue Kampagne, Paket importieren, Charakter-Karte importieren, Export und Import erklärt, Einstellungen), Kampagnenliste als Karten mit Farbfeld, System, Modus, Stand und „Öffnen“. Rechts: Sicherung (hervorgehoben, wenn älter als 7 Tage), Bibliotheken, Systemprofile.
+Titel, Aktionen (Neue Kampagne, Paket importieren, Charakter-Karte importieren, Export und Import erklärt, Einstellungen), Kampagnenliste als Karten mit Farbfeld, System, Modus, Stand, letzter Sicherung (hervorgehoben, wenn älter als 7 Tage) und „Öffnen“; „Jetzt sichern“ steht unter „Mehr“. Rechts: „Alle sichern“, Bibliotheken, Systemprofile.
 
 ### Vorbereiten
 
-- Links: Reiter **Welt** (neuer Eintrag, Filter, Liste nach Typ gruppiert) und **Sitzung planen** (Szenenliste) und **Karten** (Kartenliste, neue Karte) und **Netz** (Einträge hinzufügen) und **Musik** (Musik-Szenen) und **Zeitleiste** (Liste oder Monat, neues Ereignis, Filter, Zeitrechnung).
+- Links: Bereich **Welt** mit den Reitern Einträge, Archiv, Bibliothek (neuer Eintrag und Generatoren in einer Zeile, Suchfeld, Liste nach Typ gruppiert; Typ, Sortierung und Tags hinter dem Knopf „Filter“, der zeigt, wie viele aktiv sind) und **Sitzung planen** (Szenenliste) und **Karten** (Kartenliste, neue Karte) und **Netz** (Einträge hinzufügen) und **Musik** (Musik-Szenen) und **Zeitleiste** (Liste oder Monat, neues Ereignis, Filter, Zeitrechnung).
 - Mitte: Eintrag mit Name (direkt umbenennbar), Typ, Kennzahl, Umschalter für die Detailstufe, Bild, Text, Bausteine, Meisternotiz, Verlauf, Archivieren.
-- Rechts: Verknüpft mit, Erwähnt in, systemspezifische Helfer (z. B. Begegnungsrechner bei Kreaturen).
+- Rechts: Verknüpft mit, Erwähnt in (eine Zeile je Szene, auch wenn der Eintrag im Plan steht und angepinnt ist), systemspezifische Helfer (z. B. Begegnungsrechner bei Kreaturen).
 
 ### Am Tisch
 
@@ -134,7 +136,12 @@ Sechs nummerierte Abschnitte: links Rückblick, Änderungen an der Welt, Ereigni
 
 ### Spielermodus
 
-Eine Spalte (max. ca. 620 px breit), große Flächen, Navigation unten (Charakter, Tagebuch, Personen, Netz, Karten falls vorhanden, Würfel). Oben Ressourcen, darunter Aktions-Tracker und Handlungskarten.
+Eine Spalte (max. ca. 620 px breit), große Flächen, Navigation unten (Charakter, Tagebuch, Personen, Netz, Karten falls vorhanden, Würfel).
+
+- Der Charakter hat zwei Ansichten: **Spielen** (Ressourcen, Schnellwerte, Zustände, Aktions-Tracker, Handlungskarten, eigene Angriffe und Fähigkeiten zum Lesen) und **Bogen** (alles zum Ausfüllen).
+- Im Bogen lässt sich jeder Abschnitt einklappen. Leere sind anfangs zu und tragen das Wort „leer“; das Gerät merkt sich, was offen ist.
+- Solange die Haupt-Ressource kein Maximum hat, steht oben „Maximum eintragen“ statt der Knöpfe.
+- Unter dem Charakter bleibt eine schmale Würfelleiste stehen. Auf dem Handy zeigt sie nur Würfel und Ergebnis; Vorteil, Formeln und Verlauf stehen im Reiter „Würfel“.
 
 ## Detailstufen
 

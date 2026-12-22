@@ -31,11 +31,11 @@ import './entries.css';
 export function EntryView({ entry }: { entry: KnownEntry }) {
   const { t, i18n } = useTranslation();
   const lt = useLocalize();
-  const { profile } = useCampaign();
+  const { profile, byId } = useCampaign();
   const level = useUi((s) => s.detailLevel);
   const setLevel = useUi((s) => s.setDetailLevel);
   const template = getTemplate(profile, entry.type);
-  const facts = cardFieldTexts(entry, template, lt);
+  const facts = cardFieldTexts(entry, template, lt, (id) => byId.get(id)?.name);
   const editable = level === 'full';
 
   return (

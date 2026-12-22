@@ -31,7 +31,7 @@ Jede Anforderung hat eine ID, eine Priorität und die Ausbaustufe, in der sie ge
 | S2 | Neue Kampagne: Name, System (Profil), Modus Meister/Spieler, Kampagnenordner wählen oder anlegen | Muss | 1 |
 | S3 | Kampagne öffnen, umbenennen, archivieren, löschen (mit Bestätigung) | Muss | 1 |
 | S4 | Import: Kampagnendatei, Paket (ZIP), Charakter-Karte | Muss | 1 (Charakter-Karte: 4) |
-| S5 | Bereich „Sicherung“: letzte Sicherung je Kampagne, Knopf „Jetzt sichern“ | Muss | 1 |
+| S5 | Letzte Sicherung in jeder Kampagnenkarte, dort „Jetzt sichern“; daneben „Alle sichern“ | Muss | 1 |
 | S6 | Bereich „Bibliotheken“: Bibliothek je System mit Anzahl der Einträge | Muss | 1 |
 | S7 | Bereich „Systemprofile“: installierte Profile anzeigen | Muss | 1 |
 | S8 | Einstellungen: Sprache, Hell/Dunkel, Hearthbook-Ordner, Erinnerung an Sicherungen | Muss | 1 |

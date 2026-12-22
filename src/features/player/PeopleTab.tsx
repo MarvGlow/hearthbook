@@ -33,7 +33,7 @@ export function PeopleTab() {
   const nameOf = (id: string) => byId.get(id)?.name;
 
   const row = (entry: KnownEntry) => {
-    const facts = cardFieldTexts(entry, getTemplate(profile, entry.type), lt);
+    const facts = cardFieldTexts(entry, getTemplate(profile, entry.type), lt, nameOf);
     const note = plainText(entry.gmNote, nameOf).trim();
     return (
       <li key={entry.id}>

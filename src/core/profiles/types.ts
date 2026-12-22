@@ -23,6 +23,8 @@ export interface BlockDef {
   repeatable?: boolean;
   /** Text of the add button, e.g. "Technik hinzufügen" instead of the generic "Fähigkeit hinzufügen". */
   addLabel?: LocalizedText;
+  /** Resources: fixed items at 0 of 0 are folded away behind a button (spell slots of levels the character does not have). */
+  foldEmpty?: boolean;
   /** Resources (stage 5, Wilderfeast parts): each item has a text that shows once it is broken (at 0). */
   brokenText?: boolean;
   /** Resources (stage 5): false keeps the block out of the combat tracker (e.g. spell slots, hit dice). */

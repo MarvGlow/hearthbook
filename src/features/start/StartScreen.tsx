@@ -63,6 +63,21 @@ export function StartScreen({ onOpenSettings }: Props) {
     }
   }
 
+  /** S5: all active campaigns one after the other; one that fails does not stop the rest. */
+  async function backupAll() {
+    const failed: string[] = [];
+    for (const campaign of active) {
+      try {
+        await saveCampaignFile(campaign.id);
+      } catch {
+        failed.push(campaign.name);
+      }
+    }
+    const saved = active.length - failed.length;
+    if (saved > 0) toast(t('start.backupAllDone', { count: saved }));
+    if (failed.length > 0) toast(t('start.backupAllFailed', { names: failed.join(', ') }), 'error');
+  }
+
   async function backupLibrary(profileId: string) {
     try {
       const result = await exportLibrary(profileId);
@@ -80,8 +95,9 @@ export function StartScreen({ onOpenSettings }: Props) {
     const number = lastSession?.get(campaign.id);
     // Players keep a journal, not sessions.
     const session = campaign.role === 'gm' && lastSession ? (number ? t('sessions.sessionN', { number }) : t('start.noSession')) : '';
+    const overdue = !campaign.archived && backupReminder && backupOverdue(campaign);
     return (
-      <li key={campaign.id} className="campaign-card panel">
+      <li key={campaign.id} className={`campaign-card panel${overdue ? ' campaign-card--overdue' : ''}`}>
         <span className="campaign-card__swatch" style={{ background: campaign.accent }} aria-hidden="true">
           {isIconName(profile?.icon) ? <Icon name={profile.icon} /> : campaign.name.charAt(0).toUpperCase()}
         </span>
@@ -90,11 +106,21 @@ export function StartScreen({ onOpenSettings }: Props) {
           <p className="muted small">
             {[profile?.name ?? campaign.profileId, t(`role.${campaign.role}`), session, opened].filter(Boolean).join(' · ')}
           </p>
+          <p className={`small campaign-card__backup${overdue ? ' campaign-card__backup--overdue' : ' muted'}`}>
+            <Icon name="save" />
+            {campaign.lastBackupAt
+              ? t('start.backupAgo', { when: relativeTime(campaign.lastBackupAt, language) })
+              : t('start.backupNever')}
+            {overdue && campaign.lastBackupAt ? ` · ${t('start.backupOverdue')}` : ''}
+          </p>
         </div>
         <div className="campaign-card__actions">
           <details className="menu" onToggle={onMenuToggle}>
             <summary className="button button--small">{t('common.more')}</summary>
             <div className="menu__items panel">
+              <button type="button" className="button button--small" onClick={() => void backup(campaign)}>
+                <Icon name="save" /> {t('start.backupNow')}
+              </button>
               <button type="button" className="button button--small" onClick={() => setRenaming(campaign)}>
                 <Icon name="rename" /> {t('common.rename')}
               </button>
@@ -174,26 +200,21 @@ export function StartScreen({ onOpenSettings }: Props) {
 
         <aside className="stack">
           <section
-            className={`panel stack start__backup${active.some((c) => backupReminder && backupOverdue(c)) ? ' start__backup--overdue' : ''}`}
+            className="panel stack"
             aria-labelledby="backup-title"
           >
             <h2 id="backup-title" className="label">
               {t('start.backup')}
             </h2>
             {active.length === 0 && <p className="muted">{t('start.backupNone')}</p>}
-            {active.map((c) => (
-              <div key={c.id} className="stack start__backup-item">
-                <p>
-                  {c.lastBackupAt
-                    ? t('start.backupAgo', { name: c.name, when: relativeTime(c.lastBackupAt, language) })
-                    : t('start.backupNever', { name: c.name })}
-                  {backupReminder && backupOverdue(c) && <strong className="start__overdue"> {t('start.backupOverdue')}</strong>}
-                </p>
-                <button type="button" className="button button--small" onClick={() => void backup(c)}>
-                  <Icon name="save" /> {t('start.backupNow')}
+            {active.length > 0 && (
+              <>
+                <button type="button" className="button" onClick={() => void backupAll()}>
+                  <Icon name="save" /> {t('start.backupAll')}
                 </button>
-              </div>
-            ))}
+                <p className="muted small">{t('start.backupAllHint')}</p>
+              </>
+            )}
           </section>
 
           <section className="panel stack" aria-labelledby="libraries-title">

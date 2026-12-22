@@ -38,8 +38,14 @@ function prefersReducedMotion(): boolean {
  * `inline`: inside a panel instead of fixed at the bottom (player mode, SP6).
  * `generators`: button for loot, people and random tables (game master, ZG5).
  * `lead`: what stands before the dice in the same row (music, MU3).
+ * `compact`: one slim row with the dice of the system and the last result (player mode, below the character).
  */
-export function DiceBar({ inline = false, generators = false, lead }: { inline?: boolean; generators?: boolean; lead?: ReactNode } = {}) {
+export function DiceBar({
+  inline = false,
+  generators = false,
+  compact = false,
+  lead,
+}: { inline?: boolean; generators?: boolean; compact?: boolean; lead?: ReactNode } = {}) {
   const { t, i18n } = useTranslation();
   const { profile } = useCampaign();
   const rolls = useUi((s) => s.rolls);
@@ -113,15 +119,18 @@ export function DiceBar({ inline = false, generators = false, lead }: { inline?:
   };
 
   return (
-    <section className={inline ? 'dice-bar dice-bar--inline' : 'dice-bar panel'} aria-label={t('dice.bar')}>
+    <section className={inline ? 'dice-bar dice-bar--inline' : `dice-bar panel${compact ? ' dice-bar--compact' : ''}`} aria-label={t('dice.bar')}>
       {lead}
-      <div className="row dice-bar__quick" role="group" aria-label={t('dice.quick')}>
-        {quick.map((die) => (
-          <button key={die} type="button" className="button" onClick={() => rollFormula(die)}>
-            {localizeDie(die, i18n.language)}
-          </button>
-        ))}
-      </div>
+      {/* Compact: systems with a dice pool roll the pool, the single dice stay on the dice tab. */}
+      {!(compact && pool) && (
+        <div className="row dice-bar__quick" role="group" aria-label={t('dice.quick')}>
+          {quick.map((die) => (
+            <button key={die} type="button" className="button" onClick={() => rollFormula(die)}>
+              {localizeDie(die, i18n.language)}
+            </button>
+          ))}
+        </div>
+      )}
       {advantageDie && (
         <div className="row dice-bar__mode" role="group" aria-label={t('dice.modeGroup', { die: localizeDie(advantageDie, i18n.language) })}>
           {(['advantage', 'disadvantage'] as const).map((m) => (
@@ -183,35 +192,37 @@ export function DiceBar({ inline = false, generators = false, lead }: { inline?:
           <span className="muted small dice-bar__success-on">{t('dice.successOn', { value: pool.successOn })}</span>
         </form>
       )}
-      <form
-        className="dice-bar__formula"
-        onSubmit={(event) => {
-          event.preventDefault();
-          if (rollFormula(formula)) setError(false);
-          else setError(true);
-        }}
-      >
-        <label className="visually-hidden" htmlFor={formulaId}>
-          {t('dice.formula')}
-        </label>
-        <input
-          id={formulaId}
-          className="input"
-          value={formula}
-          placeholder={t('dice.formulaPlaceholder')}
-          aria-invalid={error || undefined}
-          aria-describedby={error ? `${formulaId}-error` : undefined}
-          autoComplete="off"
-          spellCheck={false}
-          onChange={(event) => {
-            setFormula(event.target.value);
-            setError(false);
+      {!compact && (
+        <form
+          className="dice-bar__formula"
+          onSubmit={(event) => {
+            event.preventDefault();
+            if (rollFormula(formula)) setError(false);
+            else setError(true);
           }}
-        />
-        <button type="submit" className="button button--primary">
-          {t('dice.roll')}
-        </button>
-      </form>
+        >
+          <label className="visually-hidden" htmlFor={formulaId}>
+            {t('dice.formula')}
+          </label>
+          <input
+            id={formulaId}
+            className="input"
+            value={formula}
+            placeholder={t('dice.formulaPlaceholder')}
+            aria-invalid={error || undefined}
+            aria-describedby={error ? `${formulaId}-error` : undefined}
+            autoComplete="off"
+            spellCheck={false}
+            onChange={(event) => {
+              setFormula(event.target.value);
+              setError(false);
+            }}
+          />
+          <button type="submit" className="button button--primary">
+            {t('dice.roll')}
+          </button>
+        </form>
+      )}
       <div className="dice-bar__result" aria-live="polite" aria-atomic="true">
         {rolling !== null ? (
           <span className="dice-bar__total dice-bar__total--rolling" aria-hidden="true">
@@ -233,7 +244,7 @@ export function DiceBar({ inline = false, generators = false, lead }: { inline?:
           <span className="muted small">{t('dice.noRolls')}</span>
         )}
       </div>
-      {rolls.length > 1 && (
+      {!compact && rolls.length > 1 && (
         <div className="dice-bar__history">
           <button
             type="button"

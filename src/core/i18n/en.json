@@ -31,7 +31,9 @@
     "searchPlaceholder": "Search everything … Ctrl+K",
     "back": "Back (Alt+←)",
     "forward": "Forward (Alt+→)",
-    "campaignMenu": "Campaign"
+    "campaignMenu": "Menu",
+    "menuBackup": "Back up",
+    "menuShare": "Pass on"
   },
   "phase": {
     "label": "Phase",
@@ -65,10 +67,15 @@
     "neverOpened": "not opened yet",
     "openedAgo": "last opened {{when}}",
     "backup": "Backup",
-    "backupNever": "“{{name}}” has never been backed up.",
-    "backupAgo": "“{{name}}”: last backup {{when}}.",
-    "backupOverdue": "Older than 7 days – please back up.",
+    "backupNever": "Never backed up",
+    "backupAgo": "Backed up {{when}}",
+    "backupOverdue": "older than 7 days",
     "backupNow": "Back up now",
+    "backupAll": "Back up all",
+    "backupAllHint": "Each campaign shows its last backup. To back up just one, use “More” there.",
+    "backupAllDone_one": "{{count}} campaign backed up.",
+    "backupAllDone_other": "{{count}} campaigns backed up.",
+    "backupAllFailed": "Not backed up: {{names}}. Try them one by one with “More”.",
     "backupNone": "No campaign to back up yet.",
     "libraries": "Libraries",
     "libraryCount_one": "{{name}} · {{count}} entry",
@@ -97,6 +104,7 @@
     "folder": "Campaign folder",
     "folderInRoot": "Create in the Hearthbook folder: {{path}}",
     "folderPick": "Choose existing folder …",
+    "folderPickOther": "Choose another folder …",
     "folderPicked": "Chosen: {{name}}",
     "folderLater": "Choose later",
     "folderNoRoot": "Tip: choose your Hearthbook folder in the settings, then the app creates campaign folders for you.",
@@ -148,11 +156,13 @@
     "dismiss": "Dismiss"
   },
   "entries": {
-    "world": "World",
+    "world": "Entries",
     "archive": "Archive",
     "library": "Library",
     "newEntry": "+ New entry",
     "filter": "Filter list …",
+    "filterToggle": "Filter",
+    "filterReset": "Clear filter",
     "filterType": "Type",
     "allTypes": "All types",
     "sort": "Sort",
@@ -240,6 +250,7 @@
     "howNew": "New names after @ become empty entries (note) that you can fill in later.",
     "createHint": "↓ and Enter to create",
     "planMention": "Plan: {{scene}} (session {{number}})",
+    "sceneMention": "Plan and pinned: {{scene}} (session {{number}})",
     "pinMention": "Pinned: {{scene}} (session {{number}})",
     "noteMention": "Live note, session {{number}}: {{text}}"
   },
@@ -262,6 +273,9 @@
     }
   },
   "blocks": {
+    "foldEmpty": "empty",
+    "showEmpty": "Show empty ({{count}})",
+    "hideEmpty": "Hide empty",
     "addValue": "Add value",
     "addResource": "Add resource",
     "addConditionFree": "Condition",
@@ -435,8 +449,9 @@
     "noSession": "There is no session to recap yet.",
     "heading": "Session {{number}} · recap · 1 Previously",
     "previously": "Previously",
-    "previouslyPlaceholder": "A short summary of what happened in this session …",
-    "previouslyHint": "Shown at the start of the next session and can be read aloud.",
+    "whatHappened": "What happened in this session?",
+    "previouslyPlaceholder": "A short summary to read aloud next time …",
+    "previouslyHint": "Shown at the start of the next session as “Previously”.",
     "changes": "2 Changes to the world · from the live notes",
     "changesHint": "Accept adds the change to the entry's history. Reject leaves the entry unchanged.",
     "noNotes": "No live notes in this session.",
@@ -616,7 +631,7 @@
       "use": "For regular backups.",
       "inside": "All texts and data of the campaign: entries, sessions, notes, maps with pins, board and timeline. Also the library entries you use in the campaign.",
       "missing": "Images and music. The file only remembers where they are in the campaign folder. For a complete backup, copy the whole campaign folder.",
-      "export": "In the campaign from the “Campaign” menu or with Ctrl+S, on the start screen with “Back up now”. With a campaign folder it is saved there and replaces the previous backup, otherwise it is downloaded.",
+      "export": "In the campaign from the “Menu” at the top right or with Ctrl+S, on the start screen from “More” at the campaign or with “Back up all” on the right. With a campaign folder it is saved there and replaces the previous backup, otherwise it is downloaded.",
       "import": "On the start screen with “Import file”. On a new device, choose the campaign folder afterwards so that images and music are back."
     },
     "package": {
@@ -624,7 +639,7 @@
       "use": "For moving to another device, e.g. an iPad.",
       "inside": "Everything from the campaign file plus the images you use. Large images are made smaller.",
       "missing": "Music, and images you do not use anywhere in the campaign.",
-      "export": "In the campaign from the “Campaign” menu with “Export package”. The package is downloaded.",
+      "export": "In the campaign from the “Menu” at the top right with “Export package”. The package is downloaded.",
       "import": "On the start screen with “Import file”. The images are there right away, even without a campaign folder."
     },
     "playerPackage": {
@@ -632,7 +647,7 @@
       "use": "From the GM for the players.",
       "inside": "Only what the GM chooses: characters, handouts, maps, other entries and, if wanted, the board, with the matching images.",
       "missing": "GM notes, history, status, sessions and music. They never go along.",
-      "export": "In a GM campaign from the “Campaign” menu with “Export player package …”.",
+      "export": "In a GM campaign from the “Menu” at the top right with “Export player package …”.",
       "import": "The player chooses “Import file” on the start screen and gets their own player campaign. A later package can be added to it. Their own character, diary, quests and suspicions are kept."
     },
     "character": {
@@ -640,8 +655,8 @@
       "use": "From the player back to the GM, e.g. after a level-up.",
       "inside": "Name, class and level, and the values of a character that the GM needs.",
       "missing": "The player’s diary, quests and suspicions. The image file is not included either.",
-      "export": "In a player campaign from the “Campaign” menu with “Export character card”.",
-      "import": "The GM chooses “Import character card”, on the start screen or in the “Campaign” menu. Before applying it, they see what will change. Their GM note and the history stay."
+      "export": "In a player campaign from the “Menu” at the top right with “Export character card”.",
+      "import": "The GM chooses “Import character card”, on the start screen or in the “Menu” at the top right. Before applying it, they see what will change. Their GM note and the history stay."
     },
     "library": {
       "name": "Library (.hearthlib)",
@@ -683,6 +698,17 @@
     "boardNoRelations": "There are no relations between the chosen entries."
   },
   "player": {
+    "view": {
+      "play": "Play",
+      "sheet": "Sheet"
+    },
+    "views": "Character view",
+    "abilities": "What your character can do",
+    "enterMax": "Enter maximum",
+    "applyMax": "Apply",
+    "foldHint": "Empty sections are closed. Tap one to fill it in.",
+    "foldAll": "Close all",
+    "unfoldAll": "Open all",
     "headerLabel": "{{campaign}} · {{system}} · Own player campaign",
     "nav": "Player mode",
     "tab": {
@@ -1052,7 +1078,7 @@
     "newPlaceholder": "New music scene …",
     "sceneN": "Music scene {{number}}",
     "empty": "No music scene yet. Create one on the left, e.g. “Harbor at dawn”, and add music, ambience and effects.",
-    "needFolder": "Music comes from the campaign folder. Choose it in the “Campaign” menu (only in Edge or Chrome on a computer).",
+    "needFolder": "Music comes from the campaign folder. Choose it in the “Menu” at the top right (only in Edge or Chrome on a computer).",
     "name": "Name of the music scene",
     "play": "Play",
     "pause": "Pause",

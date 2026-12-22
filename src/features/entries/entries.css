@@ -341,9 +341,56 @@
   background: transparent;
 }
 
+.entry-list__create,
+.entry-list__find {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.entry-list__create {
+  gap: var(--space-1);
+}
+
+.entry-list__create .button {
+  flex: 1 1 auto;
+  padding: 0 6px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* Both buttons in one row matter more than the icon in the narrow column. */
+.entry-list__create .icon {
+  display: none;
+}
+
+.entry-list__find .input {
+  flex: 1;
+  min-width: 0;
+}
+
+.entry-list__filter-toggle {
+  flex: none;
+  padding: 0 var(--space-2) 0 var(--space-3);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.entry-list__filter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-button);
+}
+
+.entry-list__reset {
+  align-self: flex-start;
+}
+
 .entry-list__controls {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
   gap: var(--space-2);
 }
 

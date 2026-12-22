@@ -107,7 +107,7 @@ export function CampaignShell({ onOpenSettings }: Props) {
         <PhaseSwitcher />
         <button type="button" className="button shell__search" title={t('header.searchPlaceholder')} onClick={() => setSearchOpen(true)}>
           <Icon name="search" />
-          <span className="label">{t('header.search')}</span>
+          <span className="shell__search-label">{t('header.search')}</span>
           <span className="muted shell__search-hint">{t('header.searchPlaceholder')}</span>
         </button>
         <CampaignMenu onOpenSettings={onOpenSettings} />

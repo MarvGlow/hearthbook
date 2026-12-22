@@ -20,8 +20,8 @@ interface Props {
 export function EntryCard({ entry, onOpen, active, hideType }: Props) {
   const { i18n } = useTranslation();
   const lt = useLocalize();
-  const { campaign, profile } = useCampaign();
-  const facts = cardFieldTexts(entry, getTemplate(profile, entry.type), lt);
+  const { campaign, profile, byId } = useCampaign();
+  const facts = cardFieldTexts(entry, getTemplate(profile, entry.type), lt, (id) => byId.get(id)?.name);
   const meta = [hideType ? null : typeLabel(profile, entry.type, i18n.language), ...facts].filter(Boolean).join(' · ');
 
   const content = (

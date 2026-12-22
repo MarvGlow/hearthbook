@@ -194,3 +194,48 @@
     display: none;
   }
 }
+
+/* Player mode: one slim row below the character, also on a phone. */
+.dice-bar--compact.panel {
+  container-type: inline-size;
+  flex-wrap: nowrap;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  background: var(--color-raised);
+}
+
+.dice-bar--compact.panel .button {
+  padding: 0 var(--space-2);
+}
+
+.dice-bar--compact.panel .dice-bar__result {
+  flex: 1 1 0;
+  gap: var(--space-2);
+  overflow: hidden;
+}
+
+.dice-bar--compact .dice-bar__last {
+  max-width: none;
+}
+
+/* On a phone the row holds the dice and the number; a pool puts its result below.
+   Advantage and formulas are on the dice tab. */
+@media (max-width: 600px) {
+  .dice-bar--compact.panel {
+    flex-wrap: wrap;
+  }
+
+  .dice-bar--compact.panel .dice-bar__mode,
+  .dice-bar--compact.panel .dice-bar__quick ~ .dice-bar__result .small {
+    display: none;
+  }
+
+  .dice-bar--compact.panel .dice-bar__result {
+    flex-basis: 44px;
+    justify-content: center;
+  }
+
+  .dice-bar--compact.panel .dice-bar__pool .select {
+    width: 7.5em;
+  }
+}

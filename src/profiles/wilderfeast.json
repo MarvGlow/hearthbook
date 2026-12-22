@@ -1,7 +1,7 @@
 {
   "id": "wilderfeast",
   "name": "Wilderfeast",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "formatVersion": 1,
   "icon": "utensils",
   "license": {
@@ -272,8 +272,8 @@
             {"key": "rarity", "label": {"de": "Seltenheit", "en": "Rarity"}, "format": "text"}
           ]
         },
-        {"key": "properties", "kind": "abilities", "label": {"de": "Wirkung beim Kochen", "en": "Effect when cooked"}},
-        {"key": "charges", "kind": "counters", "label": {"de": "Portionen", "en": "Servings"}}
+        {"key": "properties", "kind": "abilities", "label": {"de": "Wirkung beim Kochen", "en": "Effect when cooked"}, "addLabel": {"de": "Wirkung hinzufügen", "en": "Add effect"}},
+        {"key": "charges", "kind": "counters", "label": {"de": "Portionen", "en": "Servings"}, "addLabel": {"de": "Portionen hinzufügen", "en": "Add servings"}}
       ]
     },
     {

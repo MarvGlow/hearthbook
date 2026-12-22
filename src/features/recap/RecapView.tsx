@@ -60,7 +60,7 @@ export function RecapView() {
             </button>
           </div>
           <h2 id="recap-1">
-            <label htmlFor="recap-previously">{t('recap.previously')}</label>
+            <label htmlFor="recap-previously">{t('recap.whatHappened')}</label>
           </h2>
           <DraftTextarea
             id="recap-previously"

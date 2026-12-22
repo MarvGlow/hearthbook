@@ -1,15 +1,18 @@
+import { plainText } from '../../core/links/richText';
 import { blockValueFor, formatModifier } from '../../core/model/blocks';
-import type { Entry } from '../../core/model/types';
+import type { Entry, Id } from '../../core/model/types';
 import type { EntryTypeTemplate, LocalizedText } from '../../core/profiles/types';
 
 /**
  * The 1–2 key facts of an entry for detail level "card" (I6), e.g. "HG 3" or "Anna · Waldläuferin 3".
+ * `nameOf` gives the names of linked entries.
  * Keys come from the template: pc fields, item keys of values/resources or text block keys.
  */
 export function cardFieldTexts(
   entry: Pick<Entry, 'blocks' | 'pc'> & { status?: string },
   template: EntryTypeTemplate | undefined,
   lt: (text: LocalizedText | undefined) => string,
+  nameOf: (id: Id) => string | undefined = () => undefined,
 ): string[] {
   if (!template) return [];
   const out: string[] = [];
@@ -26,7 +29,7 @@ export function cardFieldTexts(
     const block = template.blocks.find((b) => b.key === key);
     if (block) {
       const value = blockValueFor(entry.blocks, block);
-      if (value.kind === 'text' && value.value.trim()) out.push(shorten(value.value.trim()));
+      if (value.kind === 'text' && value.value.trim()) out.push(shorten(plainText(value.value.trim(), nameOf)));
       continue;
     }
     for (const def of template.blocks) {

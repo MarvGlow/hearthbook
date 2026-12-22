@@ -31,7 +31,9 @@
     "searchPlaceholder": "Alles durchsuchen … Strg+K",
     "back": "Zurück (Alt+←)",
     "forward": "Vor (Alt+→)",
-    "campaignMenu": "Kampagne"
+    "campaignMenu": "Menü",
+    "menuBackup": "Sichern",
+    "menuShare": "Weitergeben"
   },
   "phase": {
     "label": "Phase",
@@ -65,10 +67,15 @@
     "neverOpened": "noch nicht geöffnet",
     "openedAgo": "zuletzt {{when}}",
     "backup": "Sicherung",
-    "backupNever": "„{{name}}“ wurde noch nie gesichert.",
-    "backupAgo": "„{{name}}“: zuletzt gesichert {{when}}.",
-    "backupOverdue": "Älter als 7 Tage – bitte sichern.",
+    "backupNever": "Noch nie gesichert",
+    "backupAgo": "Gesichert {{when}}",
+    "backupOverdue": "älter als 7 Tage",
     "backupNow": "Jetzt sichern",
+    "backupAll": "Alle sichern",
+    "backupAllHint": "Der Stand steht bei jeder Kampagne. Einzeln sichern geht dort unter „Mehr“.",
+    "backupAllDone_one": "{{count}} Kampagne gesichert.",
+    "backupAllDone_other": "{{count}} Kampagnen gesichert.",
+    "backupAllFailed": "Nicht gesichert: {{names}}. Versuche es dort einzeln unter „Mehr“.",
     "backupNone": "Noch keine Kampagne zum Sichern.",
     "libraries": "Bibliotheken",
     "libraryCount_one": "{{name}} · {{count}} Eintrag",
@@ -97,6 +104,7 @@
     "folder": "Kampagnenordner",
     "folderInRoot": "Im Hearthbook-Ordner anlegen: {{path}}",
     "folderPick": "Vorhandenen Ordner wählen …",
+    "folderPickOther": "Anderen Ordner wählen …",
     "folderPicked": "Gewählt: {{name}}",
     "folderLater": "Später wählen",
     "folderNoRoot": "Tipp: Wähle in den Einstellungen deinen Hearthbook-Ordner, dann legt die App Kampagnenordner selbst an.",
@@ -148,11 +156,13 @@
     "dismiss": "Ausblenden"
   },
   "entries": {
-    "world": "Welt",
+    "world": "Einträge",
     "archive": "Archiv",
     "library": "Bibliothek",
     "newEntry": "+ Neuer Eintrag",
     "filter": "Liste filtern …",
+    "filterToggle": "Filter",
+    "filterReset": "Filter aufheben",
     "filterType": "Typ",
     "allTypes": "Alle Typen",
     "sort": "Sortieren",
@@ -240,6 +250,7 @@
     "howNew": "Neue Namen nach @ werden als leere Einträge (Notiz) angelegt und können später ausgefüllt werden.",
     "createHint": "↓ und Enter zum Anlegen",
     "planMention": "Plan: {{scene}} (Sitzung {{number}})",
+    "sceneMention": "Plan und angepinnt: {{scene}} (Sitzung {{number}})",
     "pinMention": "Angepinnt: {{scene}} (Sitzung {{number}})",
     "noteMention": "Live-Notiz, Sitzung {{number}}: {{text}}"
   },
@@ -262,6 +273,9 @@
     }
   },
   "blocks": {
+    "foldEmpty": "leer",
+    "showEmpty": "Leere anzeigen ({{count}})",
+    "hideEmpty": "Leere ausblenden",
     "addValue": "Wert hinzufügen",
     "addResource": "Ressource hinzufügen",
     "addConditionFree": "Zustand",
@@ -435,8 +449,9 @@
     "noSession": "Es gibt noch keine Sitzung zum Nachbereiten.",
     "heading": "Sitzung {{number}} · Nachbereitung · 1 Rückblick",
     "previously": "Was bisher geschah",
-    "previouslyPlaceholder": "Kurz zusammengefasst, was in dieser Sitzung passiert ist …",
-    "previouslyHint": "Erscheint zu Beginn der nächsten Sitzung und kann vorgelesen werden.",
+    "whatHappened": "Was ist in dieser Sitzung passiert?",
+    "previouslyPlaceholder": "Kurz zusammengefasst, zum Vorlesen beim nächsten Mal …",
+    "previouslyHint": "Erscheint zu Beginn der nächsten Sitzung als „Was bisher geschah“.",
     "changes": "2 Änderungen an der Welt · aus den Live-Notizen",
     "changesHint": "Übernehmen trägt die Änderung in den Verlauf des Eintrags ein. Verwerfen lässt den Eintrag unverändert.",
     "noNotes": "Keine Live-Notizen in dieser Sitzung.",
@@ -616,7 +631,7 @@
       "use": "Für die regelmäßige Sicherung.",
       "inside": "Alle Texte und Daten der Kampagne: Einträge, Sitzungen, Notizen, Karten mit Pins, Netz und Zeitleiste. Dazu die Bibliothekseinträge, die du in der Kampagne verwendest.",
       "missing": "Bilder und Musik. Die Datei merkt sich nur, wo sie im Kampagnenordner liegen. Für eine vollständige Sicherung kopierst du den ganzen Kampagnenordner.",
-      "export": "In der Kampagne im Menü „Kampagne“ oder mit Strg+S, auf dem Startbildschirm mit „Jetzt sichern“. Mit Kampagnenordner landet sie dort und ersetzt die vorige Sicherung, sonst wird sie heruntergeladen.",
+      "export": "In der Kampagne im „Menü“ oben rechts oder mit Strg+S, auf dem Startbildschirm bei der Kampagne unter „Mehr“ oder rechts mit „Alle sichern“. Mit Kampagnenordner landet sie dort und ersetzt die vorige Sicherung, sonst wird sie heruntergeladen.",
       "import": "Auf dem Startbildschirm mit „Datei importieren“. Auf einem neuen Gerät wählst du danach den Kampagnenordner, damit Bilder und Musik wieder da sind."
     },
     "package": {
@@ -624,7 +639,7 @@
       "use": "Für den Umzug auf ein anderes Gerät, z. B. ein iPad.",
       "inside": "Alles aus der Kampagnendatei und dazu die verwendeten Bilder. Große Bilder werden verkleinert.",
       "missing": "Musik und Bilder, die du nirgends in der Kampagne verwendest.",
-      "export": "In der Kampagne im Menü „Kampagne“ mit „Paket exportieren“. Das Paket wird heruntergeladen.",
+      "export": "In der Kampagne im „Menü“ oben rechts mit „Paket exportieren“. Das Paket wird heruntergeladen.",
       "import": "Auf dem Startbildschirm mit „Datei importieren“. Die Bilder sind sofort da, auch ohne Kampagnenordner."
     },
     "playerPackage": {
@@ -632,7 +647,7 @@
       "use": "Vom Meister für die Spieler.",
       "inside": "Nur, was der Meister auswählt: Charaktere, Handouts, Karten, andere Einträge und auf Wunsch das Netz, mit den passenden Bildern.",
       "missing": "Meisternotizen, Verlauf, Status, Sitzungen und Musik. Sie kommen nie mit.",
-      "export": "In einer Meisterkampagne im Menü „Kampagne“ mit „Spieler-Paket exportieren …“.",
+      "export": "In einer Meisterkampagne im „Menü“ oben rechts mit „Spieler-Paket exportieren …“.",
       "import": "Der Spieler wählt auf dem Startbildschirm „Datei importieren“ und bekommt eine eigene Spielerkampagne. Ein späteres Paket lässt sich dort ergänzen. Eigener Charakter, Tagebuch, Quests und Vermutungen bleiben dabei erhalten."
     },
     "character": {
@@ -640,8 +655,8 @@
       "use": "Vom Spieler zurück an den Meister, z. B. nach einem Stufenaufstieg.",
       "inside": "Name, Klasse und Stufe und die Werte eines Charakters, die der Meister braucht.",
       "missing": "Tagebuch, Quests und Vermutungen des Spielers. Auch die Bilddatei ist nicht dabei.",
-      "export": "In einer Spielerkampagne im Menü „Kampagne“ mit „Charakter-Karte exportieren“.",
-      "import": "Der Meister wählt „Charakter-Karte importieren“, auf dem Startbildschirm oder im Menü „Kampagne“. Vor dem Übernehmen sieht er, was sich ändert. Seine Meisternotiz und der Verlauf bleiben."
+      "export": "In einer Spielerkampagne im „Menü“ oben rechts mit „Charakter-Karte exportieren“.",
+      "import": "Der Meister wählt „Charakter-Karte importieren“, auf dem Startbildschirm oder im „Menü“ oben rechts. Vor dem Übernehmen sieht er, was sich ändert. Seine Meisternotiz und der Verlauf bleiben."
     },
     "library": {
       "name": "Bibliothek (.hearthlib)",
@@ -683,6 +698,17 @@
     "boardNoRelations": "Zwischen den gewählten Einträgen gibt es keine Beziehungen."
   },
   "player": {
+    "view": {
+      "play": "Spielen",
+      "sheet": "Bogen"
+    },
+    "views": "Ansicht des Charakters",
+    "abilities": "Was dein Charakter kann",
+    "enterMax": "Maximum eintragen",
+    "applyMax": "Übernehmen",
+    "foldHint": "Leere Abschnitte sind eingeklappt. Antippen zum Ausfüllen.",
+    "foldAll": "Alle einklappen",
+    "unfoldAll": "Alle aufklappen",
     "headerLabel": "{{campaign}} · {{system}} · Eigene Spielerkampagne",
     "nav": "Spielermodus",
     "tab": {
@@ -1052,7 +1078,7 @@
     "newPlaceholder": "Neue Musik-Szene …",
     "sceneN": "Musik-Szene {{number}}",
     "empty": "Noch keine Musik-Szene. Lege links eine an, z. B. „Hafen am Morgen“, und füge Musik, Ambiente und Effekte hinzu.",
-    "needFolder": "Musik kommt aus dem Kampagnenordner. Wähle ihn im Menü „Kampagne“ aus (nur in Edge oder Chrome am Computer).",
+    "needFolder": "Musik kommt aus dem Kampagnenordner. Wähle ihn im „Menü“ oben rechts aus (nur in Edge oder Chrome am Computer).",
     "name": "Name der Musik-Szene",
     "play": "Abspielen",
     "pause": "Pause",

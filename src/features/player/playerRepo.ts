@@ -49,6 +49,22 @@ export function adjustResource(value: BlockValue, itemKey: string, amount: numbe
   };
 }
 
+/** SP2: sets the maximum; a resource that was still 0 of 0 starts full. */
+export function setResourceMaximum(value: BlockValue, itemKey: string, max: number): BlockValue {
+  if (value.kind !== 'resources') return value;
+  return {
+    ...value,
+    items: value.items.map((item) => {
+      if (item.key !== itemKey) return item;
+      return { ...item, max, current: item.max === 0 && item.current === 0 ? max : Math.min(item.current, max) };
+    }),
+  };
+}
+
+export function setCharacterMaximum(entry: KnownEntry, def: BlockDef, itemKey: string, max: number): Promise<void> {
+  return updateEntry(entry.id, { blocks: { [def.key]: setResourceMaximum(blockValueFor(entry.blocks, def), itemKey, max) } });
+}
+
 export function changeCharacterResource(entry: KnownEntry, def: BlockDef, itemKey: string, amount: number): Promise<void> {
   const value = adjustResource(blockValueFor(entry.blocks, def), itemKey, amount);
   return updateEntry(entry.id, { blocks: { [def.key]: value } });
