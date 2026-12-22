@@ -10,6 +10,7 @@ import {
   nextTurn,
   setActed,
   setExtra,
+  setFloor,
   setTarget,
   startCombat,
   type Translate,
@@ -108,6 +109,24 @@ describe('combat with the stage 5 profiles', () => {
     expect(combat.combatants[0]!.acted).toBe(false);
     // The monster picks a new target each round.
     expect(combat.combatants[1]!.targetId).toBeUndefined();
+  });
+
+  it('Wilderfeast: a terrain change keeps at least 2 strides, switching off changes nothing', () => {
+    const wf = getProfile('wilderfeast')!;
+    const strides = combatExtras(wf, 'party')[0]!;
+    let combat = startCombat('scene', [wilder], wf, lt);
+    const id = combat.combatants[0]!.id;
+    const value = () => combat.combatants[0]!.extra!.strides;
+    const terrain = (on: boolean) => (combat = setFloor(combat, id, strides, on, t, 'Schritte', 'Terrainwechsel'));
+    terrain(true);
+    expect(value()).toBe(2);
+    combat = setExtra(combat, id, strides, 1, t, 'Schritte');
+    expect(value()).toBe(2);
+    terrain(false);
+    expect(value()).toBe(2);
+    combat = setExtra(combat, id, strides, 3, t, 'Schritte');
+    terrain(true);
+    expect(value()).toBe(3);
   });
 
   it('Call of Cthulhu: fixed order by DEX', () => {

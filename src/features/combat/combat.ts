@@ -213,11 +213,35 @@ export function combatExtras(profile: SystemProfile | undefined, side: Combatant
   return (profile?.combat?.extras ?? []).filter((x) => !x.side || x.side === side);
 }
 
+/** Whether the switch beside an extra value is on (e.g. other terrain). */
+export function isFloorOn(combatant: Combatant, def: CombatExtraDef): boolean {
+  return !!def.floor && !!combatant.switches?.includes(def.floor.key);
+}
+
+/** Lowest value right now: raised while the switch is on. */
+export function extraMin(combatant: Combatant, def: CombatExtraDef): number {
+  return def.floor && isFloorOn(combatant, def) ? Math.max(def.min, def.floor.atLeast) : def.min;
+}
+
+/** K6: the switch beside an extra value. On raises a lower value once; off leaves the value as it is. */
+export function setFloor(combat: Combat, id: Id, def: CombatExtraDef, on: boolean, t: Translate, label: string, floorLabel: string): Combat {
+  const combatant = combat.combatants.find((c) => c.id === id);
+  const floor = def.floor;
+  if (!combatant || !floor || isFloorOn(combatant, def) === on) return combat;
+  const others = (combatant.switches ?? []).filter((key) => key !== floor.key);
+  const changed = log(
+    update(combat, id, (c) => ({ ...c, switches: on ? [...others, floor.key] : others })),
+    combatant,
+    t(on ? 'combat.log.switchOn' : 'combat.log.switchOff', { label: floorLabel }),
+  );
+  return on ? setExtra(changed, id, def, combatant.extra?.[def.key] ?? def.min, t, label) : changed;
+}
+
 /** K6: sets an extra value (e.g. strides 0–4), kept within its bounds. */
 export function setExtra(combat: Combat, id: Id, def: CombatExtraDef, value: number, t: Translate, label: string): Combat {
   const combatant = combat.combatants.find((c) => c.id === id);
   if (!combatant || !Number.isFinite(value)) return combat;
-  const next = Math.max(def.min, Math.min(def.max, Math.round(value)));
+  const next = Math.max(extraMin(combatant, def), Math.min(def.max, Math.round(value)));
   if ((combatant.extra?.[def.key] ?? def.min) === next) return combat;
   const changed = update(combat, id, (c) => ({ ...c, extra: { ...c.extra, [def.key]: next } }));
   return log(changed, combatant, t('combat.log.extra', { label, value: next }));

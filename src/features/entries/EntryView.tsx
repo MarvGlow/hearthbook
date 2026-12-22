@@ -250,7 +250,7 @@ export function EntryCompact({ entry }: { entry: Entry }) {
       )}
       {!entry.summary.trim() && !entry.image && !last && (template?.compact ?? []).every((raw) => {
         const def = getBlockDef(template, parseLevelKey(raw).key);
-        return !def || isBlockEmpty(blockValueFor(entry.blocks, def));
+        return !def || (isBlockEmpty(blockValueFor(entry.blocks, def)) && !def.common?.length);
       }) && <p className="muted">{t('blocks.empty')}</p>}
     </div>
   );

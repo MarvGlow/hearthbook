@@ -89,7 +89,8 @@ interface PoolDiceDef { poolDie: string; actionDice: string[]; successOn: number
 - **`BlockDef.brokenText`** (Ressourcen): Jedes Item hat einen Text „Wenn gebrochen“. Steht es bei 0 (mit Maximum), gilt es als gebrochen; Kompakt und Kampf-Tracker zeigen den Text. Solche Ressourcen sind **Teile** und entscheiden nie über „besiegt“ – das tut die erste andere Ressource (Ausdauer).
 - **`BlockDef.clock`** (Zähler): neue Einträge sind Fortschrittsuhren. Eine Uhr ist ein Zähler mit `segments` (= Maximum); jeder Zähler mit Maximum lässt sich per Haken zur Uhr machen.
 - **`EntryTypeTemplate.statusOptions`:** Schnellwahl für den Status eines Eintrags (Cthulhu-Hinweis: „offen“/„gefunden“). Kartenfeld `status` zeigt ihn in Listen.
-- **`combat.extras`:** Zahl pro Kämpfer mit Grenzen, optional nur für eine Seite (Wilderfeast: Strides 0–4 für die Gruppe). **`combat.target`:** Gegner wählen ein Ziel aus der Gruppe (Monster-Ziel).
+- **`combat.extras`:** Zahl pro Kämpfer mit Grenzen, optional nur für eine Seite (Wilderfeast: Strides 0–4 für die Gruppe). `labelOne` ist der Name bei 1 („1 Schritt“). `floor` setzt einen Schalter daneben: Ist er an, liegt der Wert mindestens bei `atLeast` (Wilderfeast: Terrainwechsel); Ausschalten ändert den Wert nicht. **`combat.target`:** Gegner wählen ein Ziel aus der Gruppe (Monster-Ziel).
+- **`common`** an einem Baustein `abilities`: Fähigkeiten, die jeder Eintrag des Typs hat (Wilderfeast: Schneid, Verständnis). Sie werden angezeigt, stehen aber nicht im Eintrag; eine eigene Fähigkeit gleichen Namens ersetzt sie.
 - **`combat.rowStats`:** Schlüssel von Werten, die in jeder Zeile der Reihenfolge stehen (D&D und PF2e: `ac`, also „RK 15“).
 - **Werte mit langen Namen** (z. B. Fertigkeiten) erscheinen beim Bearbeiten als Liste statt als Kacheln.
 - **`BlockDef.itemText`** (Ressourcen): Jedes Item hat eine Beschreibung, solange es heil ist. Ist es gebrochen, steht dort stattdessen der Text „Wenn gebrochen“ (`brokenText`).

@@ -31,8 +31,17 @@ export interface BlockDef {
   itemText?: boolean;
   /** Resources (stage 5): damage to an item also costs the same amount of the main resource (part damage → stamina). */
   sharesDamage?: boolean;
+  /** Abilities every entry of this type has without entering them (Wilderfeast: Grit); shown, not editable. */
+  common?: CommonAbilityDef[];
   /** Counters (stage 5, R8): new items are progress clocks with segments. */
   clock?: boolean;
+}
+
+export interface CommonAbilityDef {
+  key: string;
+  name: LocalizedText;
+  cost?: LocalizedText;
+  text: LocalizedText;
 }
 
 export interface EntryTypeTemplate {
@@ -122,10 +131,14 @@ export interface RuleLinkDef {
 export interface CombatExtraDef {
   key: string;
   label: LocalizedText;
+  /** Label for the value 1, e.g. "1 Schritt". */
+  labelOne?: LocalizedText;
   min: number;
   max: number;
   /** Which side has the value; missing means everyone. */
   side?: 'party' | 'foe';
+  /** Switch beside the value; while it is on, the value is at least `atLeast` (Wilderfeast: other terrain). */
+  floor?: { key: string; label: LocalizedText; short: LocalizedText; atLeast: number };
 }
 
 export interface CombatRulesDef {

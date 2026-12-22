@@ -6,6 +6,7 @@ import type { BlockDef, ConditionDef } from '../../../core/profiles/types';
 import { useLocalize } from '../../../core/profiles/useLocalize';
 import { GlossaryText } from '../../glossary/GlossaryText';
 import { Clock } from './Clock';
+import { CommonAbilities } from './CommonAbilities';
 import { itemTitle } from './itemTitle';
 import './blocks.css';
 
@@ -21,7 +22,7 @@ interface Props {
 export function BlockView({ def, value, conditions, limit }: Props) {
   const { t } = useTranslation();
   const lt = useLocalize();
-  if (isBlockEmpty(value)) return null;
+  if (isBlockEmpty(value) && !def.common?.length) return null;
   const label = lt(def.label);
   const itemDefs = new Map((def.items ?? []).map((i) => [i.key, i]));
 
@@ -104,6 +105,7 @@ export function BlockView({ def, value, conditions, limit }: Props) {
       return (
         <div className="block-view">
           <p className="label">{label}</p>
+          <CommonAbilities def={def} own={value.items} />
           {shown.map((item, index) => (
             <p key={index} className="block-view__ability">
               <strong>{item.name}</strong>

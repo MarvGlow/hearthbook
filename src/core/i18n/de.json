@@ -522,6 +522,8 @@
       "conditionLevel": "{{label}} {{level}}",
       "conditionEnds": "{{label}} endet",
       "extra": "{{label}} jetzt {{value}}",
+      "switchOn": "{{label}} an",
+      "switchOff": "{{label}} aus",
       "target": "hat jetzt {{name}} im Visier",
       "noTarget": "hat kein Ziel mehr",
       "broken": "{{label}} gebrochen"

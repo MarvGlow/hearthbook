@@ -7,6 +7,7 @@ import type { BlockDef, ConditionDef } from '../../../core/profiles/types';
 import { useLocalize } from '../../../core/profiles/useLocalize';
 import { ConditionChips, ConditionPicker } from '../../conditions/ConditionPicker';
 import { Clock } from './Clock';
+import { CommonAbilities } from './CommonAbilities';
 import { DraftInput, DraftTextarea } from './DraftInput';
 import { parseValue, toInt } from './parse';
 import { itemTitle } from './itemTitle';
@@ -190,6 +191,7 @@ function BlockBody({ def, value, conditions, onChange }: Props) {
         onChange({ ...value, items: value.items.map((item, i) => (i === index ? { ...item, ...patch } : item)) });
       return (
         <>
+          <CommonAbilities def={def} own={value.items} />
           <div className="block__abilities">
             {value.items.map((item, index) => (
               <div key={index} className="block__ability">

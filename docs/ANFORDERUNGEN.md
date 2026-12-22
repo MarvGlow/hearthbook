@@ -119,7 +119,7 @@ Jede Anforderung hat eine ID, eine Priorität und die Ausbaustufe, in der sie ge
 | K3 | Pro Kämpfer: Ressourcenleisten (mehrere möglich, z. B. Teile bei Wilderfeast), Zustände mit Stufen, Auswahl zeigt Kompakt-Stufe | Muss | 3 |
 | K4 | Schnellknöpfe für Schaden/Heilung, Zustände ein/aus | Muss | 3 |
 | K5 | Runde, „Nächster Zug“, aktueller Kämpfer hervorgehoben | Muss | 3 |
-| K6 | Wilderfeast-Zusatz: Abstand in Strides (0–4) pro Wilder, Monster-Ziel | Soll | 5 |
+| K6 | Wilderfeast-Zusatz: Abstand in Schritten (0–4) pro Weiderer mit Schalter „Terrainwechsel“ (mindestens 2 Schritte), Monster-Ziel | Soll | 5 |
 | K7 | Kampfprotokoll automatisch; „Kampf beenden“ legt eine Zusammenfassung in die Sitzung und lässt sich kurz rückgängig machen | Muss | 3 |
 | K8 | Laufende Werte werden nicht in Einträge zurückgeschrieben | Muss | 3 |
 
