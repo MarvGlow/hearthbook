@@ -4,6 +4,7 @@
     "tagline": "Prepare, play at the table, wrap up"
   },
   "common": {
+    "undo": "Undo",
     "cancel": "Cancel",
     "close": "Close",
     "save": "Save",
@@ -60,7 +61,6 @@
     "hideArchived": "Hide archived",
     "emptyTitle": "No campaign yet",
     "emptyHint": "Create your first campaign or import a package from another device. Everything stays on this device.",
-    "meta": "{{system}} · {{role}} · {{session}} · {{opened}}",
     "noSession": "no session yet",
     "neverOpened": "not opened yet",
     "openedAgo": "last opened {{when}}",
@@ -384,6 +384,7 @@
     "insert": "Insert:",
     "noNotes": "No notes in this scene yet.",
     "deleteNote": "Delete note",
+    "noteDeleted": "Note deleted.",
     "party": "Party · from the player characters",
     "noParty": "No player characters yet. Create them as entries under “Prepare”.",
     "situation": "Situation",
@@ -481,7 +482,6 @@
     "searchLabel": "Search combatant",
     "searchPlaceholder": "Search creature …",
     "searchEmpty": "Nothing found. Only entries with a stat block can fight, e.g. creatures.",
-    "selected": "Selected · {{name}}",
     "amount": "Amount for {{name}}",
     "amountPlaceholder": "Amount",
     "damage": "Damage",
@@ -498,7 +498,8 @@
     "removeCondition": "End {{label}}",
     "remove": "Remove from combat",
     "end": "End combat",
-    "endHint": "The summary with the log goes to the session review.",
+    "ended": "Combat ended. The summary is in the session review.",
+    "removed": "“{{name}}” has left the combat.",
     "logShow_one": "Combat log ({{count}} item)",
     "logShow_other": "Combat log ({{count}} items)",
     "log": {

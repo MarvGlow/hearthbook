@@ -108,20 +108,20 @@ describe('combat at the table (stage 3)', () => {
 
     // K4: damage in two clicks: tap the row (focuses the amount), type, tap "Schaden".
     await userEvent.click(within(tracker).getByRole('button', { name: 'Schilfkobold A auswählen' }));
-    const amount = within(tracker).getByRole('spinbutton', { name: 'Betrag für Schilfkobold A' });
+    const amount = screen.getByRole('spinbutton', { name: 'Betrag für Schilfkobold A' });
     expect(amount).toHaveFocus();
     await userEvent.keyboard('7');
-    await userEvent.click(within(tracker).getByRole('button', { name: '− Schaden' }));
+    await userEvent.click(screen.getByRole('button', { name: '− Schaden' }));
     await waitFor(async () => expect((await db.sessions.get(session.id))?.combat?.combatants[0]?.resources[0]?.current).toBe(0));
     expect(await within(tracker).findByText(/besiegt/, { selector: '.combatant__tags' })).toBeInTheDocument();
 
     // K3: the selection shows the entry in detail level "compact" in the middle.
-    expect(screen.getByRole('region', { name: 'Schilfkobold' })).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'Schilfkobold A' })).toBeInTheDocument();
 
     // K4: condition with levels in two clicks (open the list, choose).
     await userEvent.click(within(tracker).getByRole('button', { name: 'Ilva auswählen' }));
-    await userEvent.selectOptions(within(tracker).getByRole('combobox', { name: 'Zustand für Ilva hinzufügen' }), 'Erschöpfung');
-    await userEvent.click(await within(tracker).findByRole('button', { name: 'Erschöpfung eine Stufe höher' }));
+    await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Zustand für Ilva hinzufügen' }), 'Erschöpfung');
+    await userEvent.click(await screen.findByRole('button', { name: 'Erschöpfung eine Stufe höher' }));
     await waitFor(async () =>
       expect((await db.sessions.get(session.id))?.combat?.combatants[1]?.conditions).toEqual([{ key: 'exhaustion', level: 2 }]),
     );
@@ -151,11 +151,45 @@ describe('combat at the table (stage 3)', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Kampf starten' }));
     const tracker = await screen.findByRole('region', { name: 'Kampf · Runde 1' });
     await userEvent.click(within(tracker).getByRole('button', { name: 'Ilva auswählen' }));
-    expect(within(tracker).getByRole('spinbutton', { name: 'Betrag für Ilva' })).toBeInTheDocument();
+    expect(screen.getByRole('spinbutton', { name: 'Betrag für Ilva' })).toBeInTheDocument();
     await userEvent.click(within(tracker).getByRole('button', { name: 'Ilva auswählen' }));
-    expect(within(tracker).queryByRole('spinbutton', { name: 'Betrag für Ilva' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('spinbutton', { name: 'Betrag für Ilva' })).not.toBeInTheDocument();
     await userEvent.click(within(tracker).getByRole('button', { name: 'Ilva auswählen' }));
-    expect(within(tracker).getByRole('spinbutton', { name: 'Betrag für Ilva' })).toBeInTheDocument();
+    expect(screen.getByRole('spinbutton', { name: 'Betrag für Ilva' })).toBeInTheDocument();
+  });
+
+  it('takes back ending a combat and removing a combatant', async () => {
+    const { session } = await openTable();
+    await userEvent.click(screen.getByRole('button', { name: 'Kampf starten' }));
+    const tracker = await screen.findByRole('region', { name: 'Kampf · Runde 1' });
+    await userEvent.click(within(tracker).getByRole('button', { name: 'Ilva auswählen' }));
+    await userEvent.keyboard('5{Enter}');
+    await waitFor(async () => expect((await db.sessions.get(session.id))?.combat?.combatants[1]?.resources[0]?.current).toBe(19));
+    const before = (await db.sessions.get(session.id))?.combat;
+
+    await userEvent.click(screen.getByRole('button', { name: 'Aus dem Kampf nehmen' }));
+    await waitFor(async () => expect((await db.sessions.get(session.id))?.combat?.combatants).toHaveLength(1));
+    await userEvent.click(screen.getByRole('button', { name: 'Rückgängig' }));
+    await waitFor(async () => expect((await db.sessions.get(session.id))?.combat).toEqual(before));
+
+    await userEvent.click(screen.getByRole('button', { name: 'Kampf beenden' }));
+    await screen.findByText(/^Kampf beendet/);
+    await userEvent.click(screen.getByRole('button', { name: 'Rückgängig' }));
+    await waitFor(async () => expect((await db.sessions.get(session.id))?.combat).toEqual(before));
+    expect((await db.sessions.get(session.id))?.combats).toEqual([]);
+  });
+
+  it('shows the armor class in the row and offers a player character only once', async () => {
+    const { ilva } = await openTable();
+    await updateEntry(ilva.id, { blocks: { defense: { kind: 'values', items: [{ key: 'ac', value: 15 }] } } });
+    await userEvent.click(screen.getByRole('button', { name: 'Kampf starten' }));
+    const tracker = await screen.findByRole('region', { name: 'Kampf · Runde 1' });
+    expect(await within(tracker).findByText('RK 15')).toBeInTheDocument();
+    const search = within(tracker).getByRole('combobox', { name: 'Kämpfer suchen' });
+    await userEvent.type(search, 'l');
+    const options = within(tracker).getAllByRole('option').map((o) => o.textContent);
+    expect(options.some((o) => o?.includes('Schilfkobold'))).toBe(true);
+    expect(options.some((o) => o?.includes('Ilva'))).toBe(false);
   });
 
   it('shows the combat summary with a log that opens in the recap', async () => {

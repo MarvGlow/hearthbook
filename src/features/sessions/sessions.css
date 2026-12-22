@@ -61,7 +61,7 @@
   padding: 0 var(--space-2);
 }
 
-@media (pointer: coarse) {
+@media (any-pointer: coarse) {
   .scene-list__move {
     flex-direction: row;
   }

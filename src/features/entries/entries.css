@@ -386,7 +386,7 @@
   text-align: left;
 }
 
-@media (pointer: coarse) {
+@media (any-pointer: coarse) {
   .entry-list__toggle {
     min-height: var(--touch-min);
   }

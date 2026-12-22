@@ -200,6 +200,11 @@
     grid-template-areas: 'sidebar' 'content' 'context';
   }
 
+  /* In a combat the turn order comes first, the selected combatant right below it. */
+  .shell__columns.table--combat {
+    grid-template-areas: 'sidebar' 'context' 'content';
+  }
+
   .table .scene-list {
     flex-direction: row;
     flex-wrap: wrap;

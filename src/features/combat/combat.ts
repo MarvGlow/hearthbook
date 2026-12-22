@@ -161,6 +161,15 @@ export function removeCombatant(combat: Combat, id: Id): Combat {
   return { ...combat, combatants, activeIndex };
 }
 
+/** Puts a removed combatant back where it was, e.g. after a slip of the finger. */
+export function restoreCombatant(combat: Combat, combatant: Combatant, index: number, wasActive: boolean): Combat {
+  if (combat.combatants.some((c) => c.id === combatant.id)) return combat;
+  const at = Math.min(index, combat.combatants.length);
+  const combatants = [...combat.combatants.slice(0, at), combatant, ...combat.combatants.slice(at)];
+  const shifted = combat.combatants.length > 0 && at <= combat.activeIndex ? combat.activeIndex + 1 : combat.activeIndex;
+  return { ...combat, combatants, activeIndex: wasActive ? at : shifted };
+}
+
 function update(combat: Combat, id: Id, change: (c: Combatant) => Combatant): Combat {
   return { ...combat, combatants: combat.combatants.map((c) => (c.id === id ? change(c) : c)) };
 }

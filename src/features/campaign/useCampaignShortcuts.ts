@@ -34,10 +34,10 @@ export function useCampaignShortcuts(mode: 'gm' | 'player' = 'gm'): void {
           .catch((error: unknown) => toast(error instanceof Error ? error.message : String(error), 'error'));
       } else if (event.altKey && !mod && event.key === 'ArrowLeft') {
         event.preventDefault();
-        ui.goBack();
+        if (ui.phase === 'prepare') ui.goBack();
       } else if (event.altKey && !mod && event.key === 'ArrowRight') {
         event.preventDefault();
-        ui.goForward();
+        if (ui.phase === 'prepare') ui.goForward();
       }
     }
     window.addEventListener('keydown', onKey);

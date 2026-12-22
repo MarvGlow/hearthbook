@@ -84,6 +84,10 @@ function SearchPanel({ onClose }: { onClose: () => void }) {
             event.preventDefault();
             const entry = results[active];
             if (entry) choose(entry);
+          } else if (event.key === 'Escape') {
+            // A search field would only empty itself at the first Esc.
+            event.preventDefault();
+            onClose();
           }
         }}
       />

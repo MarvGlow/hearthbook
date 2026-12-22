@@ -63,7 +63,7 @@ describe('at the table', () => {
     expect(screen.getByRole('button', { name: 'W20' })).toBeInTheDocument();
 
     // A pin opens the entry in detail level "compact".
-    await userEvent.click(within(screen.getByRole('group', { name: 'Angepinnt' })).getByRole('button', { name: '@Merla Dorn' }));
+    await userEvent.click(within(screen.getByRole('group', { name: 'Angepinnt' })).getByRole('button', { name: 'Merla Dorn' }));
     const peek = await screen.findByRole('region', { name: 'Merla Dorn' });
     expect(within(peek).getByText('Wirtin, nervös.')).toBeInTheDocument();
   });
@@ -72,6 +72,9 @@ describe('at the table', () => {
     const { session, merla } = await openTable();
     const before = await db.entries.get(merla.id);
     const input = screen.getByRole('combobox', { name: 'Live-Notiz' });
+    // The shortcuts for pinned entries appear while writing.
+    expect(screen.queryByRole('group', { name: 'Einfügen:' })).not.toBeInTheDocument();
+    await userEvent.click(input);
     await userEvent.click(within(screen.getByRole('group', { name: 'Einfügen:' })).getByRole('button', { name: '@Merla Dorn' }));
     await userEvent.type(input, 'flieht durch die Hintertür.{Enter}');
     await waitFor(async () => expect((await db.sessions.get(session.id))?.liveNotes).toHaveLength(1));
@@ -81,6 +84,59 @@ describe('at the table', () => {
     const notes = screen.getByRole('region', { name: 'Live-Notizen · was tatsächlich passiert' });
     expect(await within(notes).findByRole('button', { name: 'Merla Dorn öffnen' })).toBeInTheDocument();
     expect(await db.entries.get(merla.id)).toEqual(before);
+  });
+
+  it('brings a deleted live note back', async () => {
+    const { session, scene } = await openTable();
+    await addLiveNote(session.id, scene.id, 'Erste');
+    await addLiveNote(session.id, scene.id, 'Zweite');
+    await screen.findByText('Zweite');
+    await userEvent.click(screen.getAllByRole('button', { name: 'Notiz löschen' })[0]!);
+    await waitFor(() => expect(screen.queryByText('Erste')).not.toBeInTheDocument());
+    await userEvent.click(await screen.findByRole('button', { name: 'Rückgängig' }));
+    await waitFor(async () =>
+      expect((await db.sessions.get(session.id))?.liveNotes.map((n) => n.text.text)).toEqual(['Erste', 'Zweite']),
+    );
+  });
+
+  it('"Voll öffnen" always shows detail level "full"; back and forward only exist while preparing', async () => {
+    const { merla } = await openTable();
+    expect(screen.queryByRole('button', { name: /^Zurück/ })).not.toBeInTheDocument();
+    act(() => {
+      useUi.getState().setDetailLevel('compact');
+      useUi.getState().openEntry(merla.id);
+    });
+    await userEvent.click(await screen.findByRole('button', { name: 'Voll öffnen' }));
+    expect(useUi.getState().detailLevel).toBe('full');
+    expect(await screen.findByRole('button', { name: /^Zurück/ })).toBeInTheDocument();
+  });
+
+  it('opens at the table again after a reload', async () => {
+    const { campaign } = await seed();
+    const { unmount } = render(<App notice={false} />);
+    await userEvent.click(await screen.findByRole('button', { name: 'Öffnen: Die Nebelküste' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Am Tisch' }));
+    await waitFor(async () => expect((await db.settings.get('place'))?.value).toMatchObject({ campaignId: campaign.id, phase: 'table' }));
+    unmount();
+    act(() => useUi.getState().closeCampaign());
+    render(<App notice={false} />);
+    expect(await screen.findByRole('heading', { level: 2, name: 'Gasthaus Zum Treibholz' })).toBeInTheDocument();
+  });
+
+  it('Esc and a tap next to it close the campaign menu; Esc closes a filled search at once', async () => {
+    await openTable();
+    const summary = screen.getByText('Kampagne', { selector: 'summary' });
+    const menu = summary.closest('details')!;
+    for (const leave of [() => userEvent.keyboard('{Escape}'), () => userEvent.click(document.body)]) {
+      await userEvent.click(summary);
+      await waitFor(() => expect(menu.open).toBe(true));
+      await new Promise((resolve) => setTimeout(resolve, 20));
+      await leave();
+      expect(menu.open).toBe(false);
+    }
+    await userEvent.keyboard('{Control>}k{/Control}');
+    await userEvent.type(await screen.findByRole('combobox', { name: 'Name, Text oder Tag …' }), 'Ilva{Escape}');
+    expect(useUi.getState().searchOpen).toBe(false);
   });
 
   it('switches scenes with one click', async () => {

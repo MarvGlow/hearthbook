@@ -134,8 +134,9 @@ textarea {
   font-size: 14px;
 }
 
-/* Touch targets stay at least 44 px, even for small-looking buttons, on coarse pointers. */
-@media (pointer: coarse) {
+/* Touch targets stay at least 44 px, even for small-looking buttons, on every device
+   with a touch screen: a Surface with its keyboard attached counts as a mouse device first. */
+@media (any-pointer: coarse) {
   .button--small {
     min-height: var(--touch-min);
   }
