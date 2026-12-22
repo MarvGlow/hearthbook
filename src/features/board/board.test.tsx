@@ -142,6 +142,17 @@ describe('board view', () => {
     expect(await screen.findByRole('region', { name: 'Eintrag im Netz' })).toHaveTextContent('@Ilva');
   });
 
+  it('selects a relation without a label instead of drawing it twice', async () => {
+    const { campaign } = await open();
+    await userEvent.click(screen.getByRole('button', { name: 'Verbinden' }));
+    for (let i = 0; i < 2; i++) {
+      await userEvent.click(screen.getByRole('button', { name: /^Brom(?! →)/ }));
+      await userEvent.click(screen.getByRole('button', { name: /^Ilva/ }));
+      await screen.findByLabelText('Beschriftung');
+    }
+    expect((await boardOf(campaign.id)).relations).toHaveLength(1);
+  });
+
   it('moves a node by dragging and by keyboard; the drag selects nothing', async () => {
     const { campaign, brom } = await open();
     const node = screen.getByRole('button', { name: /^Brom/ });

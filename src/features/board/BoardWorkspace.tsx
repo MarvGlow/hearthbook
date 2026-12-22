@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   boardContent,
@@ -41,8 +41,14 @@ function fail(error: unknown) {
   toast(error instanceof Error ? error.message : String(error), 'error');
 }
 
+interface Props {
+  mode: BoardMode;
+  /** Shown at the start of the toolbar. */
+  lead?: ReactNode;
+}
+
 /** The relation board (BN1–BN10): entries as nodes, labeled relations between them. */
-export function BoardWorkspace({ mode }: { mode: BoardMode }) {
+export function BoardWorkspace({ mode, lead }: Props) {
   const { t, i18n } = useTranslation();
   const { campaign, profile, byId } = useCampaign();
   const { board, placed } = useBoard();
@@ -131,6 +137,12 @@ export function BoardWorkspace({ mode }: { mode: BoardMode }) {
 
   function connect(from: Id, to: Id) {
     if (from === to) return;
+    // Drawn again without a label: it is the same relation, still waiting for its label.
+    const unnamed = board.relations.find((r) => r.from === from && r.to === to && !r.label);
+    if (unnamed) {
+      setSelected({ kind: 'relation', id: unnamed.id });
+      return;
+    }
     addRelation(campaign.id, from, to)
       .then((id) => setSelected({ kind: 'relation', id }))
       .catch(fail);
@@ -182,7 +194,8 @@ export function BoardWorkspace({ mode }: { mode: BoardMode }) {
 
   return (
     <div className={`map-workspace board map-workspace--${mode === 'player' ? 'view' : mode}${maximized ? ' map-workspace--max' : ''}`}>
-      <div className="map-tools">
+      <div className="map-tools board-tools">
+        {lead}
         {editable && (
           <div className="row" role="group" aria-label={t('board.tools')}>
             {[false, true].map((on) => (
@@ -202,6 +215,7 @@ export function BoardWorkspace({ mode }: { mode: BoardMode }) {
             ))}
           </div>
         )}
+        <BoardFilterBar placed={placed} shown={visible.length} editable={editable} onChange={panZoom.fit} />
         <button type="button" className="button button--small" aria-pressed={showLinks} title={t('board.linksHint')} onClick={() => setShowLinks(!showLinks)}>
           {t('board.links')}
         </button>
@@ -209,14 +223,12 @@ export function BoardWorkspace({ mode }: { mode: BoardMode }) {
           {maximized ? t('maps.minimize') : t('maps.maximize')}
         </button>
       </div>
-      <BoardFilterBar placed={placed} shown={visible.length} editable={editable} onChange={panZoom.fit} />
-      {connecting && (
-        <p className="muted small" role="status">
-          {connectFrom ? t('board.connectFrom', { name: byId.get(connectFrom)?.name ?? '' }) : t('board.connectHint')}
-        </p>
-      )}
-
       <div className="map-area">
+        {connecting && (
+          <p className="board-hint small" role="status">
+            {connectFrom ? t('board.connectFrom', { name: byId.get(connectFrom)?.name ?? '' }) : t('board.connectHint')}
+          </p>
+        )}
         <div
           ref={setElement}
           className={`map-frame board-frame${connecting ? ' board-frame--connect' : ''}`}

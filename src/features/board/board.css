@@ -188,10 +188,67 @@ button.board-label {
   overflow-y: auto;
 }
 
+/* Everything in one row; the filter opens on top of the board and takes no height from it. */
+.board-tools {
+  position: relative;
+  gap: var(--space-2) var(--space-3);
+}
+
+.board-main .map-frame {
+  height: clamp(360px, calc(100dvh - 230px), 1400px);
+}
+
+.board-main .map-workspace--max .map-frame {
+  height: auto;
+}
+
+.board-filter-host {
+  display: contents;
+}
+
+.board-hint {
+  position: absolute;
+  z-index: 1;
+  top: var(--space-2);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 2 * var(--space-2));
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-button);
+  background: var(--color-surface);
+  pointer-events: none;
+}
+
 .board-filter {
+  position: absolute;
+  z-index: 3;
+  top: calc(100% + var(--space-2));
+  left: 0;
+  width: min(480px, 100%);
+  padding: var(--space-3);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.35);
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
+}
+
+/* Many tags scroll; the panel itself does not, or it would cut off the suggestions. */
+.board-filter__tags {
+  max-height: 152px;
+  overflow-y: auto;
+}
+
+.board-filter__close {
+  position: absolute;
+  top: var(--space-1);
+  right: var(--space-1);
+}
+
+/* Room for the button that closes the panel. */
+.board-filter > .board-filter__close + .row {
+  padding-right: 48px;
 }
 
 .board-filter__picker {

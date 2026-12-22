@@ -91,7 +91,7 @@ Titel, Aktionen (Neue Kampagne, Paket importieren, Charakter-Karte importieren, 
 ### Beziehungsnetz
 
 - Vorbereiten: links Einträge, die noch nicht im Netz sind (ziehen oder antippen), daneben über zwei Spalten das Netz. Zwei Werkzeuge: **Anordnen** (Einträge ziehen, antippen öffnet ein kleines Feld) und **Verbinden** (vom einen zum anderen ziehen oder beide antippen). Danach Beschriftung, Farbe und Richtung.
-- Ansichten sind Knöpfe über dem Netz („Alles“ zuerst), der Filter klappt darunter auf. Ein `*` zeigt, dass der Filter von der gespeicherten Ansicht abweicht.
+- Werkzeuge, Ansichten („Alles“ zuerst), Filter und @-Verknüpfungen stehen in einer Zeile über dem Netz. Der Filter klappt **über** dem Netz auf und nimmt ihm keine Höhe; zugeklappt zeigt der Knopf, wie viele Filter aktiv sind. Ein `*` zeigt, dass der Filter von der gespeicherten Ansicht abweicht.
 - Am Tisch ein Knopf „Beziehungsnetz“: ansehen, filtern, Ansicht wechseln, Eintrag als Vorschau öffnen. Nichts lässt sich verändern.
 - Nachbereiten: Knopf „Beziehungsnetz öffnen“ führt zum bearbeitbaren Netz.
 - Zoom und Verschieben wie bei Karten. Auf einem Eintrag verschieben die Pfeiltasten den Eintrag.
