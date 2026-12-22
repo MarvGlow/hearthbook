@@ -82,10 +82,19 @@
   box-shadow: 0 -6px 20px rgb(0 0 0 / 0.25);
 }
 
-.player__nav-button {
-  padding: 0 var(--space-1);
-  min-height: 52px;
+/* Icon above the name. */
+.player__nav > .player__nav-button {
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px var(--space-1);
+  min-height: 56px;
+  font-size: 13px;
   font-weight: 600;
+}
+
+.player__nav-button .icon {
+  width: 22px;
+  height: 22px;
 }
 
 /* Resources (SP2) */
@@ -301,8 +310,8 @@
     gap: var(--space-1);
   }
 
-  .player__nav-button {
-    padding: 0 2px;
+  .player__nav > .player__nav-button {
+    padding: 4px 2px;
     font-size: 12px;
   }
 }

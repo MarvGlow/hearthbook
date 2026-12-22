@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Icon } from '../../core/icons/Icon';
+import { typeIcon } from '../../core/icons/icons';
 import { blockValueFor, emptyBlockValue, isBlockEmpty } from '../../core/model/blocks';
 import { DETAIL_LEVELS, type BlockValue, type Entry } from '../../core/model/types';
 import { getBlockDef, getTemplate, parseLevelKey, typeLabel } from '../../core/profiles/registry';
@@ -50,7 +52,9 @@ export function EntryView({ entry }: { entry: KnownEntry }) {
           {editable ? (
             <TypeSelect entry={entry} />
           ) : (
-            <span className="chip">{typeLabel(profile, entry.type, i18n.language)}</span>
+            <span className="chip">
+              <Icon name={typeIcon(entry.type)} /> {typeLabel(profile, entry.type, i18n.language)}
+            </span>
           )}
           {facts.map((fact) => (
             <span key={fact} className="chip">

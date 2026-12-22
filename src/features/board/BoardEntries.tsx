@@ -1,6 +1,8 @@
 import { useRef, useState, type PointerEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
+import { Icon } from '../../core/icons/Icon';
+import { typeIcon } from '../../core/icons/icons';
 import { typeLabel } from '../../core/profiles/registry';
 import { useCampaign, type KnownEntry } from '../campaign/CampaignContext';
 import { createLinkedNote } from '../entries/entryRepo';
@@ -126,7 +128,9 @@ function EntryRow({ entry, typeName, onDrag }: RowProps) {
         ⠿
       </span>
       <span className="board-add__name">{entry.name}</span>
-      <span className="muted small">{typeName}</span>
+      <span className="board-add__type" title={typeName}>
+        <Icon name={typeIcon(entry.type)} className="icon--type" />
+      </span>
     </button>
   );
 }

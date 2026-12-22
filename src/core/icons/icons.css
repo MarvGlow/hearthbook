@@ -1,0 +1,32 @@
+.icon {
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+  vertical-align: -0.25em;
+}
+
+/* Icon and text side by side; buttons without an icon stay as they are. */
+.button:has(> .icon) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+/* Links in a list: the icon stands in front, longer texts wrap next to it. */
+.link:has(> .icon) {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  text-align: left;
+}
+
+.label > .icon {
+  width: 16px;
+  height: 16px;
+  margin-right: 6px;
+}
+
+.icon--type {
+  color: var(--color-text-muted);
+}

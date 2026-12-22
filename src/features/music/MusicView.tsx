@@ -1,5 +1,6 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Icon } from '../../core/icons/Icon';
 import type { Id, MixedSound, MusicScene, MusicTrack } from '../../core/model/types';
 import { buildMusicScene, buildTrack, DEFAULT_VOLUME } from '../../core/music/music';
 import { ConfirmDialog } from '../../core/ui/Dialog';
@@ -7,7 +8,6 @@ import { useUi } from '../../core/ui/store';
 import { useCampaign } from '../campaign/CampaignContext';
 import { DraftInput } from '../entries/blocks/DraftInput';
 import { useMediaUrl } from '../media/useMediaUrl';
-import { PlayIcon } from './MusicControl';
 import { addMusicScene, deleteMusicScene, moveTrack, updateMusicScene, updateSound, type SoundList } from './musicRepo';
 import { useMusic } from './musicStore';
 import { useAudioIntake } from './useAudioIntake';
@@ -138,7 +138,7 @@ function OpenScene({ scene, canPlay }: { scene: MusicScene; canPlay: boolean }) 
             void music.play(scene.id);
           }}
         >
-          <PlayIcon playing={playing} /> {playing ? t('music.pause') : t('music.play')}
+          <Icon name={playing ? 'pause' : 'play'} /> {playing ? t('music.pause') : t('music.play')}
         </button>
       </div>
       <SoundSection scene={scene} list="tracks" sounds={scene.tracks} canPlay={canPlay} />
@@ -261,32 +261,32 @@ function SoundRow({ scene, list, sound, index, canPlay }: { scene: MusicScene; l
             title={t('music.playSound', { name })}
             onClick={() => void useMusic.getState().playEffect(sound)}
           >
-            <PlayIcon playing={false} />
+            <Icon name="play" />
           </button>
         )}
         {list === 'tracks' && scene.tracks.length > 1 && (
           <>
             <MoveButton label={t('sessions.moveUp', { name })} disabled={index === 0} onClick={() => void moveTrack(campaign.id, scene.id, sound.id, -1)}>
-              ↑
+              <Icon name="up" />
             </MoveButton>
             <MoveButton
               label={t('sessions.moveDown', { name })}
               disabled={index === scene.tracks.length - 1}
               onClick={() => void moveTrack(campaign.id, scene.id, sound.id, 1)}
             >
-              ↓
+              <Icon name="down" />
             </MoveButton>
           </>
         )}
         <MoveButton label={t('music.removeSound', { name })} onClick={() => void updateSound(campaign.id, scene.id, list, sound.id, null)}>
-          ✕
+          <Icon name="close" />
         </MoveButton>
       </span>
     </li>
   );
 }
 
-function MoveButton({ label, disabled, onClick, children }: { label: string; disabled?: boolean; onClick: () => void; children: string }) {
+function MoveButton({ label, disabled, onClick, children }: { label: string; disabled?: boolean; onClick: () => void; children: ReactNode }) {
   return (
     <button type="button" className="button button--small button--ghost" aria-label={label} title={label} disabled={disabled} onClick={onClick}>
       {children}

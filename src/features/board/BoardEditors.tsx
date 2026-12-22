@@ -1,5 +1,6 @@
 import { useId, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Icon } from '../../core/icons/Icon';
 import { relationsOf } from '../../core/board/board';
 import { RELATION_COLORS, type Id, type Relation, type RelationColor } from '../../core/model/types';
 import { ConfirmDialog } from '../../core/ui/Dialog';
@@ -35,7 +36,7 @@ function CloseButton({ onClose }: { onClose: () => void }) {
   const { t } = useTranslation();
   return (
     <button type="button" className="button button--small button--ghost" aria-label={t('common.close')} title={t('common.close')} onClick={onClose}>
-      ✕
+      <Icon name="close" />
     </button>
   );
 }

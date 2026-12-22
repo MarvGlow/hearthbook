@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Icon } from '../../core/icons/Icon';
 import type { Id } from '../../core/model/types';
 import { Dialog } from '../../core/ui/Dialog';
 import { toast } from '../../core/ui/toast';
@@ -114,6 +115,7 @@ export function ImportButton({ onImported, className, variant = 'any' }: Props) 
   return (
     <>
       <button type="button" className={className ?? 'button'} onClick={() => input.current?.click()}>
+        <Icon name={variant === 'character' ? 'character' : 'import'} />{' '}
         {variant === 'character' ? t('start.importCharacter') : t('start.import')}
       </button>
       <input

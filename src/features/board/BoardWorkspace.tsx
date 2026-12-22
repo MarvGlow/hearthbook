@@ -1,5 +1,7 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Icon } from '../../core/icons/Icon';
+import { typeIcon } from '../../core/icons/icons';
 import {
   boardContent,
   edges,
@@ -244,7 +246,7 @@ export function BoardWorkspace({ mode, lead }: Props) {
           {t('board.links')}
         </button>
         <button type="button" className="button button--small map-tools__max" aria-pressed={maximized} onClick={() => setMaximized(!maximized)}>
-          {maximized ? t('maps.minimize') : t('maps.maximize')}
+          <Icon name={maximized ? 'minimize' : 'maximize'} /> {maximized ? t('maps.minimize') : t('maps.maximize')}
         </button>
       </div>
       <div className="board-body">
@@ -426,7 +428,7 @@ function NodeButton({ placed: { entry }, at, typeName, selected, onChoose, onNud
       <span className="board-node__text">
         <span className="board-node__name">{entry.name}</span>
         <span className="board-node__type">
-          {typeName}
+          <Icon name={typeIcon(entry.type)} /> {typeName}
           {entry.archived ? ` · ${t('common.archived')}` : ''}
         </span>
       </span>

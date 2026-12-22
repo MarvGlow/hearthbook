@@ -1,8 +1,9 @@
 {
   "id": "pf2e",
   "name": "Pathfinder 2e",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "formatVersion": 1,
+  "icon": "world",
   "license": {
     "text": {
       "de": "Spielmechanik aus Pathfinder Second Edition (Remaster) von Paizo Inc., verwendet unter der ORC-Lizenz. Kurztexte in eigenen Worten. Hearthbook ist kein Produkt von Paizo.",
@@ -518,240 +519,446 @@
     "conditions": [
       {
         "key": "blinded",
+        "icon": "eye-off",
         "label": {"de": "Blind", "en": "Blinded"},
         "short": {
           "de": "Kann nicht sehen; alles gilt als verborgen oder schlimmer, Wahrnehmung deutlich schlechter.",
           "en": "Can't see; everything counts as hidden or worse, much worse Perception."
-        }
+        },
+        "effects": [
+          {"area": "rolls", "tone": "bad", "text": {"de": "Wahrnehmung über Sehen misslingt; sonst −4, wenn Sehen dein einziger genauer Sinn ist", "en": "Perception by sight fails; otherwise −4 if sight is your only precise sense"}},
+          {"area": "movement", "tone": "bad", "text": {"de": "Alles ist schwieriges Gelände", "en": "All terrain is difficult"}},
+          {"area": "other", "tone": "bad", "text": {"de": "Andere sind für dich mindestens versteckt", "en": "Others are at least hidden to you"}}
+        ]
       },
       {
         "key": "clumsy",
+        "icon": "footprints",
         "label": {"de": "Tollpatschig", "en": "Clumsy"},
         "short": {
           "de": "Malus in Höhe des Werts auf Geschicklichkeits-Würfe und -SG, auch RK und Reflex.",
           "en": "Penalty equal to the value on Dexterity-based rolls and DCs, including AC and Reflex."
         },
-        "maxLevel": 4
+        "maxLevel": 4,
+        "effects": [
+          {"area": "rolls", "tone": "bad", "text": {"de": "Malus in Höhe des Werts: Würfe mit Geschicklichkeit, auch Reflex", "en": "Penalty equal to the value: Dexterity-based rolls, including Reflex"}},
+          {"area": "target", "tone": "bad", "text": {"de": "Malus in Höhe des Werts: RK", "en": "Penalty equal to the value: AC"}}
+        ]
       },
       {
         "key": "concealed",
+        "icon": "cloud-fog",
         "label": {"de": "Verborgen", "en": "Concealed"},
         "short": {
           "de": "Schwer zu sehen; wer dich angreift, braucht einen Pauschalwurf ab 5.",
           "en": "Hard to see; anyone targeting you needs a flat check of 5."
-        }
+        },
+        "effects": [
+          {"area": "target", "tone": "good", "text": {"de": "Wer dich angreift, braucht einen Pauschalwurf ab 5", "en": "Anyone targeting you needs a flat check of 5"}}
+        ]
       },
       {
         "key": "confused",
+        "icon": "shuffle",
         "label": {"de": "Verwirrt", "en": "Confused"},
         "short": {
           "de": "Greift zufällig an, was in der Nähe ist; Schaden kann den Zustand beenden.",
           "en": "Attacks whatever is near at random; damage can end it."
-        }
+        },
+        "effects": [
+          {"area": "actions", "tone": "bad", "text": {"de": "Greift zufällig an, was in der Nähe ist", "en": "Attacks whatever is near at random"}},
+          {"area": "actions", "tone": "bad", "text": {"de": "Keine Reaktionen", "en": "No reactions"}},
+          {"area": "target", "tone": "bad", "text": {"de": "Auf dem falschen Fuß: −2 auf RK", "en": "Off-guard: −2 to AC"}},
+          {"area": "other", "text": {"de": "Schaden kann den Zustand beenden", "en": "Damage can end it"}}
+        ]
       },
       {
         "key": "controlled",
+        "icon": "brain-cog",
         "label": {"de": "Kontrolliert", "en": "Controlled"},
-        "short": {"de": "Jemand anderes bestimmt deine Handlungen.", "en": "Someone else decides your actions."}
+        "short": {
+          "de": "Jemand anderes bestimmt deine Handlungen.",
+          "en": "Someone else decides your actions."
+        },
+        "effects": [
+          {"area": "actions", "tone": "bad", "text": {"de": "Jemand anderes bestimmt deine Handlungen", "en": "Someone else decides your actions"}},
+          {"area": "actions", "tone": "bad", "text": {"de": "Keine Reaktionen", "en": "No reactions"}}
+        ]
       },
       {
         "key": "dazzled",
+        "icon": "sun",
         "label": {"de": "Geblendet", "en": "Dazzled"},
-        "short": {"de": "Alles gilt für dich als verborgen.", "en": "Everything counts as concealed to you."}
+        "short": {
+          "de": "Alles gilt für dich als verborgen.",
+          "en": "Everything counts as concealed to you."
+        },
+        "effects": [
+          {"area": "rolls", "tone": "bad", "text": {"de": "Eigene Angriffe brauchen einen Pauschalwurf ab 5", "en": "Your attacks need a flat check of 5"}}
+        ]
       },
       {
         "key": "deafened",
+        "icon": "ear-off",
         "label": {"de": "Taub", "en": "Deafened"},
         "short": {
           "de": "Kann nicht hören; Malus auf Wahrnehmung und Initiative, Zauber mit Worten können misslingen.",
           "en": "Can't hear; penalty to Perception and initiative, spoken spells may fail."
-        }
+        },
+        "effects": [
+          {"area": "rolls", "tone": "bad", "text": {"de": "−2 auf Wahrnehmung und Initiative, wenn Hören zählt", "en": "−2 to Perception and initiative that involve sound"}},
+          {"area": "actions", "tone": "bad", "text": {"de": "Handlungen mit Worten brauchen einen Pauschalwurf ab 5", "en": "Actions with speech need a flat check of 5"}}
+        ]
       },
       {
         "key": "doomed",
+        "icon": "tombstone",
         "label": {"de": "Verdammt", "en": "Doomed"},
-        "short": {"de": "Senkt die Schwelle, ab der Sterbend tödlich ist, um den Wert.", "en": "Lowers the dying value that kills you by its value."},
-        "maxLevel": 3
+        "short": {
+          "de": "Senkt die Schwelle, ab der Sterbend tödlich ist, um den Wert.",
+          "en": "Lowers the dying value that kills you by its value."
+        },
+        "maxLevel": 3,
+        "effects": [
+          {"area": "damage", "tone": "bad", "text": {"de": "Tod schon bei Sterbend 4 minus Wert", "en": "Death already at dying 4 minus the value"}}
+        ]
       },
       {
         "key": "drained",
+        "icon": "droplets",
         "label": {"de": "Ausgelaugt", "en": "Drained"},
         "short": {
           "de": "Malus auf Konstitutions-Würfe; weniger Trefferpunkte je Stufe.",
           "en": "Penalty to Constitution-based rolls; fewer Hit Points per level."
         },
-        "maxLevel": 4
+        "maxLevel": 4,
+        "effects": [
+          {"area": "rolls", "tone": "bad", "text": {"de": "Malus in Höhe des Werts: Würfe mit Konstitution, auch Zähigkeit", "en": "Penalty equal to the value: Constitution-based rolls, including Fortitude"}},
+          {"area": "damage", "tone": "bad", "text": {"de": "Weniger Trefferpunkte: Stufe × Wert", "en": "Fewer Hit Points: level × value"}}
+        ]
       },
       {
         "key": "dying",
+        "icon": "skull",
         "label": {"de": "Sterbend", "en": "Dying"},
         "short": {
           "de": "Bewusstlos und am Sterben; bei 4 (abzüglich Verdammt) stirbst du.",
           "en": "Unconscious and dying; at 4 (minus doomed) you die."
         },
-        "maxLevel": 4
+        "maxLevel": 4,
+        "effects": [
+          {"area": "actions", "tone": "bad", "text": {"de": "Bewusstlos, keine Handlungen", "en": "Unconscious, no actions"}},
+          {"area": "rolls", "text": {"de": "Zu Beginn jedes Zuges ein Erholungswurf", "en": "A recovery check at the start of each turn"}},
+          {"area": "damage", "tone": "bad", "text": {"de": "Tod bei Wert 4 (abzüglich Verdammt)", "en": "Death at value 4 (minus doomed)"}}
+        ]
       },
       {
         "key": "enfeebled",
+        "icon": "dumbbell",
         "label": {"de": "Geschwächt", "en": "Enfeebled"},
         "short": {
           "de": "Malus auf Stärke-Würfe und -SG, auch Nahkampfangriffe und Schaden.",
           "en": "Penalty to Strength-based rolls and DCs, including melee attacks and damage."
         },
-        "maxLevel": 4
+        "maxLevel": 4,
+        "effects": [
+          {"area": "rolls", "tone": "bad", "text": {"de": "Malus in Höhe des Werts: Würfe mit Stärke, auch Nahkampfangriffe", "en": "Penalty equal to the value: Strength-based rolls, including melee attacks"}},
+          {"area": "damage", "tone": "bad", "text": {"de": "Malus in Höhe des Werts: Schaden mit Stärke", "en": "Penalty equal to the value: Strength-based damage"}}
+        ]
       },
       {
         "key": "fascinated",
+        "icon": "eye-scan",
         "label": {"de": "Fasziniert", "en": "Fascinated"},
         "short": {
           "de": "Malus auf Wahrnehmung und Fertigkeiten; kann sich nur auf die Quelle konzentrieren.",
           "en": "Penalty to Perception and skills; can only focus on the source."
-        }
+        },
+        "effects": [
+          {"area": "rolls", "tone": "bad", "text": {"de": "−2 auf Wahrnehmung und Fertigkeiten", "en": "−2 to Perception and skills"}},
+          {"area": "actions", "tone": "bad", "text": {"de": "Konzentration nur auf die Quelle", "en": "Can only concentrate on the source"}}
+        ]
       },
       {
         "key": "fatigued",
+        "icon": "battery-low",
         "label": {"de": "Ermüdet", "en": "Fatigued"},
         "short": {
           "de": "Malus auf RK und Rettungswürfe; kann beim Erkunden nichts nebenbei tun.",
           "en": "Penalty to AC and saves; no exploration activity while travelling."
-        }
+        },
+        "effects": [
+          {"area": "rolls", "tone": "bad", "text": {"de": "−1 auf Rettungswürfe", "en": "−1 to saves"}},
+          {"area": "target", "tone": "bad", "text": {"de": "−1 auf RK", "en": "−1 to AC"}},
+          {"area": "actions", "tone": "bad", "text": {"de": "Beim Erkunden nichts nebenbei", "en": "No exploration activity while travelling"}}
+        ]
       },
       {
         "key": "fleeing",
+        "icon": "person-running",
         "label": {"de": "Fliehend", "en": "Fleeing"},
-        "short": {"de": "Muss sich von der Quelle entfernen.", "en": "Must move away from the source."}
+        "short": {
+          "de": "Muss sich von der Quelle entfernen.",
+          "en": "Must move away from the source."
+        },
+        "effects": [
+          {"area": "actions", "tone": "bad", "text": {"de": "Alle Aktionen zur Flucht nutzen", "en": "Must use all actions to flee"}},
+          {"area": "movement", "tone": "bad", "text": {"de": "Weg von der Quelle", "en": "Away from the source"}}
+        ]
       },
       {
         "key": "frightened",
+        "icon": "scared",
         "label": {"de": "Verängstigt", "en": "Frightened"},
         "short": {
           "de": "Malus in Höhe des Werts auf alle Würfe und SG; sinkt am Ende jedes Zuges um 1.",
           "en": "Penalty equal to the value on all checks and DCs; drops by 1 at the end of each turn."
         },
-        "maxLevel": 4
+        "maxLevel": 4,
+        "effects": [
+          {"area": "rolls", "tone": "bad", "text": {"de": "Malus in Höhe des Werts auf alle Würfe und SG", "en": "Penalty equal to the value on all checks and DCs"}},
+          {"area": "other", "text": {"de": "Sinkt am Ende jedes Zuges um 1", "en": "Drops by 1 at the end of each turn"}}
+        ]
       },
       {
         "key": "grabbed",
+        "icon": "hand-grab",
         "label": {"de": "Gepackt", "en": "Grabbed"},
         "short": {
           "de": "Bewegungsunfähig und auf dem falschen Fuß; Handlungen mit Händen können misslingen.",
           "en": "Immobilized and off-guard; manipulate actions may fail."
-        }
+        },
+        "effects": [
+          {"area": "movement", "tone": "bad", "text": {"de": "Kann sich nicht von der Stelle bewegen", "en": "Can't move from your space"}},
+          {"area": "target", "tone": "bad", "text": {"de": "Auf dem falschen Fuß: −2 auf RK", "en": "Off-guard: −2 to AC"}},
+          {"area": "actions", "tone": "bad", "text": {"de": "Handlungen mit Händen brauchen einen Pauschalwurf ab 5", "en": "Manipulate actions need a flat check of 5"}}
+        ]
       },
       {
         "key": "hidden",
+        "icon": "hat",
         "label": {"de": "Versteckt", "en": "Hidden"},
         "short": {
           "de": "Andere wissen, wo du bist, sehen dich aber nicht; Angriffe brauchen einen Pauschalwurf ab 11.",
           "en": "Others know where you are but can't see you; attacks need a flat check of 11."
-        }
+        },
+        "effects": [
+          {"area": "target", "tone": "good", "text": {"de": "Wer dich angreift, braucht einen Pauschalwurf ab 11", "en": "Anyone targeting you needs a flat check of 11"}},
+          {"area": "other", "text": {"de": "Andere wissen, wo du bist", "en": "Others know where you are"}}
+        ]
       },
       {
         "key": "immobilized",
+        "icon": "anchor",
         "label": {"de": "Bewegungsunfähig", "en": "Immobilized"},
-        "short": {"de": "Kann sich nicht von der Stelle bewegen.", "en": "Can't move from your space."}
+        "short": {
+          "de": "Kann sich nicht von der Stelle bewegen.",
+          "en": "Can't move from your space."
+        },
+        "effects": [
+          {"area": "movement", "tone": "bad", "text": {"de": "Kann sich nicht von der Stelle bewegen", "en": "Can't move from your space"}}
+        ]
       },
       {
         "key": "invisible",
+        "icon": "person-dashed",
         "label": {"de": "Unsichtbar", "en": "Invisible"},
-        "short": {"de": "Nicht zu sehen; für andere mindestens versteckt.", "en": "Can't be seen; at least hidden to others."}
+        "short": {
+          "de": "Nicht zu sehen; für andere mindestens versteckt.",
+          "en": "Can't be seen; at least hidden to others."
+        },
+        "effects": [
+          {"area": "target", "tone": "good", "text": {"de": "Für andere mindestens versteckt", "en": "At least hidden to others"}}
+        ]
       },
-      {"key": "offGuard", "label": {"de": "Auf dem falschen Fuß", "en": "Off-Guard"}, "short": {"de": "−2 auf die RK.", "en": "−2 to AC."}},
+      {
+        "key": "offGuard",
+        "icon": "shield-off",
+        "label": {"de": "Auf dem falschen Fuß", "en": "Off-Guard"},
+        "short": {
+          "de": "−2 auf die RK.",
+          "en": "−2 to AC."
+        },
+        "effects": [
+          {"area": "target", "tone": "bad", "text": {"de": "Auf dem falschen Fuß: −2 auf RK", "en": "Off-guard: −2 to AC"}}
+        ]
+      },
       {
         "key": "paralyzed",
+        "icon": "person-bolt",
         "label": {"de": "Gelähmt", "en": "Paralyzed"},
-        "short": {"de": "Auf dem falschen Fuß, kann nur nachdenken und wahrnehmen.", "en": "Off-guard, can only think and perceive."}
+        "short": {
+          "de": "Auf dem falschen Fuß, kann nur nachdenken und wahrnehmen.",
+          "en": "Off-guard, can only think and perceive."
+        },
+        "effects": [
+          {"area": "actions", "tone": "bad", "text": {"de": "Nur nachdenken und wahrnehmen", "en": "Can only think and perceive"}},
+          {"area": "movement", "tone": "bad", "text": {"de": "Kann sich nicht von der Stelle bewegen", "en": "Can't move from your space"}},
+          {"area": "target", "tone": "bad", "text": {"de": "Auf dem falschen Fuß: −2 auf RK", "en": "Off-guard: −2 to AC"}}
+        ]
       },
       {
         "key": "persistentDamage",
+        "icon": "flame",
         "label": {"de": "Anhaltender Schaden", "en": "Persistent Damage"},
         "short": {
           "de": "Schaden am Ende jedes Zuges; danach Pauschalwurf ab 15, um ihn zu beenden.",
           "en": "Damage at the end of each turn; then a flat check of 15 to end it."
-        }
+        },
+        "effects": [
+          {"area": "damage", "tone": "bad", "text": {"de": "Schaden am Ende jedes Zuges", "en": "Damage at the end of each turn"}},
+          {"area": "damage", "text": {"de": "Danach Pauschalwurf ab 15 zum Beenden", "en": "Then a flat check of 15 to end it"}}
+        ]
       },
       {
         "key": "petrified",
+        "icon": "stone",
         "label": {"de": "Versteinert", "en": "Petrified"},
-        "short": {"de": "Zu Stein geworden; kann nichts tun und nichts wahrnehmen.", "en": "Turned to stone; can't act or perceive."}
+        "short": {
+          "de": "Zu Stein geworden; kann nichts tun und nichts wahrnehmen.",
+          "en": "Turned to stone; can't act or perceive."
+        },
+        "effects": [
+          {"area": "actions", "tone": "bad", "text": {"de": "Kann nichts tun und nichts wahrnehmen", "en": "Can't act or perceive"}}
+        ]
       },
       {
         "key": "prone",
+        "icon": "prone",
         "label": {"de": "Liegend", "en": "Prone"},
         "short": {
           "de": "Auf dem falschen Fuß, Malus auf Angriffe; nur Kriechen als Bewegung.",
           "en": "Off-guard, penalty to attacks; can only crawl."
-        }
+        },
+        "effects": [
+          {"area": "rolls", "tone": "bad", "text": {"de": "−2 auf Angriffe", "en": "−2 to attacks"}},
+          {"area": "movement", "tone": "bad", "text": {"de": "Nur kriechen oder aufstehen", "en": "Only crawl or stand up"}},
+          {"area": "target", "tone": "bad", "text": {"de": "Auf dem falschen Fuß: −2 auf RK", "en": "Off-guard: −2 to AC"}}
+        ]
       },
       {
         "key": "quickened",
+        "icon": "rabbit",
         "label": {"de": "Beschleunigt", "en": "Quickened"},
-        "short": {"de": "Eine zusätzliche Aktion pro Zug, nur für bestimmte Zwecke.", "en": "One extra action each turn, for limited uses."}
+        "short": {
+          "de": "Eine zusätzliche Aktion pro Zug, nur für bestimmte Zwecke.",
+          "en": "One extra action each turn, for limited uses."
+        },
+        "effects": [
+          {"area": "actions", "tone": "good", "text": {"de": "Eine zusätzliche Aktion pro Zug, nur für bestimmte Zwecke", "en": "One extra action each turn, for limited uses"}}
+        ]
       },
       {
         "key": "restrained",
+        "icon": "link",
         "label": {"de": "Festgehalten", "en": "Restrained"},
         "short": {
           "de": "Auf dem falschen Fuß und bewegungsunfähig; nur Entkommen oder Kraftakte.",
           "en": "Off-guard and immobilized; only escape or force open."
-        }
+        },
+        "effects": [
+          {"area": "actions", "tone": "bad", "text": {"de": "Nur entkommen oder sich losreißen", "en": "Can only escape or force open"}},
+          {"area": "movement", "tone": "bad", "text": {"de": "Kann sich nicht von der Stelle bewegen", "en": "Can't move from your space"}},
+          {"area": "target", "tone": "bad", "text": {"de": "Auf dem falschen Fuß: −2 auf RK", "en": "Off-guard: −2 to AC"}}
+        ]
       },
       {
         "key": "sickened",
+        "icon": "frown",
         "label": {"de": "Kränkelnd", "en": "Sickened"},
         "short": {
           "de": "Malus auf alle Würfe und SG; kann nichts freiwillig essen oder trinken.",
           "en": "Penalty to all checks and DCs; can't willingly eat or drink."
         },
-        "maxLevel": 4
+        "maxLevel": 4,
+        "effects": [
+          {"area": "rolls", "tone": "bad", "text": {"de": "Malus in Höhe des Werts auf alle Würfe und SG", "en": "Penalty equal to the value on all checks and DCs"}},
+          {"area": "other", "tone": "bad", "text": {"de": "Nichts freiwillig essen oder trinken", "en": "Can't willingly eat or drink"}}
+        ]
       },
       {
         "key": "slowed",
+        "icon": "snail",
         "label": {"de": "Verlangsamt", "en": "Slowed"},
-        "short": {"de": "Verliert zu Beginn des Zuges so viele Aktionen wie der Wert.", "en": "Lose that many actions at the start of your turn."},
-        "maxLevel": 3
+        "short": {
+          "de": "Verliert zu Beginn des Zuges so viele Aktionen wie der Wert.",
+          "en": "Lose that many actions at the start of your turn."
+        },
+        "maxLevel": 3,
+        "effects": [
+          {"area": "actions", "tone": "bad", "text": {"de": "Jeden Zug so viele Aktionen weniger wie der Wert", "en": "Lose as many actions as the value each turn"}}
+        ]
       },
       {
         "key": "stunned",
+        "icon": "dizzy",
         "label": {"de": "Betäubt", "en": "Stunned"},
-        "short": {"de": "Verliert insgesamt so viele Aktionen wie der Wert.", "en": "Lose that many actions in total."},
-        "maxLevel": 4
+        "short": {
+          "de": "Verliert insgesamt so viele Aktionen wie der Wert.",
+          "en": "Lose that many actions in total."
+        },
+        "maxLevel": 4,
+        "effects": [
+          {"area": "actions", "tone": "bad", "text": {"de": "Verliert insgesamt so viele Aktionen wie der Wert", "en": "Lose as many actions as the value in total"}}
+        ]
       },
       {
         "key": "stupefied",
+        "icon": "brain-off",
         "label": {"de": "Benommen", "en": "Stupefied"},
         "short": {
           "de": "Malus auf Würfe mit Intelligenz, Weisheit, Charisma; Zauber können misslingen.",
           "en": "Penalty to Intelligence, Wisdom and Charisma rolls; spells may fail."
         },
-        "maxLevel": 4
+        "maxLevel": 4,
+        "effects": [
+          {"area": "rolls", "tone": "bad", "text": {"de": "Malus in Höhe des Werts: Würfe mit Intelligenz, Weisheit, Charisma", "en": "Penalty equal to the value: Intelligence, Wisdom and Charisma rolls"}},
+          {"area": "actions", "tone": "bad", "text": {"de": "Zauber brauchen einen Pauschalwurf ab 5 + Wert", "en": "Spells need a flat check of 5 + the value"}}
+        ]
       },
       {
         "key": "unconscious",
+        "icon": "moon",
         "label": {"de": "Bewusstlos", "en": "Unconscious"},
         "short": {
           "de": "Schläft oder ist ohnmächtig; −4 auf RK, Wahrnehmung und Reflex.",
           "en": "Asleep or knocked out; −4 to AC, Perception and Reflex."
-        }
+        },
+        "effects": [
+          {"area": "actions", "tone": "bad", "text": {"de": "Kann nicht handeln", "en": "Can't act"}},
+          {"area": "rolls", "tone": "bad", "text": {"de": "−4 auf Wahrnehmung und Reflex", "en": "−4 to Perception and Reflex"}},
+          {"area": "target", "tone": "bad", "text": {"de": "−4 auf RK", "en": "−4 to AC"}}
+        ]
       },
       {
         "key": "undetected",
+        "icon": "eye-dashed",
         "label": {"de": "Unentdeckt", "en": "Undetected"},
-        "short": {"de": "Andere wissen nicht einmal, wo du bist.", "en": "Others don't even know where you are."}
+        "short": {
+          "de": "Andere wissen nicht einmal, wo du bist.",
+          "en": "Others don't even know where you are."
+        },
+        "effects": [
+          {"area": "target", "tone": "good", "text": {"de": "Angreifer müssen raten, wo du bist", "en": "Attackers must guess where you are"}}
+        ]
       },
       {
         "key": "wounded",
+        "icon": "bandage",
         "label": {"de": "Verwundet", "en": "Wounded"},
         "short": {
           "de": "Steigt jedes Mal, wenn du dich vom Sterben erholst; erhöht beim nächsten Mal den Sterbend-Wert.",
           "en": "Rises each time you recover from dying; raises your dying value next time."
         },
-        "maxLevel": 3
+        "maxLevel": 3,
+        "effects": [
+          {"area": "damage", "tone": "bad", "text": {"de": "Der nächste Sterbend-Wert steigt um diesen Wert", "en": "Your next dying value rises by this value"}}
+        ]
       }
     ],
     "actions": [
       {
-        "key": "strike",
+        "key": "strike", "icon": "sword",
         "label": {"de": "Angriff (Strike)", "en": "Strike"},
         "short": {
           "de": "Ein Angriff mit Waffe oder waffenlosem Schlag; jeder weitere Angriff im Zug hat einen Mehrfachangriffsmalus.",
@@ -760,43 +967,43 @@
         "cost": "◆"
       },
       {
-        "key": "stride",
+        "key": "stride", "icon": "person-running",
         "label": {"de": "Schreiten", "en": "Stride"},
         "short": {"de": "Bis zu deiner Bewegungsrate gehen.", "en": "Move up to your Speed."},
         "cost": "◆"
       },
       {
-        "key": "step",
+        "key": "step", "icon": "person-walking",
         "label": {"de": "Schritt", "en": "Step"},
         "short": {"de": "1,5 m bewegen, ohne Reaktionen auszulösen.", "en": "Move 5 feet without triggering reactions."},
         "cost": "◆"
       },
       {
-        "key": "interact",
+        "key": "interact", "icon": "hand",
         "label": {"de": "Interagieren", "en": "Interact"},
         "short": {"de": "Einen Gegenstand greifen, ziehen, öffnen oder benutzen.", "en": "Grab, draw, open or use an object."},
         "cost": "◆"
       },
       {
-        "key": "seek",
+        "key": "seek", "icon": "search",
         "label": {"de": "Suchen", "en": "Seek"},
         "short": {"de": "Wahrnehmung, um Verstecktes oder Unentdecktes zu finden.", "en": "Perception to find hidden or undetected things."},
         "cost": "◆"
       },
       {
-        "key": "raiseShield",
+        "key": "raiseShield", "icon": "shield",
         "label": {"de": "Schild heben", "en": "Raise a Shield"},
         "short": {"de": "Bonus des Schilds auf die RK bis zum nächsten Zug.", "en": "Add the shield's bonus to AC until your next turn."},
         "cost": "◆"
       },
       {
-        "key": "takeCover",
+        "key": "takeCover", "icon": "wall",
         "label": {"de": "In Deckung gehen", "en": "Take Cover"},
         "short": {"de": "Bessere Deckung, solange du dich nicht bewegst.", "en": "Improve your cover while you stay put."},
         "cost": "◆"
       },
       {
-        "key": "escape",
+        "key": "escape", "icon": "unlink",
         "label": {"de": "Entkommen", "en": "Escape"},
         "short": {
           "de": "Sich aus Gepackt, Festgehalten oder Bewegungsunfähig befreien.",
@@ -805,13 +1012,13 @@
         "cost": "◆"
       },
       {
-        "key": "demoralize",
+        "key": "demoralize", "icon": "angry",
         "label": {"de": "Demoralisieren", "en": "Demoralize"},
         "short": {"de": "Einschüchtern gegen den Willen-SG; Erfolg macht verängstigt.", "en": "Intimidation against Will DC; success frightens."},
         "cost": "◆"
       },
       {
-        "key": "recallKnowledge",
+        "key": "recallKnowledge", "icon": "journal",
         "label": {"de": "Wissen abrufen", "en": "Recall Knowledge"},
         "short": {
           "de": "Mit einer passenden Fertigkeit etwas über ein Wesen oder Thema wissen.",
@@ -820,19 +1027,19 @@
         "cost": "◆"
       },
       {
-        "key": "grapple",
+        "key": "grapple", "icon": "hand-grab",
         "label": {"de": "Packen", "en": "Grapple"},
         "short": {"de": "Athletik gegen Zähigkeit; Erfolg macht gepackt.", "en": "Athletics against Fortitude; success grabs."},
         "cost": "◆"
       },
       {
-        "key": "trip",
+        "key": "trip", "icon": "footprints",
         "label": {"de": "Zu Fall bringen", "en": "Trip"},
         "short": {"de": "Athletik gegen Reflex; Erfolg macht liegend.", "en": "Athletics against Reflex; success knocks prone."},
         "cost": "◆"
       },
       {
-        "key": "hide",
+        "key": "hide", "icon": "hat",
         "label": {"de": "Verstecken", "en": "Hide"},
         "short": {
           "de": "Heimlichkeit gegen Wahrnehmung, wenn du Deckung oder Verborgenheit hast.",
@@ -841,13 +1048,13 @@
         "cost": "◆"
       },
       {
-        "key": "aid",
+        "key": "aid", "icon": "hand-helping",
         "label": {"de": "Helfen", "en": "Aid"},
         "short": {"de": "Bereitet vor, einem Verbündeten bei einem Wurf zu helfen.", "en": "Help an ally with a check you prepared for."},
         "cost": "⟲"
       },
       {
-        "key": "ready",
+        "key": "ready", "icon": "hourglass",
         "label": {"de": "Bereithalten", "en": "Ready"},
         "short": {
           "de": "Eine Aktion für einen Auslöser vorbereiten; sie kostet dann deine Reaktion.",
@@ -856,19 +1063,19 @@
         "cost": "◆◆"
       },
       {
-        "key": "dropProne",
+        "key": "dropProne", "icon": "prone",
         "label": {"de": "Hinlegen", "en": "Drop Prone"},
         "short": {"de": "Sich zu Boden fallen lassen.", "en": "Fall prone."},
         "cost": "◆"
       },
       {
-        "key": "release",
+        "key": "release", "icon": "down",
         "label": {"de": "Loslassen", "en": "Release"},
         "short": {"de": "Etwas aus der Hand fallen lassen.", "en": "Let go of something you hold."},
         "cost": "◇"
       },
       {
-        "key": "delay",
+        "key": "delay", "icon": "pause",
         "label": {"de": "Verzögern", "en": "Delay"},
         "short": {"de": "Den eigenen Zug später in der Runde nehmen.", "en": "Take your turn later in the round."},
         "cost": "◇"

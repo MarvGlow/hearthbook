@@ -1,5 +1,6 @@
 import { useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Icon } from '../../core/icons/Icon';
 import { calendarReady, formatDate } from '../../core/calendar/calendar';
 import type { SessionRecord } from '../../core/db/types';
 import { CalendarDialog } from './CalendarDialog';
@@ -45,7 +46,7 @@ export function GameDateControl({ session }: { session: SessionRecord }) {
       </button>
       {span && (
         <button type="button" className="button table-date__next" title={next} aria-label={next} onClick={() => void advanceSession(session.id, calendar, span.start)}>
-          {calendar.kind === 'journeys' ? '→' : t('calendar.nextDayShort')}
+          {calendar.kind === 'journeys' ? <Icon name="forward" /> : t('calendar.nextDayShort')}
         </button>
       )}
       {open && (

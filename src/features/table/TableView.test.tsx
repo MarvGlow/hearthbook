@@ -63,7 +63,7 @@ describe('at the table', () => {
     expect(screen.getByRole('button', { name: 'W20' })).toBeInTheDocument();
 
     // A pin opens the entry in detail level "compact".
-    await userEvent.click(within(screen.getByRole('group', { name: 'Angepinnt' })).getByRole('button', { name: '@Merla Dorn' }));
+    await userEvent.click(within(screen.getByRole('group', { name: 'Angepinnt' })).getByRole('button', { name: 'Merla Dorn' }));
     const peek = await screen.findByRole('region', { name: 'Merla Dorn' });
     expect(within(peek).getByText('Wirtin, nervös.')).toBeInTheDocument();
   });

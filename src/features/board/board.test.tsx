@@ -241,7 +241,7 @@ describe('board view', () => {
     await userEvent.click(await screen.findByRole('button', { name: /^Brom · |^Brom(?! →)/ }));
     await userEvent.click(await screen.findByRole('button', { name: '„Brom“ öffnen' }));
     expect(await screen.findByRole('list', { name: 'Beziehungsnetz' })).toHaveTextContent('Brom → versteckt etwas vor → Ilva');
-    await userEvent.click(screen.getByRole('button', { name: '← Zurück' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Zurück' }));
     expect(await screen.findByRole('region', { name: 'Eintrag im Netz' })).toHaveTextContent('@Brom');
   });
 

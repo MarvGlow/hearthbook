@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Icon } from '../../core/icons/Icon';
 import { relationsOf } from '../../core/board/board';
 import { blockValueFor, emptyBlockValue } from '../../core/model/blocks';
 import { toRichText } from '../../core/links/richText';
@@ -34,7 +35,7 @@ export function PlayerEntryView({ entry }: { entry: KnownEntry }) {
     <article className="panel stack player-entry" aria-labelledby="player-entry-name">
       <div className="row">
         <button type="button" className="button" onClick={() => (back.length > 0 ? goBack() : closeEntry())}>
-          ← {t('player.back')}
+          <Icon name="back" /> {t('player.back')}
         </button>
       </div>
       {entry.archived && (

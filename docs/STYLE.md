@@ -44,6 +44,19 @@ Dunkles Design ist Standard, helles Design wählbar. Werte für Dunkel (aus dem 
 - Abstände in Schritten von 4 px; zwischen Panels 14 px.
 - Touch-Flächen mindestens 44 px hoch (das Surface wird auch mit Finger und Stift bedient).
 
+## Icons
+
+- Linien-Icons aus **Lucide**, lokal eingebunden; fehlt etwas, zeichnen wir es im selben Raster (24 × 24, Linie 2) in `src/core/icons/ownIcons.ts`. Alle Namen stehen in `src/core/icons/icons.ts`.
+- Icons ergänzen Text. Allein stehen sie nur bei eindeutigen Knöpfen (schließen, Pfeile, neu würfeln, Suche auf schmalen Fenstern), dann mit `aria-label`.
+- Jeder Eintragstyp hat sein festes Icon, überall dasselbe: Gruppen, Suche, Angepinnt, Netz, Verknüpfungen. Eigene Typen bekommen ein neutrales Schild.
+- Ein Icon erbt Schriftgröße und Farbe des Textes. Gut und schlecht unterscheiden sich durch Pfeil **und** Farbe.
+- Reicht der Platz nicht, verschwinden zuerst Icons neben Text, nicht der Text (Kopf und Würfelleiste bis 1340 px).
+
+### Zustände
+
+- Aktive Zustände als Chips mit Stufe und ✕. „Zustände wählen“ klappt alle Zustände des Systems als Kacheln auf; antippen schaltet an und aus, die Kacheln bleiben offen.
+- Darunter „Auswirkungen“, gebündelt: Würfe, Aktionen, Bewegung, Schaden und Trefferpunkte, Angriffe gegen dich, Sonstiges. Gleiche Texte erscheinen einmal mit allen Quellen.
+
 ## Bildschirmaufbau
 
 ### Grundgerüst (Meister)

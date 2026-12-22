@@ -115,7 +115,7 @@ describe('player mode', () => {
     await userEvent.type(within(dialog).getByRole('textbox'), 'Merla Dorn{Enter}');
     expect(await screen.findByDisplayValue('Merla Dorn')).toBeInTheDocument();
     expect(screen.getAllByText('Meine Vermutungen').length).toBeGreaterThan(0);
-    await userEvent.click(screen.getByRole('button', { name: '← Zurück' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Zurück' }));
     expect(await screen.findByRole('button', { name: /Merla Dorn/ })).toBeInTheDocument();
 
     await userEvent.click(within(nav).getByRole('button', { name: 'Würfel' }));
