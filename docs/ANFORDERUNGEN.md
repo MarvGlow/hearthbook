@@ -86,6 +86,7 @@ Jede Anforderung hat eine ID, eine Priorität und die Ausbaustufe, in der sie ge
 | X6 | Charakter-Karte exportieren (Spielermodus) und importieren (Meistermodus; aktualisiert nur Meister-Felder) | Muss | 4 |
 | X7 | Jede Datei enthält Formatversion und Profil-ID; fehlt das Profil, verständliche Meldung | Muss | 1 |
 | X8 | Hochrüsten älterer Formatversionen | Muss | 5 |
+| X9 | Aufklappbare Erklärung zu allen Export- und Importarten, auf dem Startbildschirm und im Kampagnenmenü | Soll | nach 10 (Nutzerwunsch) |
 
 ## 7. Sitzungen und Szenen (Vorbereiten)
 

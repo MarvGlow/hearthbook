@@ -8,6 +8,7 @@ import { getCampaignFolder } from '../media/mediaRepo';
 import { useMediaVersion } from '../media/useMediaUrl';
 import { CharacterCardImportDialog } from '../exchange/CharacterCardImportDialog';
 import { PlayerPackageDialog } from '../exchange/PlayerPackageDialog';
+import { TransferHelpDialog } from '../exchange/TransferHelpDialog';
 import { exportCharacterCard, exportPackage, readImportFile, saveCampaignFile } from '../transfer/actions';
 import type { CharacterCardFile } from '../transfer/characterCard';
 import { useProblemText } from '../start/ImportFlow';
@@ -29,6 +30,7 @@ export function CampaignMenu({ onOpenSettings, onChangeCharacter }: Props) {
   const problemText = useProblemText();
   const cardInput = useRef<HTMLInputElement>(null);
   const [packageOpen, setPackageOpen] = useState(false);
+  const [helpOpen, setHelpOpen] = useState(false);
   const [card, setCard] = useState<CharacterCardFile | null>(null);
   const isPlayer = campaign.role === 'player';
   const bump = useMediaVersion((s) => s.bump);
@@ -122,6 +124,16 @@ export function CampaignMenu({ onOpenSettings, onChangeCharacter }: Props) {
               {t('characterCard.export')}
             </button>
           )}
+          <button
+            type="button"
+            className="button button--small"
+            onClick={() => {
+              close();
+              setHelpOpen(true);
+            }}
+          >
+            {t('transferHelp.open')}
+          </button>
           {isPlayer && onChangeCharacter && (
             <button
               type="button"
@@ -173,6 +185,7 @@ export function CampaignMenu({ onOpenSettings, onChangeCharacter }: Props) {
           </button>
         </div>
       </details>
+      <TransferHelpDialog open={helpOpen} onClose={() => setHelpOpen(false)} role={campaign.role} />
       {!isPlayer && (
         <>
           <input
