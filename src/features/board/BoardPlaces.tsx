@@ -12,7 +12,7 @@ export function BoardMain() {
   const { t } = useTranslation();
   return (
     <main className="shell__content board-main panel stack" aria-label={t('layout.content')}>
-      <h2>{t('board.title')}</h2>
+      <h2 className="visually-hidden">{t('board.title')}</h2>
       <BoardWorkspace mode="edit" />
     </main>
   );
@@ -43,14 +43,14 @@ export function TableBoard() {
   const open = useUi((s) => s.tableBoardOpen);
   const setOpen = useUi((s) => s.setTableBoardOpen);
   if (placed.length === 0) return null;
+  const toggle = (
+    <button type="button" className="button button--small" aria-pressed={open} onClick={() => setOpen(!open)}>
+      {t('board.title')}
+    </button>
+  );
   return (
     <section className="stack" aria-label={t('board.title')}>
-      <div className="row">
-        <button type="button" className="button button--small" aria-pressed={open} onClick={() => setOpen(!open)}>
-          {t('board.title')}
-        </button>
-      </div>
-      {open && <BoardWorkspace mode="table" />}
+      {open ? <BoardWorkspace mode="table" lead={toggle} /> : <div className="row">{toggle}</div>}
     </section>
   );
 }
