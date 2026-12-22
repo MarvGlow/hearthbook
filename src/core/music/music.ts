@@ -1,14 +1,12 @@
 import { newId, nowIso } from '../model/ids';
 import type { Id, MediaRef, MixedSound, MusicScene, MusicTrack } from '../model/types';
 
-/** Ambience and effects start a little quieter than the music. */
-export const DEFAULT_MUSIC_VOLUME = 0.8;
-export const DEFAULT_LAYER_VOLUME = 0.5;
-export const DEFAULT_EFFECT_VOLUME = 0.8;
+/** Everything new starts at half volume, so nothing is suddenly too loud. */
+export const DEFAULT_VOLUME = 0.5;
 
 export function buildMusicScene(name: string): MusicScene {
   const now = nowIso();
-  return { id: newId(), name: name.trim(), tracks: [], volume: DEFAULT_MUSIC_VOLUME, layers: [], effects: [], createdAt: now, updatedAt: now };
+  return { id: newId(), name: name.trim(), tracks: [], volume: DEFAULT_VOLUME, layers: [], effects: [], createdAt: now, updatedAt: now };
 }
 
 /** "medien/musik/hafen_am-morgen.mp3" → "hafen am-morgen" */
@@ -47,11 +45,10 @@ function normalizeSounds(value: unknown): MusicTrack[] {
     });
 }
 
-const volumeOr = (value: unknown, fallback: number): number =>
-  typeof value === 'number' && Number.isFinite(value) ? clampVolume(value) : fallback;
+const volumeOf = (value: unknown): number => (typeof value === 'number' && Number.isFinite(value) ? clampVolume(value) : DEFAULT_VOLUME);
 
-function normalizeMixed(value: unknown, fallback: number): MixedSound[] {
-  return normalizeSounds(value).map((s) => ({ ...s, volume: volumeOr((s as Partial<MixedSound>).volume, fallback) }));
+function normalizeMixed(value: unknown): MixedSound[] {
+  return normalizeSounds(value).map((s) => ({ ...s, volume: volumeOf((s as Partial<MixedSound>).volume) }));
 }
 
 /** Tolerates hand-edited files: what cannot be used is left out. */
@@ -65,9 +62,9 @@ export function normalizeMusic(value: unknown): MusicScene[] {
       id: s.id as Id,
       name: s.name || '?',
       tracks: normalizeSounds(s.tracks),
-      volume: volumeOr(s.volume, DEFAULT_MUSIC_VOLUME),
-      layers: normalizeMixed(s.layers, DEFAULT_LAYER_VOLUME),
-      effects: normalizeMixed(s.effects, DEFAULT_EFFECT_VOLUME),
+      volume: volumeOf(s.volume),
+      layers: normalizeMixed(s.layers),
+      effects: normalizeMixed(s.effects),
       createdAt: s.createdAt ?? now,
       updatedAt: s.updatedAt ?? now,
     }));

@@ -141,6 +141,8 @@ describe('at the table', () => {
     fireEvent.change(within(control).getByRole('slider', { name: 'Lautstärke: moewen' }), { target: { value: '90' } });
     expect(within(control).getByRole('slider', { name: 'Lautstärke: moewen' })).toHaveValue('90');
     expect((await stored(campaign.id))[0]!.layers.map((l) => l.volume)).toEqual([0.5, 0.5]);
+    fireEvent.change(within(control).getByRole('slider', { name: 'Lautstärke: glocke' }), { target: { value: '15' } });
+    expect((await stored(campaign.id))[0]!.effects[0]!.volume).toBe(0.5);
     await userEvent.click(within(control).getByRole('button', { name: 'glocke' }));
     await waitFor(() => expect(audible()).toEqual(['glocke.wav']));
   });

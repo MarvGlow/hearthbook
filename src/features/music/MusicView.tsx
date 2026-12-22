@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Id, MixedSound, MusicScene, MusicTrack } from '../../core/model/types';
-import { buildMusicScene, buildTrack, DEFAULT_EFFECT_VOLUME, DEFAULT_LAYER_VOLUME } from '../../core/music/music';
+import { buildMusicScene, buildTrack, DEFAULT_VOLUME } from '../../core/music/music';
 import { ConfirmDialog } from '../../core/ui/Dialog';
 import { useUi } from '../../core/ui/store';
 import { useCampaign } from '../campaign/CampaignContext';
@@ -180,8 +180,7 @@ function SoundSection({ scene, list, sounds, canPlay }: SectionProps) {
     const added = paths.map(buildTrack);
     void updateMusicScene(campaign.id, scene.id, (s) => {
       if (list === 'tracks') return { ...s, tracks: [...s.tracks, ...added] };
-      const volume = list === 'layers' ? DEFAULT_LAYER_VOLUME : DEFAULT_EFFECT_VOLUME;
-      return { ...s, [list]: [...s[list], ...added.map((sound) => ({ ...sound, volume }))] };
+      return { ...s, [list]: [...s[list], ...added.map((sound) => ({ ...sound, volume: DEFAULT_VOLUME }))] };
     });
   });
   const saveVolume = useCallback(

@@ -163,6 +163,9 @@ describe('Mixer', () => {
     await mixer.playEffect(mixed('donner'));
     await mixer.playEffect(mixed('donner'));
     expect(audible()).toEqual(['hafen', 'donner']);
+    // Its volume can be changed while it sounds.
+    mixer.update({ ...scene('a', ['hafen']), effects: [mixed('donner', 0.5)] });
+    expect((element('donner').gain!.out as { target: number }).target).toBeCloseTo(0.25);
     element('donner').dispatchEvent(new Event('ended'));
     expect(audible()).toEqual(['hafen']);
   });

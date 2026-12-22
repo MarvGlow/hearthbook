@@ -334,7 +334,7 @@ export class Mixer {
   /** Goes up with every deck, so one that is fading out no longer reports its tracks. */
   private deckRun = 0;
   private readonly leaving = new Set<Deck>();
-  private readonly effects = new Map<Id, Voice>();
+  private readonly effects = new Map<Id, { voice: Voice; volume: Fader }>();
   private effectRun = 0;
   private playing = false;
 
@@ -375,6 +375,7 @@ export class Mixer {
   /** Takes over changed volumes, tracks and layers of the scene that is playing or paused. */
   update(scene: MusicScene): void {
     if (this.deck?.sceneId === scene.id) this.deck.update(scene);
+    for (const effect of scene.effects) this.effects.get(effect.id)?.volume.fade(toGain(effect.volume), VOLUME_FADE);
   }
 
   pause(): void {
@@ -406,7 +407,7 @@ export class Mixer {
     const end = () => {
       voice.dispose();
       volume.node.disconnect();
-      if (this.effects.get(effect.id) === voice) this.effects.delete(effect.id);
+      if (this.effects.get(effect.id)?.voice === voice) this.effects.delete(effect.id);
     };
     const voice: Voice = new Voice(ctx, volume.node, effect, blob, {
       ended: end,
@@ -415,9 +416,8 @@ export class Mixer {
         this.options.onProblem(effect.file.path);
       },
     });
-    const old = this.effects.get(effect.id);
-    old?.dispose();
-    this.effects.set(effect.id, voice);
+    this.effects.get(effect.id)?.voice.dispose();
+    this.effects.set(effect.id, { voice, volume });
     voice.start(0.01);
   }
 
@@ -434,7 +434,7 @@ export class Mixer {
 
   private stopEffects(): void {
     this.effectRun += 1;
-    for (const [id, voice] of this.effects) {
+    for (const [id, { voice }] of this.effects) {
       this.effects.delete(id);
       voice.fadeOut(PAUSE_FADE, () => voice.dispose());
     }
