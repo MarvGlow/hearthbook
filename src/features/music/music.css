@@ -108,7 +108,7 @@
   gap: var(--space-3);
 }
 
-.music-mix__mute {
+.music-mix__button {
   overflow: hidden;
   text-align: left;
   text-overflow: ellipsis;

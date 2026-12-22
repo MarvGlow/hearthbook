@@ -137,14 +137,28 @@ function MusicPanel({ scenes, selected }: { scenes: MusicScene[]; selected: Musi
         ))}
       </ul>
       {selected && selected.effects.length > 0 && (
-        <div className="row" role="group" aria-label={t('music.effects')}>
-          <span className="label">{t('music.effects')}</span>
-          {selected.effects.map((effect) => (
-            <button key={effect.id} type="button" className="button button--small" onClick={() => void playEffect(effect)}>
-              {effect.name}
-            </button>
-          ))}
-        </div>
+        <section className="stack" aria-label={t('music.effects')}>
+          <h3 className="label">{t('music.effects')}</h3>
+          <ul className="music-mix">
+            {selected.effects.map((effect) => (
+              <li key={effect.id}>
+                <button
+                  type="button"
+                  className="button button--small music-mix__button"
+                  title={t('music.playSound', { name: effect.name })}
+                  onClick={() => void playEffect(effect)}
+                >
+                  {effect.name}
+                </button>
+                <VolumeSlider
+                  label={t('music.volumeOf', { name: effect.name })}
+                  value={live[effect.id] ?? effect.volume}
+                  onLive={(v) => setLive(effect.id, v)}
+                />
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
       {problems.length > 0 && (
         <p className="music-control__problems small" role="alert">
@@ -165,7 +179,7 @@ function LayerRow({ layer, volume }: { layer: MixedSound; volume: number }) {
     <li>
       <button
         type="button"
-        className="button button--small music-mix__mute"
+        className="button button--small music-mix__button"
         aria-pressed={!silent}
         title={silent ? t('music.unmute', { name: layer.name }) : t('music.mute', { name: layer.name })}
         onClick={() => {

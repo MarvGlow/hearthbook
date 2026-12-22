@@ -100,7 +100,8 @@ Titel, Aktionen (Neue Kampagne, Paket importieren, Charakter-Karte importieren, 
 ### Musik
 
 - Vorbereiten: links die Musik-Szenen, in der Mitte Musik, Ambiente und Effekte mit Lautstärken, rechts die Szenen, die damit starten. „Abspielen“ zum Probehören.
-- Am Tisch steht links in der Leiste Abspielen/Pause und der Name der Musik-Szene. Der Name klappt nach oben auf: andere Musik-Szene, nächstes Stück, Lautstärken, Effekte.
+- Am Tisch steht links in der Leiste Abspielen/Pause und der Name der Musik-Szene. Der Name klappt nach oben auf: andere Musik-Szene, nächstes Stück, Lautstärken für Musik und jede Schicht, darunter die Effekte, jeder mit Knopf und eigenem Regler.
+- Neue Musik, Schichten und Effekte starten mit 50 % Lautstärke.
 - Es wird nie von selbst laut: Musik beginnt erst mit „Abspielen“. Läuft sie, wechselt sie beim Szenenwechsel mit Überblendung (3 Sekunden). Ist sie aus, wird die Musik der Szene nur ausgewählt.
 - Eine Szene ohne Musik lässt die laufende weiterspielen.
 - Außerhalb von „Am Tisch“ erscheint die Steuerung nur, solange Musik läuft.
