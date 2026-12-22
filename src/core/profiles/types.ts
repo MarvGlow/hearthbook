@@ -1,4 +1,4 @@
-import type { BlockKind } from '../model/types';
+import type { BlockKind, CalendarKind } from '../model/types';
 
 /** Profile texts are either one string or one string per language ({ "de": …, "en": … }). */
 export type LocalizedText = string | Record<string, string>;
@@ -161,6 +161,14 @@ export interface GeneratorsDef {
   npc?: NpcGeneratorDef;
 }
 
+/** Stage 10 (Z2): the calendar a new campaign starts with; everything can be changed there. */
+export interface ProfileCalendar {
+  kind: CalendarKind;
+  startYear?: number;
+  /** Parts of a journey (kind "journeys"). */
+  phases?: { key: string; name: LocalizedText }[];
+}
+
 export interface SystemProfile {
   id: string;
   name: string;
@@ -184,4 +192,6 @@ export interface SystemProfile {
   /** Stage 6: random tables and the generators that roll on them. */
   tables?: ProfileTable[];
   generators?: GeneratorsDef;
+  /** Stage 10. Missing: own months, still to be set up. */
+  calendar?: ProfileCalendar;
 }

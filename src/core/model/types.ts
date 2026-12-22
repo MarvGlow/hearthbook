@@ -177,6 +177,60 @@ export interface MusicScene {
   updatedAt: string;
 }
 
+/**
+ * Stage 10: how a campaign counts time. "months": own months, "gregorian": the real calendar,
+ * "journeys": journeys with phases, seasons and years, without days.
+ */
+export const CALENDAR_KINDS = ['months', 'gregorian', 'journeys'] as const;
+export type CalendarKind = (typeof CALENDAR_KINDS)[number];
+
+/** Dates name months, seasons and phases by id, so renaming and reordering them changes no date. */
+export type GameDate =
+  | { kind: 'months'; year: number; month: Id; day: number }
+  /** month: 1–12 */
+  | { kind: 'gregorian'; year: number; month: number; day: number }
+  | { kind: 'journeys'; year?: number; season?: Id; journey?: number; phase?: Id };
+
+export interface CalendarName {
+  id: Id;
+  name: string;
+}
+
+export interface CalendarMonth extends CalendarName {
+  days: number;
+}
+
+/** Stage 10 (Z2). Holds the settings of every kind, so switching the kind loses nothing. */
+export interface CampaignCalendar {
+  kind: CalendarKind;
+  /** Suggested for the first date; `firstWeekday` is given for this year. */
+  startYear: number;
+  /** Shown after the year, e.g. "n. d. Flut". */
+  yearSuffix?: string;
+  months: CalendarMonth[];
+  /** May be empty: then there are no weekdays. */
+  weekdays: string[];
+  /** Index of the weekday on the first day of `startYear`. */
+  firstWeekday: number;
+  useYears: boolean;
+  useSeasons: boolean;
+  seasons: CalendarName[];
+  /** Parts of a journey, in order; after the last one the next journey begins. */
+  phases: CalendarName[];
+}
+
+/** Stage 10 (Z1): an event of the timeline made by hand. */
+export interface TimelineEvent {
+  id: Id;
+  title: string;
+  text: RichText;
+  date?: GameDate;
+  /** Has not happened yet. */
+  planned: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
 export interface Campaign {
   id: Id;
   name: string;
@@ -208,6 +262,10 @@ export interface Campaign {
   board?: RelationBoard;
   /** Stage 9 (MU1): the music scenes of the campaign. */
   music?: MusicScene[];
+  /** Stage 10 (Z2). Missing: the calendar the profile suggests. */
+  calendar?: CampaignCalendar;
+  /** Stage 10 (Z1): own events of the timeline. */
+  events?: TimelineEvent[];
 }
 
 /**
@@ -439,6 +497,10 @@ export interface Session {
   liveNotes: LiveNote[];
   combats: CombatSummary[];
   recap: Recap;
+  /** Stage 10: date in the game world when the session began. Missing: where the session before ended. */
+  gameDate?: GameDate;
+  /** Stage 10: date when it ended, at the table "today". Missing: same as `gameDate`. */
+  gameDateEnd?: GameDate;
   /** Session state at the table (not exported once a newer session exists). */
   situationNote?: string;
   currentSceneId?: Id;

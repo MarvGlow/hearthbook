@@ -1,0 +1,364 @@
+/* --- Picking a date --- */
+
+.game-date {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.game-date__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.game-date__set {
+  align-self: flex-start;
+}
+
+.game-date__day {
+  width: 4em;
+}
+
+.game-date__year {
+  width: 5em;
+}
+
+.game-date__month,
+.game-date__part {
+  flex: 1 1 7.5em;
+  width: auto;
+  min-width: 0;
+}
+
+.game-date__real {
+  flex: 1;
+  width: auto;
+}
+
+.game-date__labelled {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* --- At the table --- */
+
+.table-date {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.table-date__today {
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-2) var(--space-3);
+  text-align: left;
+}
+
+.table-date__today:has(+ .table-date__next) {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.table-date__next {
+  min-width: var(--touch-min);
+  margin-left: -1px;
+  padding: 0 var(--space-3);
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+  white-space: nowrap;
+}
+
+.table-date > .button:is(:hover, :focus-visible) {
+  position: relative;
+  z-index: 1;
+}
+
+.table-date__panel {
+  flex: 1 0 100%;
+  min-width: 0;
+  padding: var(--space-3) 0;
+}
+
+/* --- List --- */
+
+.timeline-switch .button {
+  flex: 1;
+}
+
+.timeline-new__title {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+}
+
+.timeline-filter {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.timeline-filter__name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.timeline__item {
+  position: relative;
+  margin-left: 6px;
+  padding: 0 0 var(--space-5) var(--space-5);
+  border-left: 2px solid var(--color-line-strong);
+}
+
+.timeline__item:last-child {
+  padding-bottom: 0;
+}
+
+.timeline__item::before {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: -8px;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+/* Own events: hollow and square, so they differ from sessions without color. */
+.timeline__item--event::before {
+  border-radius: 3px;
+  background: var(--color-surface);
+}
+
+.timeline__item[aria-current='true'] .timeline__open {
+  color: var(--color-accent-text);
+}
+
+.timeline__date {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-accent-text);
+}
+
+.timeline__planned {
+  padding: 0 var(--space-2);
+  border: 1px dashed var(--color-line-strong);
+  border-radius: var(--radius-chip);
+  color: var(--color-text-muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.timeline__title {
+  font-size: 19px;
+}
+
+.timeline__open {
+  min-height: var(--touch-min);
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.timeline__open:hover {
+  text-decoration: underline;
+}
+
+.timeline__text {
+  max-width: 70ch;
+}
+
+.timeline__changes {
+  margin: var(--space-2) 0 0;
+  padding-left: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.timeline__status {
+  min-height: 24px;
+  margin-left: var(--space-2);
+}
+
+.timeline-editor__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.timeline-day__title {
+  font-size: 20px;
+}
+
+/* --- Month --- */
+
+.month-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.month-head__month {
+  flex: 0 1 12em;
+  width: auto;
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.month-scroll {
+  overflow-x: auto;
+}
+
+.month {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.month th {
+  padding: var(--space-1);
+  overflow: hidden;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  text-overflow: ellipsis;
+}
+
+.month td {
+  height: 88px;
+  padding: 2px;
+  border: 1px solid var(--color-line);
+  vertical-align: top;
+}
+
+.month__blank {
+  background: var(--color-bg);
+}
+
+.month__today {
+  background: var(--color-active-bg);
+}
+
+.month__day {
+  display: block;
+  width: 100%;
+  min-height: 36px;
+  padding: 0 var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-button);
+  background: none;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.month__today .month__day {
+  color: var(--color-accent-text);
+  font-weight: 700;
+}
+
+.month__day:hover,
+.month__day[aria-pressed='true'] {
+  border-color: var(--color-accent-text);
+}
+
+.month__item {
+  display: block;
+  width: 100%;
+  min-height: 28px;
+  margin-top: 2px;
+  padding: 2px 6px;
+  overflow: hidden;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 6px;
+  background: var(--color-raised);
+  font-size: 13px;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.month__item--session {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.month__item--planned {
+  border-style: dashed;
+}
+
+.month__item[aria-pressed='true'] {
+  border-color: var(--color-accent-text);
+}
+
+@media (pointer: coarse) {
+  .month__day,
+  .month__item {
+    min-height: var(--touch-min);
+  }
+}
+
+/* --- Settings --- */
+
+.calendar-names__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.calendar-names__list li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.calendar-names__list li > .input {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+}
+
+.calendar-names__buttons {
+  display: flex;
+}
+
+.calendar-names__buttons .button {
+  min-width: 40px;
+}
+
+.calendar-form__years {
+  align-items: flex-end;
+}
+
+.calendar-form__year {
+  max-width: 220px;
+}

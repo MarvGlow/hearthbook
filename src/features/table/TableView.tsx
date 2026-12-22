@@ -17,6 +17,7 @@ import { CombatTracker, StartCombatButton } from '../combat/CombatTracker';
 import { TableBoard } from '../board/BoardPlaces';
 import { TableMaps } from '../maps/TableMaps';
 import { MediaImage } from '../media/MediaImage';
+import { GameDateControl } from '../timeline/GameDateControl';
 import { SessionSelect } from '../sessions/SessionPlanner';
 import { addLiveNote, createSession, deleteLiveNote, setCurrentScene, updateSession } from '../sessions/sessionRepo';
 import { currentSceneOf, useCurrentSession, usePreviousSession } from '../sessions/useSession';
@@ -88,6 +89,7 @@ function SceneNav({ session, current }: { session: SessionRecord; current: Scene
   return (
     <div className="stack">
       <SessionSelect allowNew={false} />
+      <GameDateControl session={session} />
       <h2 className="label">{t('table.scenesOf', { number: session.number })}</h2>
       {session.scenes.length === 0 ? (
         <p className="empty-hint small">{t('table.noScenes')}</p>

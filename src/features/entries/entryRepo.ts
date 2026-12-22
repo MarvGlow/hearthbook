@@ -3,6 +3,7 @@ import type { EntryRecord } from '../../core/db/types';
 import { emptyBlocks } from '../../core/model/blocks';
 import { removeNode } from '../../core/board/board';
 import { unlinkPins } from '../../core/maps/maps';
+import { unlinkEvents } from '../../core/timeline/timeline';
 import { newId, nowIso } from '../../core/model/ids';
 import type { Entry, Id, PlayerCharacterMeta } from '../../core/model/types';
 import { emptyRichText, extractLinks, toRichText, unlink } from '../../core/links/richText';
@@ -153,7 +154,7 @@ export async function backlinks(id: Id): Promise<EntryRecord[]> {
 
 /**
  * E6: deletes an entry for good. Links to it become plain text with its last name
- * (docs/DATENMODELL.md, "Löschen"); pins on maps keep the name as well. It leaves the relation board with its relations.
+ * (docs/DATENMODELL.md, "Löschen"); so do links in events of the timeline; pins on maps keep the name as well. It leaves the relation board with its relations.
  */
 export async function deleteEntry(id: Id): Promise<void> {
   await saving(() =>
@@ -164,6 +165,7 @@ export async function deleteEntry(id: Id): Promise<void> {
       const campaign = await db.campaigns.get(record.campaignId);
       if (campaign?.maps) await db.campaigns.update(campaign.id, { maps: unlinkPins(campaign.maps, id, name) });
       if (campaign?.board) await db.campaigns.update(campaign.id, { board: removeNode(campaign.board, id) });
+      if (campaign?.events) await db.campaigns.update(campaign.id, { events: unlinkEvents(campaign.events, id, name) });
       const linking = await db.entries.where('linkIds').equals(id).toArray();
       for (const other of linking) {
         const next: EntryRecord = {

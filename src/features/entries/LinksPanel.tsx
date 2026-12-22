@@ -6,7 +6,7 @@ import { useCampaign } from '../campaign/CampaignContext';
 import { relationsOf } from '../../core/board/board';
 import { EntryRelations } from '../board/BoardPlaces';
 import { SceneHelpers } from '../helpers/registry';
-import { useBacklinks, useMapMentions, useOutgoingLinks, useSessionMentions } from './useBacklinks';
+import { useBacklinks, useEventMentions, useMapMentions, useOutgoingLinks, useSessionMentions } from './useBacklinks';
 
 /** V4: right column with "Verknüpft mit" and "Erwähnt in". */
 export function LinksPanel({ entry }: { entry: KnownEntry | undefined }) {
@@ -16,6 +16,8 @@ export function LinksPanel({ entry }: { entry: KnownEntry | undefined }) {
   const backlinks = useBacklinks(entry?.id ?? '');
   const mentions = useSessionMentions(entry?.id ?? '');
   const maps = useMapMentions(entry?.id ?? '');
+  const events = useEventMentions(entry?.id ?? '');
+  const openEvent = useUi((s) => s.openEvent);
   const openMap = useUi((s) => s.openMap);
   const openBoard = useUi((s) => s.openBoard);
   const { byId, campaign, sessions } = useCampaign();
@@ -70,7 +72,7 @@ export function LinksPanel({ entry }: { entry: KnownEntry | undefined }) {
         <h2 id="mentioned-title" className="label">
           {t('links.mentionedIn')}
         </h2>
-        {backlinks.length === 0 && mentions.length === 0 && maps.length === 0 && !onBoard ? (
+        {backlinks.length === 0 && mentions.length === 0 && maps.length === 0 && events.length === 0 && !onBoard ? (
           <p className="muted small">{t('links.noBacklinks')}</p>
         ) : (
           <ul className="plain-list">
@@ -92,6 +94,13 @@ export function LinksPanel({ entry }: { entry: KnownEntry | undefined }) {
               <li key={map.id}>
                 <button type="button" className="link" onClick={() => openMap(map.id)}>
                   {t('maps.mention', { name: map.name })}
+                </button>
+              </li>
+            ))}
+            {events.map((event) => (
+              <li key={event.id}>
+                <button type="button" className="link" onClick={() => openEvent(event.id)}>
+                  {t('timeline.mention', { name: event.title })}
                 </button>
               </li>
             ))}

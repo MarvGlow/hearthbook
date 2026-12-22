@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import type { Id } from '../../core/model/types';
 import { useCampaign, type KnownEntry } from '../campaign/CampaignContext';
 import type { SessionRecord } from '../../core/db/types';
-import type { CampaignMap, Scene } from '../../core/model/types';
+import type { CampaignMap, Scene, TimelineEvent } from '../../core/model/types';
 import { sessionMentions } from '../sessions/sessionRepo';
 import { linkIdsOf } from './entryRepo';
 
@@ -30,6 +30,12 @@ export function useOutgoingLinks(entry: KnownEntry | undefined): KnownEntry[] {
 export function useMapMentions(id: Id): CampaignMap[] {
   const { campaign } = useCampaign();
   return (campaign.maps ?? []).filter((map) => map.pins.some((pin) => pin.entryId === id));
+}
+
+/** V4 "Erwähnt in": events of the timeline that link to `id`. */
+export function useEventMentions(id: Id): TimelineEvent[] {
+  const { campaign } = useCampaign();
+  return (campaign.events ?? []).filter((event) => event.text.links.includes(id));
 }
 
 export interface SessionMention {
