@@ -3,7 +3,7 @@
 Persönliches Werkzeug für Pen-and-Paper-Runden: vorbereiten, am Tisch spielen, nachbereiten – als Meister oder als Spieler.
 Installierbare Web-App (PWA), läuft offline, Daten bleiben lokal auf dem Gerät.
 
-> Status: **Stufe 6 – Zufallstabellen & Generatoren** (siehe `docs/ROADMAP.md`).
+> Status: **Stufe 7 – Karten** (siehe `docs/ROADMAP.md`).
 >
 > App: https://marvglow.github.io/hearthbook/
 
