@@ -12,13 +12,15 @@ interface Props {
   exclude: Id[];
   /** Offers only these entries; without it, all. */
   accepts?: (entry: KnownEntry) => boolean;
+  /** Entries with a lower rank come first, whatever was typed. */
+  rank?: (entry: KnownEntry) => number;
   /** Shown when nothing fits what was typed. */
   emptyHint?: string;
   onPick: (id: Id) => void;
 }
 
 /** Finds an entry of the campaign by name and picks it (P4: pin an entry to a scene). */
-export function EntryPicker({ label, placeholder, exclude, accepts, emptyHint, onPick }: Props) {
+export function EntryPicker({ label, placeholder, exclude, accepts, rank, emptyHint, onPick }: Props) {
   const { i18n } = useTranslation();
   const { entries, byId, profile } = useCampaign();
   const inputId = useId();
@@ -27,10 +29,15 @@ export function EntryPicker({ label, placeholder, exclude, accepts, emptyHint, o
   const [active, setActive] = useState(0);
   const results = useMemo(
     () =>
-      searchEntries(query, accepts ? entries.filter(accepts) : entries, (id) => byId.get(id)?.name, 8).filter(
-        (e) => !exclude.includes(e.id),
-      ),
-    [query, entries, byId, exclude, accepts],
+      searchEntries(
+        query,
+        entries.filter((e) => !exclude.includes(e.id) && (accepts?.(e) ?? true)),
+        (id) => byId.get(id)?.name,
+        Number.POSITIVE_INFINITY,
+      )
+        .sort((a, b) => (rank ? rank(a) - rank(b) : 0))
+        .slice(0, 8),
+    [query, entries, byId, exclude, accepts, rank],
   );
 
   function pick(id: Id) {

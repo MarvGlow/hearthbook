@@ -4,6 +4,7 @@
     "tagline": "Vorbereiten, am Tisch spielen, nachbereiten"
   },
   "common": {
+    "undo": "Rückgängig",
     "cancel": "Abbrechen",
     "close": "Schließen",
     "save": "Speichern",
@@ -60,7 +61,6 @@
     "hideArchived": "Archivierte ausblenden",
     "emptyTitle": "Noch keine Kampagne",
     "emptyHint": "Lege deine erste Kampagne an oder importiere ein Paket von einem anderen Gerät. Alles bleibt auf diesem Gerät gespeichert.",
-    "meta": "{{system}} · {{role}} · {{session}} · {{opened}}",
     "noSession": "noch keine Sitzung",
     "neverOpened": "noch nicht geöffnet",
     "openedAgo": "zuletzt {{when}}",
@@ -399,6 +399,7 @@
     "insert": "Einfügen:",
     "noNotes": "Noch keine Notizen in dieser Szene.",
     "deleteNote": "Notiz löschen",
+    "noteDeleted": "Notiz gelöscht.",
     "party": "Gruppe · aus den Spielercharakteren",
     "noParty": "Noch keine Spielercharaktere. Lege sie unter „Vorbereiten“ als Eintrag an.",
     "situation": "Situation",
@@ -496,7 +497,6 @@
     "searchLabel": "Kämpfer suchen",
     "searchPlaceholder": "Kreatur suchen …",
     "searchEmpty": "Nichts gefunden. In den Kampf können nur Einträge mit Statblock, z. B. Kreaturen.",
-    "selected": "Ausgewählt · {{name}}",
     "amount": "Betrag für {{name}}",
     "amountPlaceholder": "Betrag",
     "damage": "Schaden",
@@ -508,7 +508,8 @@
     "conditions": "Zustände",
     "remove": "Aus dem Kampf nehmen",
     "end": "Kampf beenden",
-    "endHint": "Die Zusammenfassung mit Protokoll landet in der Nachbereitung.",
+    "ended": "Kampf beendet. Die Zusammenfassung steht in der Nachbereitung.",
+    "removed": "„{{name}}“ ist nicht mehr im Kampf.",
     "logShow_one": "Kampfprotokoll ({{count}} Eintrag)",
     "logShow_other": "Kampfprotokoll ({{count}} Einträge)",
     "log": {

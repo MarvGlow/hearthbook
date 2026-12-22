@@ -93,14 +93,17 @@ export function CampaignShell({ onOpenSettings }: Props) {
           <h1 title={campaign.name}>{campaign.name}</h1>
           <SaveHint />
         </div>
-        <div className="row" role="group" aria-label={t('header.back')}>
-          <button type="button" className="button button--small" onClick={goBack} disabled={back.length === 0} aria-label={t('header.back')} title={t('header.back')}>
-            <Icon name="back" />
-          </button>
-          <button type="button" className="button button--small" onClick={goForward} disabled={forward.length === 0} aria-label={t('header.forward')} title={t('header.forward')}>
-            <Icon name="forward" />
-          </button>
-        </div>
+        {/* Back and forward move through the entries in "Vorbereiten"; elsewhere nothing would be seen. */}
+        {phase === 'prepare' && (
+          <div className="row" role="group" aria-label={t('header.back')}>
+            <button type="button" className="button button--small" onClick={goBack} disabled={back.length === 0} aria-label={t('header.back')} title={t('header.back')}>
+              <Icon name="back" />
+            </button>
+            <button type="button" className="button button--small" onClick={goForward} disabled={forward.length === 0} aria-label={t('header.forward')} title={t('header.forward')}>
+              <Icon name="forward" />
+            </button>
+          </div>
+        )}
         <PhaseSwitcher />
         <button type="button" className="button shell__search" title={t('header.searchPlaceholder')} onClick={() => setSearchOpen(true)}>
           <Icon name="search" />

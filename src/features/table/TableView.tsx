@@ -9,13 +9,14 @@ import { getTemplate, typeLabel } from '../../core/profiles/registry';
 import { useLocalize } from '../../core/profiles/useLocalize';
 import { useUi } from '../../core/ui/store';
 import { clockTime } from '../../core/ui/time';
+import { toastWithUndo } from '../../core/ui/toast';
 import { PartyResources } from '../party/PartyResources';
 import { useCampaign, type KnownEntry } from '../campaign/CampaignContext';
 import { DraftTextarea } from '../entries/blocks/DraftTextarea';
 import { EntryCompact } from '../entries/EntryView';
 import { LinkText } from '../entries/LinkText';
 import { MentionInput, type MentionInputHandle } from '../entries/MentionInput';
-import { CombatTracker, StartCombatButton } from '../combat/CombatTracker';
+import { CombatantPanel, CombatTracker, StartCombatButton } from '../combat/CombatTracker';
 import { TableBoard } from '../board/BoardPlaces';
 import { TableMaps } from '../maps/TableMaps';
 import { MediaImage } from '../media/MediaImage';
@@ -23,6 +24,7 @@ import { GameDateControl } from '../timeline/GameDateControl';
 import { SessionSelect } from '../sessions/SessionPlanner';
 import { addLiveNote, createSession, deleteLiveNote, setCurrentScene, updateSession } from '../sessions/sessionRepo';
 import { currentSceneOf, useCurrentSession, usePreviousSession } from '../sessions/useSession';
+import { openEntryFull } from './openEntryFull';
 import { quickStatTexts } from './quickStats';
 import './table.css';
 
@@ -127,9 +129,12 @@ function SceneMain({ session, scene }: { session: SessionRecord; scene: Scene | 
 
   return (
     <div className="stack table-scene">
+      {session.combat && <CombatantPanel session={session} combat={session.combat} />}
       {previous?.recap.previously.trim() && (
-        <details className="table-recap" open={session.liveNotes.length === 0}>
-          <summary className="label">{t('table.previously', { number: previous.number })}</summary>
+        <details className="table-recap" open={session.liveNotes.length === 0 && !session.combat}>
+          <summary className="label">
+            <Icon name="chevron-right" className="table-recap__chevron" /> {t('table.previously', { number: previous.number })}
+          </summary>
           <p className="pre-wrap">{previous.recap.previously}</p>
         </details>
       )}
@@ -201,12 +206,7 @@ export function EntryPeek({ entry }: { entry: KnownEntry }) {
           <button
             type="button"
             className="button button--small"
-            onClick={() => {
-              const ui = useUi.getState();
-              ui.setPhase('prepare');
-              ui.setPrepareView('world');
-              ui.openEntry(entry.id);
-            }}
+            onClick={() => openEntryFull(entry.id)}
           >
             {t('table.openFull')}
           </button>
@@ -232,6 +232,9 @@ function LiveNotes({ session, scene, pinned }: { session: SessionRecord; scene: 
   const [draft, setDraft] = useState('');
   const [known, setKnown] = useState<LinkTarget[]>([]);
   const input = useRef<MentionInputHandle>(null);
+  const [writing, setWriting] = useState(false);
+  const leaving = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(leaving.current), []);
   const allTargets = useMemo(() => entries.map((e) => ({ id: e.id, name: e.name })), [entries]);
   const notes = session.liveNotes.filter((n) => n.sceneId === scene.id);
 
@@ -245,7 +248,18 @@ function LiveNotes({ session, scene, pinned }: { session: SessionRecord; scene: 
   }
 
   return (
-    <section className="stack live-notes" aria-labelledby="live-notes-title">
+    <section
+      className="stack live-notes"
+      aria-labelledby="live-notes-title"
+      onFocus={() => {
+        window.clearTimeout(leaving.current);
+        setWriting(true);
+      }}
+      // A moment later, so nothing moves away under the finger that is just tapping it.
+      onBlur={() => {
+        leaving.current = window.setTimeout(() => setWriting(false), 300);
+      }}
+    >
       <h3 id="live-notes-title" className="label">
         {t('table.liveNotes')}
       </h3>
@@ -265,7 +279,8 @@ function LiveNotes({ session, scene, pinned }: { session: SessionRecord; scene: 
           {t('table.note')}
         </button>
       </div>
-      {pinned.length > 0 && (
+      {/* Only while writing: otherwise these look like the pinned entries above, which open instead. */}
+      {pinned.length > 0 && (writing || draft.trim() !== '') && (
         <div className="row" role="group" aria-label={t('table.insert')}>
           <span className="muted small">{t('table.insert')}</span>
           {pinned.map((entry) => (
@@ -308,7 +323,10 @@ function LiveNoteRow({ sessionId, note, time }: { sessionId: string; note: LiveN
           className="button button--small button--ghost"
           aria-label={t('table.deleteNote')}
           title={t('table.deleteNote')}
-          onClick={() => void deleteLiveNote(sessionId, note.id)}
+          onClick={async () => {
+            const restore = await deleteLiveNote(sessionId, note.id);
+            toastWithUndo(t('table.noteDeleted'), t('common.undo'), () => void restore());
+          }}
         >
           <Icon name="close" />
         </button>

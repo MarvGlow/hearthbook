@@ -132,6 +132,8 @@ export interface CombatRulesDef {
   extras?: CombatExtraDef[];
   /** Stage 5 (K6): opponents name a target from the party, e.g. the Wilder a monster hunts. */
   target?: { label: LocalizedText };
+  /** Item keys of the entry shown in each row of the turn order, e.g. armor class. */
+  rowStats?: string[];
 }
 
 export interface ProfileTableRow {

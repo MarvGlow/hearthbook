@@ -317,7 +317,7 @@
   border-color: var(--color-accent-text);
 }
 
-@media (pointer: coarse) {
+@media (any-pointer: coarse) {
   .month__day,
   .month__item {
     min-height: var(--touch-min);

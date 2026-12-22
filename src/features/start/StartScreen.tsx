@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Icon } from '../../core/icons/Icon';
 import { isIconName } from '../../core/icons/icons';
-import { placeMenu } from '../../core/ui/menu';
+import { onMenuToggle } from '../../core/ui/menu';
 import { db } from '../../core/db/database';
 import type { CampaignRecord } from '../../core/db/types';
 import type { Id } from '../../core/model/types';
@@ -30,6 +30,14 @@ export function StartScreen({ onOpenSettings }: Props) {
   const openCampaign = useUi((s) => s.openCampaign);
   const backupReminder = useSettings((s) => s.backupReminder);
   const campaigns = useLiveQuery(() => db.campaigns.orderBy('updatedAt').reverse().toArray(), []);
+  // S1: the newest session of each campaign.
+  const lastSession = useLiveQuery(async () => {
+    const numbers = new Map<Id, number>();
+    await db.sessions.each((s) => {
+      numbers.set(s.campaignId, Math.max(s.number, numbers.get(s.campaignId) ?? 0));
+    });
+    return numbers;
+  }, []);
   const libraries = useLiveQuery(async () => {
     const counts = await libraryEntryCounts();
     return (await db.libraries.toArray()).map((l) => ({ ...l, count: counts.get(l.id) ?? 0 }));
@@ -69,6 +77,9 @@ export function StartScreen({ onOpenSettings }: Props) {
     const opened = campaign.lastOpenedAt
       ? t('start.openedAgo', { when: relativeTime(campaign.lastOpenedAt, language) })
       : t('start.neverOpened');
+    const number = lastSession?.get(campaign.id);
+    // Players keep a journal, not sessions.
+    const session = campaign.role === 'gm' && lastSession ? (number ? t('sessions.sessionN', { number }) : t('start.noSession')) : '';
     return (
       <li key={campaign.id} className="campaign-card panel">
         <span className="campaign-card__swatch" style={{ background: campaign.accent }} aria-hidden="true">
@@ -77,16 +88,11 @@ export function StartScreen({ onOpenSettings }: Props) {
         <div className="campaign-card__text">
           <h3>{campaign.name}</h3>
           <p className="muted small">
-            {t('start.meta', {
-              system: profile?.name ?? campaign.profileId,
-              role: t(`role.${campaign.role}`),
-              session: t('start.noSession'),
-              opened,
-            })}
+            {[profile?.name ?? campaign.profileId, t(`role.${campaign.role}`), session, opened].filter(Boolean).join(' · ')}
           </p>
         </div>
         <div className="campaign-card__actions">
-          <details className="menu" onToggle={placeMenu}>
+          <details className="menu" onToggle={onMenuToggle}>
             <summary className="button button--small">{t('common.more')}</summary>
             <div className="menu__items panel">
               <button type="button" className="button button--small" onClick={() => setRenaming(campaign)}>

@@ -14,10 +14,6 @@
   white-space: nowrap;
 }
 
-.combat__hint {
-  align-items: center;
-}
-
 .combat__list {
   list-style: none;
   margin: 0;
@@ -138,9 +134,36 @@
   color: var(--color-accent-text);
 }
 
-.combat__selected {
-  border-top: 1px solid var(--color-line);
-  padding-top: var(--space-3);
+/* Running values beside the entry; under each other when there is no room for both. */
+.combat__columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.combat__conditions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* Active conditions and the button share a row; tiles and effects take the full width. */
+.combat__conditions > .conditions {
+  flex-flow: row wrap;
+}
+
+.combat__conditions > .conditions > :is(.condition-tiles, .effects) {
+  flex: 1 1 100%;
+}
+
+/* Wider tiles than on the sheet, so fewer names are hyphenated. */
+.combat__conditions .condition-tiles {
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+}
+
+.combatant__stats {
+  white-space: nowrap;
 }
 
 .combat__amount {
@@ -228,6 +251,11 @@
   display: inline-flex;
   align-items: center;
   color: var(--color-critical);
+}
+
+/* The accent alone is too weak on the highlighted row for some campaign colors. */
+.combatant--active .combatant__tags {
+  color: var(--color-text);
 }
 
 .combatant__conditions {

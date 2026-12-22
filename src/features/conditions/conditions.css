@@ -11,7 +11,7 @@
   align-self: flex-start;
 }
 
-/* Tiles to switch conditions on and off; as many columns as fit, three in the narrow combat column. */
+/* Tiles to switch conditions on and off; as many columns as fit, from three on the phone to eight in combat. */
 .condition-tiles {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(74px, 1fr));
@@ -108,13 +108,18 @@
   cursor: pointer;
 }
 
-@media (pointer: coarse) {
+@media (any-pointer: coarse) {
   .effects > summary {
+    min-height: var(--touch-min);
+  }
+
+  .condition-chip__button {
+    min-width: var(--touch-min);
     min-height: var(--touch-min);
   }
 }
 
-/* Side by side where there is room (sheet), below each other in the combat column. */
+/* Side by side where there is room (sheet), below each other on narrow screens. */
 .effects__groups {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));

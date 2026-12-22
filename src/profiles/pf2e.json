@@ -1089,5 +1089,6 @@
   "turnModel": {"kind": "initiative", "label": {"de": "Initiative", "en": "Initiative"}},
   "dice": {"quick": ["W20", "W12", "W10", "W8", "W6", "W4"], "formulaSyntax": "standard"},
   "ruleLinks": [{"label": "Archives of Nethys", "urlTemplate": "https://2e.aonprd.com/Search.aspx?q={term}", "language": "en"}],
-  "helpers": ["encounter-pf2e"]
+  "helpers": ["encounter-pf2e"],
+  "combat": {"rowStats": ["ac"]}
 }

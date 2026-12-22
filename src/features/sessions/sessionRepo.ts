@@ -175,10 +175,19 @@ export async function addLiveNote(sessionId: Id, sceneId: Id, text: string): Pro
   return note;
 }
 
-export function deleteLiveNote(sessionId: Id, noteId: Id): Promise<void> {
-  return mutateSession(sessionId, (s) => {
+/** Deletes a live note and returns a function that puts it back in its place. */
+export async function deleteLiveNote(sessionId: Id, noteId: Id): Promise<() => Promise<void>> {
+  let removed: LiveNote | undefined;
+  let index = -1;
+  await mutateSession(sessionId, (s) => {
+    index = s.liveNotes.findIndex((n) => n.id === noteId);
+    removed = s.liveNotes[index];
     s.liveNotes = s.liveNotes.filter((n) => n.id !== noteId);
   });
+  return () =>
+    mutateSession(sessionId, (s) => {
+      if (removed && !s.liveNotes.some((n) => n.id === noteId)) s.liveNotes.splice(index, 0, removed);
+    });
 }
 
 // --- Recap (N1–N7) ---

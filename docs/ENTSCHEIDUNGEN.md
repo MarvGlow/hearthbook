@@ -68,6 +68,8 @@ Alles, was in der Planung festgelegt wurde. Gestrichenes bleibt gestrichen, bis 
 | A12 | Das **Spieldatum** gehört zur Sitzung (Beginn und Ende), „heute“ ist das Ende der laufenden Sitzung. Es steht am Tisch **über den Szenen** und nicht in der unteren Leiste, weil diese auf dem Surface sonst zweizeilig würde |
 | A13 | **Icons** aus der freien Sammlung Lucide (ISC-Lizenz, liegt der App bei), dazu fünf eigene im selben Stil. Sie ergänzen Beschriftungen und ersetzen sie nur, wo der Platz fehlt oder die Bedeutung eindeutig ist |
 | A14 | **Zustände als Kacheln** mit Icon zum An- und Ausschalten. Die Auswirkungen aller aktiven Zustände stehen darunter, gebündelt nach Bereichen: nur Kurztexte aus dem Profil in eigenen Worten, ohne Berechnung (X3). Angeregt vom Zustands-Tracker auf dnddeutsch.de; Icons, Gestaltung und Texte von dort sind nicht übernommen |
+| A15 | Im Kampf stehen Schaden, Heilung und Zustände des ausgewählten Kämpfers in der **Mitte**, rechts nur Reihenfolge und Steuerung. Statt Rückfragen gibt es am Tisch „Rückgängig“ |
+| A16 | Die App öffnet dort wieder, wo sie verlassen wurde (Kampagne, Phase, Bereich). „Kampagnen“ oben links führt zum Startbildschirm |
 
 ## Bewusst gestrichen
 

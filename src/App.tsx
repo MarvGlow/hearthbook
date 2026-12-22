@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useSettings } from './core/settings/settingsStore';
+import { rememberPlace, restorePlace } from './core/ui/place';
 import { useUi } from './core/ui/store';
 import { Toast } from './core/ui/toast';
 import { CampaignProvider, useCampaign } from './features/campaign/CampaignContext';
@@ -20,12 +21,26 @@ export function App({ notice = true }: Props) {
   const campaignId = useUi((s) => s.campaignId);
   const [settingsOpen, setSettingsOpen] = useState(false);
 
+  const [placed, setPlaced] = useState(false);
+
   useEffect(() => {
-    void load();
+    let stop: (() => void) | undefined;
+    let left = false;
+    void load()
+      .then(restorePlace)
+      .then(() => {
+        if (left) return;
+        stop = rememberPlace();
+        setPlaced(true);
+      });
+    return () => {
+      left = true;
+      stop?.();
+    };
   }, [load]);
 
-  // Wait for stored language and theme, so the app never flashes the wrong ones.
-  if (!loaded) return null;
+  // Wait for stored language, theme and place, so the app never flashes the wrong ones.
+  if (!loaded || !placed) return null;
   const openSettings = () => setSettingsOpen(true);
   return (
     <>

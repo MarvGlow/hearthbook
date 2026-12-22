@@ -50,7 +50,7 @@ Dunkles Design ist Standard, helles Design wählbar. Werte für Dunkel (aus dem 
 - Icons ergänzen Text. Allein stehen sie nur bei eindeutigen Knöpfen (schließen, Pfeile, neu würfeln, Suche auf schmalen Fenstern), dann mit `aria-label`.
 - Jeder Eintragstyp hat sein festes Icon, überall dasselbe: Gruppen, Suche, Angepinnt, Netz, Verknüpfungen. Eigene Typen bekommen ein neutrales Schild.
 - Ein Icon erbt Schriftgröße und Farbe des Textes. Gut und schlecht unterscheiden sich durch Pfeil **und** Farbe.
-- Reicht der Platz nicht, verschwinden zuerst Icons neben Text, nicht der Text (Kopf und Würfelleiste bis 1340 px).
+- Reicht der Platz nicht, verschwinden zuerst Icons neben Text, nicht der Text (Kopf und Würfelleiste bis 1340 px). Bei der Suche steht bis 1500 px nur die Lupe, damit der Kampagnenname ganz zu lesen ist.
 
 ### Zustände
 
@@ -74,7 +74,7 @@ Dunkles Design ist Standard, helles Design wählbar. Werte für Dunkel (aus dem 
 ```
 
 - Der **Phasen-Umschalter** (Vorbereiten · Am Tisch · Nachbereiten) bestimmt, was Mitte und rechts zeigen.
-- Die Kopfleiste bleibt ab 1100 px Breite in einer Zeile; lange Kampagnennamen werden gekürzt, nicht die Knöpfe umgebrochen.
+- Die Kopfleiste bleibt ab 1001 px (iPad quer) Breite in einer Zeile; lange Kampagnennamen werden gekürzt, nicht die Knöpfe umgebrochen.
 - Spalten brechen bei schmalen Fenstern um (Inhalt zuerst).
 
 ### Startbildschirm
@@ -91,7 +91,9 @@ Titel, Aktionen (Neue Kampagne, Paket importieren, Charakter-Karte importieren, 
 
 - Links: Szenen.
 - Mitte: Plan, angepinnte Einträge (antippen → Kompakt-Karte), Live-Notizen mit Eingabezeile.
-- Rechts: Gruppe und Situation; nach „Kampf starten“ der Kampf-Tracker; „Kampf beenden“ klappt ihn wieder zu.
+- Rechts: Gruppe und Situation; nach „Kampf starten“ der Kampf-Tracker mit Reihenfolge, „Nächster Zug“, „Kampf beenden“ und „Gegner hinzufügen“. „Kampf beenden“ klappt ihn wieder zu.
+- Der ausgewählte Kämpfer steht oben in der **Mitte**: laufende Werte und Zustände neben seinem Eintrag in Kompakt. So bleibt die rechte Spalte auf dem Surface kurz. Bei schmalem Fenster steht die Reihenfolge über der Mitte.
+- „Einfügen“ für angepinnte Einträge erscheint erst beim Schreiben einer Live-Notiz.
 - Unten: Leiste mit Musik und Würfeln, immer sichtbar. Auf Tablet und Laptop eine einzige Zeile: Musik, Würfel, Formel, Ergebnis, Verlauf, Generatoren.
 
 ### Karten
@@ -148,6 +150,7 @@ Eine Spalte (max. ca. 620 px breit), große Flächen, Navigation unten (Charakte
 2. **Direktes Bearbeiten**: Text sieht aus wie Text, zeigt beim Überfahren/Fokus einen Rahmen, speichert automatisch.
 3. **Kein Speichern-Knopf**, aber sichtbarer Hinweis „Gespeichert ✓ hh:mm“.
 4. **Rückfragen nur bei Folgen**: Archivieren zeigt, wo ein Eintrag verwendet wird; endgültiges Löschen braucht Bestätigung.
+   Am Tisch wird nie nachgefragt: Kampf beenden, Kämpfer entfernen und Notiz löschen wirken sofort und bieten 10 Sekunden lang **„Rückgängig“** an.
 5. **Leere Felder ausblenden** (in Karte und Kompakt); in Voll als dezente Platzhalter.
 6. **Jede Ansicht beantwortet eine Frage**: Was plane ich? Was passiert gerade? Was ist passiert?
 7. **Tastatur**: Strg+K Suche, Strg+N neuer Eintrag, Strg+S sichern, Enter Live-Notiz, Esc schließen, Alt+←/→ zurück/vor.

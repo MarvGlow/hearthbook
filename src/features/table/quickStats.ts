@@ -11,8 +11,18 @@ export function quickStatTexts(
   template: EntryTypeTemplate | undefined,
   lt: (text: LocalizedText | undefined) => string,
 ): string[] {
+  const keys = entry.pc?.quickStats?.length ? entry.pc.quickStats : (template?.quickStats ?? []);
+  return statTexts(entry, template, keys, lt);
+}
+
+/** The items with these keys as short texts; empty ones are left out. */
+export function statTexts(
+  entry: Pick<Entry, 'blocks'>,
+  template: EntryTypeTemplate | undefined,
+  keys: string[],
+  lt: (text: LocalizedText | undefined) => string,
+): string[] {
   if (!template) return [];
-  const keys = entry.pc?.quickStats?.length ? entry.pc.quickStats : (template.quickStats ?? []);
   const out: string[] = [];
   for (const key of keys) {
     for (const def of template.blocks) {

@@ -100,6 +100,10 @@ export function validateProfile(profile: SystemProfile): string[] {
       if (!itemKeys.has(key)) problems.push(`${template.type}: unknown quick stat ${key}`);
     }
   }
+  const allItems = new Set(profile.types.flatMap((t) => t.blocks.flatMap((b) => (b.items ?? []).map((i) => i.key))));
+  for (const key of profile.combat?.rowStats ?? []) {
+    if (!allItems.has(key)) problems.push(`combat: unknown row stat ${key}`);
+  }
   const valueKey = profile.turnModel.valueKey;
   if (profile.turnModel.kind === 'fixed') {
     for (const type of ['player-character', 'creature']) {

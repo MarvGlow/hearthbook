@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Icon } from '../../core/icons/Icon';
-import { placeMenu } from '../../core/ui/menu';
+import { onMenuToggle } from '../../core/ui/menu';
 import { getRootHandle, pickDirectory, requestAccess, saveHandle, supportsFolderAccess } from '../../core/fs/folderAccess';
 import { toast } from '../../core/ui/toast';
 import { updateCampaign } from '../campaigns/campaignRepo';
@@ -47,7 +47,7 @@ export function CampaignMenu({ onOpenSettings, onChangeCharacter }: Props) {
 
   return (
     <>
-      <details ref={details} className="menu" onToggle={placeMenu}>
+      <details ref={details} className="menu" onToggle={onMenuToggle}>
         <summary className="button">
           <Icon name="menu" /> {t('header.campaignMenu')}
         </summary>

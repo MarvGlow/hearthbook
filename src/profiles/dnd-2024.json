@@ -984,5 +984,6 @@
   "turnModel": {"kind": "initiative", "label": {"de": "Initiative", "en": "Initiative"}},
   "dice": {"quick": ["W20", "W12", "W10", "W8", "W6", "W4"], "formulaSyntax": "standard", "advantage": {"die": "W20"}},
   "ruleLinks": [{"label": "D&D Beyond", "urlTemplate": "https://www.dndbeyond.com/search?q={term}", "language": "en"}],
-  "helpers": ["encounter-dnd2024"]
+  "helpers": ["encounter-dnd2024"],
+  "combat": {"rowStats": ["ac"]}
 }

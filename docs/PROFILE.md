@@ -90,6 +90,7 @@ interface PoolDiceDef { poolDie: string; actionDice: string[]; successOn: number
 - **`BlockDef.clock`** (Zähler): neue Einträge sind Fortschrittsuhren. Eine Uhr ist ein Zähler mit `segments` (= Maximum); jeder Zähler mit Maximum lässt sich per Haken zur Uhr machen.
 - **`EntryTypeTemplate.statusOptions`:** Schnellwahl für den Status eines Eintrags (Cthulhu-Hinweis: „offen“/„gefunden“). Kartenfeld `status` zeigt ihn in Listen.
 - **`combat.extras`:** Zahl pro Kämpfer mit Grenzen, optional nur für eine Seite (Wilderfeast: Strides 0–4 für die Gruppe). **`combat.target`:** Gegner wählen ein Ziel aus der Gruppe (Monster-Ziel).
+- **`combat.rowStats`:** Schlüssel von Werten, die in jeder Zeile der Reihenfolge stehen (D&D und PF2e: `ac`, also „RK 15“).
 - **Werte mit langen Namen** (z. B. Fertigkeiten) erscheinen beim Bearbeiten als Liste statt als Kacheln.
 - **`BlockDef.itemText`** (Ressourcen): Jedes Item hat eine Beschreibung, solange es heil ist. Ist es gebrochen, steht dort stattdessen der Text „Wenn gebrochen“ (`brokenText`).
 - **`BlockDef.sharesDamage`** (Ressourcen-Teile): Schaden an einem Teil senkt die Haupt-Ressource (Kondition) um denselben Betrag, auch wenn das Teil schon zerstört ist. Heilen eines Teils heilt die Haupt-Ressource nicht.

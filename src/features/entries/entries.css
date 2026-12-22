@@ -386,7 +386,7 @@
   text-align: left;
 }
 
-@media (pointer: coarse) {
+@media (any-pointer: coarse) {
   .entry-list__toggle {
     min-height: var(--touch-min);
   }
@@ -400,6 +400,12 @@
   width: 16px;
   height: 16px;
   margin: 0;
+}
+
+/* Two icons in front: closer together, so "Spielercharakter · 4" stays in one line. */
+.entry-list__toggle.label {
+  gap: 6px;
+  letter-spacing: 0.05em;
 }
 
 .entry-list__type {

@@ -45,6 +45,12 @@
   box-shadow: 0 8px 24px rgb(0 0 0 / 0.35);
 }
 
+/* Above the bars at the bottom, so dice and navigation stay usable while a message shows. */
+:root:has(.dice-bar.panel) .toast,
+:root:has(.player__nav) .toast {
+  bottom: calc(var(--gap-panel) + 72px);
+}
+
 .toast--error {
   border-color: var(--color-critical);
 }

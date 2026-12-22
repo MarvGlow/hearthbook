@@ -4,11 +4,16 @@ import { Icon, ProfileIcon } from '../../core/icons/Icon';
 import type { SessionRecord } from '../../core/db/types';
 import type { Combat, Combatant, Scene } from '../../core/model/types';
 import { useLocalize } from '../../core/profiles/useLocalize';
+import { getTemplate, typeLabel } from '../../core/profiles/registry';
 import { useUi } from '../../core/ui/store';
+import { toastWithUndo } from '../../core/ui/toast';
 import { useCampaign, type KnownEntry } from '../campaign/CampaignContext';
 import { DraftInput } from '../entries/blocks/DraftInput';
+import { EntryCompact } from '../entries/EntryView';
 import { ConditionPicker } from '../conditions/ConditionPicker';
 import { EntryPicker } from '../sessions/EntryPicker';
+import { statTexts } from '../table/quickStats';
+import { openEntryFull } from '../table/openEntryFull';
 import { isBroken } from '../../core/model/blocks';
 import {
   addCombatant,
@@ -18,6 +23,7 @@ import {
   mainResource,
   nextTurn,
   removeCombatant,
+  restoreCombatant,
   setActed,
   setConditionLevel,
   setOrder,
@@ -30,7 +36,8 @@ import {
   type Translate,
 } from './combat';
 import { CombatHelpers } from '../helpers/registry';
-import { changeCombat, endCombat, saveCombat } from './combatRepo';
+import { changeCombat, endCombat, resumeCombat, saveCombat } from './combatRepo';
+import { useSelectedCombatant } from './useCombatSelection';
 import './combat.css';
 
 function useTranslate(): Translate {
@@ -72,44 +79,37 @@ export function CombatTracker({ session, combat, scene }: { session: SessionReco
   const tr = useTranslate();
   const lt = useLocalize();
   const { profile, byId } = useCampaign();
-  const selectedId = useUi((s) => s.combatantId);
   const setCombatantId = useUi((s) => s.setCombatantId);
-  const openEntry = useUi((s) => s.openEntry);
+  const hideCombatant = useUi((s) => s.hideCombatant);
+  const focusCombatant = useUi((s) => s.focusCombatant);
   const titleId = useId();
-  /** After a tap on a row the amount field of that combatant gets the focus, ready for damage. */
-  const [focusId, setFocusId] = useState<string | null>(null);
   const turnLabel = lt(profile?.turnModel.label) || t('combat.sort');
   const active = combat.turnModel === 'free' ? undefined : combat.combatants[combat.activeIndex];
-  /** A second tap on the selected combatant hides its details (and the entry next to it). */
-  const [hidden, setHidden] = useState(false);
-  const closePeek = useUi((s) => s.closePeek);
-  const selected = hidden ? undefined : (combat.combatants.find((c) => c.id === selectedId) ?? active);
+  const selected = useSelectedCombatant(combat);
 
   const change = (fn: (c: Combat) => Combat) => void changeCombat(session.id, fn);
 
+  /** K3: a tap shows the combatant in the middle, a second tap hides it again. */
   function toggle(combatant: Combatant) {
     if (selected?.id === combatant.id) {
-      setHidden(true);
-      setFocusId(null);
-      closePeek();
+      hideCombatant();
       return;
     }
-    select(combatant, true);
+    setCombatantId(combatant.id);
+    focusCombatant(combatant.id);
   }
 
-  function select(combatant: Combatant, withFocus: boolean) {
-    setHidden(false);
-    setFocusId(withFocus ? combatant.id : null);
-    setCombatantId(combatant.id);
-    // K3: the selection shows the entry in detail level "compact" in the middle.
-    if (combatant.entryId && byId.has(combatant.entryId)) openEntry(combatant.entryId);
+  async function end() {
+    setCombatantId(null);
+    const ended = await endCombat(session.id, scene?.title ?? '', tr);
+    if (ended) toastWithUndo(t('combat.ended'), t('common.undo'), () => void resumeCombat(session.id, ended));
   }
 
   function goNext() {
     const next = nextTurn(combat, tr);
     void saveCombat(session.id, next);
     const now = next.turnModel === 'free' ? undefined : next.combatants[next.activeIndex];
-    if (now) select(now, false);
+    if (now) setCombatantId(now.id);
   }
 
   const pinnedFoes = (scene?.pinnedEntryIds ?? [])
@@ -126,13 +126,16 @@ export function CombatTracker({ session, combat, scene }: { session: SessionReco
           {combat.turnModel === 'free' ? t('combat.newRound') : t('combat.nextTurn')}
         </button>
       </div>
-      <div className="row combat__hint">
-        <p className="muted small">{t(`combat.hint.${combat.turnModel}`, { label: turnLabel })}</p>
+      <p className="muted small">{t(`combat.hint.${combat.turnModel}`, { label: turnLabel })}</p>
+      <div className="row">
         {combat.turnModel === 'initiative' && (
           <button type="button" className="button button--small" onClick={() => change(sortCombatants)}>
             {t('combat.sortLabel', { label: turnLabel })}
           </button>
         )}
+        <button type="button" className="button button--small" onClick={() => void end()}>
+          <Icon name="check" /> {t('combat.end')}
+        </button>
       </div>
 
       {combat.combatants.length === 0 ? (
@@ -153,21 +156,6 @@ export function CombatTracker({ session, combat, scene }: { session: SessionReco
             />
           ))}
         </ol>
-      )}
-
-      {selected && (
-        <SelectedCombatant
-          key={selected.id}
-          combatant={selected}
-          combat={combat}
-          wantFocus={focusId === selected.id}
-          onFocused={() => setFocusId(null)}
-          onChange={change}
-          onRemove={() => {
-            setCombatantId(null);
-            change((x) => removeCombatant(x, selected.id));
-          }}
-        />
       )}
 
       <section className="stack combat__add" aria-label={t('combat.addFoes')}>
@@ -191,7 +179,12 @@ export function CombatTracker({ session, combat, scene }: { session: SessionReco
           label={t('combat.searchLabel')}
           placeholder={t('combat.searchPlaceholder')}
           exclude={[]}
-          accepts={(entry) => canFight(profile, entry.type)}
+          accepts={(entry) =>
+            canFight(profile, entry.type) &&
+            // Player characters are in from the start and fight only once.
+            (entry.type !== 'player-character' || !combat.combatants.some((c) => c.entryId === entry.id))
+          }
+          rank={(entry) => (entry.type === 'player-character' ? 1 : 0)}
           emptyHint={t('combat.searchEmpty')}
           onPick={(id) => {
             const entry = byId.get(id);
@@ -214,18 +207,74 @@ export function CombatTracker({ session, combat, scene }: { session: SessionReco
         </details>
       )}
 
-      <button
-        type="button"
-        className="button"
-        onClick={() => {
-          setCombatantId(null);
-          void endCombat(session.id, scene?.title ?? '', tr);
-        }}
-      >
-        <Icon name="check" /> {t('combat.end')}
-      </button>
-      <p className="muted small">{t('combat.endHint')}</p>
       {scene && <CombatHelpers session={session} scene={scene} />}
+    </section>
+  );
+}
+
+/** K3, K4: the selected combatant in the middle of the table, its running values beside its entry. */
+export function CombatantPanel({ session, combat }: { session: SessionRecord; combat: Combat }) {
+  const { t, i18n } = useTranslation();
+  const { profile, byId } = useCampaign();
+  const selected = useSelectedCombatant(combat);
+  const focusId = useUi((s) => s.combatantFocusId);
+  const focusCombatant = useUi((s) => s.focusCombatant);
+  const setCombatantId = useUi((s) => s.setCombatantId);
+  const hideCombatant = useUi((s) => s.hideCombatant);
+  const titleId = useId();
+  if (!selected) return null;
+  const entry = selected.entryId ? byId.get(selected.entryId) : undefined;
+  const change = (fn: (c: Combat) => Combat) => void changeCombat(session.id, fn);
+
+  function remove(combatant: Combatant) {
+    const index = combat.combatants.findIndex((c) => c.id === combatant.id);
+    const wasActive = combat.turnModel !== 'free' && index === combat.activeIndex;
+    setCombatantId(null);
+    change((x) => removeCombatant(x, combatant.id));
+    toastWithUndo(t('combat.removed', { name: combatant.name }), t('common.undo'), () =>
+      change((x) => restoreCombatant(x, combatant, index, wasActive)),
+    );
+  }
+
+  return (
+    <section className="entry-peek combat__panel" aria-labelledby={titleId}>
+      <header className="entry-peek__head">
+        <div>
+          <h2 id={titleId} className="entry-peek__name">
+            {selected.name}
+          </h2>
+          {entry && <span className="muted small">{typeLabel(profile, entry.type, i18n.language)}</span>}
+        </div>
+        <div className="row">
+          {entry && (
+            <button type="button" className="button button--small" onClick={() => openEntryFull(entry.id)}>
+              {t('table.openFull')}
+            </button>
+          )}
+          <button
+            type="button"
+            className="button button--small button--ghost"
+            aria-label={t('common.close')}
+            title={t('common.close')}
+            onClick={hideCombatant}
+          >
+            <Icon name="close" />
+          </button>
+        </div>
+      </header>
+      <div className="combat__columns">
+        <SelectedCombatant
+          key={selected.id}
+          combatant={selected}
+          combat={combat}
+          wantFocus={focusId === selected.id}
+          onFocused={() => focusCombatant(null)}
+          onChange={change}
+          onRemove={() => remove(selected)}
+        />
+        {entry && <EntryCompact entry={entry} />}
+      </div>
+      <CombatantConditions key={`conditions:${selected.id}`} combatant={selected} onChange={change} />
     </section>
   );
 }
@@ -244,8 +293,11 @@ interface RowProps {
 function CombatantRow({ combatant: c, combat, turnLabel, isActive, isSelected, onSelect, onOrder, onActed }: RowProps) {
   const { t } = useTranslation();
   const lt = useLocalize();
-  const { profile } = useCampaign();
+  const { profile, byId } = useCampaign();
   const main = mainResource(c);
+  const entry = c.entryId ? byId.get(c.entryId) : undefined;
+  // Values from the entry the game master needs all the time, e.g. armor class.
+  const stats = entry ? statTexts(entry, getTemplate(profile, entry.type), profile?.combat?.rowStats ?? [], lt) : [];
   const defeated = isDefeated(c);
   const extras = combatExtras(profile, c.side).map((x) => `${lt(x.label)} ${c.extra?.[x.key] ?? x.min}`);
   const target = c.targetId ? combat.combatants.find((x) => x.id === c.targetId) : undefined;
@@ -291,6 +343,7 @@ function CombatantRow({ combatant: c, combat, turnLabel, isActive, isSelected, o
               <span className="visually-hidden">{t('combat.targetedBy', { names: hunters.map((h) => h.name).join(', ') })}</span>
             </span>
           )}
+          {stats.length > 0 && <span className="small muted combatant__stats">{stats.join(' · ')}</span>}
           {main && (
             <span className="small combatant__hp">
               {main.max > 0 ? `${main.current} / ${main.max}` : main.current} {main.label}
@@ -345,7 +398,32 @@ interface SelectedProps {
   onRemove: () => void;
 }
 
-/** K4: damage, healing and conditions of the selected combatant, each in at most two clicks. */
+/** Conditions below values and entry over the full width, so the tiles need few rows. */
+function CombatantConditions({ combatant: c, onChange }: Pick<SelectedProps, 'combatant' | 'onChange'>) {
+  const { t } = useTranslation();
+  const tr = useTranslate();
+  const lt = useLocalize();
+  const { profile } = useCampaign();
+  const conditionDefs = profile?.lists.conditions ?? [];
+  const defs = new Map(conditionDefs.map((d) => [d.key, d]));
+
+  return (
+    <div className="combat__conditions">
+      <span className="label">{t('combat.conditions')}</span>
+      <ConditionPicker
+        name={c.name}
+        active={c.conditions}
+        conditions={conditionDefs}
+        onSet={(key, level) => {
+          const def = defs.get(key);
+          onChange((y) => setConditionLevel(y, c.id, key, level, def ? lt(def.label) : key, tr, def?.maxLevel));
+        }}
+      />
+    </div>
+  );
+}
+
+/** K4: damage and healing of the selected combatant, each in at most two clicks. */
 function SelectedCombatant({ combatant: c, combat, wantFocus, onFocused, onChange, onRemove }: SelectedProps) {
   const { t } = useTranslation();
   const tr = useTranslate();
@@ -359,9 +437,6 @@ function SelectedCombatant({ combatant: c, combat, wantFocus, onFocused, onChang
   const targets = combat.combatants.filter((x) => x.side === 'party');
   const brokenParts = c.resources.filter((r) => r.part && isBroken(r));
   const resource = c.resources.find((r) => r.key === resourceKey) ?? c.resources[0];
-  const conditionDefs = profile?.lists.conditions ?? [];
-  const defs = new Map(conditionDefs.map((d) => [d.key, d]));
-  const titleId = useId();
 
   useEffect(() => {
     if (!wantFocus) return;
@@ -380,10 +455,7 @@ function SelectedCombatant({ combatant: c, combat, wantFocus, onFocused, onChang
   }
 
   return (
-    <section className="stack combat__selected" aria-labelledby={titleId}>
-      <h3 id={titleId} className="label">
-        {t('combat.selected', { name: c.name })}
-      </h3>
+    <div className="stack combat__selected">
       {c.resources.length === 0 ? (
         <p className="muted small">{t('combat.noResources')}</p>
       ) : (
@@ -512,22 +584,9 @@ function SelectedCombatant({ combatant: c, combat, wantFocus, onFocused, onChang
         </label>
       )}
 
-      <div className="stack combat__conditions">
-        <span className="label">{t('combat.conditions')}</span>
-        <ConditionPicker
-          name={c.name}
-          active={c.conditions}
-          conditions={conditionDefs}
-          onSet={(key, level) => {
-            const def = defs.get(key);
-            onChange((y) => setConditionLevel(y, c.id, key, level, def ? lt(def.label) : key, tr, def?.maxLevel));
-          }}
-        />
-      </div>
-
       <button type="button" className="button button--small button--ghost combat__remove" onClick={onRemove}>
         {t('combat.remove')}
       </button>
-    </section>
+    </div>
   );
 }

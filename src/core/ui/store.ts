@@ -89,6 +89,12 @@ interface UiState {
   /** Combatant selected in the combat tracker (K3). */
   combatantId: Id | null;
   setCombatantId: (id: Id | null) => void;
+  /** The details of the selected combatant are closed. */
+  combatantHidden: boolean;
+  hideCombatant: () => void;
+  /** Combatant whose amount field gets the focus next, ready for damage after a tap on its row. */
+  combatantFocusId: Id | null;
+  focusCombatant: (id: Id | null) => void;
 
   /** Last dice rolls, newest first (W5). */
   rolls: RollResult[];
@@ -147,6 +153,8 @@ const campaignReset = {
   eventId: null,
   timelineDay: null,
   combatantId: null,
+  combatantHidden: false,
+  combatantFocusId: null,
   rolls: [],
   entryId: null,
   back: [],
@@ -217,7 +225,11 @@ export const useUi = create<UiState>()((set, get) => ({
   setTimelineDay: (timelineDay) => set({ timelineDay, eventId: null }),
 
   combatantId: null,
-  setCombatantId: (combatantId) => set({ combatantId }),
+  setCombatantId: (combatantId) => set({ combatantId, combatantHidden: false, combatantFocusId: null }),
+  combatantHidden: false,
+  hideCombatant: () => set({ combatantHidden: true, combatantFocusId: null }),
+  combatantFocusId: null,
+  focusCombatant: (combatantFocusId) => set({ combatantFocusId }),
 
   rolls: [],
   addRoll: (result) => set({ rolls: [result, ...get().rolls].slice(0, DICE_HISTORY_LIMIT) }),

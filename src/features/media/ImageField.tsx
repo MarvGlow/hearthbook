@@ -30,7 +30,8 @@ export function ImageField({ campaignId, image, alt, onChange }: ImageFieldProps
       {image ? (
         <MediaImage campaignId={campaignId} media={image} alt={alt} size="large" zoomable />
       ) : (
-        <div className="image-field__drop">{t('media.dropHint')}</div>
+        // Without folder access (e.g. iPad) there is no Explorer to drag from; the text below says enough.
+        supportsFolderAccess() && <div className="image-field__drop">{t('media.dropHint')}</div>
       )}
       <div className="row">
         <button type="button" className="button button--small" onClick={intake.choose}>
