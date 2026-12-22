@@ -4,13 +4,14 @@ import { FILE_FORMAT_VERSION, FILE_FORMATS, type FileFormat } from '../../core/d
 import { upgradeFile } from '../../core/db/upgrade';
 import { remapLinks, toRichText } from '../../core/links/richText';
 import { newId, nowIso } from '../../core/model/ids';
-import type { Campaign, Entry, Id, MediaRef, RandomTable, Session } from '../../core/model/types';
+import type { Campaign, CampaignMap, Entry, Id, MediaRef, RandomTable, Session } from '../../core/model/types';
 import { getProfile } from '../../core/profiles/registry';
 import { saving } from '../../core/ui/saveStatus';
 import { fromCampaignRecord, toCampaignRecord } from '../campaigns/campaignRepo';
 import { fromRecord, toRecord } from '../entries/entryRepo';
 import { emptyRecap } from '../sessions/sessionRepo';
 import { ensureLibrary, libraryIdFor } from '../library/libraryRepo';
+import { mapMedia, normalizeMaps, remapMaps } from '../../core/maps/maps';
 import { referencedTables, withReferenced } from '../../core/tables/tables';
 import { mergeLibraryTables, normalizeTables } from '../generators/tableRepo';
 
@@ -35,11 +36,12 @@ export interface CampaignFile {
   media: MediaRef[];
 }
 
-export function usedMedia(entries: Entry[]): MediaRef[] {
+export function usedMedia(entries: Entry[], maps: CampaignMap[] = []): MediaRef[] {
   const byPath = new Map<string, MediaRef>();
   for (const entry of entries) {
     for (const ref of [entry.image, ...entry.gallery]) if (ref && !byPath.has(ref.path)) byPath.set(ref.path, ref);
   }
+  for (const ref of mapMedia(maps)) if (!byPath.has(ref.path)) byPath.set(ref.path, ref);
   return [...byPath.values()];
 }
 
@@ -70,7 +72,7 @@ export async function buildCampaignFile(campaignId: Id): Promise<CampaignFile> {
     sessions,
     libraryEntries,
     ...(carriedTables.length ? { libraryTables: carriedTables } : {}),
-    media: usedMedia([...entries, ...libraryEntries]),
+    media: usedMedia([...entries, ...libraryEntries], record.maps),
   };
 }
 
@@ -242,6 +244,7 @@ export async function importCampaignFile(file: CampaignFile, mode: ImportMode = 
     }));
     campaign = {
       ...campaign,
+      ...(campaign.maps ? { maps: remapMaps(normalizeMaps(campaign.maps), remapped.map) } : {}),
       openThreads: (campaign.openThreads ?? []).map((th) =>
         th.createdInSession ? { ...th, createdInSession: sessionId(th.createdInSession) } : th,
       ),
@@ -266,6 +269,7 @@ export async function importCampaignFile(file: CampaignFile, mode: ImportMode = 
       await mergeLibraryTables(file.profile.id, file.libraryTables);
       await db.campaigns.put({
         ...toCampaignRecord({ ...campaign, archived: campaign.archived === true }),
+        ...(campaign.maps ? { maps: normalizeMaps(campaign.maps) } : {}),
         ...(campaign.tables ? { tables: normalizeTables(campaign.tables) } : {}),
         openThreads: campaign.openThreads ?? [],
         settings: campaign.settings ?? { libraryIds: [] },

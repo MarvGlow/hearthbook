@@ -4,7 +4,7 @@ import type { KnownEntry } from '../campaign/CampaignContext';
 import { plainText } from '../../core/links/richText';
 import { useCampaign } from '../campaign/CampaignContext';
 import { SceneHelpers } from '../helpers/registry';
-import { useBacklinks, useOutgoingLinks, useSessionMentions } from './useBacklinks';
+import { useBacklinks, useMapMentions, useOutgoingLinks, useSessionMentions } from './useBacklinks';
 
 /** V4: right column with "Verknüpft mit" and "Erwähnt in". */
 export function LinksPanel({ entry }: { entry: KnownEntry | undefined }) {
@@ -13,6 +13,8 @@ export function LinksPanel({ entry }: { entry: KnownEntry | undefined }) {
   const outgoing = useOutgoingLinks(entry);
   const backlinks = useBacklinks(entry?.id ?? '');
   const mentions = useSessionMentions(entry?.id ?? '');
+  const maps = useMapMentions(entry?.id ?? '');
+  const openMap = useUi((s) => s.openMap);
   const { byId, sessions } = useCampaign();
 
   if (!entry) {
@@ -63,7 +65,7 @@ export function LinksPanel({ entry }: { entry: KnownEntry | undefined }) {
         <h2 id="mentioned-title" className="label">
           {t('links.mentionedIn')}
         </h2>
-        {backlinks.length === 0 && mentions.length === 0 ? (
+        {backlinks.length === 0 && mentions.length === 0 && maps.length === 0 ? (
           <p className="muted small">{t('links.noBacklinks')}</p>
         ) : (
           <ul className="plain-list">
@@ -71,6 +73,13 @@ export function LinksPanel({ entry }: { entry: KnownEntry | undefined }) {
               <li key={source.id}>
                 <button type="button" className="link" onClick={() => openEntry(source.id)}>
                   {t('links.entryMention', { name: source.name })}
+                </button>
+              </li>
+            ))}
+            {maps.map((map) => (
+              <li key={map.id}>
+                <button type="button" className="link" onClick={() => openMap(map.id)}>
+                  {t('maps.mention', { name: map.name })}
                 </button>
               </li>
             ))}

@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import type { Id } from '../../core/model/types';
 import { useCampaign, type KnownEntry } from '../campaign/CampaignContext';
 import type { SessionRecord } from '../../core/db/types';
-import type { Scene } from '../../core/model/types';
+import type { CampaignMap, Scene } from '../../core/model/types';
 import { sessionMentions } from '../sessions/sessionRepo';
 import { linkIdsOf } from './entryRepo';
 
@@ -24,6 +24,12 @@ export function useOutgoingLinks(entry: KnownEntry | undefined): KnownEntry[] {
       .map((id) => byId.get(id))
       .filter((e): e is KnownEntry => e !== undefined);
   }, [entry, byId]);
+}
+
+/** V4 "Erwähnt in": maps with a pin for `id`. */
+export function useMapMentions(id: Id): CampaignMap[] {
+  const { campaign } = useCampaign();
+  return (campaign.maps ?? []).filter((map) => map.pins.some((pin) => pin.entryId === id));
 }
 
 export interface SessionMention {

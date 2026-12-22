@@ -13,6 +13,7 @@ import { SaveHint } from '../shell/SaveHint';
 import { CharacterChooser } from './CharacterChooser';
 import { CharacterTab } from './CharacterTab';
 import { JournalTab } from './JournalTab';
+import { MapsTab } from './MapsTab';
 import { PeopleTab } from './PeopleTab';
 import { PlayerEntryView } from './PlayerEntryView';
 import { ownCharacter } from './playerRepo';
@@ -24,7 +25,7 @@ interface Props {
 
 /**
  * Player mode (SP1–SP7): one column, large touch targets, navigation at the bottom
- * (Charakter · Tagebuch · Personen · Würfel). Works the same on a laptop and on an iPad.
+ * (Charakter · Tagebuch · Personen · Karten, if there are any · Würfel). Works the same on a laptop and on an iPad.
  */
 export function PlayerShell({ onOpenSettings }: Props) {
   const { t } = useTranslation();
@@ -36,6 +37,8 @@ export function PlayerShell({ onOpenSettings }: Props) {
   const closeCampaign = useUi((s) => s.closeCampaign);
   const [choosing, setChoosing] = useState(false);
   const character = ownCharacter(campaign.characterId, entries);
+  // Maps come with a player package; without any the navigation stays as it is.
+  const hasMaps = (campaign.maps?.length ?? 0) > 0;
   const openEntry = entryId ? byId.get(entryId) : undefined;
 
   useCampaignShortcuts('player');
@@ -57,6 +60,8 @@ export function PlayerShell({ onOpenSettings }: Props) {
     content = <JournalTab />;
   } else if (tab === 'people') {
     content = <PeopleTab />;
+  } else if (tab === 'maps') {
+    content = <MapsTab />;
   } else {
     content = (
       <div className="panel stack">
@@ -96,7 +101,7 @@ export function PlayerShell({ onOpenSettings }: Props) {
 
       {character && !choosing && (
         <nav className="player__nav" aria-label={t('player.nav')}>
-          {PLAYER_TABS.map((key) => (
+          {PLAYER_TABS.filter((key) => key !== 'maps' || hasMaps).map((key) => (
             <button
               key={key}
               type="button"

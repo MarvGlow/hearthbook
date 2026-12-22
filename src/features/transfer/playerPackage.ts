@@ -2,12 +2,14 @@ import { db } from '../../core/db/database';
 import type { EntryRecord } from '../../core/db/types';
 import { FILE_FORMAT_VERSION, FILE_FORMATS } from '../../core/db/format';
 import { extractLinks, remapLinks, toRichText, unlink } from '../../core/links/richText';
+import { normalizeMaps, remapMaps, toPlayerMap } from '../../core/maps/maps';
 import { newId, nowIso } from '../../core/model/ids';
 import type { Campaign, Entry, Id } from '../../core/model/types';
 import { getProfile } from '../../core/profiles/registry';
 import { playerAccent } from '../../core/theme/tokens';
 import { saving } from '../../core/ui/saveStatus';
 import { effectiveEntry, fromRecord, toRecord } from '../entries/entryRepo';
+import { playerMapPath } from '../maps/mapImages';
 import { storeMediaInternally } from '../media/mediaRepo';
 import { APP_LABEL, campaignExists, importCampaignFile, usedMedia, type CampaignFile } from './campaignFile';
 import { mimeOf, type PackageParse } from './package';
@@ -39,8 +41,13 @@ function rewrite(text: string, map: ReadonlyMap<Id, Id>, nameOf: (id: Id) => str
  * no GM notes, no history, no status, no sessions, no live notes, no open threads (DATENMODELL.md, "Paket").
  * Each entry remembers the id it has in the game master's campaign (`originId`), so a character card can
  * find its way back and a later package can update the player's copy.
+ * Maps (stage 7) come as flat pictures under `playerMapPath`; the caller renders them.
  */
-export async function buildPlayerPackageFile(campaignId: Id, chosenIds: readonly Id[]): Promise<CampaignFile> {
+export async function buildPlayerPackageFile(
+  campaignId: Id,
+  chosenIds: readonly Id[],
+  mapIds: readonly Id[] = [],
+): Promise<CampaignFile> {
   const record = await db.campaigns.get(campaignId);
   if (!record) throw new Error(`Campaign ${campaignId} not found`);
   const all = await effectiveEntries(campaignId);
@@ -68,6 +75,11 @@ export async function buildPlayerPackageFile(campaignId: Id, chosenIds: readonly
       updatedAt: now,
     };
   });
+  const maps = (record.maps ?? [])
+    .filter((m) => mapIds.includes(m.id))
+    .map((m) =>
+      toPlayerMap(m, { path: playerMapPath(m.id), kind: 'map', width: m.width, height: m.height }, map, nameOf),
+    );
   const profile = getProfile(record.profileId);
   const campaign: Campaign = {
     id: newId(),
@@ -83,6 +95,7 @@ export async function buildPlayerPackageFile(campaignId: Id, chosenIds: readonly
     openThreads: [],
     settings: { libraryIds: [] },
     originId: record.id,
+    ...(maps.length ? { maps } : {}),
   };
   return {
     format: FILE_FORMATS.campaign,
@@ -93,7 +106,7 @@ export async function buildPlayerPackageFile(campaignId: Id, chosenIds: readonly
     entries,
     sessions: [],
     libraryEntries: [],
-    media: usedMedia(entries),
+    media: usedMedia(entries, maps),
   };
 }
 
@@ -175,7 +188,18 @@ export async function mergePlayerPackage(parsed: ParsedPackage, campaignId: Id):
         await db.entries.put(toRecord({ ...next, updatedAt: now }, campaignId));
         updated++;
       }
-      await db.campaigns.update(campaignId, { updatedAt: now });
+      const maps = [...(campaign.maps ?? [])];
+      for (const incoming of remapMaps(normalizeMaps(parsed.file.campaign.maps), map)) {
+        const index = maps.findIndex((m) => m.id === incoming.id);
+        if (index < 0) {
+          maps.push(incoming);
+          added++;
+        } else {
+          maps[index] = incoming;
+          updated++;
+        }
+      }
+      await db.campaigns.update(campaignId, { updatedAt: now, ...(maps.length ? { maps } : {}) });
     }),
   );
   await storePackageMedia(campaignId, parsed);

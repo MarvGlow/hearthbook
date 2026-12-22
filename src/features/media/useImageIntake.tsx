@@ -11,8 +11,20 @@ import {
   getCampaignFolder,
   IMAGE_TYPES,
   isImageFile,
+  MAP_FILE_TYPES,
+  MEDIA_FOLDER,
 } from './mediaRepo';
 import { useMediaVersion } from './useMediaUrl';
+
+interface Options {
+  /** What the image is for; default: a normal image in medien/. */
+  kind?: 'image' | 'map';
+  into?: string;
+  /** Also offers PDF files; they are handed over as they are, nothing is copied (D8). */
+  onPdf?: (file: File) => void;
+}
+
+const isPdf = (file: { type: string; name: string }) => file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
 
 interface Intake {
   /** Opens the file picker (in the campaign folder, if there is one). */
@@ -28,7 +40,8 @@ interface Intake {
  * offers to copy files from elsewhere into medien/, and keeps images inside the app
  * on devices without folder access (M5).
  */
-export function useImageIntake(campaignId: Id, onPicked: (ref: MediaRef) => void): Intake {
+export function useImageIntake(campaignId: Id, onPicked: (ref: MediaRef) => void, options: Options = {}): Intake {
+  const { kind = 'image', into = MEDIA_FOLDER, onPdf } = options;
   const { t } = useTranslation();
   const input = useRef<HTMLInputElement>(null);
   const bump = useMediaVersion((s) => s.bump);
@@ -39,8 +52,12 @@ export function useImageIntake(campaignId: Id, onPicked: (ref: MediaRef) => void
   }
 
   async function takeFile(file: File) {
+    if (onPdf && isPdf(file)) {
+      onPdf(file);
+      return;
+    }
     if (!isImageFile(file)) {
-      toast(t('media.notAnImage'), 'error');
+      toast(t(onPdf ? 'media.notAnImageOrPdf' : 'media.notAnImage'), 'error');
       return;
     }
     const folder = await getCampaignFolder(campaignId);
@@ -49,20 +66,24 @@ export function useImageIntake(campaignId: Id, onPicked: (ref: MediaRef) => void
       setOutside({ file, folder });
       return;
     }
-    const path = await addInternally(campaignId, file);
+    const path = await addInternally(campaignId, file, kind, into);
     bump();
-    onPicked({ path, kind: 'image' });
+    onPicked({ path, kind });
   }
 
   async function takeHandle(handle: FileSystemFileHandle, folder: FileSystemDirectoryHandle) {
+    if (onPdf && isPdf({ type: '', name: handle.name })) {
+      onPdf(await handle.getFile());
+      return;
+    }
     const result = await classifyHandle(folder, handle);
     if (result.kind === 'inside') {
       if (!isImageFile({ type: '', name: result.ref.path })) {
-        toast(t('media.notAnImage'), 'error');
+        toast(t(onPdf ? 'media.notAnImageOrPdf' : 'media.notAnImage'), 'error');
         return;
       }
       bump();
-      onPicked(result.ref);
+      onPicked({ ...result.ref, kind });
     } else {
       await takeFile(result.file);
     }
@@ -75,7 +96,7 @@ export function useImageIntake(campaignId: Id, onPicked: (ref: MediaRef) => void
         if ((await permissionOf(folder)) !== 'granted' && !(await requestAccess(folder))) return;
         let handles: FileSystemFileHandle[];
         try {
-          handles = await window.showOpenFilePicker({ id: 'media', startIn: folder, types: IMAGE_TYPES });
+          handles = await window.showOpenFilePicker({ id: 'media', startIn: folder, types: onPdf ? MAP_FILE_TYPES : IMAGE_TYPES });
         } catch (error) {
           if (error instanceof DOMException && error.name === 'AbortError') return;
           throw error;
@@ -116,7 +137,7 @@ export function useImageIntake(campaignId: Id, onPicked: (ref: MediaRef) => void
       <input
         ref={input}
         type="file"
-        accept="image/*"
+        accept={onPdf ? 'image/*,application/pdf' : 'image/*'}
         className="visually-hidden"
         tabIndex={-1}
         aria-hidden="true"
@@ -139,9 +160,9 @@ export function useImageIntake(campaignId: Id, onPicked: (ref: MediaRef) => void
           if (!pending) return;
           void (async () => {
             if (!(await requestAccess(pending.folder))) return;
-            const path = await copyIntoFolder(pending.folder, pending.file);
+            const path = await copyIntoFolder(pending.folder, pending.file, into);
             bump();
-            onPicked({ path, kind: 'image' });
+            onPicked({ path, kind });
           })().catch(fail);
         }}
       />

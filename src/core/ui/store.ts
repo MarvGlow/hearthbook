@@ -8,11 +8,11 @@ export type Phase = (typeof PHASES)[number];
 
 export type SidebarTab = 'world' | 'archive' | 'library';
 
-/** Left side in "Vorbereiten": the world (entries) or the session plan. */
-export type PrepareView = 'world' | 'session';
+/** Left side in "Vorbereiten": the world (entries), the session plan or the maps. */
+export type PrepareView = 'world' | 'session' | 'maps';
 
 /** Player mode (SP7): the views of the navigation at the bottom. */
-export const PLAYER_TABS = ['character', 'journal', 'people', 'dice'] as const;
+export const PLAYER_TABS = ['character', 'journal', 'people', 'maps', 'dice'] as const;
 export type PlayerTab = (typeof PLAYER_TABS)[number];
 
 /** Stage 6: tabs of the dialog "Generatoren & Tabellen". */
@@ -43,6 +43,15 @@ interface UiState {
   /** Entry shown in detail level "compact" at the table and in the recap (T1, T7). */
   peekId: Id | null;
   closePeek: () => void;
+
+  /** Map shown in "Vorbereiten", and the map open at the table (stage 7). */
+  mapId: Id | null;
+  openMap: (id: Id | null) => void;
+  tableMapId: Id | null;
+  setTableMapId: (id: Id | null) => void;
+  /** The open map fills the window. */
+  mapMaximized: boolean;
+  setMapMaximized: (maximized: boolean) => void;
 
   /** Combatant selected in the combat tracker (K3). */
   combatantId: Id | null;
@@ -91,6 +100,9 @@ const campaignReset = {
   planSceneId: null,
   prepareView: 'world' as PrepareView,
   peekId: null,
+  mapId: null,
+  tableMapId: null,
+  mapMaximized: false,
   combatantId: null,
   rolls: [],
   entryId: null,
@@ -107,7 +119,7 @@ const campaignReset = {
 
 export const useUi = create<UiState>()((set, get) => ({
   phase: 'prepare',
-  setPhase: (phase) => set({ phase, peekId: null }),
+  setPhase: (phase) => set({ phase, peekId: null, mapMaximized: false }),
 
   campaignId: null,
   openCampaign: (id) => set({ ...campaignReset, campaignId: id }),
@@ -118,10 +130,17 @@ export const useUi = create<UiState>()((set, get) => ({
   planSceneId: null,
   setPlanSceneId: (planSceneId) => set({ planSceneId }),
   prepareView: 'world',
-  setPrepareView: (prepareView) => set({ prepareView, peekId: null }),
+  setPrepareView: (prepareView) => set({ prepareView, peekId: null, mapMaximized: false }),
 
   peekId: null,
   closePeek: () => set({ peekId: null }),
+
+  mapId: null,
+  openMap: (mapId) => set({ mapId, phase: 'prepare', prepareView: 'maps', peekId: null, mapMaximized: false }),
+  tableMapId: null,
+  setTableMapId: (tableMapId) => set({ tableMapId, mapMaximized: false }),
+  mapMaximized: false,
+  setMapMaximized: (mapMaximized) => set({ mapMaximized }),
 
   combatantId: null,
   setCombatantId: (combatantId) => set({ combatantId }),
@@ -134,9 +153,9 @@ export const useUi = create<UiState>()((set, get) => ({
   forward: [],
   openEntry: (id) => {
     const { entryId, back, recent, phase, prepareView } = get();
-    // At the table, in the recap and while planning a session an entry opens in detail level "compact",
+    // At the table, in the recap, while planning a session and on a map an entry opens in detail level "compact",
     // next to what is going on (no switch to the world).
-    if (phase !== 'prepare' || prepareView === 'session') {
+    if (phase !== 'prepare' || prepareView !== 'world') {
       set({ peekId: id, recent: [id, ...recent.filter((r) => r !== id)].slice(0, RECENT_LIMIT) });
       return;
     }
@@ -178,7 +197,7 @@ export const useUi = create<UiState>()((set, get) => ({
   closeEntry: () => set({ entryId: null, back: [], forward: [] }),
 
   playerTab: 'character',
-  setPlayerTab: (playerTab) => set({ playerTab, entryId: null, back: [], forward: [] }),
+  setPlayerTab: (playerTab) => set({ playerTab, entryId: null, back: [], forward: [], mapMaximized: false }),
 
   recent: [],
   setRecent: (ids) => set({ recent: ids }),

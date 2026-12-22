@@ -51,20 +51,25 @@ export async function uniqueName(name: string, taken: (candidate: string) => Pro
 }
 
 /** M2/D6: copies a file into `medien/` of the campaign folder and returns its relative path. */
-export async function copyIntoFolder(folder: FileSystemDirectoryHandle, file: File): Promise<string> {
-  const name = await uniqueName(file.name, (c) => fileExists(folder, `${MEDIA_FOLDER}/${c}`));
-  const path = `${MEDIA_FOLDER}/${name}`;
+export async function copyIntoFolder(folder: FileSystemDirectoryHandle, file: File, into: string = MEDIA_FOLDER): Promise<string> {
+  const name = await uniqueName(file.name, (c) => fileExists(folder, `${into}/${c}`));
+  const path = `${into}/${name}`;
   await writeFile(folder, path, file);
   return path;
 }
 
 /** M5: without folder access, the image is kept inside the app under the same kind of path. */
-export async function addInternally(campaignId: Id, file: File): Promise<string> {
+export async function addInternally(
+  campaignId: Id,
+  file: File,
+  kind: MediaKind = 'image',
+  into: string = MEDIA_FOLDER,
+): Promise<string> {
   const name = await uniqueName(file.name, async (c) =>
-    (await db.media.get(mediaRecordId(campaignId, `${MEDIA_FOLDER}/${c}`))) !== undefined,
+    (await db.media.get(mediaRecordId(campaignId, `${into}/${c}`))) !== undefined,
   );
-  const path = `${MEDIA_FOLDER}/${name}`;
-  await storeMediaInternally(campaignId, path, 'image', file);
+  const path = `${into}/${name}`;
+  await storeMediaInternally(campaignId, path, kind, file);
   return path;
 }
 
@@ -82,6 +87,14 @@ export async function classifyHandle(folder: FileSystemDirectoryHandle, handle: 
 
 export const IMAGE_TYPES: FilePickerAcceptType[] = [
   { description: 'Bilder', accept: { 'image/*': ['.png', '.jpg', '.jpeg', '.webp', '.gif', '.avif'] } },
+];
+
+/** Maps also come from PDF pages (KA1). */
+export const MAP_FILE_TYPES: FilePickerAcceptType[] = [
+  {
+    description: 'Bilder und PDF',
+    accept: { 'image/*': ['.png', '.jpg', '.jpeg', '.webp', '.gif', '.avif'], 'application/pdf': ['.pdf'] },
+  },
 ];
 
 export function isImageFile(file: { type: string; name: string }): boolean {

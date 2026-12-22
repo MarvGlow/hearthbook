@@ -1,0 +1,300 @@
+.map-workspace {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.map-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+}
+
+.map-tools__max {
+  margin-left: auto;
+}
+
+.map-area__zoom {
+  position: absolute;
+  z-index: 1;
+  right: var(--space-2);
+  bottom: var(--space-2);
+  display: flex;
+  gap: var(--space-1);
+}
+
+.select.map-tools__select {
+  width: auto;
+  max-width: 100%;
+}
+
+.map-area {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.map-frame {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: clamp(320px, calc(100dvh - 350px), 1100px);
+  overflow: hidden;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-button);
+  background: var(--color-bg);
+  cursor: grab;
+  /* Fingers and pen belong to the map, not to the page. */
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.map-frame:active {
+  cursor: grabbing;
+}
+
+.map-frame--pin,
+.map-frame--fog,
+.map-frame--cut,
+.map-frame--fog:active,
+.map-frame--cut:active {
+  cursor: crosshair;
+}
+
+.map-stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+}
+
+.map-stage__image {
+  position: absolute;
+  max-width: none;
+  pointer-events: none;
+}
+
+.map-stage__fog {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.map-stage__fog--solid {
+  opacity: 1;
+}
+
+.map-stage__marquee {
+  position: absolute;
+  border-style: dashed;
+  border-color: var(--color-accent);
+  background: rgb(255 255 255 / 0.12);
+  pointer-events: none;
+}
+
+/* The pin is a 44 px target around a small dot, whose center is the place on the map. */
+.map-pin {
+  position: absolute;
+  width: var(--touch-min);
+  height: var(--touch-min);
+  margin: calc(var(--touch-min) / -2) 0 0 calc(var(--touch-min) / -2);
+  padding: 0;
+  border: 0;
+  background: none;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.map-pin__dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  border: 2px solid #14161b;
+  box-shadow: 0 0 0 2px #fff;
+}
+
+.map-pin--plain .map-pin__dot {
+  background: #fff;
+}
+
+.map-pin--selected .map-pin__dot {
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 6px var(--color-accent);
+}
+
+/* Own colors in both themes: the text lies on an unknown picture. */
+.map-pin__name {
+  position: absolute;
+  top: calc(50% + 13px);
+  max-width: 160px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: rgb(20 22 27 / 0.88);
+  color: #f3f1ea;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pin-editor {
+  position: absolute;
+  z-index: 2;
+  left: var(--space-2);
+  width: min(460px, calc(100% - 2 * var(--space-2)));
+  padding: var(--space-3);
+  gap: var(--space-2);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.35);
+}
+
+.pin-editor--top {
+  top: var(--space-2);
+}
+
+.pin-editor--bottom {
+  bottom: var(--space-2);
+}
+
+.pin-editor--bottom .suggestions {
+  top: auto;
+  bottom: calc(100% + 4px);
+}
+
+.pin-editor__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.pin-editor__entry {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+div.pin-editor__entry {
+  overflow: visible;
+}
+
+.pin-editor__fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+
+.map-cut {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-2);
+}
+
+.map-cut .field {
+  flex: 1 1 220px;
+}
+
+.map-layers {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.map-layers__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-button);
+}
+
+.map-layers__item > .row {
+  flex-wrap: nowrap;
+  gap: 0;
+}
+
+.map-layers__item .button {
+  padding: 0 var(--space-2);
+}
+
+.map-layers__item .button--ghost {
+  min-width: 36px;
+}
+
+.map-layers__checks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+
+.map-layers__checks .choice {
+  padding: 0 var(--space-2);
+  font-size: 13px;
+}
+
+.map-scene__hint {
+  flex-basis: 100%;
+}
+
+.pdf-page__canvas {
+  display: block;
+  max-width: 100%;
+  max-height: 60dvh;
+  margin: 0 auto;
+  background: #fff;
+}
+
+.input.pdf-page__number {
+  width: 6em;
+}
+
+/* Fills the window; the dice bar at the table and the player's navigation stay in reach. */
+.map-workspace--max {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  padding: var(--space-3);
+  padding-top: max(var(--space-3), env(safe-area-inset-top));
+  background: var(--color-bg);
+}
+
+.map-workspace--max .map-frame {
+  height: auto;
+}
+
+.map-workspace--max.map-workspace--table {
+  padding-bottom: 80px;
+}
+
+.map-workspace--max.map-workspace--view {
+  padding-bottom: calc(84px + env(safe-area-inset-bottom));
+}
+
+/* The dice bar wraps into two rows here. */
+@media (max-width: 1000px) {
+  .map-workspace--max.map-workspace--table {
+    padding-bottom: 132px;
+  }
+}
+
+/* A size container would hold the fixed map inside itself. */
+.shell__content:has(.map-workspace--max) {
+  container-type: normal;
+}

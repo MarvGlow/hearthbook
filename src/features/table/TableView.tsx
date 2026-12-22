@@ -14,6 +14,7 @@ import { EntryCompact } from '../entries/EntryView';
 import { LinkText } from '../entries/LinkText';
 import { MentionInput, type MentionInputHandle } from '../entries/MentionInput';
 import { CombatTracker, StartCombatButton } from '../combat/CombatTracker';
+import { TableMaps } from '../maps/TableMaps';
 import { MediaImage } from '../media/MediaImage';
 import { SessionSelect } from '../sessions/SessionPlanner';
 import { addLiveNote, createSession, deleteLiveNote, setCurrentScene, updateSession } from '../sessions/sessionRepo';
@@ -114,6 +115,7 @@ function SceneMain({ session, scene }: { session: SessionRecord; scene: Scene | 
   const { byId } = useCampaign();
   const peekId = useUi((s) => s.peekId);
   const openEntry = useUi((s) => s.openEntry);
+  const mapMaximized = useUi((s) => s.mapMaximized);
   const previous = usePreviousSession(session);
   const pinned = (scene?.pinnedEntryIds ?? []).map((id) => byId.get(id)).filter((e): e is KnownEntry => e !== undefined);
   const peek = peekId ? byId.get(peekId) : undefined;
@@ -159,7 +161,9 @@ function SceneMain({ session, scene }: { session: SessionRecord; scene: Scene | 
       ) : (
         <p className="empty-hint">{t('table.noScenes')}</p>
       )}
-      {peek && <EntryPeek entry={peek} />}
+      {/* A map that fills the window shows the entry in the drawer instead. */}
+      {peek && !mapMaximized && <EntryPeek entry={peek} />}
+      {scene && <TableMaps scene={scene} />}
       {scene && <LiveNotes session={session} scene={scene} pinned={pinned} />}
     </div>
   );

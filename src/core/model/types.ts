@@ -47,6 +47,61 @@ export interface RandomTable {
   updatedAt: string;
 }
 
+/**
+ * Stage 7: a map (KA1–KA6). All positions are shares of the map's width and height (0–1), so they
+ * stay right when a package makes the image smaller.
+ */
+export interface CampaignMap {
+  id: Id;
+  name: string;
+  /** Size of the first image in pixels; gives the map its proportions. */
+  width: number;
+  height: number;
+  /** Bottom to top (KA4). */
+  layers: MapLayer[];
+  pins: MapPin[];
+  /** Missing: nothing is covered (KA5). */
+  fog?: MapFog;
+  /** KA2: the map this one was cut out of. */
+  parentId?: Id;
+  /** KA1: the PDF page the map was made from. */
+  source?: { file: string; page: number };
+  createdAt: string;
+  updatedAt: string;
+}
+
+/** An image on its own layer, or a layer that only holds pins. */
+export interface MapLayer {
+  id: Id;
+  name: string;
+  image?: MediaRef;
+  visible: boolean;
+  /** Belongs to the players' version; only these layers go into a player package. */
+  forPlayers: boolean;
+}
+
+export interface MapPin {
+  id: Id;
+  x: number;
+  y: number;
+  layerId: Id;
+  entryId?: Id;
+  /** Own text; without it the pin shows the name of its entry. */
+  label?: string;
+}
+
+export interface MapFog {
+  /** State of everything no stroke touches. */
+  covered: boolean;
+  /** Oldest first; a later stroke wins. */
+  strokes: FogStroke[];
+}
+
+export type FogStroke =
+  | { kind: 'rect'; cover: boolean; x: number; y: number; w: number; h: number }
+  /** points: x1, y1, x2, y2 …; radius is a share of the map's width. */
+  | { kind: 'brush'; cover: boolean; radius: number; points: number[] };
+
 export interface Campaign {
   id: Id;
   name: string;
@@ -72,6 +127,8 @@ export interface Campaign {
   partyResources?: Record<string, number>;
   /** Stage 6 (ZG1): the campaign's own random tables. */
   tables?: RandomTable[];
+  /** Stage 7 (KA1): the maps of the campaign. */
+  maps?: CampaignMap[];
 }
 
 /**
@@ -193,7 +250,9 @@ export interface Scene {
   title: string;
   plan: RichText;
   pinnedEntryIds: Id[];
-  /** Stage 7. */
+  /** Stage 7: maps at hand for this scene at the table. */
+  mapIds?: Id[];
+  /** Stage 9. */
   musicSceneId?: Id;
   /** First time the scene was opened at the table. */
   playedAt?: string;

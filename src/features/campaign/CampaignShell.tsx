@@ -13,6 +13,7 @@ import { PhaseSwitcher } from '../shell/PhaseSwitcher';
 import { SaveHint } from '../shell/SaveHint';
 import { GeneratorDialog } from '../generators/GeneratorDialog';
 import { DiceBar } from '../dice/DiceBar';
+import { MapsSidebar, MapsView } from '../maps/MapsView';
 import { RecapView } from '../recap/RecapView';
 import { EntryDrawer } from '../sessions/EntryDrawer';
 import { SessionContext, SessionPlanner, SessionSidebar } from '../sessions/SessionPlanner';
@@ -47,6 +48,7 @@ export function CampaignShell({ onOpenSettings }: Props) {
   const recent = useUi((s) => s.recent);
   const prepareView = useUi((s) => s.prepareView);
   const setPrepareView = useUi((s) => s.setPrepareView);
+  const mapMaximized = useUi((s) => s.mapMaximized);
   const session = useCurrentSession();
 
   useCampaignShortcuts();
@@ -111,27 +113,36 @@ export function CampaignShell({ onOpenSettings }: Props) {
               <button type="button" className="button button--small" aria-pressed={prepareView === 'session'} onClick={() => setPrepareView('session')}>
                 {t('sessions.planSession')}
               </button>
+              <button type="button" className="button button--small" aria-pressed={prepareView === 'maps'} onClick={() => setPrepareView('maps')}>
+                {t('maps.title')}
+              </button>
             </div>
-            {prepareView === 'world' ? <EntryList /> : <SessionSidebar />}
+            {prepareView === 'world' ? <EntryList /> : prepareView === 'maps' ? <MapsSidebar /> : <SessionSidebar />}
           </nav>
-          <main className="shell__content panel" aria-label={t('layout.content')}>
-            {prepareView === 'session' ? (
-              <SessionPlanner />
-            ) : entry ? (
-              <EntryView key={entry.id} entry={entry} />
-            ) : (
-              <div className="stack">
-                <h2>{t('phaseQuestion.prepare')}</h2>
-                <p className="empty-hint">{t('entries.noneSelected')}</p>
-              </div>
-            )}
-          </main>
-          <aside className="shell__context panel" aria-label={t('layout.context')}>
-            {prepareView === 'session' ? <SessionContext /> : <LinksPanel entry={entry} />}
-          </aside>
+          {prepareView === 'maps' ? (
+            <MapsView />
+          ) : (
+            <>
+              <main className="shell__content panel" aria-label={t('layout.content')}>
+                {prepareView === 'session' ? (
+                  <SessionPlanner />
+                ) : entry ? (
+                  <EntryView key={entry.id} entry={entry} />
+                ) : (
+                  <div className="stack">
+                    <h2>{t('phaseQuestion.prepare')}</h2>
+                    <p className="empty-hint">{t('entries.noneSelected')}</p>
+                  </div>
+                )}
+              </main>
+              <aside className="shell__context panel" aria-label={t('layout.context')}>
+                {prepareView === 'session' ? <SessionContext /> : <LinksPanel entry={entry} />}
+              </aside>
+            </>
+          )}
         </div>
       )}
-      {phase === 'prepare' && prepareView === 'session' && <EntryDrawer />}
+      {((phase === 'prepare' && prepareView !== 'world') || (phase === 'table' && mapMaximized)) && <EntryDrawer />}
       {phase === 'table' && (
         <>
           <TableView />
