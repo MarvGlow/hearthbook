@@ -8,6 +8,7 @@ import { useCampaign } from '../campaign/CampaignContext';
 import { CampaignMenu } from '../campaign/CampaignMenu';
 import { useCampaignShortcuts } from '../campaign/useCampaignShortcuts';
 import { Warnings } from '../campaign/Warnings';
+import { BoardTab } from '../board/BoardPlaces';
 import { DiceBar } from '../dice/DiceBar';
 import { SaveHint } from '../shell/SaveHint';
 import { CharacterChooser } from './CharacterChooser';
@@ -25,7 +26,7 @@ interface Props {
 
 /**
  * Player mode (SP1–SP7): one column, large touch targets, navigation at the bottom
- * (Charakter · Tagebuch · Personen · Karten, if there are any · Würfel). Works the same on a laptop and on an iPad.
+ * (Charakter · Tagebuch · Personen · Netz · Karten, if there are any · Würfel). Works the same on a laptop and on an iPad.
  */
 export function PlayerShell({ onOpenSettings }: Props) {
   const { t } = useTranslation();
@@ -60,6 +61,8 @@ export function PlayerShell({ onOpenSettings }: Props) {
     content = <JournalTab />;
   } else if (tab === 'people') {
     content = <PeopleTab />;
+  } else if (tab === 'board') {
+    content = <BoardTab />;
   } else if (tab === 'maps') {
     content = <MapsTab />;
   } else {

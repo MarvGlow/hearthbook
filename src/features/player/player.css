@@ -295,8 +295,14 @@
     font-size: 20px;
   }
 
+  /* Up to six buttons: each as wide as its word needs. */
+  .player__nav {
+    grid-auto-columns: auto;
+    gap: var(--space-1);
+  }
+
   .player__nav-button {
-    padding: 0 var(--space-1);
-    font-size: 14px;
+    padding: 0 2px;
+    font-size: 12px;
   }
 }

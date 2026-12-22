@@ -13,6 +13,8 @@ import { PhaseSwitcher } from '../shell/PhaseSwitcher';
 import { SaveHint } from '../shell/SaveHint';
 import { GeneratorDialog } from '../generators/GeneratorDialog';
 import { DiceBar } from '../dice/DiceBar';
+import { BoardEntries } from '../board/BoardEntries';
+import { BoardMain } from '../board/BoardPlaces';
 import { MapsSidebar, MapsView } from '../maps/MapsView';
 import { RecapView } from '../recap/RecapView';
 import { EntryDrawer } from '../sessions/EntryDrawer';
@@ -116,11 +118,19 @@ export function CampaignShell({ onOpenSettings }: Props) {
               <button type="button" className="button button--small" aria-pressed={prepareView === 'maps'} onClick={() => setPrepareView('maps')}>
                 {t('maps.title')}
               </button>
+              <button type="button" className="button button--small" aria-pressed={prepareView === 'board'} title={t('board.title')} onClick={() => setPrepareView('board')}>
+                {t('board.tab')}
+              </button>
             </div>
-            {prepareView === 'world' ? <EntryList /> : prepareView === 'maps' ? <MapsSidebar /> : <SessionSidebar />}
+            {prepareView === 'world' && <EntryList />}
+            {prepareView === 'session' && <SessionSidebar />}
+            {prepareView === 'maps' && <MapsSidebar />}
+            {prepareView === 'board' && <BoardEntries />}
           </nav>
           {prepareView === 'maps' ? (
             <MapsView />
+          ) : prepareView === 'board' ? (
+            <BoardMain />
           ) : (
             <>
               <main className="shell__content panel" aria-label={t('layout.content')}>

@@ -14,6 +14,7 @@ import { EntryCompact } from '../entries/EntryView';
 import { LinkText } from '../entries/LinkText';
 import { MentionInput, type MentionInputHandle } from '../entries/MentionInput';
 import { CombatTracker, StartCombatButton } from '../combat/CombatTracker';
+import { TableBoard } from '../board/BoardPlaces';
 import { TableMaps } from '../maps/TableMaps';
 import { MediaImage } from '../media/MediaImage';
 import { SessionSelect } from '../sessions/SessionPlanner';
@@ -164,6 +165,7 @@ function SceneMain({ session, scene }: { session: SessionRecord; scene: Scene | 
       {/* A map that fills the window shows the entry in the drawer instead. */}
       {peek && !mapMaximized && <EntryPeek entry={peek} />}
       {scene && <TableMaps scene={scene} />}
+      <TableBoard />
       {scene && <LiveNotes session={session} scene={scene} pinned={pinned} />}
     </div>
   );

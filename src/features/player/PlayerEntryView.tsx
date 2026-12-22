@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { relationsOf } from '../../core/board/board';
 import { blockValueFor, emptyBlockValue } from '../../core/model/blocks';
 import { toRichText } from '../../core/links/richText';
 import type { BlockValue } from '../../core/model/types';
@@ -8,6 +9,7 @@ import { useLocalize } from '../../core/profiles/useLocalize';
 import { ConfirmDialog } from '../../core/ui/Dialog';
 import { useUi } from '../../core/ui/store';
 import { useCampaign, type KnownEntry } from '../campaign/CampaignContext';
+import { EntryRelations } from '../board/BoardPlaces';
 import { BlockEditor } from '../entries/blocks/BlockEditor';
 import { DraftInput } from '../entries/blocks/DraftInput';
 import { archiveEntry, renameEntry, restoreEntry, updateEntry } from '../entries/entryRepo';
@@ -24,6 +26,7 @@ export function PlayerEntryView({ entry }: { entry: KnownEntry }) {
   const closeEntry = useUi((s) => s.closeEntry);
   const [archiving, setArchiving] = useState(false);
   const template = getTemplate(profile, entry.type);
+  const related = relationsOf(campaign.board, entry.id).length > 0;
   const conditions = profile?.lists.conditions ?? [];
   const setBlock = (key: string, value: BlockValue) => void updateEntry(entry.id, { blocks: { [key]: value } });
 
@@ -100,6 +103,14 @@ export function PlayerEntryView({ entry }: { entry: KnownEntry }) {
           onSave={(gmNote) => void updateEntry(entry.id, { gmNote })}
         />
       </div>
+      {related && (
+        <section className="stack" aria-labelledby="player-relations">
+          <h3 id="player-relations" className="label">
+            {t('links.linkedWith')}
+          </h3>
+          <EntryRelations entry={entry} />
+        </section>
+      )}
       {(template?.full ?? []).map((raw) => {
         const def = getBlockDef(template, parseLevelKey(raw).key);
         if (!def) return null;

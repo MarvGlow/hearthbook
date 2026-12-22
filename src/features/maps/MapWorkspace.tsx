@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react';
+import { useRef, useState, type PointerEvent, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { requestAccess } from '../../core/fs/folderAccess';
 import { addStroke, isCovered, rectBetween, roundPoint, type Rect } from '../../core/maps/maps';
@@ -6,6 +6,7 @@ import { newId } from '../../core/model/ids';
 import type { CampaignMap, FogStroke, Id, MapFog, MapPin } from '../../core/model/types';
 import { toast } from '../../core/ui/toast';
 import { useUi } from '../../core/ui/store';
+import { useMaximized } from '../../core/ui/useMaximized';
 import { usePanZoom, ZOOM_STEP, type StrokeHandlers } from '../../core/viewport/usePanZoom';
 import { toFrame, type Point } from '../../core/viewport/viewport';
 import { useCampaign } from '../campaign/CampaignContext';
@@ -44,8 +45,7 @@ export function MapWorkspace({ map, mode, renderCut, selectedPinId = null, onSel
   const { t } = useTranslation();
   const { campaign, byId } = useCampaign();
   const openEntry = useUi((s) => s.openEntry);
-  const maximized = useUi((s) => s.mapMaximized);
-  const setMaximized = useUi((s) => s.setMapMaximized);
+  const [maximized, setMaximized] = useMaximized();
   const bump = useMediaVersion((s) => s.bump);
 
   const [tool, setTool] = useState<Tool>('view');
@@ -168,17 +168,6 @@ export function MapWorkspace({ map, mode, renderCut, selectedPinId = null, onSel
   const nameOf = (pin: MapPin) => pin.label || (pin.entryId && byId.get(pin.entryId)?.name) || t('maps.pinUnnamed');
   const selected = pins.find((p) => p.id === selectedPinId);
   const selectedAt = selected && toFrame(view, { x: selected.x * map.width, y: selected.y * map.height });
-
-  useEffect(() => {
-    if (!maximized) return;
-    function onKey(event: KeyboardEvent) {
-      // An open preview, a dialog or a field takes its own Escape first.
-      if (event.key !== 'Escape' || event.defaultPrevented || useUi.getState().peekId || document.querySelector('dialog[open]')) return;
-      setMaximized(false);
-    }
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [maximized, setMaximized]);
 
   function choose(next: Tool) {
     setTool(next);

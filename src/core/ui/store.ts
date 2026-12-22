@@ -1,18 +1,19 @@
 import { create } from 'zustand';
 import type { RollResult } from '../dice/dice';
 import { DICE_HISTORY_LIMIT } from '../dice/dice';
-import type { DetailLevel, Id } from '../model/types';
+import { emptyFilter } from '../board/board';
+import type { BoardFilter, BoardView, DetailLevel, Id } from '../model/types';
 
 export const PHASES = ['prepare', 'table', 'recap'] as const;
 export type Phase = (typeof PHASES)[number];
 
 export type SidebarTab = 'world' | 'archive' | 'library';
 
-/** Left side in "Vorbereiten": the world (entries), the session plan or the maps. */
-export type PrepareView = 'world' | 'session' | 'maps';
+/** Left side in "Vorbereiten": the world (entries), the session plan, the maps or the relation board. */
+export type PrepareView = 'world' | 'session' | 'maps' | 'board';
 
 /** Player mode (SP7): the views of the navigation at the bottom. */
-export const PLAYER_TABS = ['character', 'journal', 'people', 'maps', 'dice'] as const;
+export const PLAYER_TABS = ['character', 'journal', 'people', 'board', 'maps', 'dice'] as const;
 export type PlayerTab = (typeof PLAYER_TABS)[number];
 
 /** Stage 6: tabs of the dialog "Generatoren & Tabellen". */
@@ -49,7 +50,23 @@ interface UiState {
   openMap: (id: Id | null) => void;
   tableMapId: Id | null;
   setTableMapId: (id: Id | null) => void;
-  /** The open map fills the window. */
+  /** Filter of the relation board and the saved view it came from (stage 8); the same in every phase. */
+  boardFilter: BoardFilter;
+  setBoardFilter: (filter: BoardFilter) => void;
+  boardViewId: Id | null;
+  /** null shows everything. */
+  applyBoardView: (view: BoardView | null) => void;
+  /** Shows "@" links between the nodes as thin lines (BN5). */
+  boardLinks: boolean;
+  setBoardLinks: (on: boolean) => void;
+  /** Entry to select when the board opens. */
+  boardFocusId: Id | null;
+  setBoardFocus: (id: Id | null) => void;
+  /** Opens the board in "Vorbereiten", with an entry selected. */
+  openBoard: (focusId?: Id) => void;
+  tableBoardOpen: boolean;
+  setTableBoardOpen: (open: boolean) => void;
+  /** The open map or board fills the window. */
   mapMaximized: boolean;
   setMapMaximized: (maximized: boolean) => void;
 
@@ -103,6 +120,11 @@ const campaignReset = {
   mapId: null,
   tableMapId: null,
   mapMaximized: false,
+  boardFilter: emptyFilter(),
+  boardViewId: null,
+  boardLinks: false,
+  boardFocusId: null,
+  tableBoardOpen: false,
   combatantId: null,
   rolls: [],
   entryId: null,
@@ -138,7 +160,26 @@ export const useUi = create<UiState>()((set, get) => ({
   mapId: null,
   openMap: (mapId) => set({ mapId, phase: 'prepare', prepareView: 'maps', peekId: null, mapMaximized: false }),
   tableMapId: null,
-  setTableMapId: (tableMapId) => set({ tableMapId, mapMaximized: false }),
+  setTableMapId: (tableMapId) => set({ tableMapId, tableBoardOpen: false, mapMaximized: false }),
+  boardFilter: emptyFilter(),
+  setBoardFilter: (boardFilter) => set({ boardFilter }),
+  boardViewId: null,
+  applyBoardView: (view) => set({ boardFilter: view?.filter ?? emptyFilter(), boardViewId: view?.id ?? null }),
+  boardLinks: false,
+  setBoardLinks: (boardLinks) => set({ boardLinks }),
+  boardFocusId: null,
+  setBoardFocus: (boardFocusId) => set({ boardFocusId }),
+  openBoard: (focusId) =>
+    set({
+      phase: 'prepare',
+      prepareView: 'board',
+      peekId: null,
+      mapMaximized: false,
+      // The entry has to be visible, whatever was filtered before.
+      ...(focusId ? { boardFocusId: focusId, boardFilter: emptyFilter(), boardViewId: null } : {}),
+    }),
+  tableBoardOpen: false,
+  setTableBoardOpen: (tableBoardOpen) => set({ tableBoardOpen, tableMapId: null, mapMaximized: false }),
   mapMaximized: false,
   setMapMaximized: (mapMaximized) => set({ mapMaximized }),
 
@@ -153,7 +194,7 @@ export const useUi = create<UiState>()((set, get) => ({
   forward: [],
   openEntry: (id) => {
     const { entryId, back, recent, phase, prepareView } = get();
-    // At the table, in the recap, while planning a session and on a map an entry opens in detail level "compact",
+    // At the table, in the recap, while planning a session, on a map and on the board an entry opens in detail level "compact",
     // next to what is going on (no switch to the world).
     if (phase !== 'prepare' || prepareView !== 'world') {
       set({ peekId: id, recent: [id, ...recent.filter((r) => r !== id)].slice(0, RECENT_LIMIT) });

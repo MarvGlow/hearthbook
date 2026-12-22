@@ -141,7 +141,7 @@ Umfang: KA1–KA6. Stand: gebaut, Test am Gerät durch den Nutzer steht aus. Bil
 
 **Ziel:** Orte, Personen, Fraktionen und Gegebenheiten auf einer eigenen Zeichenfläche verknüpfen und darstellen, als Meister und als Spieler.
 
-Umfang: BN1–BN10. Ein Netz pro Kampagne mit Filtern und gespeicherten Ansichten, Knoten aus Einträgen, beschriftete Beziehungen, eingeblendete @-Verknüpfungen, Zoom und Verschieben aus Stufe 6, Spieler-Paket.
+Umfang: BN1–BN10. Stand: gebaut, Test am Gerät durch den Nutzer steht aus. Ein Netz pro Kampagne mit Filtern und gespeicherten Ansichten, Knoten aus Einträgen, beschriftete Beziehungen, eingeblendete @-Verknüpfungen, Zoom und Verschieben aus Stufe 7, Spieler-Paket.
 
 **Abnahme**
 - [ ] Ich ziehe fünf Einträge auf das Netz der Kampagne und ordne sie frei an; nach Neustart liegen sie noch dort.

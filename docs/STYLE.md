@@ -70,7 +70,7 @@ Titel, Aktionen (Neue Kampagne, Paket importieren, Charakter-Karte importieren, 
 
 ### Vorbereiten
 
-- Links: Reiter **Welt** (neuer Eintrag, Filter, Liste nach Typ gruppiert) und **Sitzung planen** (Szenenliste) und **Karten** (Kartenliste, neue Karte).
+- Links: Reiter **Welt** (neuer Eintrag, Filter, Liste nach Typ gruppiert) und **Sitzung planen** (Szenenliste) und **Karten** (Kartenliste, neue Karte) und **Netz** (Einträge hinzufügen).
 - Mitte: Eintrag mit Name (direkt umbenennbar), Typ, Kennzahl, Umschalter für die Detailstufe, Bild, Text, Bausteine, Meisternotiz, Verlauf, Archivieren.
 - Rechts: Verknüpft mit, Erwähnt in, systemspezifische Helfer (z. B. Begegnungsrechner bei Kreaturen).
 
@@ -88,13 +88,22 @@ Titel, Aktionen (Neue Kampagne, Paket importieren, Charakter-Karte importieren, 
 - Ein Finger, Stift oder Maus verschiebt bzw. zeichnet, zwei Finger zoomen immer, ebenso das Mausrad. Tastatur: Pfeile, `+`, `−`, `0`.
 - Der Meister sieht durch den Nebel hindurch, in der Spielerfassung ist er dicht.
 
+### Beziehungsnetz
+
+- Vorbereiten: links Einträge, die noch nicht im Netz sind (ziehen oder antippen), daneben über zwei Spalten das Netz. Zwei Werkzeuge: **Anordnen** (Einträge ziehen, antippen öffnet ein kleines Feld) und **Verbinden** (vom einen zum anderen ziehen oder beide antippen). Danach Beschriftung, Farbe und Richtung.
+- Ansichten sind Knöpfe über dem Netz („Alles“ zuerst), der Filter klappt darunter auf. Ein `*` zeigt, dass der Filter von der gespeicherten Ansicht abweicht.
+- Am Tisch ein Knopf „Beziehungsnetz“: ansehen, filtern, Ansicht wechseln, Eintrag als Vorschau öffnen. Nichts lässt sich verändern.
+- Nachbereiten: Knopf „Beziehungsnetz öffnen“ führt zum bearbeitbaren Netz.
+- Zoom und Verschieben wie bei Karten. Auf einem Eintrag verschieben die Pfeiltasten den Eintrag.
+- Linienfarben: Neutral, Rot, Gelb, Grün, Blau, Violett, je mit eigenen Werten für Hell und Dunkel. Die Bedeutung steht immer in der Beschriftung, nie nur in der Farbe.
+
 ### Nachbereiten
 
 Sechs nummerierte Abschnitte: links Rückblick, Änderungen an der Welt, Ereignisse & Kämpfe; rechts Offene Fäden, Belohnung & Zeit, Für die nächste Sitzung.
 
 ### Spielermodus
 
-Eine Spalte (max. ca. 620 px breit), große Flächen, Navigation unten (Charakter, Tagebuch, Personen, Karten falls vorhanden, Würfel). Oben Ressourcen, darunter Aktions-Tracker und Handlungskarten.
+Eine Spalte (max. ca. 620 px breit), große Flächen, Navigation unten (Charakter, Tagebuch, Personen, Netz, Karten falls vorhanden, Würfel). Oben Ressourcen, darunter Aktions-Tracker und Handlungskarten.
 
 ## Detailstufen
 

@@ -2,6 +2,7 @@ import { db } from '../../core/db/database';
 import type { EntryRecord } from '../../core/db/types';
 import { FILE_FORMAT_VERSION, FILE_FORMATS } from '../../core/db/format';
 import { extractLinks, remapLinks, toRichText, unlink } from '../../core/links/richText';
+import { emptyBoard, mergeBoards, normalizeBoard, remapBoard, toPlayerBoard } from '../../core/board/board';
 import { normalizeMaps, remapMaps, toPlayerMap } from '../../core/maps/maps';
 import { newId, nowIso } from '../../core/model/ids';
 import type { Campaign, Entry, Id } from '../../core/model/types';
@@ -42,11 +43,13 @@ function rewrite(text: string, map: ReadonlyMap<Id, Id>, nameOf: (id: Id) => str
  * Each entry remembers the id it has in the game master's campaign (`originId`), so a character card can
  * find its way back and a later package can update the player's copy.
  * Maps (stage 7) come as flat pictures under `playerMapPath`; the caller renders them.
+ * The relation board (stage 8) comes only on request, with the chosen entries and the relations between them.
  */
 export async function buildPlayerPackageFile(
   campaignId: Id,
   chosenIds: readonly Id[],
   mapIds: readonly Id[] = [],
+  withBoard = false,
 ): Promise<CampaignFile> {
   const record = await db.campaigns.get(campaignId);
   if (!record) throw new Error(`Campaign ${campaignId} not found`);
@@ -80,6 +83,7 @@ export async function buildPlayerPackageFile(
     .map((m) =>
       toPlayerMap(m, { path: playerMapPath(m.id), kind: 'map', width: m.width, height: m.height }, map, nameOf),
     );
+  const board = withBoard && record.board ? toPlayerBoard(record.board, map) : undefined;
   const profile = getProfile(record.profileId);
   const campaign: Campaign = {
     id: newId(),
@@ -96,6 +100,7 @@ export async function buildPlayerPackageFile(
     settings: { libraryIds: [] },
     originId: record.id,
     ...(maps.length ? { maps } : {}),
+    ...(board?.nodes.length ? { board } : {}),
   };
   return {
     format: FILE_FORMATS.campaign,
@@ -143,7 +148,7 @@ export async function importPlayerPackageAsNew(parsed: ParsedPackage): Promise<I
 /**
  * X5, player side: adds a later player package to an existing player campaign. Entries the player already has
  * (same `originId`) get the game master's new texts and values; the player's own notes and suspicions
- * (`gmNote`), diary and quests stay. The player's own character is never overwritten.
+ * (`gmNote`), diary, quests and own relations stay. The player's own character is never overwritten.
  */
 export async function mergePlayerPackage(parsed: ParsedPackage, campaignId: Id): Promise<{ added: number; updated: number }> {
   const campaign = await db.campaigns.get(campaignId);
@@ -199,7 +204,14 @@ export async function mergePlayerPackage(parsed: ParsedPackage, campaignId: Id):
           updated++;
         }
       }
-      await db.campaigns.update(campaignId, { updatedAt: now, ...(maps.length ? { maps } : {}) });
+      const incomingBoard = normalizeBoard(parsed.file.campaign.board);
+      let board = campaign.board;
+      if (incomingBoard.nodes.length > 0) {
+        if (board) updated++;
+        else added++;
+        board = mergeBoards(board ?? emptyBoard(), remapBoard(incomingBoard, map));
+      }
+      await db.campaigns.update(campaignId, { updatedAt: now, ...(maps.length ? { maps } : {}), ...(board ? { board } : {}) });
     }),
   );
   await storePackageMedia(campaignId, parsed);
