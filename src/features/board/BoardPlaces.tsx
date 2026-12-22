@@ -3,7 +3,6 @@ import { relationsOf } from '../../core/board/board';
 import type { Entry, Id } from '../../core/model/types';
 import { useUi } from '../../core/ui/store';
 import { useCampaign } from '../campaign/CampaignContext';
-import { BoardEntries } from './BoardEntries';
 import { BoardWorkspace } from './BoardWorkspace';
 import { useBoard } from './useBoard';
 
@@ -22,17 +21,12 @@ export function BoardMain() {
 export function BoardTab() {
   const { t } = useTranslation();
   return (
-    <div className="stack player__stack">
-      <section className="panel stack" aria-labelledby="board-title">
-        <h2 id="board-title" className="label">
-          {t('board.title')}
-        </h2>
-        <BoardWorkspace mode="player" />
-      </section>
-      <div className="panel">
-        <BoardEntries />
-      </div>
-    </div>
+    <section className="panel stack" aria-labelledby="board-title">
+      <h2 id="board-title" className="label">
+        {t('board.title')}
+      </h2>
+      <BoardWorkspace mode="player" />
+    </section>
   );
 }
 
