@@ -173,12 +173,12 @@ Umfang: MU1–MU3, P5. Musik-Szenen mit Ambiente-Schichten und Effekten aus dem 
 Umfang: Z1–Z6. Zeitleiste mit Sitzungen, übernommenen Änderungen und eigenen Ereignissen · Zeitrechnung je Kampagne (eigene Monate, echter Kalender, Reisen und Jahreszeiten) · Monatsansicht · Spieldatum am Tisch und beim Nachbereiten. Nicht dabei: Mondphasen, Feiertage, Wetter.
 
 **Abnahme**
-- [ ] Übernommene Änderungen und Sitzungen erscheinen auf einer Zeitleiste.
-- [ ] Ein eigener Kalender mit eigenen Monatsnamen lässt sich anlegen.
-- [ ] Ich kann eigene Ereignisse eintragen, auch geplante, und die Zeitleiste nach einem Eintrag filtern.
-- [ ] Die Monatsansicht zeigt Sitzungen und Ereignisse an ihrem Tag.
-- [ ] Am Tisch stelle ich das Spieldatum mit einem Tipp weiter; bei Wilderfeast die Phase der Reise.
-- [ ] Beim Nachbereiten wähle ich Beginn und Ende der Sitzung aus; früher getippte Zeitangaben sind noch da.
+- [x] Übernommene Änderungen und Sitzungen erscheinen auf einer Zeitleiste.
+- [x] Ein eigener Kalender mit eigenen Monatsnamen lässt sich anlegen.
+- [x] Ich kann eigene Ereignisse eintragen, auch geplante, und die Zeitleiste nach einem Eintrag filtern.
+- [x] Die Monatsansicht zeigt Sitzungen und Ereignisse an ihrem Tag.
+- [x] Am Tisch stelle ich das Spieldatum mit einem Tipp weiter; bei Wilderfeast die Phase der Reise.
+- [x] Beim Nachbereiten wähle ich Beginn und Ende der Sitzung aus; früher getippte Zeitangaben sind noch da.
 
 ---
 
