@@ -127,7 +127,7 @@ Umfang: ZG1–ZG5. Stand: gebaut, Test am Gerät durch den Nutzer steht aus. Zuf
 
 ## Stufe 7 – Karten
 
-Umfang: KA1–KA6. Bilder und PDF-Seiten (einmalig mit pdf.js umgewandelt), Ausschnitte, Pins mit Verknüpfungen, Ebenen, Nebel.
+Umfang: KA1–KA6. Stand: gebaut, Test am Gerät durch den Nutzer steht aus. Bilder und PDF-Seiten (einmalig mit pdf.js umgewandelt), Ausschnitte, Pins mit Verknüpfungen, Ebenen, Nebel.
 
 **Abnahme**
 - [ ] Eine PDF-Seite wird als Karte eingebunden; Pins verlinken auf Einträge.

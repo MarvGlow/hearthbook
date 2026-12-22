@@ -70,7 +70,7 @@ Titel, Aktionen (Neue Kampagne, Paket importieren, Charakter-Karte importieren, 
 
 ### Vorbereiten
 
-- Links: Reiter **Welt** (neuer Eintrag, Filter, Liste nach Typ gruppiert) und **Sitzung planen** (Szenenliste).
+- Links: Reiter **Welt** (neuer Eintrag, Filter, Liste nach Typ gruppiert) und **Sitzung planen** (Szenenliste) und **Karten** (Kartenliste, neue Karte).
 - Mitte: Eintrag mit Name (direkt umbenennbar), Typ, Kennzahl, Umschalter für die Detailstufe, Bild, Text, Bausteine, Meisternotiz, Verlauf, Archivieren.
 - Rechts: Verknüpft mit, Erwähnt in, systemspezifische Helfer (z. B. Begegnungsrechner bei Kreaturen).
 
@@ -81,13 +81,20 @@ Titel, Aktionen (Neue Kampagne, Paket importieren, Charakter-Karte importieren, 
 - Rechts: Gruppe und Situation; nach „Kampf starten“ der Kampf-Tracker; „Kampf beenden“ klappt ihn wieder zu.
 - Unten: Leiste mit Würfeln (später Musik), immer sichtbar. Auf Tablet und Laptop eine einzige Zeile: Würfel, Formel, Ergebnis, Verlauf, Generatoren.
 
+### Karten
+
+- Vorbereiten: Mitte Karte mit Werkzeugen (Ansehen, Pins, Nebel, Ausschnitt), rechts Ebenen und Pins. Ein Pin öffnet seinen Eintrag als Vorschau.
+- Am Tisch: Karten der Szene mit einem Klick, alle anderen aus einer Liste. Dort nur ansehen, Ebenen umschalten und Nebel bearbeiten. „Fenster füllen“ lässt die Würfelleiste sichtbar.
+- Ein Finger, Stift oder Maus verschiebt bzw. zeichnet, zwei Finger zoomen immer, ebenso das Mausrad. Tastatur: Pfeile, `+`, `−`, `0`.
+- Der Meister sieht durch den Nebel hindurch, in der Spielerfassung ist er dicht.
+
 ### Nachbereiten
 
 Sechs nummerierte Abschnitte: links Rückblick, Änderungen an der Welt, Ereignisse & Kämpfe; rechts Offene Fäden, Belohnung & Zeit, Für die nächste Sitzung.
 
 ### Spielermodus
 
-Eine Spalte (max. ca. 620 px breit), große Flächen, Navigation unten (Charakter, Tagebuch, Personen, Würfel). Oben Ressourcen, darunter Aktions-Tracker und Handlungskarten.
+Eine Spalte (max. ca. 620 px breit), große Flächen, Navigation unten (Charakter, Tagebuch, Personen, Karten falls vorhanden, Würfel). Oben Ressourcen, darunter Aktions-Tracker und Handlungskarten.
 
 ## Detailstufen
 

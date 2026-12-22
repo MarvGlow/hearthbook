@@ -44,5 +44,11 @@ Diese Begriffe werden überall gleich verwendet: in der Oberfläche (Deutsch), i
 | Spieler-Paket | `PlayerPackage` | Paket mit ausgewählten Inhalten für Spieler (Pregens, Handouts, Karten). |
 | Charakter-Karte | `CharacterCard` (`.hearthchar`) | Kleine Datei eines Spielers mit den Meister-Feldern seines Charakters. |
 | Archivieren | `archive` | Eintrag aus Listen und Suche entfernen, Verknüpfungen bleiben, wiederherstellbar. |
+| Karte | `CampaignMap` | Bild oder umgewandelte PDF-Seite mit Ebenen, Pins und Nebel. Kein Eintrag, gehört zur Kampagne. (Nicht verwechseln mit der Detailstufe „Karte“, `card`.) |
+| Ebene | `MapLayer` | Schicht einer Karte mit eigenem Bild und/oder Pins, ein- und ausblendbar, optional „Für Spieler“. |
+| Pin | `MapPin` | Stelle auf einer Karte, meist mit einem Eintrag verknüpft (über ID). |
+| Nebel | `MapFog` | Zugedeckte Bereiche einer Karte; am Tisch auf- und zudeckbar. |
+| Spielerfassung | `PlayerMap` | Karte, wie Spieler sie sehen: nur Ebenen „Für Spieler“, Nebel dicht. |
+| Ausschnitt | `cutOut` | Teil einer Karte als eigene Karte. |
 | Zufallstabelle | `RandomTable` | Liste von Ergebnissen mit Gewicht oder Würfelbereich; aus dem Profil oder selbst angelegt. |
 | Generator | `Generator` | Würfelt über eine oder mehrere Zufallstabellen ein Ergebnis zusammen, z. B. Beute (Loot-Generator) oder einen NSC (NPC-Generator). |

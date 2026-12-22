@@ -67,6 +67,8 @@ Aufbau des Codes:
 | `src/features/entries` | Einträge: Liste, Detailstufen, Bausteine, @-Verknüpfungen, Archiv |
 | `src/features/library` | Bibliothek pro System, Übernehmen als Kopie oder Verweis |
 | `src/features/media` | Bilder aus dem Kampagnenordner oder dem App-Speicher, Galerie |
+| `src/features/maps` | Karten: Bilder und PDF-Seiten, Ebenen, Pins, Nebel, Ausschnitte |
+| `src/core/viewport` | Zoom und Verschieben mit Maus, Finger, Stift und Tastatur |
 | `src/features/search` | Suche (Strg+K) und „Zuletzt geöffnet“ |
 | `src/features/transfer` | Kampagnendatei, Paket (ZIP) und Bibliothek: Export und Import |
 | `src/features/shell` | Kopfzeile, Phasen-Umschalter, Einstellungen, Offline-Hinweis |
