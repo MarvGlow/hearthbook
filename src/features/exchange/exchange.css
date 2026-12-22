@@ -28,3 +28,54 @@
 .package-pick__count {
   margin-right: auto;
 }
+
+.transfer-help {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.transfer-help__item {
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-button);
+}
+
+.transfer-help__item > summary {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-6) var(--space-2) var(--space-3);
+  cursor: pointer;
+  list-style: none;
+}
+
+.transfer-help__item > summary::-webkit-details-marker {
+  display: none;
+}
+
+.transfer-help__item > summary::after {
+  content: '+';
+  position: absolute;
+  right: var(--space-3);
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 20px;
+}
+
+.transfer-help__item[open] > summary::after {
+  content: '–';
+}
+
+.transfer-help__item dl {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-2) var(--space-3) var(--space-3);
+}
+
+.transfer-help__item dd {
+  margin: 0;
+}

@@ -66,7 +66,7 @@ Dunkles Design ist Standard, helles Design wählbar. Werte für Dunkel (aus dem 
 
 ### Startbildschirm
 
-Titel, Aktionen (Neue Kampagne, Paket importieren, Charakter-Karte importieren, Einstellungen), Kampagnenliste als Karten mit Farbfeld, System, Modus, Stand und „Öffnen“. Rechts: Sicherung (hervorgehoben, wenn älter als 7 Tage), Bibliotheken, Systemprofile.
+Titel, Aktionen (Neue Kampagne, Paket importieren, Charakter-Karte importieren, Export und Import erklärt, Einstellungen), Kampagnenliste als Karten mit Farbfeld, System, Modus, Stand und „Öffnen“. Rechts: Sicherung (hervorgehoben, wenn älter als 7 Tage), Bibliotheken, Systemprofile.
 
 ### Vorbereiten
 

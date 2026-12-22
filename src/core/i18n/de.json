@@ -586,6 +586,59 @@
     "notACard": "Das ist keine Charakter-Karte.",
     "otherSystem": "Die Charakter-Karte gehört zu einem anderen System als diese Kampagne."
   },
+  "transferHelp": {
+    "open": "Export und Import erklärt",
+    "title": "Export und Import erklärt",
+    "intro": "Tippe auf eine Zeile, um mehr zu erfahren.",
+    "parts": {
+      "inside": "Das ist drin",
+      "missing": "Das fehlt",
+      "export": "So exportierst du",
+      "import": "So importierst du"
+    },
+    "importing": "Beim Importieren erkennt Hearthbook selbst, welche Art von Datei du auswählst. Gibt es die Kampagne auf dem Gerät schon, fragt die App nach: „Ersetzen“ überschreibt den Stand auf dem Gerät mit dem aus der Datei, „Als Kopie importieren“ lässt ihn unberührt.",
+    "privacy": "Kampagnendatei und Paket einer Meisterkampagne enthalten deine Meisternotizen. Gib deinen Spielern deshalb nur das Spieler-Paket.",
+    "campaign": {
+      "name": "Kampagnendatei (.hearthbook)",
+      "use": "Für die regelmäßige Sicherung.",
+      "inside": "Alle Texte und Daten der Kampagne: Einträge, Sitzungen, Notizen, Karten mit Pins, Netz und Zeitleiste. Dazu die Bibliothekseinträge, die du in der Kampagne verwendest.",
+      "missing": "Bilder und Musik. Die Datei merkt sich nur, wo sie im Kampagnenordner liegen. Für eine vollständige Sicherung kopierst du den ganzen Kampagnenordner.",
+      "export": "In der Kampagne im Menü „Kampagne“ oder mit Strg+S, auf dem Startbildschirm mit „Jetzt sichern“. Mit Kampagnenordner landet sie dort und ersetzt die vorige Sicherung, sonst wird sie heruntergeladen.",
+      "import": "Auf dem Startbildschirm mit „Datei importieren“. Auf einem neuen Gerät wählst du danach den Kampagnenordner, damit Bilder und Musik wieder da sind."
+    },
+    "package": {
+      "name": "Paket (.hearthpack)",
+      "use": "Für den Umzug auf ein anderes Gerät, z. B. ein iPad.",
+      "inside": "Alles aus der Kampagnendatei und dazu die verwendeten Bilder. Große Bilder werden verkleinert.",
+      "missing": "Musik und Bilder, die du nirgends in der Kampagne verwendest.",
+      "export": "In der Kampagne im Menü „Kampagne“ mit „Paket exportieren“. Das Paket wird heruntergeladen.",
+      "import": "Auf dem Startbildschirm mit „Datei importieren“. Die Bilder sind sofort da, auch ohne Kampagnenordner."
+    },
+    "playerPackage": {
+      "name": "Spieler-Paket (.hearthpack)",
+      "use": "Vom Meister für die Spieler.",
+      "inside": "Nur, was der Meister auswählt: Charaktere, Handouts, Karten, andere Einträge und auf Wunsch das Netz, mit den passenden Bildern.",
+      "missing": "Meisternotizen, Verlauf, Status, Sitzungen und Musik. Sie kommen nie mit.",
+      "export": "In einer Meisterkampagne im Menü „Kampagne“ mit „Spieler-Paket exportieren …“.",
+      "import": "Der Spieler wählt auf dem Startbildschirm „Datei importieren“ und bekommt eine eigene Spielerkampagne. Ein späteres Paket lässt sich dort ergänzen. Eigener Charakter, Tagebuch, Quests und Vermutungen bleiben dabei erhalten."
+    },
+    "character": {
+      "name": "Charakter-Karte (.hearthchar)",
+      "use": "Vom Spieler zurück an den Meister, z. B. nach einem Stufenaufstieg.",
+      "inside": "Name, Klasse und Stufe und die Werte eines Charakters, die der Meister braucht.",
+      "missing": "Tagebuch, Quests und Vermutungen des Spielers. Auch die Bilddatei ist nicht dabei.",
+      "export": "In einer Spielerkampagne im Menü „Kampagne“ mit „Charakter-Karte exportieren“.",
+      "import": "Der Meister wählt „Charakter-Karte importieren“, auf dem Startbildschirm oder im Menü „Kampagne“. Vor dem Übernehmen sieht er, was sich ändert. Seine Meisternotiz und der Verlauf bleiben."
+    },
+    "library": {
+      "name": "Bibliothek (.hearthlib)",
+      "use": "Für Einträge, die du in mehreren Kampagnen verwendest.",
+      "inside": "Alle Bibliothekseinträge und Zufallstabellen eines Systems.",
+      "missing": "Kampagnen, Bilder und Musik.",
+      "export": "Auf dem Startbildschirm unter „Bibliotheken“ mit „Exportieren“.",
+      "import": "Auf dem Startbildschirm mit „Datei importieren“. Neue Einträge kommen dazu. Gibt es einen Eintrag schon, bleibt die neuere Fassung."
+    }
+  },
   "playerPackage": {
     "menu": "Spieler-Paket exportieren …",
     "title": "Spieler-Paket exportieren",

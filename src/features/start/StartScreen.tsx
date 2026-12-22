@@ -13,6 +13,7 @@ import { relativeTime } from '../../core/ui/time';
 import { toast } from '../../core/ui/toast';
 import { backupOverdue, deleteCampaign, updateCampaign } from '../campaigns/campaignRepo';
 import { libraryEntryCounts } from '../library/libraryRepo';
+import { TransferHelpDialog } from '../exchange/TransferHelpDialog';
 import { exportLibrary, saveCampaignFile } from '../transfer/actions';
 import { ImportButton } from './ImportFlow';
 import { NewCampaignDialog } from './NewCampaignDialog';
@@ -32,6 +33,7 @@ export function StartScreen({ onOpenSettings }: Props) {
     return (await db.libraries.toArray()).map((l) => ({ ...l, count: counts.get(l.id) ?? 0 }));
   }, []);
   const [newOpen, setNewOpen] = useState(false);
+  const [helpOpen, setHelpOpen] = useState(false);
   const [showArchived, setShowArchived] = useState(false);
   const [renaming, setRenaming] = useState<CampaignRecord | null>(null);
   const [deleting, setDeleting] = useState<CampaignRecord | null>(null);
@@ -126,6 +128,9 @@ export function StartScreen({ onOpenSettings }: Props) {
           </button>
           <ImportButton onImported={(id: Id) => openCampaign(id)} />
           <ImportButton variant="character" onImported={(id: Id) => openCampaign(id)} />
+          <button type="button" className="button" onClick={() => setHelpOpen(true)}>
+            {t('transferHelp.open')}
+          </button>
           <button type="button" className="button" onClick={onOpenSettings}>
             {t('header.settings')}
           </button>
@@ -207,6 +212,7 @@ export function StartScreen({ onOpenSettings }: Props) {
         </aside>
       </div>
 
+      <TransferHelpDialog open={helpOpen} onClose={() => setHelpOpen(false)} />
       <NewCampaignDialog
         open={newOpen}
         onClose={() => setNewOpen(false)}

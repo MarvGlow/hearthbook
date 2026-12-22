@@ -586,6 +586,59 @@
     "notACard": "This is not a character card.",
     "otherSystem": "The character card belongs to another system than this campaign."
   },
+  "transferHelp": {
+    "open": "Export and import explained",
+    "title": "Export and import explained",
+    "intro": "Tap a row to learn more.",
+    "parts": {
+      "inside": "What is inside",
+      "missing": "What is missing",
+      "export": "How to export",
+      "import": "How to import"
+    },
+    "importing": "When importing, Hearthbook recognises the kind of file by itself. If the campaign already exists on the device, the app asks: “Replace” overwrites the version on the device with the one from the file, “Import as copy” leaves it untouched.",
+    "privacy": "The campaign file and the package of a GM campaign contain your GM notes. So only give your players the player package.",
+    "campaign": {
+      "name": "Campaign file (.hearthbook)",
+      "use": "For regular backups.",
+      "inside": "All texts and data of the campaign: entries, sessions, notes, maps with pins, board and timeline. Also the library entries you use in the campaign.",
+      "missing": "Images and music. The file only remembers where they are in the campaign folder. For a complete backup, copy the whole campaign folder.",
+      "export": "In the campaign from the “Campaign” menu or with Ctrl+S, on the start screen with “Back up now”. With a campaign folder it is saved there and replaces the previous backup, otherwise it is downloaded.",
+      "import": "On the start screen with “Import file”. On a new device, choose the campaign folder afterwards so that images and music are back."
+    },
+    "package": {
+      "name": "Package (.hearthpack)",
+      "use": "For moving to another device, e.g. an iPad.",
+      "inside": "Everything from the campaign file plus the images you use. Large images are made smaller.",
+      "missing": "Music, and images you do not use anywhere in the campaign.",
+      "export": "In the campaign from the “Campaign” menu with “Export package”. The package is downloaded.",
+      "import": "On the start screen with “Import file”. The images are there right away, even without a campaign folder."
+    },
+    "playerPackage": {
+      "name": "Player package (.hearthpack)",
+      "use": "From the GM for the players.",
+      "inside": "Only what the GM chooses: characters, handouts, maps, other entries and, if wanted, the board, with the matching images.",
+      "missing": "GM notes, history, status, sessions and music. They never go along.",
+      "export": "In a GM campaign from the “Campaign” menu with “Export player package …”.",
+      "import": "The player chooses “Import file” on the start screen and gets their own player campaign. A later package can be added to it. Their own character, diary, quests and suspicions are kept."
+    },
+    "character": {
+      "name": "Character card (.hearthchar)",
+      "use": "From the player back to the GM, e.g. after a level-up.",
+      "inside": "Name, class and level, and the values of a character that the GM needs.",
+      "missing": "The player’s diary, quests and suspicions. The image file is not included either.",
+      "export": "In a player campaign from the “Campaign” menu with “Export character card”.",
+      "import": "The GM chooses “Import character card”, on the start screen or in the “Campaign” menu. Before applying it, they see what will change. Their GM note and the history stay."
+    },
+    "library": {
+      "name": "Library (.hearthlib)",
+      "use": "For entries you use in several campaigns.",
+      "inside": "All library entries and random tables of one system.",
+      "missing": "Campaigns, images and music.",
+      "export": "On the start screen under “Libraries” with “Export”.",
+      "import": "On the start screen with “Import file”. New entries are added. If an entry already exists, the newer version stays."
+    }
+  },
   "playerPackage": {
     "menu": "Export player package …",
     "title": "Export player package",
