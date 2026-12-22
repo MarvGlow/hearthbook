@@ -127,13 +127,13 @@ Umfang: ZG1–ZG5. Zufallstabellen als Daten (aus dem Profil, eigene in Kampagne
 
 ## Stufe 7 – Karten
 
-Umfang: KA1–KA6. Stand: gebaut, Test am Gerät durch den Nutzer steht aus. Bilder und PDF-Seiten (einmalig mit pdf.js umgewandelt), Ausschnitte, Pins mit Verknüpfungen, Ebenen, Nebel.
+Umfang: KA1–KA6. Bilder und PDF-Seiten (einmalig mit pdf.js umgewandelt), Ausschnitte, Pins mit Verknüpfungen, Ebenen, Nebel.
 
 **Abnahme**
-- [ ] Eine PDF-Seite wird als Karte eingebunden; Pins verlinken auf Einträge.
-- [ ] Meister- und Spielerfassung derselben Karte über Ebenen.
-- [ ] Nebel lässt sich auf- und zudecken, mit Maus, Finger und Stift.
-- [ ] Karten kommen im Paket aufs iPad.
+- [x] Eine PDF-Seite wird als Karte eingebunden; Pins verlinken auf Einträge.
+- [x] Meister- und Spielerfassung derselben Karte über Ebenen.
+- [x] Nebel lässt sich auf- und zudecken, mit Maus, Finger und Stift.
+- [x] Karten kommen im Paket aufs iPad.
 
 ---
 
