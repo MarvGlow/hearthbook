@@ -180,38 +180,6 @@
   width: 6em;
 }
 
-.condition-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  min-height: 44px;
-  padding: 0 4px 0 12px;
-  border: 1px solid var(--color-warn);
-  border-radius: 999px;
-}
-
-.condition-chip__label {
-  margin-right: 4px;
-}
-
-.condition-chip__button {
-  min-width: 36px;
-  min-height: 36px;
-  border: 0;
-  border-radius: 999px;
-  background: none;
-  cursor: pointer;
-}
-
-.condition-chip__button:hover:not(:disabled) {
-  background: var(--color-raised);
-}
-
-.condition-chip__button:disabled {
-  opacity: 0.4;
-  cursor: default;
-}
-
 .combat__add {
   border-top: 1px solid var(--color-line);
   padding-top: var(--space-3);
@@ -226,15 +194,6 @@
 
 .combat__remove {
   align-self: flex-start;
-}
-
-.combat__chips {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
 }
 
 /* Small number fields: no spin arrows, so the digits fit (typed or on the touch keyboard). */
@@ -277,4 +236,10 @@
 /* The accent alone is too weak on the highlighted row for some campaign colors. */
 .combatant--active .combatant__tags {
   color: var(--color-text);
+}
+
+.combatant__conditions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px var(--space-2);
 }

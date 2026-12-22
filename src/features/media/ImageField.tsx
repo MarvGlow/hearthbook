@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Icon } from '../../core/icons/Icon';
 import { supportsFolderAccess } from '../../core/fs/folderAccess';
 import type { Id, MediaRef } from '../../core/model/types';
 import { MediaImage } from './MediaImage';
@@ -89,7 +90,7 @@ export function Gallery({ campaignId, gallery, name, onChange, onMakeMain }: Gal
                   aria-label={`${t('media.removeFromGallery')}: ${ref.path}`}
                   onClick={() => onChange(gallery.filter((g) => g.path !== ref.path))}
                 >
-                  ×
+                  <Icon name="close" />
                 </button>
               </div>
             </li>

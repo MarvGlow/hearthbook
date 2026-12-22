@@ -120,7 +120,7 @@ Jede Anforderung hat eine ID, eine Priorität und die Ausbaustufe, in der sie ge
 | K4 | Schnellknöpfe für Schaden/Heilung, Zustände ein/aus | Muss | 3 |
 | K5 | Runde, „Nächster Zug“, aktueller Kämpfer hervorgehoben | Muss | 3 |
 | K6 | Wilderfeast-Zusatz: Abstand in Strides (0–4) pro Wilder, Monster-Ziel | Soll | 5 |
-| K7 | Kampfprotokoll automatisch; „Kampf beenden“ legt eine Zusammenfassung in die Sitzung | Muss | 3 |
+| K7 | Kampfprotokoll automatisch; „Kampf beenden“ legt eine Zusammenfassung in die Sitzung und lässt sich kurz rückgängig machen | Muss | 3 |
 | K8 | Laufende Werte werden nicht in Einträge zurückgeschrieben | Muss | 3 |
 
 ## 10. Würfel

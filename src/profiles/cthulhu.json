@@ -1,8 +1,9 @@
 {
   "id": "cthulhu",
   "name": "Call of Cthulhu",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "formatVersion": 1,
+  "icon": "eye-scan",
   "license": {
     "text": {
       "de": "Nur Struktur und Begriffe für Call of Cthulhu, 7. Edition (Chaosium Inc.). Kurzbeschreibungen in eigenen Worten, keine Regeltexte; Werte und Monster trägst du selbst ein. Hearthbook ist kein Produkt von Chaosium.",
@@ -709,74 +710,118 @@
     "conditions": [
       {
         "key": "majorWound",
+        "icon": "heart-crack",
         "label": {"de": "Schwere Wunde", "en": "Major Wound"},
         "short": {
           "de": "Ein einzelner Treffer von mindestens halben TP; Konstitutionsprobe, sonst bewusstlos.",
           "en": "A single hit of at least half the HP; Constitution roll or fall unconscious."
-        }
+        },
+        "effects": [
+          {"area": "damage", "tone": "bad", "text": {"de": "Bei 0 TP im Sterben", "en": "Dying at 0 HP"}},
+          {"area": "rolls", "tone": "bad", "text": {"de": "Konstitutionsprobe, sonst bewusstlos", "en": "Constitution roll or fall unconscious"}}
+        ]
       },
       {
         "key": "dying",
+        "icon": "skull",
         "label": {"de": "Im Sterben", "en": "Dying"},
         "short": {
           "de": "Bei 0 TP mit schwerer Wunde: jede Runde Konstitutionsprobe, bis Erste Hilfe hilft.",
           "en": "At 0 HP with a major wound: Constitution roll each round until first aid helps."
-        }
+        },
+        "effects": [
+          {"area": "rolls", "tone": "bad", "text": {"de": "Jede Runde eine Konstitutionsprobe, sonst Tod", "en": "A Constitution roll each round, or death"}},
+          {"area": "other", "text": {"de": "Erste Hilfe stabilisiert", "en": "First aid stabilises"}}
+        ]
       },
       {
         "key": "unconscious",
+        "icon": "moon",
         "label": {"de": "Bewusstlos", "en": "Unconscious"},
-        "short": {"de": "Ohne Bewusstsein; kann nicht handeln.", "en": "Knocked out; can't act."}
+        "short": {
+          "de": "Ohne Bewusstsein; kann nicht handeln.",
+          "en": "Knocked out; can't act."
+        },
+        "effects": [
+          {"area": "actions", "tone": "bad", "text": {"de": "Kann nicht handeln", "en": "Can't act"}}
+        ]
       },
       {
         "key": "prone",
+        "icon": "prone",
         "label": {"de": "Liegend", "en": "Prone"},
         "short": {
           "de": "Am Boden; Nahkampfangriffe gegen dich erhalten einen Bonuswürfel.",
           "en": "On the ground; melee attacks against you gain a bonus die."
-        }
+        },
+        "effects": [
+          {"area": "target", "tone": "bad", "text": {"de": "Bonuswürfel für Angreifer im Nahkampf", "en": "Melee attackers gain a bonus die"}}
+        ]
       },
       {
         "key": "boutOfMadness",
+        "icon": "tornado",
         "label": {"de": "Wahnsinnsanfall", "en": "Bout of Madness"},
         "short": {
           "de": "Für kurze Zeit übernimmt der Wahnsinn; die Spielleitung bestimmt das Verhalten.",
           "en": "Madness takes over for a short time; the keeper decides what happens."
-        }
+        },
+        "effects": [
+          {"area": "actions", "tone": "bad", "text": {"de": "Die Spielleitung bestimmt das Verhalten", "en": "The keeper decides what you do"}}
+        ]
       },
       {
         "key": "temporaryInsanity",
+        "icon": "hourglass",
         "label": {"de": "Umnachtet", "en": "Temporary Insanity"},
         "short": {
           "de": "Nach 5 oder mehr Stabilitätsverlust auf einmal und misslungener Intelligenzprobe; einige Stunden.",
           "en": "After losing 5 or more Sanity at once and failing an Intelligence roll; a few hours."
-        }
+        },
+        "effects": [
+          {"area": "other", "tone": "bad", "text": {"de": "Hält einige Stunden an", "en": "Lasts for a few hours"}}
+        ]
       },
       {
         "key": "indefiniteInsanity",
+        "icon": "brain-cog",
         "label": {"de": "Geistesgestört", "en": "Indefinite Insanity"},
         "short": {
           "de": "Nach einem Fünftel der Stabilität an einem Tag verloren; hält Monate an.",
           "en": "After losing a fifth of Sanity in one day; lasts for months."
-        }
+        },
+        "effects": [
+          {"area": "other", "tone": "bad", "text": {"de": "Hält Monate an", "en": "Lasts for months"}}
+        ]
       },
       {
         "key": "permanentInsanity",
+        "icon": "brain-off",
         "label": {"de": "Wahnsinnig", "en": "Permanent Insanity"},
-        "short": {"de": "Bei 0 Stabilität; der Ermittler ist für immer verloren.", "en": "At 0 Sanity; the investigator is lost for good."}
+        "short": {
+          "de": "Bei 0 Stabilität; der Ermittler ist für immer verloren.",
+          "en": "At 0 Sanity; the investigator is lost for good."
+        },
+        "effects": [
+          {"area": "other", "tone": "bad", "text": {"de": "Der Ermittler ist für immer verloren", "en": "The investigator is lost for good"}}
+        ]
       },
       {
         "key": "phobia",
+        "icon": "scared",
         "label": {"de": "Phobie / Verhaltensstörung", "en": "Phobia / Mania"},
         "short": {
           "de": "Eine bleibende Angst oder Zwangshandlung aus einem Wahnsinnsanfall.",
           "en": "A lasting fear or compulsion from a bout of madness."
-        }
+        },
+        "effects": [
+          {"area": "other", "tone": "bad", "text": {"de": "Bleibende Angst oder Zwangshandlung", "en": "A lasting fear or compulsion"}}
+        ]
       }
     ],
     "actions": [
       {
-        "key": "attack",
+        "key": "attack", "icon": "sword",
         "label": {"de": "Angreifen", "en": "Attack"},
         "short": {
           "de": "Nahkampf oder Schusswaffe; vergleichende Probe gegen die Reaktion des Ziels.",
@@ -784,7 +829,7 @@
         }
       },
       {
-        "key": "dodge",
+        "key": "dodge", "icon": "wind",
         "label": {"de": "Ausweichen", "en": "Dodge"},
         "short": {
           "de": "Reaktion auf einen Nahkampfangriff: Ausweichen gegen den Angriff.",
@@ -792,7 +837,7 @@
         }
       },
       {
-        "key": "fightBack",
+        "key": "fightBack", "icon": "swords",
         "label": {"de": "Gegenschlag", "en": "Fight Back"},
         "short": {
           "de": "Reaktion auf einen Nahkampfangriff: selbst angreifen; wer besser abschneidet, trifft.",
@@ -800,7 +845,7 @@
         }
       },
       {
-        "key": "maneuver",
+        "key": "maneuver", "icon": "hand-fist",
         "label": {"de": "Kampfmanöver", "en": "Maneuver"},
         "short": {
           "de": "Entwaffnen, Umwerfen, Festhalten; die Statur entscheidet, ob es geht.",
@@ -808,7 +853,7 @@
         }
       },
       {
-        "key": "diveForCover",
+        "key": "diveForCover", "icon": "wall",
         "label": {"de": "In Deckung hechten", "en": "Dive for Cover"},
         "short": {
           "de": "Gegen Schüsse: Ausweichen, um Schüsse mit einem Strafwürfel zu belegen.",
@@ -816,17 +861,17 @@
         }
       },
       {
-        "key": "flee",
+        "key": "flee", "icon": "person-running",
         "label": {"de": "Fliehen", "en": "Flee"},
         "short": {"de": "Weglaufen; wer schneller ist, entkommt oder holt ein.", "en": "Run away; the faster one escapes or catches up."}
       },
       {
-        "key": "castSpell",
+        "key": "castSpell", "icon": "wand",
         "label": {"de": "Zauber wirken", "en": "Cast a Spell"},
         "short": {"de": "Kostet Magiepunkte, oft auch Stabilität.", "en": "Costs magic points, often Sanity too."}
       },
       {
-        "key": "other",
+        "key": "other", "icon": "more",
         "label": {"de": "Etwas anderes", "en": "Something else"},
         "short": {
           "de": "Tür aufbrechen, Buch lesen, um Hilfe rufen: eine passende Fertigkeitsprobe.",

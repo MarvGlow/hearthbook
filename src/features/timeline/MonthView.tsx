@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Icon } from '../../core/icons/Icon';
 import { compareKeys, dateFromParts, dateKey, dayParts, firstDate, formatDate, monthNames, monthPage, shiftMonth, type DayParts } from '../../core/calendar/calendar';
 import type { CampaignCalendar, GameDate, Id } from '../../core/model/types';
 import { itemsOn, type Timeline } from '../../core/timeline/timeline';
@@ -44,7 +45,7 @@ export function MonthView({ calendar, timeline, today, onOpenSession }: Props) {
     <>
       <header className="month-head">
         <button type="button" className="button" aria-label={t('calendar.previousMonth')} title={t('calendar.previousMonth')} onClick={() => setPage(shiftMonth(calendar, shown, -1))}>
-          ←
+          <Icon name="back" />
         </button>
         <select
           className="select month-head__month"
@@ -66,7 +67,7 @@ export function MonthView({ calendar, timeline, today, onOpenSession }: Props) {
           onCommit={(year) => year !== undefined && setPage({ ...shown, year })}
         />
         <button type="button" className="button" aria-label={t('calendar.nextMonth')} title={t('calendar.nextMonth')} onClick={() => setPage(shiftMonth(calendar, shown, 1))}>
-          →
+          <Icon name="forward" />
         </button>
         {today && page && (
           <button type="button" className="button button--small" onClick={() => setPage(null)}>

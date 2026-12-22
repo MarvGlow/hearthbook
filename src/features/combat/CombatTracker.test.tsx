@@ -118,9 +118,10 @@ describe('combat at the table (stage 3)', () => {
     // K3: the selection shows the entry in detail level "compact" in the middle.
     expect(screen.getByRole('region', { name: 'Schilfkobold A' })).toBeInTheDocument();
 
-    // K4: condition with levels in two clicks (open the list, choose).
+    // K4: condition with levels in two clicks (open the tiles, choose).
     await userEvent.click(within(tracker).getByRole('button', { name: 'Ilva auswählen' }));
-    await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Zustand für Ilva hinzufügen' }), 'Erschöpfung');
+    await userEvent.click(screen.getByRole('button', { name: 'Zustände für Ilva wählen' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Erschöpfung' }));
     await userEvent.click(await screen.findByRole('button', { name: 'Erschöpfung eine Stufe höher' }));
     await waitFor(async () =>
       expect((await db.sessions.get(session.id))?.combat?.combatants[1]?.conditions).toEqual([{ key: 'exhaustion', level: 2 }]),

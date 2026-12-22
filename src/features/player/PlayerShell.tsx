@@ -1,5 +1,7 @@
 import { useEffect, useState, type CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Icon } from '../../core/icons/Icon';
+import type { IconName } from '../../core/icons/icons';
 import { useSettings } from '../../core/settings/settingsStore';
 import { PLAYER_TABS, useUi } from '../../core/ui/store';
 import { markOpened } from '../campaigns/campaignRepo';
@@ -19,6 +21,15 @@ import { PeopleTab } from './PeopleTab';
 import { PlayerEntryView } from './PlayerEntryView';
 import { ownCharacter } from './playerRepo';
 import './player.css';
+
+const TAB_ICONS: Record<(typeof PLAYER_TABS)[number], IconName> = {
+  character: 'character',
+  journal: 'journal',
+  people: 'people',
+  board: 'board',
+  maps: 'map',
+  dice: 'dice',
+};
 
 interface Props {
   onOpenSettings: () => void;
@@ -84,7 +95,7 @@ export function PlayerShell({ onOpenSettings }: Props) {
           aria-label={t('header.backToCampaigns')}
           title={t('header.backToCampaigns')}
         >
-          ←
+          <Icon name="home" />
         </button>
         <div className="player__title">
           <span className="label">
@@ -113,6 +124,7 @@ export function PlayerShell({ onOpenSettings }: Props) {
               aria-pressed={tab === key && !openEntry}
               onClick={() => setTab(key)}
             >
+              <Icon name={TAB_ICONS[key]} />
               {t(`player.tab.${key}`)}
             </button>
           ))}

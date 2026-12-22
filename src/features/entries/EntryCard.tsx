@@ -1,4 +1,6 @@
 import { useTranslation } from 'react-i18next';
+import { Icon } from '../../core/icons/Icon';
+import { typeIcon } from '../../core/icons/icons';
 import type { Entry } from '../../core/model/types';
 import { getTemplate, typeLabel } from '../../core/profiles/registry';
 import { useLocalize } from '../../core/profiles/useLocalize';
@@ -25,6 +27,7 @@ export function EntryCard({ entry, onOpen, active, hideType }: Props) {
   const content = (
     <>
       {entry.image && <MediaImage campaignId={campaign.id} media={entry.image} alt={entry.name} size="thumb" />}
+      {!entry.image && !hideType && <Icon name={typeIcon(entry.type)} className="icon--type" />}
       <span className="entry-card__text">
         <span className="entry-card__name">{entry.name}</span>
         {meta && <span className="entry-card__meta">{meta}</span>}

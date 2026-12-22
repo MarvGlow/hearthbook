@@ -181,6 +181,14 @@
   width: 8.5em;
 }
 
+/* One row on tablets and laptops matters more than the icons here. */
+@media (max-width: 1340px) {
+  .dice-bar.panel .dice-bar__mode .icon,
+  .dice-bar.panel > .button > .icon {
+    display: none;
+  }
+}
+
 @media (max-width: 1400px) {
   .dice-bar.panel .dice-bar__success-on {
     display: none;

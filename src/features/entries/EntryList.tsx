@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Icon } from '../../core/icons/Icon';
+import { typeIcon } from '../../core/icons/icons';
 import { typeLabel } from '../../core/profiles/registry';
 import { useLocalize } from '../../core/profiles/useLocalize';
 import { useUi, type SidebarTab } from '../../core/ui/store';
@@ -80,7 +82,7 @@ export function EntryList() {
       )}
       {tab === 'world' && (
         <button type="button" className="button entry-list__new" onClick={() => setGeneratorTab('npc')}>
-          {t('generators.open')}
+          <Icon name="dice" /> {t('generators.open')}
         </button>
       )}
 
@@ -149,7 +151,8 @@ export function EntryList() {
                 onClick={() => toggleGroup(key)}
                 disabled={filtered}
               >
-                <span aria-hidden="true" className="entry-list__chevron">{open ? '▾' : '▸'}</span>
+                <Icon name={open ? 'chevron-down' : 'chevron-right'} />
+                <Icon name={typeIcon(key)} className="entry-list__type" />
                 {label} · {items.length}
               </button>
             </h3>

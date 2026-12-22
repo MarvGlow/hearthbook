@@ -19,6 +19,7 @@ interface SystemProfile {
   name: string;                  // "D&D 5e (2024)"
   version: string;               // "1.0.0"
   formatVersion: 1;
+  icon?: string;                 // Icon des Systems auf dem Startbildschirm
   license?: { text: string; url?: string };   // Quellenangabe für mitgelieferte Inhalte
 
   presets: {                     // welche Module eine neue Kampagne dieses Systems aktiv hat
@@ -57,8 +58,9 @@ interface BlockDef {
 }
 
 interface GlossaryTerm { key: string; term: string; short: string; color?: 'style' | 'skill' | 'trait' | 'condition' | 'neutral'; }
-interface ConditionDef { key: string; label: string; short: string; maxLevel?: number; }
-interface ActionCardDef { key: string; label: string; short: string; cost?: string; }
+interface ConditionDef { key: string; label: string; short: string; maxLevel?: number; icon?: string; effects?: ConditionEffectDef[]; }
+interface ConditionEffectDef { area: 'rolls' | 'actions' | 'movement' | 'damage' | 'target' | 'other'; tone?: 'good' | 'bad'; text: string; fromLevel?: number; toLevel?: number; }
+interface ActionCardDef { key: string; label: string; short: string; cost?: string; icon?: string; }
 interface PoolDiceDef { poolDie: string; actionDice: string[]; successOn: number; }
 ```
 
@@ -88,6 +90,7 @@ interface PoolDiceDef { poolDie: string; actionDice: string[]; successOn: number
 - **`BlockDef.clock`** (Zähler): neue Einträge sind Fortschrittsuhren. Eine Uhr ist ein Zähler mit `segments` (= Maximum); jeder Zähler mit Maximum lässt sich per Haken zur Uhr machen.
 - **`EntryTypeTemplate.statusOptions`:** Schnellwahl für den Status eines Eintrags (Cthulhu-Hinweis: „offen“/„gefunden“). Kartenfeld `status` zeigt ihn in Listen.
 - **`combat.extras`:** Zahl pro Kämpfer mit Grenzen, optional nur für eine Seite (Wilderfeast: Strides 0–4 für die Gruppe). **`combat.target`:** Gegner wählen ein Ziel aus der Gruppe (Monster-Ziel).
+- **`combat.rowStats`:** Schlüssel von Werten, die in jeder Zeile der Reihenfolge stehen (D&D und PF2e: `ac`, also „RK 15“).
 - **Werte mit langen Namen** (z. B. Fertigkeiten) erscheinen beim Bearbeiten als Liste statt als Kacheln.
 - **`BlockDef.itemText`** (Ressourcen): Jedes Item hat eine Beschreibung, solange es heil ist. Ist es gebrochen, steht dort stattdessen der Text „Wenn gebrochen“ (`brokenText`).
 - **`BlockDef.sharesDamage`** (Ressourcen-Teile): Schaden an einem Teil senkt die Haupt-Ressource (Kondition) um denselben Betrag, auch wenn das Teil schon zerstört ist. Heilen eines Teils heilt die Haupt-Ressource nicht.
@@ -235,3 +238,9 @@ Die Kurztexte oben sind eigene Formulierungen. Vor dem Ausliefern gegen das SRD 
 - **Call of Cthulhu:** Fertigkeiten in Prozent; Ressourcen TP, Stabilität, Magiepunkte, Glück; Zugmodell `fixed` nach GE; Typ „Hinweis“ mit Status gefunden/offen; Fortschrittsuhren.
 - **Wilderfeast:** Styles (Stufen), Skills (Boni), Traits mit Kosten (z. B. „1 Erfolg“, „passiv“); Teile als wiederholbare Ressourcen mit Text „wenn gebrochen“; Werkzeug als Teil bei Wildern; Zustände mit Stufen (Wounded 1–3, Frightened n); Gruppenressource Harmonie; Zugmodell `free`; Abstand 0–4 Strides; Würfelpool aus W6 nach Style plus Aktionswürfel W8 oder W20, Erfolg ab 5. Details mit dem Nutzer und seinem Material abstimmen.
 - **Eigenes:** nur Grundtypen, Werte und Ressourcen frei benennbar, Würfel W20/W6, Zugmodell `initiative`.
+
+### Icons und Auswirkungen
+
+- **`icon`** (Profil, Zustände, Handlungskarten): Name aus `src/core/icons/icons.ts`. Ein unbekannter Name zeigt kein Icon; die Tests prüfen die mitgelieferten Profile.
+- **`ConditionDef.effects`:** Kurztexte in eigenen Worten, was der Zustand bewirkt, je einem Bereich zugeordnet (`rolls` Würfe, `actions` Aktionen, `movement` Bewegung, `damage` Schaden und Trefferpunkte, `target` Angriffe gegen dich, `other` Sonstiges). `tone` sagt, ob es für den Betroffenen gut oder schlecht ist. Die App sammelt die Texte nur, sie rechnet nichts. Gleichlautende Texte zweier Zustände werden zusammengefasst, deshalb dieselbe Formulierung verwenden.
+- **`fromLevel` / `toLevel`:** Auswirkung nur ab bzw. bis zu dieser Stufe (D&D 2014: Erschöpfung).

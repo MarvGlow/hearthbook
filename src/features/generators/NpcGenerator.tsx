@@ -1,5 +1,6 @@
 import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Icon } from '../../core/icons/Icon';
 import { useLocalize } from '../../core/profiles/useLocalize';
 import type { NpcGeneratorDef } from '../../core/profiles/types';
 import { rerollNpcField, rollNpc, type NpcResult } from '../../core/tables/generators';
@@ -73,7 +74,7 @@ export function NpcGenerator({ def, state, onChange }: Props) {
                   title={t('generators.reroll')}
                   onClick={() => onChange({ variant: state.variant, npc: rerollNpcField(def, state.npc, field.key, context) })}
                 >
-                  ↻
+                  <Icon name="reroll" />
                 </button>
               </div>
             ))}

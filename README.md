@@ -86,5 +86,6 @@ Einmalig nötig: im Repository unter *Settings → Pages → Build and deploymen
 ## Rechtliches
 
 - Code: MIT-Lizenz (`LICENSE`).
+- Icons: [Lucide](https://lucide.dev) (ISC-Lizenz, `public/licenses/lucide.txt`), einige eigene unter MIT.
 - Das Repository enthält **keine Inhalte aus Regelbüchern**. Mitgeliefert werden dürfen nur frei lizenzierte Inhalte (D&D SRD 5.1 / 5.2 unter CC-BY-4.0, Pathfinder 2e unter ORC), jeweils mit Quellenangabe.
 - Kampagnendaten, Bilder und Musik gehören nie ins Repository.

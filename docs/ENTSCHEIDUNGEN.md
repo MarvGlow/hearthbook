@@ -66,6 +66,10 @@ Alles, was in der Planung festgelegt wurde. Gestrichenes bleibt gestrichen, bis 
 | A10 | **Zufallstabellen & Generatoren** (Loot, NPC) als eigene Stufe 6 direkt nach den Profilen. Generatoren würfeln nur auf Tabellen, keine Regel-Engine. Mitgelieferte Inhalte nur mit passender Lizenz (SRD, ORC), sonst erfunden. Ergebnisse legen neue Einträge an und verändern nie bestehende |
 | A11 | **Zeitrechnung je Kampagne** in drei Arten: eigene Monate (Voreinstellung D&D, PF2e, Eigenes), echter Kalender (Cthulhu), Reisen und Jahreszeiten ohne Tagesdatum (Wilderfeast). Bei Wilderfeast stammen Reisen, die Phasen Pfad, Jagd, Festmahl und die Auszeit aus dem Schnellstarter; Jahreszeiten und Jahre sind unsere Ergänzung und abschaltbar |
 | A12 | Das **Spieldatum** gehört zur Sitzung (Beginn und Ende), „heute“ ist das Ende der laufenden Sitzung. Es steht am Tisch **über den Szenen** und nicht in der unteren Leiste, weil diese auf dem Surface sonst zweizeilig würde |
+| A13 | **Icons** aus der freien Sammlung Lucide (ISC-Lizenz, liegt der App bei), dazu fünf eigene im selben Stil. Sie ergänzen Beschriftungen und ersetzen sie nur, wo der Platz fehlt oder die Bedeutung eindeutig ist |
+| A14 | **Zustände als Kacheln** mit Icon zum An- und Ausschalten. Die Auswirkungen aller aktiven Zustände stehen darunter, gebündelt nach Bereichen: nur Kurztexte aus dem Profil in eigenen Worten, ohne Berechnung (X3). Angeregt vom Zustands-Tracker auf dnddeutsch.de; Icons, Gestaltung und Texte von dort sind nicht übernommen |
+| A15 | Im Kampf stehen Schaden, Heilung und Zustände des ausgewählten Kämpfers in der **Mitte**, rechts nur Reihenfolge und Steuerung. Statt Rückfragen gibt es am Tisch „Rückgängig“ |
+| A16 | Die App öffnet dort wieder, wo sie verlassen wurde (Kampagne, Phase, Bereich). „Kampagnen“ oben links führt zum Startbildschirm |
 
 ## Bewusst gestrichen
 
@@ -84,7 +88,3 @@ Alles, was in der Planung festgelegt wurde. Gestrichenes bleibt gestrichen, bis 
 - Import der SRD-Inhalte als Startbibliothek.
 - Optionales Zeige-Modul für einen zweiten Bildschirm.
 - Mondphasen, Feiertage und Wetter im Kalender (eigene Monate gibt es seit Stufe 10).
-- Icons für Zustände, Effekte und Eigenschaften, damit man sie am Tisch schneller findet. Anregung: Zustands-Tracker von dnddeutsch.de (https://www.dnddeutsch.de/track/), dort:
-  - Zustände als Kacheln mit Icon und Name zum An- und Ausschalten; Erschöpfung als Stufenreihe; dazu Umgebung (Licht) und Inspiration.
-  - Darunter die Auswirkungen aller aktiven Zustände, gebündelt nach Bereichen (Würfe, Aktionen, Bewegung, Schaden und Resistenzen, Angriffe gegen dich, Sonstiges); Vorteil und Nachteil farbig und mit Icon.
-  - Für Hearthbook: Icons selbst gestalten oder frei lizenzierte nutzen; Gestaltung, Icons und Texte der Seite nicht übernehmen. Die gebündelten Auswirkungen nur als Kurztexte aus dem Profil zusammenstellen, ohne Berechnung (keine Regel-Engine, X3).

@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Icon } from '../../core/icons/Icon';
+import { typeIcon } from '../../core/icons/icons';
 import type { SessionRecord } from '../../core/db/types';
 import { fromEditable, plainText, type LinkTarget } from '../../core/links/richText';
 import type { LiveNote, Scene } from '../../core/model/types';
@@ -158,7 +160,7 @@ function SceneMain({ session, scene }: { session: SessionRecord; scene: Scene | 
                   aria-pressed={peekId === entry.id}
                   onClick={() => (peekId === entry.id ? useUi.getState().closePeek() : openEntry(entry.id))}
                 >
-                  {entry.name}
+                  <Icon name={typeIcon(entry.type)} /> {entry.name}
                 </button>
               ))}
             </div>
@@ -194,7 +196,9 @@ export function EntryPeek({ entry }: { entry: KnownEntry }) {
           <h3 id="peek-name" className="entry-peek__name">
             {entry.name}
           </h3>
-          <span className="muted small">{typeLabel(profile, entry.type, i18n.language)}</span>
+          <span className="muted small">
+            <Icon name={typeIcon(entry.type)} /> {typeLabel(profile, entry.type, i18n.language)}
+          </span>
         </div>
         <div className="row">
           <button
@@ -211,7 +215,7 @@ export function EntryPeek({ entry }: { entry: KnownEntry }) {
             title={t('common.close')}
             onClick={closePeek}
           >
-            ✕
+            <Icon name="close" />
           </button>
         </div>
       </header>
@@ -322,7 +326,7 @@ function LiveNoteRow({ sessionId, note, time }: { sessionId: string; note: LiveN
             toastWithUndo(t('table.noteDeleted'), t('common.undo'), () => void restore());
           }}
         >
-          ✕
+          <Icon name="close" />
         </button>
       )}
     </li>

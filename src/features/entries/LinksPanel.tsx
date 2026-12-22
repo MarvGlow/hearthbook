@@ -1,4 +1,6 @@
 import { useTranslation } from 'react-i18next';
+import { Icon } from '../../core/icons/Icon';
+import { typeIcon, type IconName } from '../../core/icons/icons';
 import { useUi } from '../../core/ui/store';
 import type { KnownEntry } from '../campaign/CampaignContext';
 import { plainText } from '../../core/links/richText';
@@ -7,6 +9,8 @@ import { relationsOf } from '../../core/board/board';
 import { EntryRelations } from '../board/BoardPlaces';
 import { SceneHelpers } from '../helpers/registry';
 import { useBacklinks, useEventMentions, useMapMentions, useOutgoingLinks, useSessionMentions } from './useBacklinks';
+
+const MENTION_ICONS: Record<'plan' | 'pin' | 'note', IconName> = { plan: 'session', pin: 'pin', note: 'prepare' };
 
 /** V4: right column with "Verknüpft mit" and "Erwähnt in". */
 export function LinksPanel({ entry }: { entry: KnownEntry | undefined }) {
@@ -79,28 +83,28 @@ export function LinksPanel({ entry }: { entry: KnownEntry | undefined }) {
             {backlinks.map((source) => (
               <li key={source.id}>
                 <button type="button" className="link" onClick={() => openEntry(source.id)}>
-                  {t('links.entryMention', { name: source.name })}
+                  <Icon name={typeIcon(source.type)} /> {t('links.entryMention', { name: source.name })}
                 </button>
               </li>
             ))}
             {onBoard && (
               <li>
                 <button type="button" className="link" onClick={() => openBoard(entry.id)}>
-                  {t('board.title')}
+                  <Icon name="board" /> {t('board.title')}
                 </button>
               </li>
             )}
             {maps.map((map) => (
               <li key={map.id}>
                 <button type="button" className="link" onClick={() => openMap(map.id)}>
-                  {t('maps.mention', { name: map.name })}
+                  <Icon name="map" /> {t('maps.mention', { name: map.name })}
                 </button>
               </li>
             ))}
             {events.map((event) => (
               <li key={event.id}>
                 <button type="button" className="link" onClick={() => openEvent(event.id)}>
-                  {t('timeline.mention', { name: event.title })}
+                  <Icon name="timeline" /> {t('timeline.mention', { name: event.title })}
                 </button>
               </li>
             ))}
@@ -125,7 +129,7 @@ export function LinksPanel({ entry }: { entry: KnownEntry | undefined }) {
                       ui.setPrepareView('session');
                     }}
                   >
-                    {label}
+                    <Icon name={MENTION_ICONS[m.kind]} /> {label}
                   </button>
                 </li>
               );

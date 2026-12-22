@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { Icon } from '../../core/icons/Icon';
 import type { CampaignMap, MapPin } from '../../core/model/types';
 import { useUi } from '../../core/ui/store';
 import { useCampaign } from '../campaign/CampaignContext';
@@ -49,7 +50,7 @@ export function PinEditor({ map, pin, position, onClose }: Props) {
           </div>
         )}
         <button type="button" className="button button--small button--ghost" aria-label={t('common.close')} title={t('common.close')} onClick={onClose}>
-          ✕
+          <Icon name="close" />
         </button>
       </div>
       <div className="pin-editor__fields">

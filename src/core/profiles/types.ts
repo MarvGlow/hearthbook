@@ -67,6 +67,24 @@ export interface ConditionDef {
   label: LocalizedText;
   short: LocalizedText;
   maxLevel?: number;
+  /** Name from src/core/icons/icons.ts. */
+  icon?: string;
+  /** Short reminders of what the condition does, shown bundled by area. Text only, nothing is calculated (X3). */
+  effects?: ConditionEffectDef[];
+}
+
+export const EFFECT_AREAS = ['rolls', 'actions', 'movement', 'damage', 'target', 'other'] as const;
+/** Rolls · actions · movement · damage and hit points · attacks against you · anything else. */
+export type EffectArea = (typeof EFFECT_AREAS)[number];
+
+export interface ConditionEffectDef {
+  area: EffectArea;
+  /** Good or bad for whoever has the condition; missing for plain information. */
+  tone?: 'good' | 'bad';
+  text: LocalizedText;
+  /** Conditions with levels: shown from this level on / up to this level. */
+  fromLevel?: number;
+  toLevel?: number;
 }
 
 export interface ActionCardDef {
@@ -74,6 +92,8 @@ export interface ActionCardDef {
   label: LocalizedText;
   short: LocalizedText;
   cost?: string;
+  /** Name from src/core/icons/icons.ts. */
+  icon?: string;
 }
 
 export interface PoolDiceDef {
@@ -176,6 +196,8 @@ export interface SystemProfile {
   name: string;
   version: string;
   formatVersion: 1;
+  /** Marks the system on the start screen; name from src/core/icons/icons.ts. */
+  icon?: string;
   license?: { text: LocalizedText; url?: string };
   presets: { modules: string[]; accent: string };
   types: EntryTypeTemplate[];

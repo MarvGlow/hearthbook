@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Icon } from '../../../core/icons/Icon';
 import { newId } from '../../../core/model/ids';
 import type { BlockValue } from '../../../core/model/types';
 import type { BlockDef, ConditionDef } from '../../../core/profiles/types';
 import { useLocalize } from '../../../core/profiles/useLocalize';
+import { ConditionChips, ConditionPicker } from '../../conditions/ConditionPicker';
 import { Clock } from './Clock';
 import { DraftInput, DraftTextarea } from './DraftInput';
 import { parseValue, toInt } from './parse';
@@ -323,99 +325,43 @@ function ConditionsEditor({
   onChange: (value: BlockValue) => void;
 }) {
   const { t } = useTranslation();
-  const lt = useLocalize();
   const [free, setFree] = useState('');
-  const defs = new Map(conditions.map((c) => [c.key, c]));
-  const active = new Set(value.items.map((i) => i.key));
-  const available = conditions.filter((c) => !active.has(c.key));
-  const setLevel = (key: string, level: number) =>
-    onChange({ ...value, items: value.items.map((i) => (i.key === key ? { ...i, level } : i)) });
-  const add = (key: string) => {
-    if (!key || active.has(key)) return;
-    onChange({ ...value, items: [...value.items, { key, level: 1 }] });
+  const setLevel = (key: string, level: number) => {
+    const rest = value.items.filter((i) => i.key !== key);
+    if (level <= 0) onChange({ ...value, items: rest });
+    else if (rest.length === value.items.length) onChange({ ...value, items: [...value.items, { key, level }] });
+    else onChange({ ...value, items: value.items.map((i) => (i.key === key ? { ...i, level } : i)) });
   };
 
   return (
     <>
-      <div className="row">
-        {value.items.length === 0 && <span className="muted small">{t('blocks.empty')}</span>}
-        {value.items.map((item) => {
-          const def = defs.get(item.key);
-          const name = def ? lt(def.label) : item.key;
-          return (
-            <span key={item.key} className="chip chip--condition" title={def ? lt(def.short) : undefined}>
-              {name}
-              {def?.maxLevel && (
-                <>
-                  <button
-                    type="button"
-                    className="chip__button"
-                    aria-label={`${name}: ${t('blocks.levelDown')}`}
-                    disabled={item.level <= 1}
-                    onClick={() => setLevel(item.key, item.level - 1)}
-                  >
-                    −
-                  </button>
-                  <span aria-label={t('blocks.level')}>{item.level}</span>
-                  <button
-                    type="button"
-                    className="chip__button"
-                    aria-label={`${name}: ${t('blocks.levelUp')}`}
-                    disabled={item.level >= def.maxLevel}
-                    onClick={() => setLevel(item.key, item.level + 1)}
-                  >
-                    +
-                  </button>
-                </>
-              )}
-              <button
-                type="button"
-                className="chip__button"
-                aria-label={`${name}: ${t('common.remove')}`}
-                onClick={() => onChange({ ...value, items: value.items.filter((i) => i.key !== item.key) })}
-              >
-                ×
-              </button>
-            </span>
-          );
-        })}
-      </div>
+      {value.items.length === 0 && <span className="muted small">{t('blocks.empty')}</span>}
       {conditions.length > 0 ? (
-        available.length > 0 && (
-          <select
-            className="select block__add-condition"
-            aria-label={t('blocks.addCondition')}
-            value=""
-            onChange={(event) => add(event.target.value)}
-          >
-            <option value="">{t('blocks.addCondition')}</option>
-            {available.map((c) => (
-              <option key={c.key} value={c.key}>
-                {lt(c.label)}
-              </option>
-            ))}
-          </select>
-        )
+        <ConditionPicker active={value.items} conditions={conditions} onSet={setLevel} />
       ) : (
-        <form
-          className="block__row"
-          onSubmit={(event) => {
-            event.preventDefault();
-            add(free.trim());
-            setFree('');
-          }}
-        >
-          <input
-            className="input"
-            value={free}
-            aria-label={t('blocks.addConditionFree')}
-            placeholder={t('blocks.addConditionFree')}
-            onChange={(event) => setFree(event.target.value)}
-          />
-          <button type="submit" className="button button--small">
-            {t('common.add')}
-          </button>
-        </form>
+        <>
+          <ConditionChips active={value.items} conditions={conditions} onSet={setLevel} />
+          <form
+            className="block__row"
+            onSubmit={(event) => {
+              event.preventDefault();
+              const key = free.trim();
+              if (key && !value.items.some((i) => i.key === key)) setLevel(key, 1);
+              setFree('');
+            }}
+          >
+            <input
+              className="input"
+              value={free}
+              aria-label={t('blocks.addConditionFree')}
+              placeholder={t('blocks.addConditionFree')}
+              onChange={(event) => setFree(event.target.value)}
+            />
+            <button type="submit" className="button button--small">
+              {t('common.add')}
+            </button>
+          </form>
+        </>
       )}
     </>
   );
@@ -433,7 +379,7 @@ function RemoveButton({ onClick }: { onClick: () => void }) {
   const { t } = useTranslation();
   return (
     <button type="button" className="button button--small button--ghost" aria-label={t('common.remove')} onClick={onClick}>
-      ×
+      <Icon name="close" />
     </button>
   );
 }

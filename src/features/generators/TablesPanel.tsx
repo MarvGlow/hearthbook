@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Icon } from '../../core/icons/Icon';
 import type { Id, RandomTable } from '../../core/model/types';
 import { rollTable, type TableRoll } from '../../core/tables/tables';
 import { useCampaign } from '../campaign/CampaignContext';
@@ -29,7 +30,7 @@ export function TablesPanel() {
       <div className="stack">
         <div className="row">
           <button type="button" className="button button--small" onClick={() => setSelected(null)}>
-            ← {t('tables.all')}
+            <Icon name="back" /> {t('tables.all')}
           </button>
           <span className="muted small">{t(`tables.home.${home?.kind ?? 'profile'}`)}</span>
         </div>

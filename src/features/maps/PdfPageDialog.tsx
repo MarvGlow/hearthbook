@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Icon } from '../../core/icons/Icon';
 import { Dialog } from '../../core/ui/Dialog';
 import { toast } from '../../core/ui/toast';
 import { openPdf, renderPdfPage, type PdfDocument } from './pdf';
@@ -104,7 +105,7 @@ export function PdfPageDialog({ file, onClose, onTake }: Props) {
           <>
             <div className="row">
               <button type="button" className="button" aria-label={t('maps.pdfPrevious')} title={t('maps.pdfPrevious')} disabled={page <= 1} onClick={() => go(page - 1)}>
-                ←
+                <Icon name="back" />
               </button>
               <label className="field field--inline">
                 <span className="label">{t('maps.pdfPage')}</span>
@@ -123,7 +124,7 @@ export function PdfPageDialog({ file, onClose, onTake }: Props) {
               </label>
               <span className="muted">{t('maps.pdfOf', { count })}</span>
               <button type="button" className="button" aria-label={t('maps.pdfNext')} title={t('maps.pdfNext')} disabled={page >= count} onClick={() => go(page + 1)}>
-                →
+                <Icon name="forward" />
               </button>
             </div>
             <div ref={preview} className="pdf-page" role="img" aria-label={t('maps.pdfPreview', { page })} />

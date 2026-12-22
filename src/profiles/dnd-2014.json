@@ -3,6 +3,7 @@
   "name": "D&D 5e (2014)",
   "version": "1.3.0",
   "formatVersion": 1,
+  "icon": "sword",
   "license": {
     "text": {
       "de": "Begriffe und Regeln nach dem System Reference Document 5.1 von Wizards of the Coast LLC, lizenziert unter CC-BY-4.0. Kurztexte in eigenen Worten.",
@@ -667,133 +668,255 @@
     "conditions": [
       {
         "key": "blinded",
+        "icon": "eye-off",
         "label": {"de": "Blind", "en": "Blinded"},
         "short": {
           "de": "Kann nicht sehen; Angriffe gegen dich mit Vorteil, deine mit Nachteil.",
           "en": "Can't see; attacks against you have advantage, yours have disadvantage."
-        }
+        },
+        "effects": [
+          {"area": "rolls", "tone": "bad", "text": {"de": "Eigene Angriffe: Nachteil", "en": "Your attacks: disadvantage"}},
+          {"area": "rolls", "tone": "bad", "text": {"de": "Würfe, die Sehen brauchen, misslingen", "en": "Checks that need sight fail"}},
+          {"area": "target", "tone": "bad", "text": {"de": "Vorteil für Angreifer", "en": "Attackers have advantage"}}
+        ]
       },
       {
         "key": "charmed",
+        "icon": "heart-handshake",
         "label": {"de": "Bezaubert", "en": "Charmed"},
         "short": {
           "de": "Greift den Bezaubernden nicht an; er hat Vorteil bei sozialen Würfen gegen dich.",
           "en": "Won't attack the charmer; they have advantage on social checks against you."
-        }
+        },
+        "effects": [
+          {"area": "actions", "tone": "bad", "text": {"de": "Kein Angriff und kein schädlicher Effekt gegen den Bezaubernden", "en": "No attacks or harmful effects against the charmer"}},
+          {"area": "other", "tone": "bad", "text": {"de": "Der Bezaubernde hat Vorteil bei sozialen Würfen gegen dich", "en": "The charmer has advantage on social checks against you"}}
+        ]
       },
-      {"key": "deafened", "label": {"de": "Taub", "en": "Deafened"}, "short": {"de": "Kann nicht hören.", "en": "Can't hear."}},
+      {
+        "key": "deafened",
+        "icon": "ear-off",
+        "label": {"de": "Taub", "en": "Deafened"},
+        "short": {
+          "de": "Kann nicht hören.",
+          "en": "Can't hear."
+        },
+        "effects": [
+          {"area": "rolls", "tone": "bad", "text": {"de": "Würfe, die Hören brauchen, misslingen", "en": "Checks that need hearing fail"}}
+        ]
+      },
       {
         "key": "exhaustion",
+        "icon": "battery-low",
         "label": {"de": "Erschöpfung", "en": "Exhaustion"},
         "short": {
           "de": "Sechs Stufen mit wachsenden Nachteilen (Würfe, Bewegung, TP-Maximum); Stufe 6 ist tödlich.",
           "en": "Six levels of growing penalties (checks, speed, hit point maximum); level 6 is deadly."
         },
-        "maxLevel": 6
+        "maxLevel": 6,
+        "effects": [
+          {"area": "rolls", "tone": "bad", "text": {"de": "Attributswürfe: Nachteil", "en": "Ability checks: disadvantage"}},
+          {"area": "movement", "tone": "bad", "fromLevel": 2, "toLevel": 4, "text": {"de": "Bewegungsrate halbiert", "en": "Speed halved"}},
+          {"area": "rolls", "tone": "bad", "fromLevel": 3, "text": {"de": "Eigene Angriffe: Nachteil", "en": "Your attacks: disadvantage"}},
+          {"area": "rolls", "tone": "bad", "fromLevel": 3, "text": {"de": "Rettungswürfe: Nachteil", "en": "Saving throws: disadvantage"}},
+          {"area": "damage", "tone": "bad", "fromLevel": 4, "text": {"de": "Maximale Trefferpunkte halbiert", "en": "Hit point maximum halved"}},
+          {"area": "movement", "tone": "bad", "fromLevel": 5, "text": {"de": "Bewegungsrate 0", "en": "Speed 0"}},
+          {"area": "other", "tone": "bad", "text": {"de": "Stufe 6: Tod", "en": "Level 6: death"}}
+        ]
       },
       {
         "key": "frightened",
+        "icon": "scared",
         "label": {"de": "Verängstigt", "en": "Frightened"},
         "short": {
           "de": "Nachteil, solange die Quelle sichtbar ist; nicht freiwillig näher heran.",
           "en": "Disadvantage while the source is in sight; can't willingly move closer."
-        }
+        },
+        "effects": [
+          {"area": "rolls", "tone": "bad", "text": {"de": "Attributswürfe und eigene Angriffe: Nachteil, solange die Quelle zu sehen ist", "en": "Ability checks and your attacks: disadvantage while the source is in sight"}},
+          {"area": "movement", "tone": "bad", "text": {"de": "Nicht freiwillig näher an die Quelle heran", "en": "Can't willingly move closer to the source"}}
+        ]
       },
       {
         "key": "grappled",
+        "icon": "hand-grab",
         "label": {"de": "Gepackt", "en": "Grappled"},
         "short": {
-          "de": "Bewegung 0; Nachteil bei Angriffen gegen andere als den Packenden.",
-          "en": "Speed 0; disadvantage on attacks against anyone but the grappler."
-        }
+          "de": "Bewegung 0, solange dich jemand festhält.",
+          "en": "Speed 0 while someone holds you."
+        },
+        "effects": [
+          {"area": "movement", "tone": "bad", "text": {"de": "Bewegungsrate 0", "en": "Speed 0"}}
+        ]
       },
       {
         "key": "incapacitated",
+        "icon": "ban",
         "label": {"de": "Kampfunfähig", "en": "Incapacitated"},
-        "short": {"de": "Keine Aktionen, Bonusaktionen oder Reaktionen.", "en": "No actions, bonus actions or reactions."}
+        "short": {
+          "de": "Keine Aktionen, Bonusaktionen oder Reaktionen.",
+          "en": "No actions, bonus actions or reactions."
+        },
+        "effects": [
+          {"area": "actions", "tone": "bad", "text": {"de": "Keine Aktionen, Bonusaktionen oder Reaktionen", "en": "No actions, bonus actions or reactions"}},
+          {"area": "actions", "tone": "bad", "text": {"de": "Konzentration endet", "en": "Concentration ends"}}
+        ]
       },
       {
         "key": "invisible",
+        "icon": "person-dashed",
         "label": {"de": "Unsichtbar", "en": "Invisible"},
         "short": {
           "de": "Nicht zu sehen; Angriffe gegen dich mit Nachteil, deine mit Vorteil.",
           "en": "Can't be seen; attacks against you have disadvantage, yours have advantage."
-        }
+        },
+        "effects": [
+          {"area": "rolls", "tone": "good", "text": {"de": "Eigene Angriffe: Vorteil", "en": "Your attacks: advantage"}},
+          {"area": "target", "tone": "good", "text": {"de": "Nachteil für Angreifer", "en": "Attackers have disadvantage"}},
+          {"area": "other", "tone": "good", "text": {"de": "Kein Ziel für Effekte, die dich sehen müssen", "en": "Not a target for effects that need to see you"}}
+        ]
       },
       {
         "key": "paralyzed",
+        "icon": "person-bolt",
         "label": {"de": "Gelähmt", "en": "Paralyzed"},
         "short": {
           "de": "Kampfunfähig, Bewegung 0; Treffer aus der Nähe sind kritisch.",
           "en": "Incapacitated, speed 0; hits from close by are critical."
-        }
+        },
+        "effects": [
+          {"area": "actions", "tone": "bad", "text": {"de": "Keine Aktionen, Bonusaktionen oder Reaktionen", "en": "No actions, bonus actions or reactions"}},
+          {"area": "actions", "tone": "bad", "text": {"de": "Konzentration endet", "en": "Concentration ends"}},
+          {"area": "actions", "tone": "bad", "text": {"de": "Kann nicht sprechen", "en": "Can't speak"}},
+          {"area": "movement", "tone": "bad", "text": {"de": "Bewegungsrate 0", "en": "Speed 0"}},
+          {"area": "rolls", "tone": "bad", "text": {"de": "Rettungswürfe auf Stärke und Geschicklichkeit misslingen", "en": "Strength and Dexterity saves fail"}},
+          {"area": "target", "tone": "bad", "text": {"de": "Vorteil für Angreifer", "en": "Attackers have advantage"}},
+          {"area": "target", "tone": "bad", "text": {"de": "Treffer aus höchstens 1,5 m sind kritisch", "en": "Hits from within 5 feet are critical"}}
+        ]
       },
       {
         "key": "petrified",
+        "icon": "stone",
         "label": {"de": "Versteinert", "en": "Petrified"},
         "short": {
           "de": "Zu Stein verwandelt, kampfunfähig, widersteht fast jedem Schaden.",
           "en": "Turned to stone, incapacitated, resists almost all damage."
-        }
+        },
+        "effects": [
+          {"area": "actions", "tone": "bad", "text": {"de": "Keine Aktionen, Bonusaktionen oder Reaktionen", "en": "No actions, bonus actions or reactions"}},
+          {"area": "actions", "tone": "bad", "text": {"de": "Konzentration endet", "en": "Concentration ends"}},
+          {"area": "actions", "tone": "bad", "text": {"de": "Kann nicht sprechen", "en": "Can't speak"}},
+          {"area": "movement", "tone": "bad", "text": {"de": "Bewegungsrate 0", "en": "Speed 0"}},
+          {"area": "rolls", "tone": "bad", "text": {"de": "Rettungswürfe auf Stärke und Geschicklichkeit misslingen", "en": "Strength and Dexterity saves fail"}},
+          {"area": "target", "tone": "bad", "text": {"de": "Vorteil für Angreifer", "en": "Attackers have advantage"}},
+          {"area": "damage", "tone": "good", "text": {"de": "Resistenz gegen jeden Schaden", "en": "Resistance to all damage"}},
+          {"area": "damage", "tone": "good", "text": {"de": "Immun gegen Gift und Krankheit", "en": "Immune to poison and disease"}},
+          {"area": "other", "text": {"de": "Zehnfaches Gewicht, kein Altern", "en": "Ten times the weight, no ageing"}}
+        ]
       },
       {
         "key": "poisoned",
+        "icon": "flask",
         "label": {"de": "Vergiftet", "en": "Poisoned"},
-        "short": {"de": "Nachteil bei Angriffen und Attributswürfen.", "en": "Disadvantage on attacks and ability checks."}
+        "short": {
+          "de": "Nachteil bei Angriffen und Attributswürfen.",
+          "en": "Disadvantage on attacks and ability checks."
+        },
+        "effects": [
+          {"area": "rolls", "tone": "bad", "text": {"de": "Eigene Angriffe: Nachteil", "en": "Your attacks: disadvantage"}},
+          {"area": "rolls", "tone": "bad", "text": {"de": "Attributswürfe: Nachteil", "en": "Ability checks: disadvantage"}}
+        ]
       },
       {
         "key": "prone",
+        "icon": "prone",
         "label": {"de": "Liegend", "en": "Prone"},
         "short": {
           "de": "Nahkampfangriffe gegen dich mit Vorteil, Fernkampf mit Nachteil.",
           "en": "Melee attacks against you have advantage, ranged ones disadvantage."
-        }
+        },
+        "effects": [
+          {"area": "rolls", "tone": "bad", "text": {"de": "Eigene Angriffe: Nachteil", "en": "Your attacks: disadvantage"}},
+          {"area": "movement", "tone": "bad", "text": {"de": "Nur kriechen; Aufstehen kostet die halbe Bewegungsrate", "en": "Only crawling; standing up costs half your speed"}},
+          {"area": "target", "tone": "bad", "text": {"de": "Vorteil für Angreifer in höchstens 1,5 m", "en": "Attackers within 5 feet have advantage"}},
+          {"area": "target", "tone": "good", "text": {"de": "Nachteil für Angreifer, die weiter weg sind", "en": "Attackers farther away have disadvantage"}}
+        ]
       },
       {
         "key": "restrained",
+        "icon": "link",
         "label": {"de": "Festgesetzt", "en": "Restrained"},
         "short": {
           "de": "Bewegung 0; Angriffe gegen dich mit Vorteil, deine mit Nachteil.",
           "en": "Speed 0; attacks against you have advantage, yours have disadvantage."
-        }
+        },
+        "effects": [
+          {"area": "movement", "tone": "bad", "text": {"de": "Bewegungsrate 0", "en": "Speed 0"}},
+          {"area": "rolls", "tone": "bad", "text": {"de": "Eigene Angriffe: Nachteil", "en": "Your attacks: disadvantage"}},
+          {"area": "rolls", "tone": "bad", "text": {"de": "Rettungswürfe auf Geschicklichkeit: Nachteil", "en": "Dexterity saves: disadvantage"}},
+          {"area": "target", "tone": "bad", "text": {"de": "Vorteil für Angreifer", "en": "Attackers have advantage"}}
+        ]
       },
       {
         "key": "stunned",
+        "icon": "dizzy",
         "label": {"de": "Betäubt", "en": "Stunned"},
-        "short": {"de": "Kampfunfähig; Angriffe gegen dich mit Vorteil.", "en": "Incapacitated; attacks against you have advantage."}
+        "short": {
+          "de": "Kampfunfähig; Angriffe gegen dich mit Vorteil.",
+          "en": "Incapacitated; attacks against you have advantage."
+        },
+        "effects": [
+          {"area": "actions", "tone": "bad", "text": {"de": "Keine Aktionen, Bonusaktionen oder Reaktionen", "en": "No actions, bonus actions or reactions"}},
+          {"area": "actions", "tone": "bad", "text": {"de": "Konzentration endet", "en": "Concentration ends"}},
+          {"area": "movement", "tone": "bad", "text": {"de": "Kann sich nicht bewegen", "en": "Can't move"}},
+          {"area": "actions", "tone": "bad", "text": {"de": "Nur stockendes Sprechen", "en": "Only faltering speech"}},
+          {"area": "rolls", "tone": "bad", "text": {"de": "Rettungswürfe auf Stärke und Geschicklichkeit misslingen", "en": "Strength and Dexterity saves fail"}},
+          {"area": "target", "tone": "bad", "text": {"de": "Vorteil für Angreifer", "en": "Attackers have advantage"}}
+        ]
       },
       {
         "key": "unconscious",
+        "icon": "moon",
         "label": {"de": "Bewusstlos", "en": "Unconscious"},
         "short": {
           "de": "Kampfunfähig und liegend; Treffer aus der Nähe sind kritisch.",
           "en": "Incapacitated and prone; hits from close by are critical."
-        }
+        },
+        "effects": [
+          {"area": "actions", "tone": "bad", "text": {"de": "Keine Aktionen, Bonusaktionen oder Reaktionen", "en": "No actions, bonus actions or reactions"}},
+          {"area": "actions", "tone": "bad", "text": {"de": "Konzentration endet", "en": "Concentration ends"}},
+          {"area": "actions", "tone": "bad", "text": {"de": "Kann nicht sprechen", "en": "Can't speak"}},
+          {"area": "movement", "tone": "bad", "text": {"de": "Bewegungsrate 0", "en": "Speed 0"}},
+          {"area": "rolls", "tone": "bad", "text": {"de": "Rettungswürfe auf Stärke und Geschicklichkeit misslingen", "en": "Strength and Dexterity saves fail"}},
+          {"area": "target", "tone": "bad", "text": {"de": "Vorteil für Angreifer", "en": "Attackers have advantage"}},
+          {"area": "target", "tone": "bad", "text": {"de": "Treffer aus höchstens 1,5 m sind kritisch", "en": "Hits from within 5 feet are critical"}},
+          {"area": "other", "tone": "bad", "text": {"de": "Fällt hin, lässt alles fallen und nimmt nichts wahr", "en": "Falls prone, drops everything and is unaware"}}
+        ]
       }
     ],
     "actions": [
       {
-        "key": "attack",
+        "key": "attack", "icon": "sword",
         "label": {"de": "Angriff", "en": "Attack"},
         "short": {"de": "Einen Nah- oder Fernkampfangriff ausführen.", "en": "Make a melee or ranged attack."}
       },
       {
-        "key": "castSpell",
+        "key": "castSpell", "icon": "wand",
         "label": {"de": "Zauber wirken", "en": "Cast a Spell"},
         "short": {"de": "Einen Zauber mit Zeitaufwand von einer Aktion wirken.", "en": "Cast a spell with a casting time of one action."}
       },
       {
-        "key": "dash",
+        "key": "dash", "icon": "person-running",
         "label": {"de": "Spurt", "en": "Dash"},
         "short": {"de": "Zusätzliche Bewegung in Höhe deiner Geschwindigkeit.", "en": "Gain extra movement equal to your speed."}
       },
       {
-        "key": "disengage",
+        "key": "disengage", "icon": "undo",
         "label": {"de": "Rückzug", "en": "Disengage"},
         "short": {"de": "Bewegen, ohne Gelegenheitsangriffe auszulösen.", "en": "Move without provoking opportunity attacks."}
       },
       {
-        "key": "dodge",
+        "key": "dodge", "icon": "wind",
         "label": {"de": "Ausweichen", "en": "Dodge"},
         "short": {
           "de": "Angriffe gegen dich mit Nachteil, Geschicklichkeitsrettungswürfe mit Vorteil bis zu deinem nächsten Zug.",
@@ -801,17 +924,17 @@
         }
       },
       {
-        "key": "help",
+        "key": "help", "icon": "hand-helping",
         "label": {"de": "Helfen", "en": "Help"},
         "short": {"de": "Einem Verbündeten bei einem Wurf oder Angriff Vorteil verschaffen.", "en": "Give an ally advantage on a check or attack."}
       },
       {
-        "key": "hide",
+        "key": "hide", "icon": "hat",
         "label": {"de": "Verstecken", "en": "Hide"},
         "short": {"de": "Geschicklichkeit (Heimlichkeit) würfeln, um unbemerkt zu bleiben.", "en": "Roll Dexterity (Stealth) to stay unnoticed."}
       },
       {
-        "key": "ready",
+        "key": "ready", "icon": "hourglass",
         "label": {"de": "Bereithalten", "en": "Ready"},
         "short": {
           "de": "Eine Aktion für einen Auslöser aufheben; sie kostet dann deine Reaktion.",
@@ -819,12 +942,12 @@
         }
       },
       {
-        "key": "search",
+        "key": "search", "icon": "search",
         "label": {"de": "Suchen", "en": "Search"},
         "short": {"de": "Aufmerksam nach etwas suchen (Wahrnehmung oder Nachforschungen).", "en": "Look for something (Perception or Investigation)."}
       },
       {
-        "key": "useObject",
+        "key": "useObject", "icon": "hand",
         "label": {"de": "Gegenstand benutzen", "en": "Use an Object"},
         "short": {"de": "Einen Gegenstand benutzen, der eine Aktion braucht.", "en": "Use an object that takes an action."}
       }

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Icon } from '../../core/icons/Icon';
 
 interface Props {
   tags: string[];
@@ -33,7 +34,7 @@ export function TagEditor({ tags, onChange }: Props) {
               aria-label={t('entries.removeTag', { tag })}
               onClick={() => onChange(tags.filter((x) => x !== tag))}
             >
-              ×
+              <Icon name="close" />
             </button>
           </span>
         ))}

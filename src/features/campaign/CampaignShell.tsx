@@ -1,5 +1,6 @@
 import { useEffect, useRef, type CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Icon } from '../../core/icons/Icon';
 import { db } from '../../core/db/database';
 import { useSettings } from '../../core/settings/settingsStore';
 import { useUi, RECENT_LIMIT } from '../../core/ui/store';
@@ -82,7 +83,7 @@ export function CampaignShell({ onOpenSettings }: Props) {
     <div className="shell" style={accentVariables(campaign.accent, theme) as CSSProperties}>
       <header className="shell__header panel">
         <button type="button" className="button" onClick={closeCampaign}>
-          ← {t('header.backToCampaigns')}
+          <Icon name="home" /> {t('header.backToCampaigns')}
         </button>
         <div className="shell__title">
           <span className="label">
@@ -96,15 +97,16 @@ export function CampaignShell({ onOpenSettings }: Props) {
         {phase === 'prepare' && (
           <div className="row" role="group" aria-label={t('header.back')}>
             <button type="button" className="button button--small" onClick={goBack} disabled={back.length === 0} aria-label={t('header.back')} title={t('header.back')}>
-              ←
+              <Icon name="back" />
             </button>
             <button type="button" className="button button--small" onClick={goForward} disabled={forward.length === 0} aria-label={t('header.forward')} title={t('header.forward')}>
-              →
+              <Icon name="forward" />
             </button>
           </div>
         )}
         <PhaseSwitcher />
         <button type="button" className="button shell__search" title={t('header.searchPlaceholder')} onClick={() => setSearchOpen(true)}>
+          <Icon name="search" />
           <span className="label">{t('header.search')}</span>
           <span className="muted shell__search-hint">{t('header.searchPlaceholder')}</span>
         </button>
@@ -118,22 +120,22 @@ export function CampaignShell({ onOpenSettings }: Props) {
           <nav className="shell__sidebar panel" aria-label={t('layout.sidebar')}>
             <div className="prepare-switch" role="group" aria-label={t('sessions.prepareSwitch')}>
               <button type="button" className="button button--small" aria-pressed={prepareView === 'world'} onClick={() => setPrepareView('world')}>
-                {t('sessions.world')}
+                <Icon name="world" /> {t('sessions.world')}
               </button>
               <button type="button" className="button button--small" aria-pressed={prepareView === 'session'} onClick={() => setPrepareView('session')}>
-                {t('sessions.planSession')}
+                <Icon name="session" /> {t('sessions.planSession')}
               </button>
               <button type="button" className="button button--small" aria-pressed={prepareView === 'maps'} onClick={() => setPrepareView('maps')}>
-                {t('maps.title')}
+                <Icon name="map" /> {t('maps.title')}
               </button>
               <button type="button" className="button button--small" aria-pressed={prepareView === 'board'} title={t('board.title')} onClick={() => setPrepareView('board')}>
-                {t('board.tab')}
+                <Icon name="board" /> {t('board.tab')}
               </button>
               <button type="button" className="button button--small" aria-pressed={prepareView === 'music'} onClick={() => setPrepareView('music')}>
-                {t('music.title')}
+                <Icon name="music" /> {t('music.title')}
               </button>
               <button type="button" className="button button--small" aria-pressed={prepareView === 'timeline'} onClick={() => setPrepareView('timeline')}>
-                {t('timeline.title')}
+                <Icon name="timeline" /> {t('timeline.title')}
               </button>
             </div>
             {prepareView === 'world' && <EntryList />}

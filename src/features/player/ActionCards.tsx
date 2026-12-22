@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Icon, ProfileIcon } from '../../core/icons/Icon';
 import { ruleLinkUrl } from '../../core/profiles/glossary';
 import { localize } from '../../core/profiles/registry';
 import { useLocalize } from '../../core/profiles/useLocalize';
@@ -30,7 +31,7 @@ export function ActionCards() {
             aria-controls={openKey === card.key ? 'action-card-info' : undefined}
             onClick={() => setOpenKey((current) => (current === card.key ? null : card.key))}
           >
-            {lt(card.label)}
+            <ProfileIcon name={card.icon} /> {lt(card.label)}
           </button>
         ))}
       </div>
@@ -51,7 +52,7 @@ export function ActionCards() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  {profile.ruleLinks.length > 1 ? t('glossary.searchAt', { label: link.label }) : t('glossary.search')} ↗
+                  {profile.ruleLinks.length > 1 ? t('glossary.searchAt', { label: link.label }) : t('glossary.search')} <Icon name="external" />
                 </a>
               ))}
             </div>

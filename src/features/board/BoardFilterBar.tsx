@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Icon } from '../../core/icons/Icon';
+import { typeIcon } from '../../core/icons/icons';
 import { isFiltering, sameFilter } from '../../core/board/board';
 import type { BoardFilter } from '../../core/model/types';
 import { typeLabel } from '../../core/profiles/registry';
@@ -91,20 +93,20 @@ export function BoardFilterBar({ placed, shown, editable, onChange }: Props) {
           ))}
           <button type="button" className="button button--small board-filter__toggle" aria-expanded={open} onClick={() => setOpen(!open)}>
             {t('board.filter')}
-            {active > 0 ? ` · ${active}` : ''} <span aria-hidden="true">{open ? '▾' : '▸'}</span>
+            {active > 0 ? ` · ${active}` : ''} <Icon name={open ? 'chevron-down' : 'chevron-right'} />
           </button>
         </div>
 
         {open && (
           <section className="board-filter panel" aria-label={t('board.filter')}>
             <button type="button" className="button button--small button--ghost board-filter__close" aria-label={t('common.close')} title={t('common.close')} onClick={() => setOpen(false)}>
-              ✕
+              <Icon name="close" />
             </button>
             <div className="row" role="group" aria-label={t('board.filterTypes')}>
               <span className="label">{t('board.filterTypes')}</span>
               {types.map((type) => (
                 <button key={type} type="button" className="chip chip--toggle" aria-pressed={filter.types.includes(type)} onClick={() => change({ types: toggle(filter.types, type) })}>
-                  {typeLabel(profile, type, i18n.language)}
+                  <Icon name={typeIcon(type)} /> {typeLabel(profile, type, i18n.language)}
                 </button>
               ))}
             </div>
@@ -128,7 +130,7 @@ export function BoardFilterBar({ placed, shown, editable, onChange }: Props) {
                   aria-label={t('board.filterLinkedRemove', { name: linked.name })}
                   onClick={() => change({ linkedTo: undefined })}
                 >
-                  {linked.name} ✕
+                  {linked.name} <Icon name="close" />
                 </button>
               ) : (
                 <div className="board-filter__picker">

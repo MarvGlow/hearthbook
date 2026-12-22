@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Icon } from '../../core/icons/Icon';
 import { buildMap, type Rect } from '../../core/maps/maps';
 import { newId } from '../../core/model/ids';
 import type { CampaignMap, Id, MapLayer } from '../../core/model/types';
@@ -254,7 +255,7 @@ function LayerRow({ map, layer }: { map: CampaignMap; layer: MapLayer }) {
           disabled={index === map.layers.length - 1}
           onClick={() => void moveLayer(campaign.id, map.id, layer.id, 1)}
         >
-          ↑
+          <Icon name="up" />
         </button>
         <button
           type="button"
@@ -264,7 +265,7 @@ function LayerRow({ map, layer }: { map: CampaignMap; layer: MapLayer }) {
           disabled={index === 0}
           onClick={() => void moveLayer(campaign.id, map.id, layer.id, -1)}
         >
-          ↓
+          <Icon name="down" />
         </button>
         <button
           type="button"
@@ -274,7 +275,7 @@ function LayerRow({ map, layer }: { map: CampaignMap; layer: MapLayer }) {
           disabled={onlyImage || map.layers.length < 2}
           onClick={() => setDeleting(true)}
         >
-          ✕
+          <Icon name="close" />
         </button>
       </div>
       {taking.elements}

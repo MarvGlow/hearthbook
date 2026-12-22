@@ -1,5 +1,6 @@
 import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Icon } from '../../core/icons/Icon';
 import { useLocalize } from '../../core/profiles/useLocalize';
 import type { LootGeneratorDef } from '../../core/profiles/types';
 import { rollLoot, type LootLine } from '../../core/tables/generators';
@@ -112,7 +113,7 @@ export function LootGenerator({ def, state, onChange }: Props) {
                       title={t('generators.reroll')}
                       onClick={() => reroll(line)}
                     >
-                      ↻
+                      <Icon name="reroll" />
                     </button>
                     <button
                       type="button"
@@ -121,7 +122,7 @@ export function LootGenerator({ def, state, onChange }: Props) {
                       title={t('common.remove')}
                       onClick={() => change(line.id, null)}
                     >
-                      ✕
+                      <Icon name="close" />
                     </button>
                   </span>
                 </li>

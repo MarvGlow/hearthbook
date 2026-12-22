@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Icon, ProfileIcon } from '../../core/icons/Icon';
 import type { SessionRecord } from '../../core/db/types';
 import type { Combat, Combatant, Scene } from '../../core/model/types';
 import { useLocalize } from '../../core/profiles/useLocalize';
@@ -9,6 +10,7 @@ import { toastWithUndo } from '../../core/ui/toast';
 import { useCampaign, type KnownEntry } from '../campaign/CampaignContext';
 import { DraftInput } from '../entries/blocks/DraftInput';
 import { EntryCompact } from '../entries/EntryView';
+import { ConditionPicker } from '../conditions/ConditionPicker';
 import { EntryPicker } from '../sessions/EntryPicker';
 import { statTexts } from '../table/quickStats';
 import { openEntryFull } from '../table/openEntryFull';
@@ -64,7 +66,7 @@ export function StartCombatButton({ session, scene }: { session: SessionRecord; 
           void saveCombat(session.id, combat);
         }}
       >
-        {t('combat.start')}
+        <Icon name="swords" /> {t('combat.start')}
       </button>
       <p className="muted small">{t('combat.startHint')}</p>
     </div>
@@ -132,7 +134,7 @@ export function CombatTracker({ session, combat, scene }: { session: SessionReco
           </button>
         )}
         <button type="button" className="button button--small" onClick={() => void end()}>
-          {t('combat.end')}
+          <Icon name="check" /> {t('combat.end')}
         </button>
       </div>
 
@@ -256,7 +258,7 @@ export function CombatantPanel({ session, combat }: { session: SessionRecord; co
             title={t('common.close')}
             onClick={hideCombatant}
           >
-            ✕
+            <Icon name="close" />
           </button>
         </div>
       </header>
@@ -273,17 +275,6 @@ export function CombatantPanel({ session, combat }: { session: SessionRecord; co
         {entry && <EntryCompact entry={entry} />}
       </div>
     </section>
-  );
-}
-
-/** Crosshair marking a combatant a monster has picked as its target. */
-function TargetIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" strokeWidth="2" />
-      <circle cx="12" cy="12" r="2.5" fill="currentColor" />
-      <path d="M12 1v5M12 18v5M1 12h5M18 12h5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-    </svg>
   );
 }
 
@@ -314,10 +305,6 @@ function CombatantRow({ combatant: c, combat, turnLabel, isActive, isSelected, o
   const broken = c.resources.filter((r) => r.part && isBroken(r)).map((r) => t('combat.partBroken', { label: r.label }));
   const ratio = main && main.max > 0 ? main.current / main.max : 1;
   const defs = new Map((profile?.lists.conditions ?? []).map((d) => [d.key, d]));
-  const conditionNames = c.conditions.map((x) => {
-    const def = defs.get(x.key);
-    return `${def ? lt(def.label) : x.key}${def?.maxLevel ? ` ${x.level}` : ''}`;
-  });
 
   const state = defeated ? (c.side === 'foe' ? t('combat.defeated') : t('combat.down')) : undefined;
 
@@ -351,7 +338,7 @@ function CombatantRow({ combatant: c, combat, turnLabel, isActive, isSelected, o
           <span className="combatant__name">{c.name}</span>
           {hunters.length > 0 && (
             <span className="combatant__target" title={t('combat.targetedBy', { names: hunters.map((h) => h.name).join(', ') })}>
-              <TargetIcon />
+              <Icon name="target" />
               <span className="visually-hidden">{t('combat.targetedBy', { names: hunters.map((h) => h.name).join(', ') })}</span>
             </span>
           )}
@@ -370,7 +357,7 @@ function CombatantRow({ combatant: c, combat, turnLabel, isActive, isSelected, o
             />
           </span>
         )}
-        {(isActive || state || conditionNames.length > 0 || extras.length > 0 || target || broken.length > 0) && (
+        {(isActive || state || extras.length > 0 || target || broken.length > 0) && (
           <span className="small combatant__tags">
             {[
               isActive ? t('combat.actingNow') : '',
@@ -378,10 +365,22 @@ function CombatantRow({ combatant: c, combat, turnLabel, isActive, isSelected, o
               ...extras,
               target ? t('combat.targetShort', { name: target.name }) : '',
               ...broken,
-              conditionNames.join(', '),
             ]
               .filter(Boolean)
               .join(' · ')}
+          </span>
+        )}
+        {c.conditions.length > 0 && (
+          <span className="small combatant__tags combatant__conditions">
+            {c.conditions.map((x) => {
+              const def = defs.get(x.key);
+              return (
+                <span key={x.key}>
+                  <ProfileIcon name={def?.icon} /> {def ? lt(def.label) : x.key}
+                  {def?.maxLevel ? ` ${x.level}` : ''}
+                </span>
+              );
+            })}
           </span>
         )}
       </button>
@@ -563,60 +562,15 @@ function SelectedCombatant({ combatant: c, combat, wantFocus, onFocused, onChang
 
       <div className="stack combat__conditions">
         <span className="label">{t('combat.conditions')}</span>
-        {c.conditions.length > 0 && (
-          <ul className="combat__chips">
-            {c.conditions.map((x) => {
-              const def = defs.get(x.key);
-              const label = def ? lt(def.label) : x.key;
-              const set = (level: number) => onChange((y) => setConditionLevel(y, c.id, x.key, level, label, tr, def?.maxLevel));
-              return (
-                <li key={x.key} className="condition-chip" title={def ? lt(def.short) : undefined}>
-                  <span className="condition-chip__label">
-                    {label}
-                    {def?.maxLevel ? ` ${x.level}` : ''}
-                  </span>
-                  {def?.maxLevel && (
-                    <>
-                      <button type="button" className="condition-chip__button" aria-label={t('combat.levelDown', { label })} onClick={() => set(x.level - 1)}>
-                        −
-                      </button>
-                      <button
-                        type="button"
-                        className="condition-chip__button"
-                        aria-label={t('combat.levelUp', { label })}
-                        disabled={x.level >= def.maxLevel}
-                        onClick={() => set(x.level + 1)}
-                      >
-                        +
-                      </button>
-                    </>
-                  )}
-                  <button type="button" className="condition-chip__button" aria-label={t('combat.removeCondition', { label })} onClick={() => set(0)}>
-                    ✕
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        )}
-        <select
-          className="select"
-          aria-label={t('combat.addConditionLabel', { name: c.name })}
-          value=""
-          onChange={(event) => {
-            const def = defs.get(event.target.value);
-            if (def) onChange((y) => setConditionLevel(y, c.id, def.key, 1, lt(def.label), tr, def.maxLevel));
+        <ConditionPicker
+          name={c.name}
+          active={c.conditions}
+          conditions={conditionDefs}
+          onSet={(key, level) => {
+            const def = defs.get(key);
+            onChange((y) => setConditionLevel(y, c.id, key, level, def ? lt(def.label) : key, tr, def?.maxLevel));
           }}
-        >
-          <option value="">{t('combat.addCondition')}</option>
-          {conditionDefs
-            .filter((d) => !c.conditions.some((x) => x.key === d.key))
-            .map((d) => (
-              <option key={d.key} value={d.key}>
-                {lt(d.label)}
-              </option>
-            ))}
-        </select>
+        />
       </div>
 
       <button type="button" className="button button--small button--ghost combat__remove" onClick={onRemove}>
