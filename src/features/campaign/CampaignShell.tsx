@@ -16,6 +16,9 @@ import { DiceBar } from '../dice/DiceBar';
 import { BoardEntries } from '../board/BoardEntries';
 import { BoardMain } from '../board/BoardPlaces';
 import { MapsSidebar, MapsView } from '../maps/MapsView';
+import { MusicControl, MusicDock } from '../music/MusicControl';
+import { MusicSidebar, MusicView } from '../music/MusicView';
+import { useMusicSync } from '../music/useMusicSync';
 import { RecapView } from '../recap/RecapView';
 import { EntryDrawer } from '../sessions/EntryDrawer';
 import { SessionContext, SessionPlanner, SessionSidebar } from '../sessions/SessionPlanner';
@@ -54,6 +57,7 @@ export function CampaignShell({ onOpenSettings }: Props) {
   const session = useCurrentSession();
 
   useCampaignShortcuts();
+  useMusicSync();
 
   // Remember when the campaign was opened (S1) and which entries were opened last (G7).
   useEffect(() => {
@@ -121,16 +125,22 @@ export function CampaignShell({ onOpenSettings }: Props) {
               <button type="button" className="button button--small" aria-pressed={prepareView === 'board'} title={t('board.title')} onClick={() => setPrepareView('board')}>
                 {t('board.tab')}
               </button>
+              <button type="button" className="button button--small" aria-pressed={prepareView === 'music'} onClick={() => setPrepareView('music')}>
+                {t('music.title')}
+              </button>
             </div>
             {prepareView === 'world' && <EntryList />}
             {prepareView === 'session' && <SessionSidebar />}
             {prepareView === 'maps' && <MapsSidebar />}
             {prepareView === 'board' && <BoardEntries />}
+            {prepareView === 'music' && <MusicSidebar />}
           </nav>
           {prepareView === 'maps' ? (
             <MapsView />
           ) : prepareView === 'board' ? (
             <BoardMain />
+          ) : prepareView === 'music' ? (
+            <MusicView />
           ) : (
             <>
               <main className="shell__content panel" aria-label={t('layout.content')}>
@@ -156,10 +166,11 @@ export function CampaignShell({ onOpenSettings }: Props) {
       {phase === 'table' && (
         <>
           <TableView />
-          <DiceBar generators />
+          <DiceBar generators lead={<MusicControl />} />
         </>
       )}
       {phase === 'recap' && <RecapView />}
+      {phase !== 'table' && <MusicDock />}
 
       <SearchDialog />
       <NewEntryDialog />

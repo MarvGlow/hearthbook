@@ -70,7 +70,7 @@ Titel, Aktionen (Neue Kampagne, Paket importieren, Charakter-Karte importieren, 
 
 ### Vorbereiten
 
-- Links: Reiter **Welt** (neuer Eintrag, Filter, Liste nach Typ gruppiert) und **Sitzung planen** (Szenenliste) und **Karten** (Kartenliste, neue Karte) und **Netz** (Einträge hinzufügen).
+- Links: Reiter **Welt** (neuer Eintrag, Filter, Liste nach Typ gruppiert) und **Sitzung planen** (Szenenliste) und **Karten** (Kartenliste, neue Karte) und **Netz** (Einträge hinzufügen) und **Musik** (Musik-Szenen).
 - Mitte: Eintrag mit Name (direkt umbenennbar), Typ, Kennzahl, Umschalter für die Detailstufe, Bild, Text, Bausteine, Meisternotiz, Verlauf, Archivieren.
 - Rechts: Verknüpft mit, Erwähnt in, systemspezifische Helfer (z. B. Begegnungsrechner bei Kreaturen).
 
@@ -79,7 +79,7 @@ Titel, Aktionen (Neue Kampagne, Paket importieren, Charakter-Karte importieren, 
 - Links: Szenen.
 - Mitte: Plan, angepinnte Einträge (antippen → Kompakt-Karte), Live-Notizen mit Eingabezeile.
 - Rechts: Gruppe und Situation; nach „Kampf starten“ der Kampf-Tracker; „Kampf beenden“ klappt ihn wieder zu.
-- Unten: Leiste mit Würfeln (später Musik), immer sichtbar. Auf Tablet und Laptop eine einzige Zeile: Würfel, Formel, Ergebnis, Verlauf, Generatoren.
+- Unten: Leiste mit Musik und Würfeln, immer sichtbar. Auf Tablet und Laptop eine einzige Zeile: Musik, Würfel, Formel, Ergebnis, Verlauf, Generatoren.
 
 ### Karten
 
@@ -96,6 +96,14 @@ Titel, Aktionen (Neue Kampagne, Paket importieren, Charakter-Karte importieren, 
 - Nachbereiten: Knopf „Beziehungsnetz öffnen“ führt zum bearbeitbaren Netz.
 - Zoom und Verschieben wie bei Karten. Auf einem Eintrag verschieben die Pfeiltasten den Eintrag.
 - Linienfarben: Neutral, Rot, Gelb, Grün, Blau, Violett, je mit eigenen Werten für Hell und Dunkel. Die Bedeutung steht immer in der Beschriftung, nie nur in der Farbe.
+
+### Musik
+
+- Vorbereiten: links die Musik-Szenen, in der Mitte Musik, Ambiente und Effekte mit Lautstärken, rechts die Szenen, die damit starten. „Abspielen“ zum Probehören.
+- Am Tisch steht links in der Leiste Abspielen/Pause und der Name der Musik-Szene. Der Name klappt nach oben auf: andere Musik-Szene, nächstes Stück, Lautstärken, Effekte.
+- Es wird nie von selbst laut: Musik beginnt erst mit „Abspielen“. Läuft sie, wechselt sie beim Szenenwechsel mit Überblendung (3 Sekunden). Ist sie aus, wird die Musik der Szene nur ausgewählt.
+- Eine Szene ohne Musik lässt die laufende weiterspielen.
+- Außerhalb von „Am Tisch“ erscheint die Steuerung nur, solange Musik läuft.
 
 ### Nachbereiten
 

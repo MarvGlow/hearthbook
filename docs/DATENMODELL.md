@@ -437,3 +437,26 @@ interface BoardFilter { types: string[]; tags: string[]; linkedTo?: Id }
 - **Beziehungen** stehen in beiden Einträgen unter „Verknüpft mit“; das Netz selbst zählt für „Erwähnt in“.
 - **Entfernen:** Nimmt man einen Eintrag aus dem Netz oder löscht ihn endgültig, verschwinden seine Beziehungen. Archivierte Einträge bleiben im Netz und sind gekennzeichnet.
 - **Spieler-Paket:** Das Netz kommt nur auf Wunsch mit, nur mit den gewählten Einträgen und den Beziehungen zwischen ihnen. Gespeicherte Ansichten bleiben beim Meister, weil schon ihr Name etwas verraten kann. Bei einem späteren Paket bleiben Positionen, eigene Beziehungen und Ansichten des Spielers; Beziehungen des Meisters (gleiche ID) bekommen den neuen Stand.
+
+## Ergänzungen in Stufe 9
+
+Neue Felder; die Formatversion bleibt 2, weil ältere Dateien ohne diese Felder unverändert gültig sind.
+
+```ts
+interface MusicScene {
+  id: Id;
+  name: string;
+  tracks: MusicTrack[];                // Musikstück oder Playlist, danach wieder von vorn
+  volume: number;                      // Lautstärke der Playlist, 0–1
+  layers: MixedSound[];                // Ambiente-Schichten, laufen in Schleife
+  effects: MixedSound[];               // Effekt-Knöpfe, spielen einmal
+  createdAt: string; updatedAt: string;
+}
+interface MusicTrack { id: Id; name: string; file: MediaRef }   // file.kind ist "audio"
+interface MixedSound extends MusicTrack { volume: number }      // 0–1
+```
+
+- `Campaign.music?` – die Musik-Szenen der Kampagne. `Scene.musicSceneId?` – Musik, die mit der Szene startet; fehlt sie, läuft die Musik weiter.
+- **Dateien** bleiben im Kampagnenordner (D5). Liegt eine Datei außerhalb, bietet die App an, sie nach `medien/musik/` zu kopieren. Beim Löschen bleiben die Dateien. Ohne Kampagnenordner gibt es keine Musik.
+- **Lautstärken am Tisch** gelten nur, solange die Kampagne offen ist. Gespeichert werden Lautstärken beim Vorbereiten. Die Gesamtlautstärke gehört zum Gerät (`settings` unter `musicVolume`), nicht in Dateien.
+- **Pakete:** Musikdateien kommen nie mit (D7), im normalen Paket nur die Musik-Szenen als Daten. Spieler-Pakete enthalten keine Musik-Szenen.

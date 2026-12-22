@@ -9,8 +9,8 @@ export type Phase = (typeof PHASES)[number];
 
 export type SidebarTab = 'world' | 'archive' | 'library';
 
-/** Left side in "Vorbereiten": the world (entries), the session plan, the maps or the relation board. */
-export type PrepareView = 'world' | 'session' | 'maps' | 'board';
+/** Left side in "Vorbereiten": the world (entries), the session plan, the maps, the relation board or the music. */
+export type PrepareView = 'world' | 'session' | 'maps' | 'board' | 'music';
 
 /** Player mode (SP7): the views of the navigation at the bottom. */
 export const PLAYER_TABS = ['character', 'journal', 'people', 'board', 'maps', 'dice'] as const;
@@ -70,6 +70,10 @@ interface UiState {
   mapMaximized: boolean;
   setMapMaximized: (maximized: boolean) => void;
 
+  /** Music scene shown in "Vorbereiten" (stage 9); what is playing is in features/music/musicStore. */
+  musicSceneId: Id | null;
+  openMusicScene: (id: Id | null) => void;
+
   /** Combatant selected in the combat tracker (K3). */
   combatantId: Id | null;
   setCombatantId: (id: Id | null) => void;
@@ -125,6 +129,7 @@ const campaignReset = {
   boardLinks: false,
   boardFocusId: null,
   tableBoardOpen: false,
+  musicSceneId: null,
   combatantId: null,
   rolls: [],
   entryId: null,
@@ -182,6 +187,9 @@ export const useUi = create<UiState>()((set, get) => ({
   setTableBoardOpen: (tableBoardOpen) => set({ tableBoardOpen, tableMapId: null, mapMaximized: false }),
   mapMaximized: false,
   setMapMaximized: (mapMaximized) => set({ mapMaximized }),
+
+  musicSceneId: null,
+  openMusicScene: (musicSceneId) => set({ musicSceneId, phase: 'prepare', prepareView: 'music', peekId: null, mapMaximized: false }),
 
   combatantId: null,
   setCombatantId: (combatantId) => set({ combatantId }),

@@ -158,7 +158,7 @@ Umfang: BN1–BN10. Stand: gebaut, Test am Gerät durch den Nutzer steht aus. Ei
 
 ## Stufe 9 – Musik
 
-Umfang: MU1–MU3, P5. Musik-Szenen mit Ambiente-Schichten und Effekten aus dem Kampagnenordner (nur Windows), Überblendung, Steuerung in der Leiste am Tisch.
+Umfang: MU1–MU3, P5. Stand: gebaut, Test am Gerät durch den Nutzer steht aus. Musik-Szenen mit Ambiente-Schichten und Effekten aus dem Kampagnenordner (nur Windows), Überblendung, Steuerung in der Leiste am Tisch.
 
 **Abnahme**
 - [ ] Beim Szenenwechsel wechselt die Musik mit Überblendung.

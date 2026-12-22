@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   canApplyAdvantage,
@@ -36,8 +36,9 @@ function prefersReducedMotion(): boolean {
  * if the profile defines them, advantage/disadvantage and a dice pool.
  * `inline`: inside a panel instead of fixed at the bottom (player mode, SP6).
  * `generators`: button for loot, people and random tables (game master, ZG5).
+ * `lead`: what stands before the dice in the same row (music, MU3).
  */
-export function DiceBar({ inline = false, generators = false }: { inline?: boolean; generators?: boolean } = {}) {
+export function DiceBar({ inline = false, generators = false, lead }: { inline?: boolean; generators?: boolean; lead?: ReactNode } = {}) {
   const { t, i18n } = useTranslation();
   const { profile } = useCampaign();
   const rolls = useUi((s) => s.rolls);
@@ -112,6 +113,7 @@ export function DiceBar({ inline = false, generators = false }: { inline?: boole
 
   return (
     <section className={inline ? 'dice-bar dice-bar--inline' : 'dice-bar panel'} aria-label={t('dice.bar')}>
+      {lead}
       <div className="row dice-bar__quick" role="group" aria-label={t('dice.quick')}>
         {quick.map((die) => (
           <button key={die} type="button" className="button" onClick={() => rollFormula(die)}>

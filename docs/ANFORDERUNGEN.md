@@ -95,7 +95,7 @@ Jede Anforderung hat eine ID, eine Priorität und die Ausbaustufe, in der sie ge
 | P2 | Szenen innerhalb einer Sitzung anlegen, sortieren, umbenennen | Muss | 2 |
 | P3 | Plan pro Szene (Stichpunkte, Text mit @-Verknüpfungen) | Muss | 2 |
 | P4 | Einträge an Szenen anpinnen und lösen | Muss | 2 |
-| P5 | Musik-Szene pro Szene zuordnen | Später | 9 |
+| P5 | Musik-Szene pro Szene zuordnen | Muss | 9 |
 
 ## 8. Am Tisch
 
