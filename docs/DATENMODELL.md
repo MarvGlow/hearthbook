@@ -460,3 +460,37 @@ interface MixedSound extends MusicTrack { volume: number }      // 0–1
 - **Dateien** bleiben im Kampagnenordner (D5). Liegt eine Datei außerhalb, bietet die App an, sie nach `medien/musik/` zu kopieren. Beim Löschen bleiben die Dateien. Ohne Kampagnenordner gibt es keine Musik.
 - **Lautstärken am Tisch** gelten nur, solange die Kampagne offen ist. Gespeichert werden Lautstärken beim Vorbereiten. Die Gesamtlautstärke gehört zum Gerät (`settings` unter `musicVolume`), nicht in Dateien.
 - **Pakete:** Musikdateien kommen nie mit (D7), im normalen Paket nur die Musik-Szenen als Daten. Spieler-Pakete enthalten keine Musik-Szenen.
+
+## Ergänzungen in Stufe 10
+
+Neue Felder; die Formatversion bleibt 2, weil ältere Dateien ohne diese Felder unverändert gültig sind.
+
+```ts
+interface CampaignCalendar {
+  kind: 'months' | 'gregorian' | 'journeys';
+  startYear: number;                   // Vorschlag für das erste Datum
+  yearSuffix?: string;                 // z. B. "n. d. Flut"
+  months: { id: Id; name: string; days: number }[];
+  weekdays: string[];                  // leer: keine Wochentage
+  firstWeekday: number;                // Wochentag des ersten Tages von startYear
+  useYears: boolean; useSeasons: boolean;           // nur "journeys"
+  seasons: { id: Id; name: string }[];
+  phases: { id: Id; name: string }[];  // Teile einer Reise, der Reihe nach
+}
+type GameDate =
+  | { kind: 'months'; year: number; month: Id; day: number }
+  | { kind: 'gregorian'; year: number; month: number; day: number }
+  | { kind: 'journeys'; year?: number; season?: Id; journey?: number; phase?: Id };
+interface TimelineEvent {
+  id: Id; title: string; text: RichText; date?: GameDate; planned: boolean;
+  createdAt: string; updatedAt: string;
+}
+```
+
+- `Campaign.calendar?` – fehlt es, gilt die Voreinstellung des Profils. `Campaign.events?` – eigene Ereignisse.
+- `Session.gameDate?` und `Session.gameDateEnd?` – Beginn und Ende in der Spielwelt; das Ende ist am Tisch „heute“ und fehlt, wenn es gleich dem Beginn ist. `Session.date` bleibt das echte Datum des Spielabends.
+- **Ohne eigenes Datum** beginnt eine Sitzung dort, wo die vorige endete. Das wird berechnet, nicht gespeichert. Steht nur Text in `Recap.timeText`, wird nichts geraten, auch nicht für die Sitzungen danach; die Zeitleiste zeigt dann den Text.
+- **IDs:** Daten verweisen auf Monate, Jahreszeiten und Phasen über IDs, Umbenennen und Umordnen ändert kein Datum. Was in einem Datum vorkommt, lässt sich nicht entfernen. Wird ein Monat kürzer, rücken spätere Tage auf seinen letzten.
+- **Art wechseln:** Die Einstellungen aller Arten und vorhandene Daten bleiben gespeichert. Daten einer anderen Art gelten solange als „ohne Datum“.
+- **Zeitleiste** wird nicht gespeichert, sondern aus Sitzungen, übernommenen Live-Notizen und Ereignissen gebildet. Ereignisse zählen für „Erwähnt in“; nach dem Löschen eines Eintrags bleibt sein Name als Text.
+- **Spieler-Pakete** enthalten weder Ereignisse noch Zeitrechnung.
