@@ -72,7 +72,8 @@
   z-index: 10;
   transform: translateX(-50%);
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   gap: var(--space-2);
   width: min(100%, calc(var(--player-width) + 2 * var(--gap-panel)));
   padding: var(--space-2) var(--gap-panel);
@@ -82,6 +83,7 @@
 }
 
 .player__nav-button {
+  padding: 0 var(--space-1);
   min-height: 52px;
   font-weight: 600;
 }

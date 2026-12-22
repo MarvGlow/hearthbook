@@ -65,6 +65,8 @@ export async function buildPackage(
   campaignId: Id,
   shrink: ImageShrinker = shrinkImage,
   kind: PackageManifest['kind'] = 'campaign',
+  /** Pictures made only for this package, by path (maps for players). */
+  made: ReadonlyMap<string, Blob> = new Map(),
 ): Promise<PackageResult> {
   const manifest: PackageManifest = {
     format: FILE_FORMATS.package,
@@ -81,7 +83,8 @@ export async function buildPackage(
   const missing: string[] = [];
   const media: MediaRef[] = file.media.filter((m) => m.kind !== 'audio');
   for (const ref of media) {
-    const loaded = await loadMedia(campaignId, ref.path);
+    const own = made.get(ref.path);
+    const loaded = own ? { status: 'ok' as const, blob: own } : await loadMedia(campaignId, ref.path);
     if (loaded.status !== 'ok') {
       missing.push(ref.path);
       continue;

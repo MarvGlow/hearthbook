@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { playerImageLayers } from '../../core/maps/maps';
 import type { Id } from '../../core/model/types';
 import { typeLabel } from '../../core/profiles/registry';
 import { Dialog } from '../../core/ui/Dialog';
@@ -27,6 +28,7 @@ function PlayerPackageForm({ onClose }: { onClose: () => void }) {
   const { t, i18n } = useTranslation();
   const { campaign, profile, entries } = useCampaign();
   const [chosen, setChosen] = useState<Set<Id>>(new Set());
+  const [chosenMaps, setChosenMaps] = useState<Set<Id>>(new Set());
   const [filter, setFilter] = useState('');
   const [busy, setBusy] = useState(false);
 
@@ -53,15 +55,18 @@ function PlayerPackageForm({ onClose }: { onClose: () => void }) {
       return next;
     });
 
+  const maps = campaign.maps ?? [];
+  const total = chosen.size + chosenMaps.size;
+
   async function submit() {
-    if (chosen.size === 0 || busy) return;
+    if (total === 0 || busy) return;
     setBusy(true);
     try {
-      const missing = await exportPlayerPackage(campaign.id, [...chosen]);
+      const missing = await exportPlayerPackage(campaign.id, [...chosen], [...chosenMaps]);
       toast(
         missing.length
-          ? t('playerPackage.doneMissing', { count: chosen.size, paths: missing.join(', ') })
-          : t('playerPackage.done', { count: chosen.size }),
+          ? t('playerPackage.doneMissing', { count: total, paths: missing.join(', ') })
+          : t('playerPackage.done', { count: total }),
       );
       onClose();
     } catch (error) {
@@ -106,13 +111,41 @@ function PlayerPackageForm({ onClose }: { onClose: () => void }) {
             </fieldset>
           );
         })}
+        {maps.length > 0 && (
+          <fieldset className="package-pick__group">
+            <legend className="label">{t('playerPackage.maps')}</legend>
+            {maps.map((map) => {
+              const usable = playerImageLayers(map).length > 0;
+              return (
+                <label key={map.id} className="choice">
+                  <input
+                    type="checkbox"
+                    disabled={!usable}
+                    checked={chosenMaps.has(map.id)}
+                    onChange={(event) => {
+                      const next = new Set(chosenMaps);
+                      if (event.target.checked) next.add(map.id);
+                      else next.delete(map.id);
+                      setChosenMaps(next);
+                    }}
+                  />
+                  <span>
+                    {map.name}
+                    {!usable && <span className="muted small"> · {t('playerPackage.mapNoLayer')}</span>}
+                  </span>
+                </label>
+              );
+            })}
+            <p className="muted small">{t('playerPackage.mapsHint')}</p>
+          </fieldset>
+        )}
       </div>
       <div className="dialog__actions">
-        <span className="muted small package-pick__count">{t('playerPackage.chosen', { count: chosen.size })}</span>
+        <span className="muted small package-pick__count">{t('playerPackage.chosen', { count: total })}</span>
         <button type="button" className="button" onClick={onClose}>
           {t('common.cancel')}
         </button>
-        <button type="submit" className="button button--primary" disabled={chosen.size === 0 || busy}>
+        <button type="submit" className="button button--primary" disabled={total === 0 || busy}>
           {t('playerPackage.export')}
         </button>
       </div>

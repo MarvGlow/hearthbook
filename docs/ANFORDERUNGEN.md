@@ -190,6 +190,7 @@ Jede Anforderung hat eine ID, eine Priorität und die Ausbaustufe, in der sie ge
 | KA4 | Ebenen (ein-/ausblendbar), z. B. Meister- und Spielerfassung derselben Karte | Muss | 7 |
 | KA5 | Nebel: Bereiche auf- und zudecken | Muss | 7 |
 | KA6 | Zoom und Verschieben mit Maus, Touch und Stift | Muss | 7 |
+| KA7 | Karten einer Szene zuordnen, damit sie am Tisch mit einem Klick offen sind | Soll | 7 |
 
 ## 16. Beziehungsnetz
 

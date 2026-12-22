@@ -4,6 +4,7 @@ import type { Id } from '../../core/model/types';
 import { getProfile } from '../../core/profiles/registry';
 import { markBackedUp } from '../campaigns/campaignRepo';
 import { fromRecord } from '../entries/entryRepo';
+import { playerMapPath, renderPlayerMap } from '../maps/mapImages';
 import { getCampaignFolder } from '../media/mediaRepo';
 import { buildCampaignFile, parseCampaignFile, serialize, type CampaignFile, type FileProblem } from './campaignFile';
 import { buildCharacterCard, parseCharacterCard, type CharacterCardFile } from './characterCard';
@@ -58,17 +59,33 @@ export async function exportPackage(campaignId: Id): Promise<string[]> {
   return missing;
 }
 
-/** X5: exports a player package with the chosen entries as a download. Returns paths of images that could not be found. */
-export async function exportPlayerPackage(campaignId: Id, chosenIds: readonly Id[]): Promise<string[]> {
+/** X5: exports a player package with the chosen entries and maps as a download. Returns paths of images that could not be found. */
+export async function exportPlayerPackage(
+  campaignId: Id,
+  chosenIds: readonly Id[],
+  mapIds: readonly Id[] = [],
+): Promise<string[]> {
   const folder = await getCampaignFolder(campaignId);
   if (folder && (await permissionOf(folder)) === 'prompt') await requestAccess(folder);
-  const file = await buildPlayerPackageFile(campaignId, chosenIds);
-  const { zip, missing } = await buildPackage(file, campaignId, undefined, 'player');
+  // Maps become flat pictures first; one whose image is missing stays out of the package.
+  const pictures = new Map<string, Blob>();
+  const rendered: Id[] = [];
+  const missingMaps: string[] = [];
+  for (const map of (await db.campaigns.get(campaignId))?.maps ?? []) {
+    if (!mapIds.includes(map.id)) continue;
+    const result = await renderPlayerMap(campaignId, map);
+    if ('blob' in result) {
+      pictures.set(playerMapPath(map.id), result.blob);
+      rendered.push(map.id);
+    } else missingMaps.push(...result.missing);
+  }
+  const file = await buildPlayerPackageFile(campaignId, chosenIds, rendered);
+  const { zip, missing } = await buildPackage(file, campaignId, undefined, 'player', pictures);
   downloadBlob(
     new Blob([zip as BlobPart], { type: 'application/zip' }),
     `${downloadName(file.campaign.name)}-spieler.hearthpack`,
   );
-  return missing;
+  return [...missing, ...missingMaps];
 }
 
 /** X6, player side: saves the character card into the campaign folder (Windows) or downloads it. */

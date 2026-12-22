@@ -1,6 +1,7 @@
 import { db } from '../../core/db/database';
 import type { EntryRecord } from '../../core/db/types';
 import { emptyBlocks } from '../../core/model/blocks';
+import { unlinkPins } from '../../core/maps/maps';
 import { newId, nowIso } from '../../core/model/ids';
 import type { Entry, Id, PlayerCharacterMeta } from '../../core/model/types';
 import { emptyRichText, extractLinks, toRichText, unlink } from '../../core/links/richText';
@@ -151,14 +152,16 @@ export async function backlinks(id: Id): Promise<EntryRecord[]> {
 
 /**
  * E6: deletes an entry for good. Links to it become plain text with its last name
- * (docs/DATENMODELL.md, "Löschen").
+ * (docs/DATENMODELL.md, "Löschen"); pins on maps keep the name as well.
  */
 export async function deleteEntry(id: Id): Promise<void> {
   await saving(() =>
-    db.transaction('rw', db.entries, async () => {
+    db.transaction('rw', db.entries, db.campaigns, async () => {
       const record = await db.entries.get(id);
       if (!record) return;
       const name = record.name;
+      const campaign = await db.campaigns.get(record.campaignId);
+      if (campaign?.maps) await db.campaigns.update(campaign.id, { maps: unlinkPins(campaign.maps, id, name) });
       const linking = await db.entries.where('linkIds').equals(id).toArray();
       for (const other of linking) {
         const next: EntryRecord = {

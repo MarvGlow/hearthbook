@@ -383,3 +383,33 @@ interface TableItemHint { name?: string; summary?: string; values?: Record<strin
 - Kampagnendatei: `libraryTables?` enthält die Bibliothekstabellen, auf die Tabellen der Kampagne verweisen. Bibliotheksdatei: `tables?`. Beim Import gewinnt die neuere Fassung.
 - Ergebnisse werden nur zu **neuen** Einträgen oder zu einer Zeile in `Recap.rewards`. Gewürfelte Ergebnisse stehen im Würfelverlauf der laufenden Sitzung (`RollResult.resultText`), nicht in Dateien.
 - Spieler-Pakete enthalten keine Zufallstabellen.
+
+## Ergänzungen in Stufe 7
+
+Neue Felder; die Formatversion bleibt 2, weil ältere Dateien ohne diese Felder unverändert gültig sind.
+
+```ts
+interface CampaignMap {
+  id: Id;
+  name: string;
+  width: number; height: number;       // Größe des ersten Bildes, bestimmt das Seitenverhältnis
+  layers: MapLayer[];                  // von unten nach oben
+  pins: MapPin[];
+  fog?: { covered: boolean; strokes: FogStroke[] };   // fehlt: nichts ist zugedeckt
+  parentId?: Id;                       // Karte, aus der diese ausgeschnitten wurde
+  source?: { file: string; page: number };            // PDF-Seite, aus der sie entstand
+  createdAt: string; updatedAt: string;
+}
+interface MapLayer { id: Id; name: string; image?: MediaRef; visible: boolean; forPlayers: boolean }
+interface MapPin { id: Id; x: number; y: number; layerId: Id; entryId?: Id; label?: string }
+type FogStroke =
+  | { kind: 'rect'; cover: boolean; x: number; y: number; w: number; h: number }
+  | { kind: 'brush'; cover: boolean; radius: number; points: number[] };
+```
+
+- `Campaign.maps?` – die Karten der Kampagne. `Scene.mapIds?` – Karten, die am Tisch griffbereit sind.
+- **Positionen** sind Anteile von Breite und Höhe (0–1), der Pinselradius ein Anteil der Breite. So stimmen sie auch, wenn ein Paket das Bild verkleinert.
+- **Nebel:** Striche gelten der Reihe nach, der neueste gewinnt. „Alles zudecken/aufdecken“ ersetzt alle Striche.
+- **Bilder:** PDF-Seiten (längere Seite 4096 px) und Ausschnitte werden als eigene Dateien unter `medien/karten/` gespeichert, ohne Ordnerzugriff im App-Speicher. Die PDF selbst wird nicht kopiert. Beim Löschen einer Karte bleiben die Bilddateien.
+- **Verknüpfungen:** Pins speichern IDs und zählen für „Erwähnt in“. Nach dem Löschen eines Eintrags behält der Pin den letzten Namen als Beschriftung.
+- **Spieler-Paket:** Eine Karte kommt als **ein** Bild mit (nur Ebenen „Für Spieler“, zugedeckte Bereiche übermalt), dazu die sichtbaren Pins dieser Ebenen. Pins zu nicht gewählten Einträgen behalten nur den Namen. Die Karten-ID bleibt gleich, damit ein späteres Paket die Karte ersetzt.

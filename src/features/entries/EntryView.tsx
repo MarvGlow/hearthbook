@@ -23,7 +23,7 @@ import { archiveEntry, deleteEntry, renameEntry, restoreEntry, updateEntry } fro
 import { LinkText } from './LinkText';
 import { LinkTextField } from './LinkTextField';
 import { TagEditor } from './TagEditor';
-import { useBacklinks } from './useBacklinks';
+import { useBacklinks, useMapMentions } from './useBacklinks';
 import './entries.css';
 
 export function EntryView({ entry }: { entry: KnownEntry }) {
@@ -261,7 +261,9 @@ function EntryFull({ entry }: { entry: KnownEntry }) {
   const template = getTemplate(profile, entry.type);
   const conditions = profile?.lists.conditions ?? [];
   const [archiving, setArchiving] = useState(false);
-  const usage = useBacklinks(entry.id);
+  const mentioning = useBacklinks(entry.id);
+  const onMaps = useMapMentions(entry.id);
+  const usage = [...mentioning.map((e) => e.name), ...onMaps.map((m) => t('maps.mention', { name: m.name }))];
   const isLibrary = entry.container === 'library';
   const system = profile?.name ?? campaign.profileId;
 
@@ -435,7 +437,7 @@ function EntryFull({ entry }: { entry: KnownEntry }) {
         title={t('entries.archiveTitle')}
         message={
           usage.length > 0
-            ? t('entries.archiveUsed', { name: entry.name, places: usage.map((u) => u.name).join(', ') })
+            ? t('entries.archiveUsed', { name: entry.name, places: usage.join(', ') })
             : t('entries.archiveUnused', { name: entry.name })
         }
         confirmLabel={t('entries.archiveEntry')}

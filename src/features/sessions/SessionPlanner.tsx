@@ -9,6 +9,7 @@ import { DraftInput } from '../entries/blocks/DraftInput';
 import { EntryCard } from '../entries/EntryCard';
 import { LinkText } from '../entries/LinkText';
 import { LinkTextField } from '../entries/LinkTextField';
+import { SceneMapsField } from '../maps/TableMaps';
 import { SceneHelpers } from '../helpers/registry';
 import { EntryPicker } from './EntryPicker';
 import {
@@ -265,6 +266,7 @@ function ScenePlan({ session, scene }: { session: SessionRecord; scene: Scene })
           onPick={(id) => void pinEntry(session.id, scene.id, id)}
         />
       </div>
+      <SceneMapsField session={session} scene={scene} />
       <div>
         <button type="button" className="button button--small button--ghost" onClick={() => setDeleting(true)}>
           {t('sessions.deleteScene')}
