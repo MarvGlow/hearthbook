@@ -1,7 +1,7 @@
 {
   "id": "wilderfeast",
   "name": "Wilderfeast",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "formatVersion": 1,
   "license": {
     "text": {
@@ -493,6 +493,16 @@
     "quick": ["W6", "W8", "W20"],
     "formulaSyntax": "standard",
     "pool": {"poolDie": "W6", "actionDice": ["W8", "W20"], "successOn": 5, "replacing": ["W20"]}
+  },
+  "calendar": {
+    "kind": "journeys",
+    "startYear": 1,
+    "phases": [
+      {"key": "path", "name": {"de": "Pfad", "en": "Trail"}},
+      {"key": "hunt", "name": {"de": "Jagd", "en": "Hunt"}},
+      {"key": "feast", "name": {"de": "Festmahl", "en": "Feast"}},
+      {"key": "downtime", "name": {"de": "Auszeit", "en": "Downtime"}}
+    ]
   },
   "ruleLinks": [],
   "helpers": ["feast-wilderfeast"],

@@ -13,6 +13,8 @@ import { emptyRecap } from '../sessions/sessionRepo';
 import { ensureLibrary, libraryIdFor } from '../library/libraryRepo';
 import { normalizeBoard, remapBoard } from '../../core/board/board';
 import { mapMedia, normalizeMaps, remapMaps } from '../../core/maps/maps';
+import { isGameDate, normalizeCalendar } from '../../core/calendar/calendar';
+import { normalizeEvents, remapEvents } from '../../core/timeline/timeline';
 import { musicMedia, normalizeMusic } from '../../core/music/music';
 import { referencedTables, withReferenced } from '../../core/tables/tables';
 import { mergeLibraryTables, normalizeTables } from '../generators/tableRepo';
@@ -154,8 +156,11 @@ function normalizeEntry(entry: Entry): Entry {
 
 function normalizeSession(session: Session): Session {
   const now = nowIso();
+  const { gameDate, gameDateEnd, ...rest } = session;
   return {
-    ...session,
+    ...rest,
+    ...(isGameDate(gameDate) ? { gameDate } : {}),
+    ...(isGameDate(gameDateEnd) ? { gameDateEnd } : {}),
     scenes: (session.scenes ?? []).map((scene) => ({
       ...scene,
       title: scene.title ?? '',
@@ -248,6 +253,7 @@ export async function importCampaignFile(file: CampaignFile, mode: ImportMode = 
       ...campaign,
       ...(campaign.maps ? { maps: remapMaps(normalizeMaps(campaign.maps), remapped.map) } : {}),
       ...(campaign.board ? { board: remapBoard(normalizeBoard(campaign.board), remapped.map) } : {}),
+      ...(campaign.events ? { events: remapEvents(normalizeEvents(campaign.events), remapped.map) } : {}),
       openThreads: (campaign.openThreads ?? []).map((th) =>
         th.createdInSession ? { ...th, createdInSession: sessionId(th.createdInSession) } : th,
       ),
@@ -275,6 +281,8 @@ export async function importCampaignFile(file: CampaignFile, mode: ImportMode = 
         ...(campaign.maps ? { maps: normalizeMaps(campaign.maps) } : {}),
         ...(campaign.board ? { board: normalizeBoard(campaign.board) } : {}),
         ...(campaign.music ? { music: normalizeMusic(campaign.music) } : {}),
+        ...(campaign.calendar ? { calendar: normalizeCalendar(campaign.calendar) } : {}),
+        ...(campaign.events ? { events: normalizeEvents(campaign.events) } : {}),
         ...(campaign.tables ? { tables: normalizeTables(campaign.tables) } : {}),
         openThreads: campaign.openThreads ?? [],
         settings: campaign.settings ?? { libraryIds: [] },

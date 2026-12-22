@@ -108,6 +108,11 @@ interface PoolDiceDef { poolDie: string; actionDice: string[]; successOn: number
 - **Herkunft der Inhalte (ZG4):** Namen, Personen, Kleinkram, Wertsachen und Geldmengen sind erfunden. Magische Gegenstände bei D&D: nur Namen und Seltenheit aus dem SRD (CC-BY-4.0). PF2e: Namen, Stufen und Preise von Gegenständen (ORC), deutsche Namen selbst übersetzt. Cthulhu und Wilderfeast: vollständig erfunden.
 - `validateProfile` prüft, dass Generatoren und Tabellen nur auf vorhandene Tabellen und Gegenstandswerte verweisen.
 
+### Ergänzungen in Stufe 10
+
+- **`calendar`** (Z2): Voreinstellung der Zeitrechnung mit `kind` (`months`, `gregorian`, `journeys`), `startYear` und bei Reisen `phases`. Fehlt es, gilt `months` ohne Monate; die Kampagne richtet sie selbst ein. Sobald eine Kampagne ihre Zeitrechnung ändert, gilt nur noch die eigene.
+- Cthulhu: `gregorian` ab 1925. Wilderfeast: `journeys` mit Pfad, Jagd, Festmahl und Auszeit (nur Namen). Die vier Jahreszeiten kommen aus der App, nicht aus dem Profil.
+
 ## Beispiel: D&D 5e (2024) – gekürzt
 
 Begriffe in der deutschen Fassung; Werte und Regeln für mitgelieferte Inhalte aus dem **SRD 5.2** (CC-BY-4.0).

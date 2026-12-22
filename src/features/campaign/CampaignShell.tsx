@@ -18,6 +18,7 @@ import { BoardMain } from '../board/BoardPlaces';
 import { MapsSidebar, MapsView } from '../maps/MapsView';
 import { MusicControl, MusicDock } from '../music/MusicControl';
 import { MusicSidebar, MusicView } from '../music/MusicView';
+import { TimelineSidebar, TimelineView } from '../timeline/TimelineView';
 import { useMusicSync } from '../music/useMusicSync';
 import { RecapView } from '../recap/RecapView';
 import { EntryDrawer } from '../sessions/EntryDrawer';
@@ -128,12 +129,16 @@ export function CampaignShell({ onOpenSettings }: Props) {
               <button type="button" className="button button--small" aria-pressed={prepareView === 'music'} onClick={() => setPrepareView('music')}>
                 {t('music.title')}
               </button>
+              <button type="button" className="button button--small" aria-pressed={prepareView === 'timeline'} onClick={() => setPrepareView('timeline')}>
+                {t('timeline.title')}
+              </button>
             </div>
             {prepareView === 'world' && <EntryList />}
             {prepareView === 'session' && <SessionSidebar />}
             {prepareView === 'maps' && <MapsSidebar />}
             {prepareView === 'board' && <BoardEntries />}
             {prepareView === 'music' && <MusicSidebar />}
+            {prepareView === 'timeline' && <TimelineSidebar />}
           </nav>
           {prepareView === 'maps' ? (
             <MapsView />
@@ -141,6 +146,8 @@ export function CampaignShell({ onOpenSettings }: Props) {
             <BoardMain />
           ) : prepareView === 'music' ? (
             <MusicView />
+          ) : prepareView === 'timeline' ? (
+            <TimelineView />
           ) : (
             <>
               <main className="shell__content panel" aria-label={t('layout.content')}>

@@ -2,15 +2,15 @@ import { create } from 'zustand';
 import type { RollResult } from '../dice/dice';
 import { DICE_HISTORY_LIMIT } from '../dice/dice';
 import { emptyFilter } from '../board/board';
-import type { BoardFilter, BoardView, DetailLevel, Id } from '../model/types';
+import type { BoardFilter, BoardView, DetailLevel, GameDate, Id } from '../model/types';
 
 export const PHASES = ['prepare', 'table', 'recap'] as const;
 export type Phase = (typeof PHASES)[number];
 
 export type SidebarTab = 'world' | 'archive' | 'library';
 
-/** Left side in "Vorbereiten": the world (entries), the session plan, the maps, the relation board or the music. */
-export type PrepareView = 'world' | 'session' | 'maps' | 'board' | 'music';
+/** Left side in "Vorbereiten": the world (entries), the session plan, the maps, the relation board, the music or the timeline. */
+export type PrepareView = 'world' | 'session' | 'maps' | 'board' | 'music' | 'timeline';
 
 /** Player mode (SP7): the views of the navigation at the bottom. */
 export const PLAYER_TABS = ['character', 'journal', 'people', 'board', 'maps', 'dice'] as const;
@@ -74,6 +74,18 @@ interface UiState {
   musicSceneId: Id | null;
   openMusicScene: (id: Id | null) => void;
 
+  /** Timeline (stage 10): as a list or as a month, and the entry it is filtered by. */
+  timelineMonth: boolean;
+  setTimelineMonth: (month: boolean) => void;
+  timelineEntryId: Id | null;
+  setTimelineEntry: (id: Id | null) => void;
+  /** Event being edited; opening one shows the timeline. */
+  eventId: Id | null;
+  openEvent: (id: Id | null) => void;
+  /** Day chosen in the month view. */
+  timelineDay: GameDate | null;
+  setTimelineDay: (day: GameDate | null) => void;
+
   /** Combatant selected in the combat tracker (K3). */
   combatantId: Id | null;
   setCombatantId: (id: Id | null) => void;
@@ -130,6 +142,10 @@ const campaignReset = {
   boardFocusId: null,
   tableBoardOpen: false,
   musicSceneId: null,
+  timelineMonth: false,
+  timelineEntryId: null,
+  eventId: null,
+  timelineDay: null,
   combatantId: null,
   rolls: [],
   entryId: null,
@@ -190,6 +206,15 @@ export const useUi = create<UiState>()((set, get) => ({
 
   musicSceneId: null,
   openMusicScene: (musicSceneId) => set({ musicSceneId, phase: 'prepare', prepareView: 'music', peekId: null, mapMaximized: false }),
+
+  timelineMonth: false,
+  setTimelineMonth: (timelineMonth) => set({ timelineMonth, timelineDay: null }),
+  timelineEntryId: null,
+  setTimelineEntry: (timelineEntryId) => set({ timelineEntryId }),
+  eventId: null,
+  openEvent: (eventId) => set({ eventId, ...(eventId ? { phase: 'prepare', prepareView: 'timeline', peekId: null, mapMaximized: false } : {}) }),
+  timelineDay: null,
+  setTimelineDay: (timelineDay) => set({ timelineDay, eventId: null }),
 
   combatantId: null,
   setCombatantId: (combatantId) => set({ combatantId }),

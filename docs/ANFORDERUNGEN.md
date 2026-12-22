@@ -141,7 +141,7 @@ Jede Anforderung hat eine ID, eine Priorität und die Ausbaustufe, in der sie ge
 | N3 | Übernehmen schreibt einen Verlaufseintrag (Sitzung, Text) in den Eintrag; optional Status setzen (z. B. „geflohen“, „bei Brom“) | Muss | 2 |
 | N4 | Ereignisse & Kämpfe: gespielte Szenen, Kampfzusammenfassungen, Protokoll aufklappbar | Muss | 2–3 |
 | N5 | Offene Fäden & Hinweise (abhakbar, über Sitzungen hinweg) | Muss | 2 |
-| N6 | Belohnung & Zeit (EP, Beute, Spielzeit/Kalenderdatum als Text) | Muss | 2 |
+| N6 | Belohnung & Zeit (EP, Beute, Spielzeit als Text; ab Stufe 10 zusätzlich als Datum, siehe Z6) | Muss | 2 |
 | N7 | Aufgaben für die nächste Sitzung | Muss | 2 |
 
 ## 12. Spielermodus
@@ -220,4 +220,8 @@ Jede Anforderung hat eine ID, eine Priorität und die Ausbaustufe, in der sie ge
 | ID | Anforderung | Prio | Stufe |
 |---|---|---|---|
 | Z1 | Zeitleiste der Ereignisse (aus Sitzungen und übernommenen Änderungen) | Muss | 10 |
-| Z2 | Kampagnenkalender mit eigenen Monatsnamen | Soll | 10 |
+| Z2 | Zeitrechnung je Kampagne, voreingestellt vom Profil: eigene Monate (Namen, Längen, Wochentage, Jahreszählung, Vorlagen), echter Kalender oder Reisen mit Phasen, Jahreszeiten und Jahren | Soll | 10 |
+| Z3 | Eigene Ereignisse mit Titel, Text mit @-Verknüpfungen, optionalem Datum und „geplant“ | Soll | 10 |
+| Z4 | Zeitleiste nach einem Eintrag filtern (Person, Ort, Fraktion …) | Soll | 10 |
+| Z5 | Monatsansicht mit Sitzungen und Ereignissen an ihrem Tag (Zeitrechnungen mit Tagen) | Soll | 10 |
+| Z6 | Spieldatum am Tisch sehen und einen Tag bzw. eine Phase weiterstellen; beim Nachbereiten Beginn und Ende auswählen | Soll | 10 |

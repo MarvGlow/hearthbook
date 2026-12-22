@@ -64,6 +64,8 @@ Alles, was in der Planung festgelegt wurde. Gestrichenes bleibt gestrichen, bis 
 | A8 | Karten: Pins, Ebenen und Nebel – als Objekte auf einem Bild bzw. einer umgewandelten PDF-Seite |
 | A9 | **Beziehungsnetz** als eigene Stufe nach den Karten. **Ein Netz pro Kampagne** mit Filtern und gespeicherten Ansichten statt mehrerer Netze. Knoten sind immer Einträge (Gegebenheiten sind Hinweise oder Notizen, kein neuer Grundtyp); Beziehungen sind beschriftete Verknüpfungen über IDs. Am Tisch nur ansehen. Ins Spieler-Paket nur mit den ausgewählten Einträgen |
 | A10 | **Zufallstabellen & Generatoren** (Loot, NPC) als eigene Stufe 6 direkt nach den Profilen. Generatoren würfeln nur auf Tabellen, keine Regel-Engine. Mitgelieferte Inhalte nur mit passender Lizenz (SRD, ORC), sonst erfunden. Ergebnisse legen neue Einträge an und verändern nie bestehende |
+| A11 | **Zeitrechnung je Kampagne** in drei Arten: eigene Monate (Voreinstellung D&D, PF2e, Eigenes), echter Kalender (Cthulhu), Reisen und Jahreszeiten ohne Tagesdatum (Wilderfeast). Bei Wilderfeast stammen Reisen, die Phasen Pfad, Jagd, Festmahl und die Auszeit aus dem Schnellstarter; Jahreszeiten und Jahre sind unsere Ergänzung und abschaltbar |
+| A12 | Das **Spieldatum** gehört zur Sitzung (Beginn und Ende), „heute“ ist das Ende der laufenden Sitzung. Es steht am Tisch **über den Szenen** und nicht in der unteren Leiste, weil diese auf dem Surface sonst zweizeilig würde |
 
 ## Bewusst gestrichen
 
@@ -81,7 +83,7 @@ Alles, was in der Planung festgelegt wurde. Gestrichenes bleibt gestrichen, bis 
 - Profil-Editor in der App (Profile entstehen zunächst als Dateien mit Claude Code und Material des Nutzers).
 - Import der SRD-Inhalte als Startbibliothek.
 - Optionales Zeige-Modul für einen zweiten Bildschirm.
-- Erweiterte Kalender (eigene Monate, Mondphasen).
+- Mondphasen, Feiertage und Wetter im Kalender (eigene Monate gibt es seit Stufe 10).
 - Icons für Zustände, Effekte und Eigenschaften, damit man sie am Tisch schneller findet. Anregung: Zustands-Tracker von dnddeutsch.de (https://www.dnddeutsch.de/track/), dort:
   - Zustände als Kacheln mit Icon und Name zum An- und Ausschalten; Erschöpfung als Stufenreihe; dazu Umgebung (Licht) und Inspiration.
   - Darunter die Auswirkungen aller aktiven Zustände, gebündelt nach Bereichen (Würfe, Aktionen, Bewegung, Schaden und Resistenzen, Angriffe gegen dich, Sonstiges); Vorteil und Nachteil farbig und mit Icon.

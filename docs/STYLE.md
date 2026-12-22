@@ -70,7 +70,7 @@ Titel, Aktionen (Neue Kampagne, Paket importieren, Charakter-Karte importieren, 
 
 ### Vorbereiten
 
-- Links: Reiter **Welt** (neuer Eintrag, Filter, Liste nach Typ gruppiert) und **Sitzung planen** (Szenenliste) und **Karten** (Kartenliste, neue Karte) und **Netz** (Einträge hinzufügen) und **Musik** (Musik-Szenen).
+- Links: Reiter **Welt** (neuer Eintrag, Filter, Liste nach Typ gruppiert) und **Sitzung planen** (Szenenliste) und **Karten** (Kartenliste, neue Karte) und **Netz** (Einträge hinzufügen) und **Musik** (Musik-Szenen) und **Zeitleiste** (Liste oder Monat, neues Ereignis, Filter, Zeitrechnung).
 - Mitte: Eintrag mit Name (direkt umbenennbar), Typ, Kennzahl, Umschalter für die Detailstufe, Bild, Text, Bausteine, Meisternotiz, Verlauf, Archivieren.
 - Rechts: Verknüpft mit, Erwähnt in, systemspezifische Helfer (z. B. Begegnungsrechner bei Kreaturen).
 
@@ -105,6 +105,12 @@ Titel, Aktionen (Neue Kampagne, Paket importieren, Charakter-Karte importieren, 
 - Es wird nie von selbst laut: Musik beginnt erst mit „Abspielen“. Läuft sie, wechselt sie beim Szenenwechsel mit Überblendung (3 Sekunden). Ist sie aus, wird die Musik der Szene nur ausgewählt.
 - Eine Szene ohne Musik lässt die laufende weiterspielen.
 - Außerhalb von „Am Tisch“ erscheint die Steuerung nur, solange Musik läuft.
+
+### Zeitleiste
+
+- Liste von früher nach später. Sitzungen haben einen runden, gefüllten Punkt, eigene Ereignisse ein leeres Quadrat, Geplantes trägt das Wort „geplant“. Eine Sitzung öffnet ihre Nachbereitung, ein Ereignis öffnet sich rechts zum Bearbeiten.
+- Monat: „heute“ ist hinterlegt. Einen Tag antippen zeigt ihn rechts, dort legt man ein Ereignis an. Ohne Tage (Reisen und Jahreszeiten) gibt es keine Monatsansicht.
+- Am Tisch steht das Spieldatum links über den Szenen, daneben „+1 Tag“ bzw. ein Pfeil für die nächste Phase. Das Datum selbst klappt Beginn und Heute zum Korrigieren auf.
 
 ### Nachbereiten
 

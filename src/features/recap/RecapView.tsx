@@ -21,8 +21,11 @@ import {
   updateRecap,
   updateThread,
 } from '../sessions/sessionRepo';
+import { SessionDates } from '../timeline/SessionDates';
 import { useCurrentSession } from '../sessions/useSession';
 import { EntryPeek } from '../table/TableView';
+import { setTimeText } from '../timeline/timelineRepo';
+import { useSessionSpans } from '../timeline/useCalendar';
 import './recap.css';
 
 /** "Nachbereiten" (N1–N7) in six numbered sections (A6). */
@@ -264,6 +267,7 @@ function Threads({ session }: { session: SessionRecord }) {
 
 function Rewards({ session }: { session: SessionRecord }) {
   const { t } = useTranslation();
+  const span = useSessionSpans().get(session.id);
   return (
     <section className="panel stack" aria-labelledby="recap-5">
       <h2 id="recap-5" className="label">
@@ -281,12 +285,13 @@ function Rewards({ session }: { session: SessionRecord }) {
       <button type="button" className="button button--small" onClick={() => useUi.getState().setGeneratorTab('loot')}>
         {t('generators.rollLoot')}
       </button>
+      <SessionDates session={session} />
       <label className="field">
         <span className="small">{t('recap.timeLabel')}</span>
         <DraftInput
           value={session.recap.timeText}
           placeholder={t('recap.timePlaceholder')}
-          onCommit={(timeText) => void updateRecap(session.id, { timeText })}
+          onCommit={(timeText) => void setTimeText(session.id, timeText, span?.start)}
         />
       </label>
     </section>

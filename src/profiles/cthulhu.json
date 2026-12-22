@@ -1,7 +1,7 @@
 {
   "id": "cthulhu",
   "name": "Call of Cthulhu",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "formatVersion": 1,
   "license": {
     "text": {
@@ -837,5 +837,6 @@
   },
   "turnModel": {"kind": "fixed", "valueKey": "dex", "label": {"de": "GE", "en": "DEX"}},
   "dice": {"quick": ["W100", "W10", "W8", "W6", "W4", "W3"], "formulaSyntax": "standard"},
+  "calendar": {"kind": "gregorian", "startYear": 1925},
   "ruleLinks": []
 }

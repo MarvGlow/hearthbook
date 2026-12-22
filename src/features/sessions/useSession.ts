@@ -1,5 +1,5 @@
 import type { SessionRecord } from '../../core/db/types';
-import type { Scene } from '../../core/model/types';
+import type { Scene, Session } from '../../core/model/types';
 import { useUi } from '../../core/ui/store';
 import { useCampaign } from '../campaign/CampaignContext';
 
@@ -22,7 +22,7 @@ export function usePreviousSession(session: SessionRecord | undefined): SessionR
   return [...sessions].reverse().find((s) => s.number < session.number);
 }
 
-export function sessionLabel(t: (key: 'sessions.sessionN', options: { number: number }) => string, session: SessionRecord): string {
+export function sessionLabel(t: (key: 'sessions.sessionN', options: { number: number }) => string, session: Pick<Session, 'number' | 'title'>): string {
   const base = t('sessions.sessionN', { number: session.number });
   return session.title?.trim() ? `${base} · ${session.title.trim()}` : base;
 }
