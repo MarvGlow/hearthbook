@@ -50,5 +50,9 @@ Diese Begriffe werden überall gleich verwendet: in der Oberfläche (Deutsch), i
 | Nebel | `MapFog` | Zugedeckte Bereiche einer Karte; am Tisch auf- und zudeckbar. |
 | Spielerfassung | `PlayerMap` | Karte, wie Spieler sie sehen: nur Ebenen „Für Spieler“, Nebel dicht. |
 | Ausschnitt | `cutOut` | Teil einer Karte als eigene Karte. |
+| Musik-Szene | `MusicScene` | Playlist, Ambiente-Schichten und Effekte mit einem Namen, z. B. „Hafen am Morgen“. Wird einer Szene zugeordnet. |
+| Ambiente-Schicht | `layers` (`MixedSound`) | Geräusch, das in Schleife unter der Musik läuft, mit eigener Lautstärke. |
+| Effekt (Musik) | `effects` (`MixedSound`) | Kurzes Geräusch, das am Tisch per Knopf einmal abspielt. |
+| Überblendung | `crossfade` | Die alte Musik wird leiser, während die neue lauter wird. |
 | Zufallstabelle | `RandomTable` | Liste von Ergebnissen mit Gewicht oder Würfelbereich; aus dem Profil oder selbst angelegt. |
 | Generator | `Generator` | Würfelt über eine oder mehrere Zufallstabellen ein Ergebnis zusammen, z. B. Beute (Loot-Generator) oder einen NSC (NPC-Generator). |

@@ -9,6 +9,10 @@
   margin-bottom: var(--space-3);
 }
 
+.prepare-switch > :last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 .session-select .select {
   flex: 1 1 100%;
   min-width: 0;

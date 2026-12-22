@@ -3,7 +3,7 @@
 Persönliches Werkzeug für Pen-and-Paper-Runden: vorbereiten, am Tisch spielen, nachbereiten – als Meister oder als Spieler.
 Installierbare Web-App (PWA), läuft offline, Daten bleiben lokal auf dem Gerät.
 
-> Status: **Stufe 8 – Beziehungsnetz** (siehe `docs/ROADMAP.md`).
+> Status: **Stufe 9 – Musik** (siehe `docs/ROADMAP.md`).
 >
 > App: https://marvglow.github.io/hearthbook/
 
@@ -69,6 +69,8 @@ Aufbau des Codes:
 | `src/features/media` | Bilder aus dem Kampagnenordner oder dem App-Speicher, Galerie |
 | `src/features/maps` | Karten: Bilder und PDF-Seiten, Ebenen, Pins, Nebel, Ausschnitte |
 | `src/features/board` | Beziehungsnetz: Einträge als Knoten, Beziehungen, Filter und Ansichten |
+| `src/features/music` | Musik: Musik-Szenen anlegen, Steuerung am Tisch |
+| `src/core/music` | Abspielen mit Überblendung (Web Audio), Schichten, Effekte |
 | `src/core/viewport` | Zoom und Verschieben mit Maus, Finger, Stift und Tastatur |
 | `src/features/search` | Suche (Strg+K) und „Zuletzt geöffnet“ |
 | `src/features/transfer` | Kampagnendatei, Paket (ZIP) und Bibliothek: Export und Import |

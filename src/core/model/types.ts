@@ -150,6 +150,33 @@ export interface BoardView {
   filter: BoardFilter;
 }
 
+/** Stage 9: a sound file of the campaign folder with a name to show. */
+export interface MusicTrack {
+  id: Id;
+  name: string;
+  /** `kind` is always "audio". */
+  file: MediaRef;
+}
+
+/** A track with its own volume (0–1). */
+export interface MixedSound extends MusicTrack {
+  volume: number;
+}
+
+/** Stage 9 (MU1): a playlist, ambience layers that loop next to it, and effects played by hand. */
+export interface MusicScene {
+  id: Id;
+  name: string;
+  /** Played one after the other, then from the start again. */
+  tracks: MusicTrack[];
+  /** Volume of the playlist (0–1). */
+  volume: number;
+  layers: MixedSound[];
+  effects: MixedSound[];
+  createdAt: string;
+  updatedAt: string;
+}
+
 export interface Campaign {
   id: Id;
   name: string;
@@ -179,6 +206,8 @@ export interface Campaign {
   maps?: CampaignMap[];
   /** Stage 8 (BN1): the relation board of the campaign. */
   board?: RelationBoard;
+  /** Stage 9 (MU1): the music scenes of the campaign. */
+  music?: MusicScene[];
 }
 
 /**
@@ -302,7 +331,7 @@ export interface Scene {
   pinnedEntryIds: Id[];
   /** Stage 7: maps at hand for this scene at the table. */
   mapIds?: Id[];
-  /** Stage 9. */
+  /** Stage 9 (P5): music for this scene. Missing: whatever is playing goes on. */
   musicSceneId?: Id;
   /** First time the scene was opened at the table. */
   playedAt?: string;

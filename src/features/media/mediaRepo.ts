@@ -100,3 +100,11 @@ export const MAP_FILE_TYPES: FilePickerAcceptType[] = [
 export function isImageFile(file: { type: string; name: string }): boolean {
   return file.type.startsWith('image/') || /\.(png|jpe?g|webp|gif|avif)$/i.test(file.name);
 }
+
+const AUDIO_EXTENSIONS = ['.mp3', '.m4a', '.aac', '.ogg', '.oga', '.opus', '.wav', '.flac', '.weba'];
+
+export const AUDIO_TYPES: FilePickerAcceptType[] = [{ description: 'Audio', accept: { 'audio/*': AUDIO_EXTENSIONS } }];
+
+export function isAudioFile(name: string): boolean {
+  return AUDIO_EXTENSIONS.some((ext) => name.toLowerCase().endsWith(ext));
+}
