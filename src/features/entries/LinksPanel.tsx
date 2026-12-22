@@ -8,9 +8,9 @@ import { useCampaign } from '../campaign/CampaignContext';
 import { relationsOf } from '../../core/board/board';
 import { EntryRelations } from '../board/BoardPlaces';
 import { SceneHelpers } from '../helpers/registry';
-import { useBacklinks, useEventMentions, useMapMentions, useOutgoingLinks, useSessionMentions } from './useBacklinks';
+import { useBacklinks, useEventMentions, useMapMentions, useOutgoingLinks, useSessionMentions, type SessionMention } from './useBacklinks';
 
-const MENTION_ICONS: Record<'plan' | 'pin' | 'note', IconName> = { plan: 'session', pin: 'pin', note: 'prepare' };
+const MENTION_ICONS: Record<SessionMention['kind'], IconName> = { plan: 'session', scene: 'session', pin: 'pin', note: 'prepare' };
 
 /** V4: right column with "Verknüpft mit" and "Erwähnt in". */
 export function LinksPanel({ entry }: { entry: KnownEntry | undefined }) {
@@ -116,7 +116,7 @@ export function LinksPanel({ entry }: { entry: KnownEntry | undefined }) {
               const label =
                 m.kind === 'note'
                   ? t('links.noteMention', { ...where, text: plainText(m.text ?? '', (id) => byId.get(id)?.name) })
-                  : t(m.kind === 'pin' ? 'links.pinMention' : 'links.planMention', where);
+                  : t(`links.${m.kind}Mention`, where);
               return (
                 <li key={`${m.session.id}-${m.kind}-${index}`}>
                   <button

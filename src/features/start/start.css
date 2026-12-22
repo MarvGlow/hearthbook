@@ -84,17 +84,18 @@
   border-color: var(--color-accent-text);
 }
 
-.start__backup--overdue {
-  border-color: var(--color-accent-text);
+.campaign-card--overdue {
+  border-color: var(--color-warn);
 }
 
-.start__overdue {
+.campaign-card__backup {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.campaign-card__backup--overdue {
   color: var(--color-warn);
-}
-
-.start__backup-item {
-  gap: var(--space-2);
-  align-items: flex-start;
 }
 
 .start__library {
@@ -105,3 +106,15 @@
   align-self: flex-start;
 }
 
+
+/* Phone: the buttons go below the name. */
+@media (max-width: 480px) {
+  .campaign-card {
+    flex-wrap: wrap;
+  }
+
+  .campaign-card__actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}

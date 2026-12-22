@@ -79,7 +79,7 @@ interface PoolDiceDef { poolDie: string; actionDice: string[]; successOn: number
 - **Handlungskarten (SP4):** `lists.actions`; Antippen zeigt `short`, optional `cost`, und die Such-Links (`ruleLinks`, Begriff in der Sprache der Quelle).
 - **Charakter-Karte (X6):** `characterCard` in der Vorlage `player-character` nennt die Bausteine, die eine Charakter-Karte zum Meister trägt. Fehlt die Liste, sind es alle Bausteine (ganzer, spielbarer Bogen) – so bei D&D 2024 und „Eigenes“.
 - **Inventar (SP5):** Baustein `inventory` (Zähler) in der Vorlage `player-character` von D&D 2024 und „Eigenes“.
-- **Spielerbogen:** Oben stehen alle Ressourcen-Bausteine der Vorlage mit +/−, die Werte-Bausteine aus `compact` als Schnellwerte und der Zustände-Baustein; darunter der ganze Bogen aus `full`.
+- **Spielerbogen:** „Spielen“ zeigt alle Ressourcen-Bausteine der Vorlage mit +/−, die Werte-Bausteine aus `compact` als Schnellwerte, den Zustände-Baustein und alle ausgefüllten Fähigkeiten-Bausteine; „Bogen“ zeigt alles aus `full`.
 
 ### Ergänzungen in Stufe 5
 
@@ -97,6 +97,7 @@ interface PoolDiceDef { poolDie: string; actionDice: string[]; successOn: number
 - **`BlockDef.sharesDamage`** (Ressourcen-Teile): Schaden an einem Teil senkt die Haupt-Ressource (Kondition) um denselben Betrag, auch wenn das Teil schon zerstört ist. Heilen eines Teils heilt die Haupt-Ressource nicht.
 - **`BlockItemDef.hint`:** kurzer Hinweis beim Darüberfahren (Name: Hinweis); bei errechneten Werten der Rechenweg in Kurzform, z. B. „10 + Wahrnehmung (WEI-Mod + ÜB, falls geübt)“. Nur Kurzformeln in eigenen Worten, keine Regeltexte.
 - **`BlockDef.addLabel`:** eigener Text für den Hinzufügen-Knopf, z. B. „Technik hinzufügen“.
+- **`BlockDef.foldEmpty`** (Ressourcen): Feste Items mit 0 von 0 stehen hinter „Leere anzeigen“ (Zauberplätze).
 - **`EntryTypeTemplate.classLevelLabel`:** anderer Name für das Feld „Klasse & Stufe“ (Cthulhu: „Beruf“, Wilderfeast: „Fachgebiet“).
 - **`partyResources`:** Werte, die der ganzen Gruppe gehören (Wilderfeast: Harmonie, Maximum 3). Sie stehen in der Gruppenleiste am Tisch und im Status des Spielercharakters; gespeichert in `Campaign.partyResources`.
 - **`pool.replacing`:** Aktionswürfel, die einen Poolwürfel ersetzen (Wilderfeast: Wild werden, W20 statt eines W6). Der Aktionswürfel zählt **nie** als Erfolg, er zeigt nur, wie gut ein Erfolg ist.

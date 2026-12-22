@@ -1,7 +1,7 @@
 {
   "id": "pf2e",
   "name": "Pathfinder 2e",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "formatVersion": 1,
   "icon": "world",
   "license": {
@@ -246,7 +246,7 @@
           ]
         },
         {"key": "conditions", "kind": "conditions", "label": {"de": "Zustände", "en": "Conditions"}},
-        {"key": "strikes", "kind": "abilities", "label": {"de": "Angriffe", "en": "Strikes"}},
+        {"key": "strikes", "kind": "abilities", "label": {"de": "Angriffe", "en": "Strikes"}, "addLabel": {"de": "Angriff hinzufügen", "en": "Add strike"}},
         {
           "key": "spellcasting",
           "kind": "values",
@@ -273,6 +273,7 @@
           "key": "spellSlots",
           "kind": "resources",
           "label": {"de": "Zauberplätze", "en": "Spell Slots"},
+          "foldEmpty": true,
           "items": [
             {"key": "rank1", "label": {"de": "Rang 1", "en": "Rank 1"}},
             {"key": "rank2", "label": {"de": "Rang 2", "en": "Rank 2"}},
@@ -287,14 +288,14 @@
           ],
           "inCombat": false
         },
-        {"key": "spells", "kind": "abilities", "label": {"de": "Zauber", "en": "Spells"}},
-        {"key": "feats", "kind": "abilities", "label": {"de": "Talente & Klassenmerkmale", "en": "Feats & class features"}},
+        {"key": "spells", "kind": "abilities", "label": {"de": "Zauber", "en": "Spells"}, "addLabel": {"de": "Zauber hinzufügen", "en": "Add spell"}},
+        {"key": "feats", "kind": "abilities", "label": {"de": "Talente & Klassenmerkmale", "en": "Feats & class features"}, "addLabel": {"de": "Talent hinzufügen", "en": "Add feat"}},
         {
           "key": "proficiencies",
           "kind": "text",
           "label": {"de": "Übungsgrade, Rüstung, Waffen, Sprachen", "en": "Proficiencies, armor, weapons, languages"}
         },
-        {"key": "inventory", "kind": "counters", "label": {"de": "Inventar", "en": "Inventory"}},
+        {"key": "inventory", "kind": "counters", "label": {"de": "Inventar", "en": "Inventory"}, "addLabel": {"de": "Gegenstand hinzufügen", "en": "Add item"}},
         {
           "key": "coins",
           "kind": "values",
@@ -389,9 +390,9 @@
             "en": "Traits, skills, senses, languages, immunities, resistances, weaknesses"
           }
         },
-        {"key": "traits", "kind": "abilities", "label": {"de": "Fähigkeiten", "en": "Abilities"}},
-        {"key": "actions", "kind": "abilities", "label": {"de": "Aktionen", "en": "Actions"}},
-        {"key": "reactions", "kind": "abilities", "label": {"de": "Reaktionen & freie Aktionen", "en": "Reactions & free actions"}},
+        {"key": "traits", "kind": "abilities", "label": {"de": "Fähigkeiten", "en": "Abilities"}, "addLabel": {"de": "Fähigkeit hinzufügen", "en": "Add ability"}},
+        {"key": "actions", "kind": "abilities", "label": {"de": "Aktionen", "en": "Actions"}, "addLabel": {"de": "Aktion hinzufügen", "en": "Add action"}},
+        {"key": "reactions", "kind": "abilities", "label": {"de": "Reaktionen & freie Aktionen", "en": "Reactions & free actions"}, "addLabel": {"de": "Reaktion hinzufügen", "en": "Add reaction"}},
         {"key": "conditions", "kind": "conditions", "label": {"de": "Zustände", "en": "Conditions"}},
         {"key": "behavior", "kind": "text", "label": {"de": "Verhalten", "en": "Behavior"}},
         {"key": "habitat", "kind": "text", "label": {"de": "Lebensraum", "en": "Habitat"}}
@@ -415,8 +416,8 @@
             {"key": "rarity", "label": {"de": "Seltenheit", "en": "Rarity"}, "format": "text"}
           ]
         },
-        {"key": "properties", "kind": "abilities", "label": {"de": "Eigenschaften", "en": "Properties"}},
-        {"key": "charges", "kind": "counters", "label": {"de": "Ladungen", "en": "Charges"}}
+        {"key": "properties", "kind": "abilities", "label": {"de": "Eigenschaften", "en": "Properties"}, "addLabel": {"de": "Eigenschaft hinzufügen", "en": "Add property"}},
+        {"key": "charges", "kind": "counters", "label": {"de": "Ladungen", "en": "Charges"}, "addLabel": {"de": "Ladungen hinzufügen", "en": "Add charges"}}
       ]
     },
     {

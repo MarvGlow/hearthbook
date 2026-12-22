@@ -244,3 +244,35 @@
   font-weight: 400;
   border-color: var(--color-line);
 }
+
+/* Headings that open and close their block (character sheet). */
+.block__fold-heading {
+  margin: 0;
+}
+
+.block__fold {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: var(--touch-min);
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.block__fold > .icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+
+.block__fold-empty {
+  margin-left: auto;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}

@@ -9,6 +9,7 @@ import { ConditionChips, ConditionPicker } from '../../conditions/ConditionPicke
 import { Clock } from './Clock';
 import { CommonAbilities } from './CommonAbilities';
 import { DraftInput, DraftTextarea } from './DraftInput';
+import { FoldHeading, type Fold } from './FoldHeading';
 import { parseValue, toInt } from './parse';
 import { itemTitle } from './itemTitle';
 import './blocks.css';
@@ -20,14 +21,14 @@ interface Props {
   onChange: (value: BlockValue) => void;
 }
 
-/** E8: shows and edits one core block in detail level "full". */
-export function BlockEditor({ def, value, conditions, onChange }: Props) {
+/** E8: shows and edits one core block in detail level "full". With `fold`, the heading opens and closes it. */
+export function BlockEditor({ def, value, conditions, onChange, fold }: Props & { fold?: Fold }) {
   const lt = useLocalize();
   const label = lt(def.label);
   return (
     <section className="block" aria-label={label}>
-      <h3 className="label">{label}</h3>
-      <BlockBody def={def} value={value} conditions={conditions} onChange={onChange} />
+      {fold ? <FoldHeading label={label} fold={fold} /> : <h3 className="label">{label}</h3>}
+      {(!fold || fold.open) && <BlockBody def={def} value={value} conditions={conditions} onChange={onChange} />}
     </section>
   );
 }
@@ -36,6 +37,7 @@ function BlockBody({ def, value, conditions, onChange }: Props) {
   const { t } = useTranslation();
   const lt = useLocalize();
   const free = !def.items?.length;
+  const [showEmpty, setShowEmpty] = useState(false);
 
   switch (value.kind) {
     case 'values': {
@@ -108,10 +110,13 @@ function BlockBody({ def, value, conditions, onChange }: Props) {
       const labels = new Map((def.items ?? []).map((i) => [i.key, lt(i.label)]));
       const set = (index: number, patch: Partial<(typeof value.items)[number]>) =>
         onChange({ ...value, items: value.items.map((item, i) => (i === index ? { ...item, ...patch } : item)) });
+      const isUnused = (item: (typeof value.items)[number]) => !!def.foldEmpty && labels.has(item.key) && item.max === 0 && item.current === 0;
+      const unused = value.items.filter(isUnused).length;
       return (
         <>
           <div className="block__rows">
             {value.items.map((item, index) => {
+              if (isUnused(item) && !showEmpty) return null;
               const name = labels.get(item.key) ?? item.label ?? '';
               return (
                 <div key={item.key} className="block__row">
@@ -171,6 +176,17 @@ function BlockBody({ def, value, conditions, onChange }: Props) {
               );
             })}
           </div>
+          {(unused > 0 || showEmpty) && (
+            <button
+              type="button"
+              className="button button--small block__add"
+              aria-expanded={showEmpty}
+              onClick={() => setShowEmpty(!showEmpty)}
+            >
+              <Icon name={showEmpty ? 'chevron-down' : 'chevron-right'} />{' '}
+              {showEmpty ? t('blocks.hideEmpty') : t('blocks.showEmpty', { count: unused })}
+            </button>
+          )}
           {(free || def.repeatable) && (
             <AddButton
               label={def.addLabel ? lt(def.addLabel) : t('blocks.addResource')}

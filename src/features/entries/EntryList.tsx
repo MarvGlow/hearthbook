@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useId, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Icon } from '../../core/icons/Icon';
 import { typeIcon } from '../../core/icons/icons';
@@ -25,6 +25,8 @@ export function EntryList() {
   const [type, setType] = useState('');
   const [tags, setTags] = useState<string[]>([]);
   const [sort, setSort] = useState<Sort>('name');
+  const [filterOpen, setFilterOpen] = useState(false);
+  const filterId = useId();
   const storageKey = `hearthbook:collapsed:${campaign.id}`;
   const [collapsed, setCollapsed] = useState<string[]>(() => readCollapsed(storageKey));
   const toggleGroup = (key: string) => {
@@ -42,7 +44,11 @@ export function EntryList() {
     return entries.filter((e) => (tab === 'archive' ? e.archived : !e.archived));
   }, [tab, entries, libraryEntries]);
 
-  const allTags = useMemo(() => [...new Set(source.flatMap((e) => e.tags))].sort((a, b) => a.localeCompare(b)), [source]);
+  // A chosen tag stays visible, also in a tab without entries that have it.
+  const tagChoices = useMemo(
+    () => [...new Set([...source.flatMap((e) => e.tags), ...tags])].sort((a, b) => a.localeCompare(b)),
+    [source, tags],
+  );
 
   const visible = useMemo(() => {
     const q = filter.trim().toLowerCase();
@@ -64,6 +70,7 @@ export function EntryList() {
   });
 
   const tabs: SidebarTab[] = ['world', 'archive', 'library'];
+  const active = tags.length + (type ? 1 : 0);
   const filtered = filter.trim() !== '' || type !== '' || tags.length > 0;
 
   return (
@@ -76,52 +83,86 @@ export function EntryList() {
         ))}
       </div>
       {tab === 'world' && (
-        <button type="button" className="button entry-list__new" onClick={() => setNewEntryOpen(true)} title="Strg+N">
-          {t('entries.newEntry')}
-        </button>
-      )}
-      {tab === 'world' && (
-        <button type="button" className="button entry-list__new" onClick={() => setGeneratorTab('npc')}>
-          <Icon name="sparkles" /> {t('generators.open')}
-        </button>
+        <div className="entry-list__create">
+          <button type="button" className="button entry-list__new" onClick={() => setNewEntryOpen(true)} title="Strg+N">
+            {t('entries.newEntry')}
+          </button>
+          <button type="button" className="button" onClick={() => setGeneratorTab('npc')}>
+            <Icon name="sparkles" /> {t('generators.open')}
+          </button>
+        </div>
       )}
 
-      <input
-        className="input"
-        type="search"
-        value={filter}
-        placeholder={t('entries.filter')}
-        aria-label={t('entries.filter')}
-        onChange={(event) => setFilter(event.target.value)}
-      />
-      <div className="entry-list__controls">
-        <select className="select" aria-label={t('entries.filterType')} value={type} onChange={(e) => setType(e.target.value)}>
-          <option value="">{t('entries.allTypes')}</option>
-          {(profile?.types ?? []).map((tp) => (
-            <option key={tp.type} value={tp.type}>
-              {lt(tp.label)}
-            </option>
-          ))}
-        </select>
-        <select className="select" aria-label={t('entries.sort')} value={sort} onChange={(e) => setSort(e.target.value as Sort)}>
-          <option value="name">{t('entries.sortName')}</option>
-          <option value="updated">{t('entries.sortUpdated')}</option>
-        </select>
+      <div className="entry-list__find">
+        <input
+          className="input"
+          type="search"
+          value={filter}
+          placeholder={t('entries.filter')}
+          aria-label={t('entries.filter')}
+          onChange={(event) => setFilter(event.target.value)}
+        />
+        <button
+          type="button"
+          className="button entry-list__filter-toggle"
+          aria-expanded={filterOpen}
+          aria-controls={filterId}
+          onClick={() => setFilterOpen(!filterOpen)}
+        >
+          {t('entries.filterToggle')}
+          {active > 0 ? ` · ${active}` : ''} <Icon name={filterOpen ? 'chevron-down' : 'chevron-right'} />
+        </button>
       </div>
-      {allTags.length > 0 && (
-        <div className="row" role="group" aria-label={t('entries.tagFilter')}>
-          {allTags.map((tag) => (
-            <button
-              key={tag}
-              type="button"
-              className="chip chip--toggle"
-              aria-pressed={tags.includes(tag)}
-              onClick={() => setTags((cur) => (cur.includes(tag) ? cur.filter((x) => x !== tag) : [...cur, tag]))}
-            >
-              {tag}
-            </button>
-          ))}
+      {filterOpen && (
+        <div id={filterId} className="entry-list__filter" role="group" aria-label={t('entries.filterToggle')}>
+          <div className="entry-list__controls">
+            <label className="field">
+              <span className="small muted">{t('entries.filterType')}</span>
+              <select className="select" value={type} onChange={(e) => setType(e.target.value)}>
+                <option value="">{t('entries.allTypes')}</option>
+                {(profile?.types ?? []).map((tp) => (
+                  <option key={tp.type} value={tp.type}>
+                    {lt(tp.label)}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="field">
+              <span className="small muted">{t('entries.sort')}</span>
+              <select className="select" value={sort} onChange={(e) => setSort(e.target.value as Sort)}>
+                <option value="name">{t('entries.sortName')}</option>
+                <option value="updated">{t('entries.sortUpdated')}</option>
+              </select>
+            </label>
+          </div>
+          {tagChoices.length > 0 && (
+            <div className="row" role="group" aria-label={t('entries.tagFilter')}>
+              {tagChoices.map((tag) => (
+                <button
+                  key={tag}
+                  type="button"
+                  className="chip chip--toggle"
+                  aria-pressed={tags.includes(tag)}
+                  onClick={() => setTags((cur) => (cur.includes(tag) ? cur.filter((x) => x !== tag) : [...cur, tag]))}
+                >
+                  {tag}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
+      )}
+      {active > 0 && (
+        <button
+          type="button"
+          className="button button--small entry-list__reset"
+          onClick={() => {
+            setType('');
+            setTags([]);
+          }}
+        >
+          <Icon name="close" /> {t('entries.filterReset')}
+        </button>
       )}
 
       {visible.length === 0 && (

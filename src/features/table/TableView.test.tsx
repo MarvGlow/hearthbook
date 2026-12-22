@@ -125,7 +125,7 @@ describe('at the table', () => {
 
   it('Esc and a tap next to it close the campaign menu; Esc closes a filled search at once', async () => {
     await openTable();
-    const summary = screen.getByText('Kampagne', { selector: 'summary' });
+    const summary = screen.getByText('Menü', { selector: 'summary' });
     const menu = summary.closest('details')!;
     for (const leave of [() => userEvent.keyboard('{Escape}'), () => userEvent.click(document.body)]) {
       await userEvent.click(summary);

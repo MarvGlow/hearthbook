@@ -70,6 +70,7 @@ Alles, was in der Planung festgelegt wurde. Gestrichenes bleibt gestrichen, bis 
 | A14 | **Zustände als Kacheln** mit Icon zum An- und Ausschalten. Die Auswirkungen aller aktiven Zustände stehen darunter, gebündelt nach Bereichen: nur Kurztexte aus dem Profil in eigenen Worten, ohne Berechnung (X3). Angeregt vom Zustands-Tracker auf dnddeutsch.de; Icons, Gestaltung und Texte von dort sind nicht übernommen |
 | A15 | Im Kampf stehen Schaden, Heilung und Zustände des ausgewählten Kämpfers in der **Mitte**, rechts nur Reihenfolge und Steuerung. Statt Rückfragen gibt es am Tisch „Rückgängig“ |
 | A16 | Die App öffnet dort wieder, wo sie verlassen wurde (Kampagne, Phase, Bereich). „Kampagnen“ oben links führt zum Startbildschirm |
+| A17 | Der eigene Charakter hat zwei Ansichten, **Spielen** und **Bogen**, statt eines langen Bogens. Welche Abschnitte offen sind, merkt sich nur das Gerät; es gehört nicht zu den Kampagnendaten |
 
 ## Bewusst gestrichen
 

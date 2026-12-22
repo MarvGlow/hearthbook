@@ -1,16 +1,20 @@
 import type { SyntheticEvent } from 'react';
 
+/** Distance to the edge of the window in px. */
+const EDGE = 8;
+
 /**
  * Keeps a dropdown menu (`<details class="menu">`) inside the window: it opens to the left of its
- * button by default and flips to the right when there is no room, e.g. in a narrow window.
+ * button by default and moves to the right when there is no room, e.g. in a narrow window.
  */
 function placeMenu(event: SyntheticEvent<HTMLDetailsElement>): void {
   const details = event.currentTarget;
   const items = details.querySelector<HTMLElement>('.menu__items');
   if (!items) return;
-  items.classList.remove('menu__items--start');
+  items.style.right = '';
   if (!details.open) return;
-  if (items.getBoundingClientRect().left < 0) items.classList.add('menu__items--start');
+  const { left } = items.getBoundingClientRect();
+  if (left < EDGE) items.style.right = `${left - EDGE}px`;
 }
 
 const closers = new WeakMap<HTMLDetailsElement, () => void>();

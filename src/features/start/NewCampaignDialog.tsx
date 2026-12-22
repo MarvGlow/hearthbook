@@ -11,6 +11,7 @@ import {
 } from '../../core/fs/folderAccess';
 import type { CampaignRole, Id } from '../../core/model/types';
 import { BUNDLED_PROFILES, getProfile } from '../../core/profiles/registry';
+import { Icon } from '../../core/icons/Icon';
 import { Dialog } from '../../core/ui/Dialog';
 import { toast } from '../../core/ui/toast';
 import { playerAccent } from '../../core/theme/tokens';
@@ -168,18 +169,19 @@ function NewCampaignForm({ onClose, onCreated }: Omit<Props, 'open'>) {
                 </label>
               )}
               <div className="row">
-                <label className="choice">
-                  <input
-                    type="radio"
-                    name="folder"
-                    checked={folderChoice === 'pick'}
-                    disabled={!picked}
-                    onChange={() => setFolderChoice('pick')}
-                  />
-                  <span>{picked ? t('newCampaign.folderPicked', { name: picked.name }) : t('newCampaign.folderPick')}</span>
-                </label>
-                <button type="button" className="button button--small" onClick={() => void pick()}>
-                  {t('newCampaign.folderPick')}
+                {picked && (
+                  <label className="choice">
+                    <input
+                      type="radio"
+                      name="folder"
+                      checked={folderChoice === 'pick'}
+                      onChange={() => setFolderChoice('pick')}
+                    />
+                    <span>{t('newCampaign.folderPicked', { name: picked.name })}</span>
+                  </label>
+                )}
+                <button type="button" className="button" onClick={() => void pick()}>
+                  <Icon name="folder" /> {t(picked ? 'newCampaign.folderPickOther' : 'newCampaign.folderPick')}
                 </button>
               </div>
               <label className="choice">

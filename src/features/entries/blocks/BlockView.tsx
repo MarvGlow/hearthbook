@@ -16,10 +16,12 @@ interface Props {
   conditions: ConditionDef[];
   /** Show only the first n items of a list (e.g. "actions:2"). */
   limit?: number;
+  /** The heading above already names the block. */
+  hideLabel?: boolean;
 }
 
 /** Read-only display of a block for detail levels "card" and "compact". Empty blocks show nothing. */
-export function BlockView({ def, value, conditions, limit }: Props) {
+export function BlockView({ def, value, conditions, limit, hideLabel = false }: Props) {
   const { t } = useTranslation();
   const lt = useLocalize();
   if (isBlockEmpty(value) && !def.common?.length) return null;
@@ -104,7 +106,7 @@ export function BlockView({ def, value, conditions, limit }: Props) {
       const rest = value.items.length - shown.length;
       return (
         <div className="block-view">
-          <p className="label">{label}</p>
+          {!hideLabel && <p className="label">{label}</p>}
           <CommonAbilities def={def} own={value.items} />
           {shown.map((item, index) => (
             <p key={index} className="block-view__ability">
@@ -135,7 +137,7 @@ export function BlockView({ def, value, conditions, limit }: Props) {
     case 'text':
       return (
         <div className="block-view">
-          <p className="label">{label}</p>
+          {!hideLabel && <p className="label">{label}</p>}
           <p className="block-view__text">
             <GlossaryText text={value.value} />
           </p>

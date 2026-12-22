@@ -15,6 +15,9 @@ export type PrepareView = 'world' | 'session' | 'maps' | 'board' | 'music' | 'ti
 /** Player mode (SP7): the views of the navigation at the bottom. */
 export const PLAYER_TABS = ['character', 'journal', 'people', 'board', 'maps', 'dice'] as const;
 export type PlayerTab = (typeof PLAYER_TABS)[number];
+/** The two sides of the own character: what the turn needs, and the whole sheet to fill in. */
+export const CHARACTER_VIEWS = ['play', 'sheet'] as const;
+export type CharacterView = (typeof CHARACTER_VIEWS)[number];
 
 /** Stage 6: tabs of the dialog "Generatoren & Tabellen". */
 export const GENERATOR_TABS = ['loot', 'npc', 'tables'] as const;
@@ -113,6 +116,8 @@ interface UiState {
   closeEntry: () => void;
 
   playerTab: PlayerTab;
+  characterView: CharacterView;
+  setCharacterView: (view: CharacterView) => void;
   setPlayerTab: (tab: PlayerTab) => void;
 
   /** Recently opened entries of the open campaign, newest first (G7, @ suggestions). */
@@ -166,6 +171,7 @@ const campaignReset = {
   newEntryOpen: false,
   generatorTab: null,
   playerTab: 'character' as PlayerTab,
+  characterView: 'play' as CharacterView,
 };
 
 export const useUi = create<UiState>()((set, get) => ({
@@ -282,6 +288,8 @@ export const useUi = create<UiState>()((set, get) => ({
 
   closeEntry: () => set({ entryId: null, back: [], forward: [] }),
 
+  characterView: 'play',
+  setCharacterView: (characterView) => set({ characterView }),
   playerTab: 'character',
   setPlayerTab: (playerTab) => set({ playerTab, entryId: null, back: [], forward: [], mapMaximized: false }),
 

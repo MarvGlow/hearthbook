@@ -1,6 +1,6 @@
 import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../../App';
 import { db } from '../../core/db/database';
 import i18n from '../../core/i18n';
@@ -36,6 +36,21 @@ describe('campaign', () => {
     expect(screen.getByRole('button', { name: '+ Neue Kampagne' })).toBeInTheDocument();
   });
 
+  it('shows the backup state on each campaign and backs up all of them (S5)', async () => {
+    URL.createObjectURL = vi.fn(() => 'blob:test');
+    URL.revokeObjectURL = vi.fn();
+    const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+    await createCampaign({ name: 'Eins', profileId: 'custom', role: 'gm' });
+    await createCampaign({ name: 'Zwei', profileId: 'custom', role: 'gm' });
+    render(<App notice={false} />);
+    expect(await screen.findAllByText('Noch nie gesichert')).toHaveLength(2);
+    await userEvent.click(screen.getByRole('button', { name: 'Alle sichern' }));
+    expect(await screen.findByText('2 Kampagnen gesichert.')).toBeInTheDocument();
+    expect(click).toHaveBeenCalledTimes(2);
+    await waitFor(() => expect(screen.queryByText('Noch nie gesichert')).not.toBeInTheDocument());
+    click.mockRestore();
+  });
+
   it('lists entries grouped by type and shows links by current name', async () => {
     const { campaign, inn, merla } = await seed();
     act(() => useUi.getState().openCampaign(campaign.id));
@@ -52,6 +67,24 @@ describe('campaign', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Merla Treibholz öffnen' }));
     const mentioned = await screen.findByRole('region', { name: 'Erwähnt in' });
     expect(within(mentioned).getByText('Eintrag: Gasthaus Zum Treibholz')).toBeInTheDocument();
+  });
+
+  it('keeps type, order and tags behind the filter button (E12)', async () => {
+    const { campaign, merla } = await seed();
+    await updateEntry(merla.id, { tags: ['hafen'] });
+    act(() => useUi.getState().openCampaign(campaign.id));
+    render(<App notice={false} />);
+    const toggle = await screen.findByRole('button', { name: 'Filter' });
+    expect(screen.queryByLabelText('Typ')).not.toBeInTheDocument();
+    await userEvent.click(toggle);
+    await userEvent.click(await screen.findByRole('button', { name: 'hafen' }));
+    expect(screen.queryByRole('region', { name: 'Ort' })).not.toBeInTheDocument();
+    // Closed, the button still tells that something is filtered, and one tap clears it.
+    await userEvent.click(screen.getByRole('button', { name: 'Filter · 1' }));
+    expect(screen.queryByRole('button', { name: 'hafen' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('region', { name: 'Ort' })).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Filter aufheben' }));
+    expect(screen.getByRole('region', { name: 'Ort' })).toBeInTheDocument();
   });
 
   it('links with @ and creates an unknown name as a note', async () => {

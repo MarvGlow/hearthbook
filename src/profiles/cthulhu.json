@@ -1,7 +1,7 @@
 {
   "id": "cthulhu",
   "name": "Call of Cthulhu",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "formatVersion": 1,
   "icon": "eye-scan",
   "license": {
@@ -471,7 +471,7 @@
           ]
         },
         {"key": "conditions", "kind": "conditions", "label": {"de": "Zustände", "en": "Conditions"}},
-        {"key": "weapons", "kind": "abilities", "label": {"de": "Waffen", "en": "Weapons"}},
+        {"key": "weapons", "kind": "abilities", "label": {"de": "Waffen", "en": "Weapons"}, "addLabel": {"de": "Waffe hinzufügen", "en": "Add weapon"}},
         {"key": "backstory", "kind": "text", "label": {"de": "Beschreibung", "en": "Personal description"}},
         {"key": "ideology", "kind": "text", "label": {"de": "Glaube/Weltsicht", "en": "Ideology/beliefs"}},
         {"key": "people", "kind": "text", "label": {"de": "Wichtige Personen", "en": "Significant people"}},
@@ -482,7 +482,7 @@
         {"key": "phobias", "kind": "text", "label": {"de": "Phobien & Verhaltensstörungen", "en": "Phobias & manias"}},
         {"key": "tomes", "kind": "text", "label": {"de": "Obskure Bücher, Zauber & magische Artefakte", "en": "Arcane tomes, spells & artifacts"}},
         {"key": "encounters", "kind": "text", "label": {"de": "Begegnungen mit fremdartigen Wesen", "en": "Encounters with strange entities"}},
-        {"key": "inventory", "kind": "counters", "label": {"de": "Ausrüstung", "en": "Gear"}},
+        {"key": "inventory", "kind": "counters", "label": {"de": "Ausrüstung", "en": "Gear"}, "addLabel": {"de": "Gegenstand hinzufügen", "en": "Add item"}},
         {
           "key": "cash",
           "kind": "values",
@@ -579,7 +579,7 @@
             }
           ]
         },
-        {"key": "attacks", "kind": "abilities", "label": {"de": "Angriffe", "en": "Attacks"}},
+        {"key": "attacks", "kind": "abilities", "label": {"de": "Angriffe", "en": "Attacks"}, "addLabel": {"de": "Angriff hinzufügen", "en": "Add attack"}},
         {"key": "powers", "kind": "abilities", "label": {"de": "Fähigkeiten & Zauber", "en": "Powers & spells"}},
         {"key": "conditions", "kind": "conditions", "label": {"de": "Zustände", "en": "Conditions"}},
         {"key": "behavior", "kind": "text", "label": {"de": "Verhalten", "en": "Behavior"}},
@@ -602,8 +602,8 @@
             {"key": "era", "label": {"de": "Epoche", "en": "Era"}, "format": "text"}
           ]
         },
-        {"key": "properties", "kind": "abilities", "label": {"de": "Eigenschaften", "en": "Properties"}},
-        {"key": "charges", "kind": "counters", "label": {"de": "Ladungen", "en": "Charges"}}
+        {"key": "properties", "kind": "abilities", "label": {"de": "Eigenschaften", "en": "Properties"}, "addLabel": {"de": "Eigenschaft hinzufügen", "en": "Add property"}},
+        {"key": "charges", "kind": "counters", "label": {"de": "Ladungen", "en": "Charges"}, "addLabel": {"de": "Ladungen hinzufügen", "en": "Add charges"}}
       ]
     },
     {
@@ -627,7 +627,7 @@
       "blocks": [
         {"key": "goal", "kind": "text", "label": {"de": "Ziel", "en": "Goal"}},
         {"key": "methods", "kind": "text", "label": {"de": "Mittel", "en": "Methods"}},
-        {"key": "clocks", "kind": "counters", "label": {"de": "Fortschrittsuhren", "en": "Progress clocks"}, "clock": true}
+        {"key": "clocks", "kind": "counters", "label": {"de": "Fortschrittsuhren", "en": "Progress clocks"}, "addLabel": {"de": "Uhr hinzufügen", "en": "Add clock"}, "clock": true}
       ]
     },
     {"type": "note", "label": {"de": "Notiz", "en": "Note"}, "cardFields": [], "compact": [], "full": [], "blocks": []}

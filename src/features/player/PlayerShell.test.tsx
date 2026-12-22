@@ -121,4 +121,50 @@ describe('player mode', () => {
     await userEvent.click(within(nav).getByRole('button', { name: 'Würfel' }));
     expect(screen.getByRole('region', { name: 'Würfel' })).toBeInTheDocument();
   });
+
+  it('separates playing from the sheet and folds empty sections', async () => {
+    const { campaign } = await seed();
+    act(() => useUi.getState().openCampaign(campaign.id));
+    const { unmount } = render(<App notice={false} />);
+    const views = await screen.findByRole('group', { name: 'Ansicht des Charakters' });
+    expect(screen.queryByRole('heading', { name: 'Charakterbogen' })).not.toBeInTheDocument();
+    // SP6: the dice are at hand in both views.
+    expect(screen.getByRole('region', { name: 'Würfel' })).toBeInTheDocument();
+
+    await userEvent.click(within(views).getByRole('button', { name: 'Bogen' }));
+    expect(screen.getByRole('heading', { name: 'Charakterbogen' })).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'Würfel' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Trefferpunkte' })).toHaveAttribute('aria-expanded', 'true');
+    const spells = screen.getByRole('button', { name: /^Zauber\s*leer$/ });
+    expect(spells).toHaveAttribute('aria-expanded', 'false');
+    await userEvent.click(spells);
+    await userEvent.click(screen.getByRole('button', { name: '+ Zauber hinzufügen' }));
+
+    // Spell slots: only levels the character has; the others behind a button.
+    await userEvent.click(screen.getByRole('button', { name: /^Zauberplätze/ }));
+    expect(screen.queryByLabelText('Grad 1: Maximum')).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Leere anzeigen (9)' }));
+    const level1 = screen.getByLabelText('Grad 1: Maximum');
+    await userEvent.type(level1, '{Control>}a{/Control}4{Enter}');
+    await userEvent.click(await screen.findByRole('button', { name: 'Leere ausblenden' }));
+    expect(await screen.findByLabelText('Grad 1: Maximum')).toHaveValue('4');
+    expect(screen.queryByLabelText('Grad 2: Maximum')).not.toBeInTheDocument();
+
+    // Remembered on this device.
+    unmount();
+    render(<App notice={false} />);
+    await userEvent.click(await screen.findByRole('button', { name: 'Bogen' }));
+    expect(await screen.findByRole('button', { name: 'Zauberplätze' })).toHaveAttribute('aria-expanded', 'true');
+  });
+
+  it('offers to enter the maximum of a new character on top', async () => {
+    const campaign = await createCampaign({ name: 'Neu', profileId: 'dnd-2024', role: 'player' });
+    const id = await createCharacter(campaign.id, dnd, 'Brom');
+    act(() => useUi.getState().openCampaign(campaign.id));
+    render(<App notice={false} />);
+    await userEvent.type(await screen.findByLabelText('Trefferpunkte: Maximum eintragen'), '12{Enter}');
+    expect(await screen.findByText('12 / 12')).toBeInTheDocument();
+    expect(screen.queryByText(/Maximum eintragen/)).not.toBeInTheDocument();
+    expect((await db.entries.get(id))?.blocks.hp).toMatchObject({ items: expect.arrayContaining([{ key: 'hp', current: 12, max: 12 }]) });
+  });
 });
