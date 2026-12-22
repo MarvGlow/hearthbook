@@ -184,4 +184,4 @@ Umfang: Z1–Z6. Zeitleiste mit Sitzungen, übernommenen Änderungen und eigenen
 
 ## Später (ohne Stufe)
 
-Profil-Editor in der App · SRD-Import als Startbibliothek · Icons für Zustände, Effekte und Eigenschaften (Details unter „Später“ in `ENTSCHEIDUNGEN.md`) · optionales Zeige-Modul für einen zweiten Bildschirm · Mondphasen, Feiertage und Wetter im Kalender.
+Profil-Editor in der App · SRD-Import als Startbibliothek · optionales Zeige-Modul für einen zweiten Bildschirm · Mondphasen, Feiertage und Wetter im Kalender.
