@@ -1,7 +1,7 @@
 {
   "id": "wilderfeast",
   "name": "Wilderfeast",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "formatVersion": 1,
   "icon": "utensils",
   "license": {
@@ -16,7 +16,7 @@
       "type": "player-character",
       "label": {"de": "Weiderer", "en": "Wilder"},
       "cardFields": ["playerName", "classLevel"],
-      "compact": ["stamina", "tools", "styles", "conditions"],
+      "compact": ["stamina", "tools", "styles", "conditions", "traits"],
       "full": [
         "stamina",
         "tools",
@@ -93,7 +93,21 @@
           "key": "traits",
           "kind": "abilities",
           "label": {"de": "Eigenschaften", "en": "Traits"},
-          "addLabel": {"de": "Eigenschaft hinzufügen", "en": "Add trait"}
+          "addLabel": {"de": "Eigenschaft hinzufügen", "en": "Add trait"},
+          "common": [
+            {
+              "key": "grit",
+              "name": {"de": "Schneid", "en": "Grit"},
+              "cost": {"de": "1 Erfolg", "en": "1 success"},
+              "text": {"de": "[A] steigt um 1.", "en": "[A] goes up by 1."}
+            },
+            {
+              "key": "insight",
+              "name": {"de": "Verständnis", "en": "Insight"},
+              "cost": {"de": "1 Erfolg", "en": "1 success"},
+              "text": {"de": "Du bestimmst eine Einzelheit der Szene.", "en": "You decide one detail of the scene."}
+            }
+          ]
         },
         {"key": "conditions", "kind": "conditions", "label": {"de": "Zustände", "en": "Conditions"}},
         {
@@ -221,7 +235,15 @@
           "key": "traits",
           "kind": "abilities",
           "label": {"de": "Eigenschaften", "en": "Traits"},
-          "addLabel": {"de": "Eigenschaft hinzufügen", "en": "Add trait"}
+          "addLabel": {"de": "Eigenschaft hinzufügen", "en": "Add trait"},
+          "common": [
+            {
+              "key": "grit",
+              "name": {"de": "Schneid", "en": "Grit"},
+              "cost": {"de": "1 Erfolg", "en": "1 success"},
+              "text": {"de": "[A] steigt um 1.", "en": "[A] goes up by 1."}
+            }
+          ]
         },
         {
           "key": "combatOptions",
@@ -311,8 +333,8 @@
       "key": "success",
       "term": {"de": "Erfolg", "en": "Success"},
       "short": {
-        "de": "Jeder Stilwürfel (W6) mit 5 oder mehr; der Aktionswürfel zählt nicht mit.",
-        "en": "Every style die (d6) showing 5 or more; the action die doesn't count."
+        "de": "Jeder Stilwürfel (W6) mit 5 oder mehr; der Aktionswürfel zählt nicht mit. Der erste lässt die Probe gelingen, weitere gibst du für Eigenschaften aus, z. B. Schneid.",
+        "en": "Every style die (d6) showing 5 or more; the action die doesn't count. The first makes the test succeed, spend further ones on traits, e.g. Grit."
       },
       "color": "neutral"
     },
@@ -324,6 +346,33 @@
         "en": "[A]: the action die's result; only counts if the test succeeds."
       },
       "color": "neutral"
+    },
+    {
+      "key": "test",
+      "term": {"de": "Probe", "en": "Test"},
+      "short": {
+        "de": "So viele W6 wie deine Stufe im Stil, dazu der Aktionswürfel. Nach dem Wurf verteilst du je Stufe der Fertigkeit +1 auf beliebige Würfel, dann zählst du die Erfolge.",
+        "en": "As many d6 as your level in the style, plus the action die. After rolling, spread +1 per level of the skill over any dice, then count successes."
+      },
+      "color": "neutral"
+    },
+    {
+      "key": "grit",
+      "term": {"de": "Schneid", "en": "Grit"},
+      "short": {
+        "de": "Eigenschaft aller Wesen. Für 1 Erfolg steigt [A] um 1. Passt immer, wenn du nicht weißt, wohin mit einem Erfolg.",
+        "en": "Trait of all creatures. For 1 success [A] goes up by 1. Always fits when you have a success to spare."
+      },
+      "color": "trait"
+    },
+    {
+      "key": "insight",
+      "term": {"de": "Verständnis", "en": "Insight"},
+      "short": {
+        "de": "Eigenschaft aller Menschen. Für 1 Erfolg bestimmst du eine Einzelheit der Szene, z. B. eine Schwachstelle oder eine alte Bekanntschaft. Was das bewirkt, entscheidet die Spielleitung.",
+        "en": "Trait of all humans. For 1 success you decide one detail of the scene, e.g. a weak spot or an old acquaintance. The GM decides what it does."
+      },
+      "color": "trait"
     },
     {
       "key": "focusUp",
@@ -464,7 +513,7 @@
       {
         "key": "brace", "icon": "shield",
         "label": {"de": "Verteidigen", "en": "Brace"},
-        "short": {"de": "Bis zu deinem nächsten Zug halbierst du jeden Schaden.", "en": "Until your next turn, halve all damage you take."},
+        "short": {"de": "Bis zu deinem nächsten Zug halbierst du jeden Schaden (aufgerundet).", "en": "Until your next turn, halve all damage you take (rounded up)."},
         "cost": "2"
       },
       {
@@ -486,8 +535,8 @@
         "key": "move", "icon": "person-running",
         "label": {"de": "Bewegen", "en": "Move"},
         "short": {
-          "de": "Einen Schritt näher an das Monster oder weiter weg – oder dich einem Rudelmitglied auf 0 Schritten anschließen.",
-          "en": "One stride closer to or farther from the monster – or gather up with a packmate at 0 strides."
+          "de": "Einen Schritt näher an das Monster oder weiter weg – oder dich einem Rudelmitglied auf 0 Schritten anschließen. Oder das Terrain wechseln: Dann sind es mindestens 2 Schritte.",
+          "en": "One stride closer to or farther from the monster – or gather up with a packmate at 0 strides. Or change terrain: then it is at least 2 strides."
         },
         "cost": "1"
       },
@@ -547,7 +596,25 @@
   "helpers": ["feast-wilderfeast"],
   "partyResources": [{"key": "harmony", "label": {"de": "Harmonie", "en": "Harmony"}, "max": 3}],
   "combat": {
-    "extras": [{"key": "strides", "label": {"de": "Schritte", "en": "Strides"}, "min": 0, "max": 4, "side": "party"}],
+    "extras": [
+      {
+        "key": "strides",
+        "label": {"de": "Schritte", "en": "Strides"},
+        "labelOne": {"de": "Schritt", "en": "Stride"},
+        "min": 0,
+        "max": 4,
+        "side": "party",
+        "floor": {
+          "key": "terrain",
+          "label": {"de": "Terrainwechsel", "en": "Terrain change"},
+          "short": {
+            "de": "In anderem Terrain als das Monster: mindestens 2 Schritte Abstand.",
+            "en": "On other terrain than the monster: at least 2 strides away."
+          },
+          "atLeast": 2
+        }
+      }
+    ],
     "target": {"label": {"de": "Ziel des Monsters", "en": "Monster's target"}}
   }
 }

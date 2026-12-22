@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Icon, ProfileIcon } from '../../core/icons/Icon';
 import type { SessionRecord } from '../../core/db/types';
 import type { Combat, Combatant, Scene } from '../../core/model/types';
+import type { CombatExtraDef } from '../../core/profiles/types';
 import { useLocalize } from '../../core/profiles/useLocalize';
 import { getTemplate, typeLabel } from '../../core/profiles/registry';
 import { useUi } from '../../core/ui/store';
@@ -19,7 +20,9 @@ import {
   addCombatant,
   changeResource,
   combatExtras,
+  extraMin,
   isDefeated,
+  isFloorOn,
   mainResource,
   nextTurn,
   removeCombatant,
@@ -28,6 +31,7 @@ import {
   setConditionLevel,
   setOrder,
   setExtra,
+  setFloor,
   setResource,
   setTarget,
   sortCombatants,
@@ -246,6 +250,9 @@ export function CombatantPanel({ session, combat }: { session: SessionRecord; co
           {entry && <span className="muted small">{typeLabel(profile, entry.type, i18n.language)}</span>}
         </div>
         <div className="row">
+          <button type="button" className="button button--small button--ghost combat__remove" onClick={() => remove(selected)}>
+            {t('combat.remove')}
+          </button>
           {entry && (
             <button type="button" className="button button--small" onClick={() => openEntryFull(entry.id)}>
               {t('table.openFull')}
@@ -270,13 +277,17 @@ export function CombatantPanel({ session, combat }: { session: SessionRecord; co
           wantFocus={focusId === selected.id}
           onFocused={() => focusCombatant(null)}
           onChange={change}
-          onRemove={() => remove(selected)}
         />
         {entry && <EntryCompact entry={entry} />}
       </div>
       <CombatantConditions key={`conditions:${selected.id}`} combatant={selected} onChange={change} />
     </section>
   );
+}
+
+/** Name of an extra value behind its number: "1 Schritt", "2 Schritte". */
+function extraLabel(def: CombatExtraDef, value: number, lt: ReturnType<typeof useLocalize>): string {
+  return lt(value === 1 ? (def.labelOne ?? def.label) : def.label);
 }
 
 interface RowProps {
@@ -299,7 +310,11 @@ function CombatantRow({ combatant: c, combat, turnLabel, isActive, isSelected, o
   // Values from the entry the game master needs all the time, e.g. armor class.
   const stats = entry ? statTexts(entry, getTemplate(profile, entry.type), profile?.combat?.rowStats ?? [], lt) : [];
   const defeated = isDefeated(c);
-  const extras = combatExtras(profile, c.side).map((x) => `${lt(x.label)} ${c.extra?.[x.key] ?? x.min}`);
+  const extras = combatExtras(profile, c.side).flatMap((x) => {
+    const value = c.extra?.[x.key] ?? x.min;
+    // "2 Schritte" reads from left to right.
+    return [`${value} ${extraLabel(x, value, lt)}`, ...(x.floor && isFloorOn(c, x) ? [lt(x.floor.label)] : [])];
+  });
   const target = c.targetId ? combat.combatants.find((x) => x.id === c.targetId) : undefined;
   // Foes that have this combatant in their sights this round.
   const hunters = combat.combatants.filter((x) => x.targetId === c.id);
@@ -395,7 +410,6 @@ interface SelectedProps {
   wantFocus: boolean;
   onFocused: () => void;
   onChange: (fn: (c: Combat) => Combat) => void;
-  onRemove: () => void;
 }
 
 /** Conditions below values and entry over the full width, so the tiles need few rows. */
@@ -424,7 +438,7 @@ function CombatantConditions({ combatant: c, onChange }: Pick<SelectedProps, 'co
 }
 
 /** K4: damage and healing of the selected combatant, each in at most two clicks. */
-function SelectedCombatant({ combatant: c, combat, wantFocus, onFocused, onChange, onRemove }: SelectedProps) {
+function SelectedCombatant({ combatant: c, combat, wantFocus, onFocused, onChange }: SelectedProps) {
   const { t } = useTranslation();
   const tr = useTranslate();
   const lt = useLocalize();
@@ -545,19 +559,32 @@ function SelectedCombatant({ combatant: c, combat, wantFocus, onFocused, onChang
       {extras.map((x) => {
         const label = lt(x.label);
         const value = c.extra?.[x.key] ?? x.min;
+        const floor = x.floor;
         const set = (n: number) => onChange((y) => setExtra(y, c.id, x, n, tr, label));
         return (
           <div key={x.key} className="row combat__extra" role="group" aria-label={label}>
-            <span className="label">{label}</span>
-            <button type="button" className="button button--small" aria-label={t('combat.extraDown', { label })} disabled={value <= x.min} onClick={() => set(value - 1)}>
+            <button type="button" className="button button--small" aria-label={t('combat.extraDown', { label })} disabled={value <= extraMin(c, x)} onClick={() => set(value - 1)}>
               −
             </button>
             <span className="combat__extra-value" aria-live="polite">
-              {value}
+              <strong>{value}</strong> {extraLabel(x, value, lt)}
             </span>
             <button type="button" className="button button--small" aria-label={t('combat.extraUp', { label })} disabled={value >= x.max} onClick={() => set(value + 1)}>
               +
             </button>
+            {floor && (
+              <button
+                type="button"
+                role="switch"
+                className="button button--small combat__switch"
+                aria-checked={isFloorOn(c, x)}
+                title={lt(floor.short)}
+                onClick={() => onChange((y) => setFloor(y, c.id, x, !isFloorOn(c, x), tr, label, lt(floor.label)))}
+              >
+                <span className="combat__switch-track" aria-hidden="true" />
+                {lt(floor.label)}
+              </button>
+            )}
           </div>
         );
       })}
@@ -583,10 +610,6 @@ function SelectedCombatant({ combatant: c, combat, wantFocus, onFocused, onChang
           </select>
         </label>
       )}
-
-      <button type="button" className="button button--small button--ghost combat__remove" onClick={onRemove}>
-        {t('combat.remove')}
-      </button>
     </div>
   );
 }

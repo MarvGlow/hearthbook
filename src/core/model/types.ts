@@ -456,6 +456,8 @@ export interface Combatant {
   conditions: { key: string; level: number }[];
   /** Stage 5 (K6): profile values per combatant, e.g. { strides: 2 }. */
   extra?: Record<string, number>;
+  /** Switches of the extra values that are on, e.g. ["terrain"]. */
+  switches?: string[];
   /** Stage 5 (K6): the combatant this one is after, e.g. a monster's target. */
   targetId?: Id;
 }
