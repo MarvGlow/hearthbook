@@ -64,13 +64,17 @@ Alles, was in der Planung festgelegt wurde. Gestrichenes bleibt gestrichen, bis 
 | A8 | Karten: Pins, Ebenen und Nebel – als Objekte auf einem Bild bzw. einer umgewandelten PDF-Seite |
 | A9 | **Beziehungsnetz** als eigene Stufe nach den Karten. **Ein Netz pro Kampagne** mit Filtern und gespeicherten Ansichten statt mehrerer Netze. Knoten sind immer Einträge (Gegebenheiten sind Hinweise oder Notizen, kein neuer Grundtyp); Beziehungen sind beschriftete Verknüpfungen über IDs. Am Tisch nur ansehen. Ins Spieler-Paket nur mit den ausgewählten Einträgen |
 | A10 | **Zufallstabellen & Generatoren** (Loot, NPC) als eigene Stufe 6 direkt nach den Profilen. Generatoren würfeln nur auf Tabellen, keine Regel-Engine. Mitgelieferte Inhalte nur mit passender Lizenz (SRD, ORC), sonst erfunden. Ergebnisse legen neue Einträge an und verändern nie bestehende |
-| A11 | **Zeitrechnung je Kampagne** in drei Arten: eigene Monate (Voreinstellung D&D, PF2e, Eigenes), echter Kalender (Cthulhu), Reisen und Jahreszeiten ohne Tagesdatum (Wilderfeast). Bei Wilderfeast stammen Reisen, die Phasen Pfad, Jagd, Festmahl und die Auszeit aus dem Schnellstarter; Jahreszeiten und Jahre sind unsere Ergänzung und abschaltbar |
+| A11 | **Zeitrechnung je Kampagne** in drei Arten: eigene Monate (Voreinstellung D&D, PF2e, Eigenes), echter Kalender (Cthulhu), Reisen und Jahreszeiten ohne Tagesdatum (Wilderfeast). Bei Wilderfeast stammen Reisen, die Phasen Pfad, Jagd, Festmahl und die Freizeit aus dem Schnellstarter; Jahreszeiten und Jahre sind unsere Ergänzung und abschaltbar |
 | A12 | Das **Spieldatum** gehört zur Sitzung (Beginn und Ende), „heute“ ist das Ende der laufenden Sitzung. Es steht am Tisch **über den Szenen** und nicht in der unteren Leiste, weil diese auf dem Surface sonst zweizeilig würde |
 | A13 | **Icons** aus der freien Sammlung Lucide (ISC-Lizenz, liegt der App bei), dazu fünf eigene im selben Stil. Sie ergänzen Beschriftungen und ersetzen sie nur, wo der Platz fehlt oder die Bedeutung eindeutig ist |
 | A14 | **Zustände als Kacheln** mit Icon zum An- und Ausschalten. Die Auswirkungen aller aktiven Zustände stehen darunter, gebündelt nach Bereichen: nur Kurztexte aus dem Profil in eigenen Worten, ohne Berechnung (X3). Angeregt vom Zustands-Tracker auf dnddeutsch.de; Icons, Gestaltung und Texte von dort sind nicht übernommen |
 | A15 | Im Kampf stehen Schaden, Heilung und Zustände des ausgewählten Kämpfers in der **Mitte**, rechts nur Reihenfolge und Steuerung. Statt Rückfragen gibt es am Tisch „Rückgängig“ |
 | A16 | Die App öffnet dort wieder, wo sie verlassen wurde (Kampagne, Phase, Bereich). „Kampagnen“ oben links führt zum Startbildschirm |
 | A17 | Der eigene Charakter hat zwei Ansichten, **Spielen** und **Bogen**, statt eines langen Bogens. Welche Abschnitte offen sind, merkt sich nur das Gerät; es gehört nicht zu den Kampagnendaten |
+| A18 | **Navigation im Spielermodus oben** statt unten, dazu eine breite Aufteilung für Laptop und Tablet quer (Wunsch aus der Testphase; ersetzt „eine Spalte, Navigation unten“) |
+| A19 | „Einsetzen“ auf Handlungskarten ist **Buchführung, keine Regel-Engine** (X3): Es hakt Aktionen ab, merkt die vierte Aktion nach „Vorbereiten“ für genau einen Zug und schreibt vermerkte Punkte gut. Ob eine Handlung erlaubt ist oder gelingt, entscheidet der Tisch |
+| A20 | **Bau und Projekte** gehören zur Spielerkampagne, nicht zu einem Eintrag. Ausbau und Erweiterungen sind Freitext, weil das Regelwerk auf den vorliegenden Seiten keine festen Stufen nennt |
+| A21 | Hilfreiche Zustände nur für verbreitete Wirkungen je System, in eigenen Worten; alles Weitere über eigene Zustände |
 
 ## Bewusst gestrichen
 

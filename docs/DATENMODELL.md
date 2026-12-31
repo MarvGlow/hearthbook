@@ -101,7 +101,7 @@ type BlockValues = Record<string, BlockValue>;
 type BlockValue =
   | { kind: 'values'; items: { key: string; value: number | string }[] }                    // Werte
   | { kind: 'resources'; items: { key: string; label?: string; current: number; max: number; brokenText?: string }[] }  // Ressourcen
-  | { kind: 'conditions'; items: { key: string; level: number }[] }                         // Zustände
+  | { kind: 'conditions'; items: ActiveCondition[] }  // Zustände: key, level; eigene mit Namen als key, dazu text?, helpful?
   | { kind: 'abilities'; items: { name: string; cost?: string; text: string }[] }            // Fähigkeiten
   | { kind: 'counters'; items: { key: string; label: string; value: number; max?: number; segments?: number }[] }  // Zähler & Uhren
   | { kind: 'text'; value: string };                                                        // freies Feld (z. B. Verhalten)
@@ -494,3 +494,12 @@ interface TimelineEvent {
 - **Art wechseln:** Die Einstellungen aller Arten und vorhandene Daten bleiben gespeichert. Daten einer anderen Art gelten solange als „ohne Datum“.
 - **Zeitleiste** wird nicht gespeichert, sondern aus Sitzungen, übernommenen Live-Notizen und Ereignissen gebildet. Ereignisse zählen für „Erwähnt in“; nach dem Löschen eines Eintrags bleibt sein Name als Text.
 - **Spieler-Pakete** enthalten weder Ereignisse noch Zeitrechnung.
+
+## Ergänzungen nach der Testphase (Spielermodus)
+
+Alle Felder sind optional; ältere Dateien bleiben lesbar.
+
+- `Campaign.partyResourceMax?: Record<string, number>` – eigenes Maximum einer Gruppenressource (Harmonie).
+- `Campaign.partyBase?` – `name`, `text`, `extensions` und `projects` (`id`, `name`, `progress`, `target` (0 = offen), `note`, `done`). Die Gruppe selbst sind die übrigen Einträge vom Typ Spielercharakter.
+- Eigene Zustände stehen in Eintrag und Kämpfer mit ihrem Namen als `key`, dazu `text?` und `helpful?`.
+- Nur auf dem Gerät: Aufteilung des Spielermodus (`playerLayout`) und der laufende Zug (`used`, `extra`, `next`).
