@@ -46,8 +46,7 @@
 }
 
 /* Above the bars at the bottom, so dice and navigation stay usable while a message shows. */
-:root:has(.dice-bar.panel) .toast,
-:root:has(.player__nav) .toast {
+:root:has(.dice-bar.panel) .toast {
   bottom: calc(var(--gap-panel) + 72px);
 }
 

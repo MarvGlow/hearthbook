@@ -17,7 +17,7 @@ interface Props {
 }
 
 /**
- * Direct editing (E3) with @ links (V1, V2): looks like text; a click turns it into a
+ * Direct editing (E3) with @ links (V1, V2): a visible field; a click turns it into a
  * text field where links read "@Name". Leaving the field saves and shows links again.
  */
 export function LinkTextField({ value, onSave, label, placeholder, multiline = true, selfId, className }: Props) {
@@ -62,6 +62,7 @@ export function LinkTextField({ value, onSave, label, placeholder, multiline = t
         label={label}
         placeholder={placeholder}
         multiline={multiline}
+        grow
         selfId={selfId}
         initialCaret={draft.length}
         onEnter={finish}

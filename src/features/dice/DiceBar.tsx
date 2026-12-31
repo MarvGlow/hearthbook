@@ -18,6 +18,8 @@ import {
 } from '../../core/dice/dice';
 import { useUi } from '../../core/ui/store';
 import { useCampaign } from '../campaign/CampaignContext';
+import { DiceHowTo } from './DiceHowTo';
+import { useOwnPool } from './useOwnPool';
 import './dice.css';
 
 const ANIMATION_MS = 600;
@@ -62,7 +64,14 @@ export function DiceBar({
   const advantageSides = advantageDie ? dieSides(advantageDie) : undefined;
   const pool = profile?.dice.pool;
   const [mode, setMode] = useState<AdvantageMode | null>(null);
-  const [poolCount, setPoolCount] = useState('3');
+  const poolCount = useUi((s) => s.poolCount);
+  const setPoolCount = useUi((s) => s.setPoolCount);
+  const pick = useUi((s) => s.poolPick);
+  const own = useOwnPool();
+  const pickedStyle = own?.styles.find((x) => x.key === pick.style);
+  const pickedSkill = own?.skills.find((x) => x.key === pick.skill);
+  const poolModes = pool?.advantageOn !== undefined && pool.disadvantageOn !== undefined;
+  const poolSuccessOn = (poolModes && mode === 'advantage' ? pool?.advantageOn : poolModes && mode === 'disadvantage' ? pool?.disadvantageOn : undefined) ?? pool?.successOn ?? 0;
   const [actionDie, setActionDie] = useState(pool?.actionDice[0] ?? '');
   const poolCountId = useId();
   const actionDieId = useId();
@@ -85,8 +94,9 @@ export function DiceBar({
     if (!pool) return;
     const poolSides = dieSides(pool.poolDie) ?? 6;
     const count = poolDiceCount(Number.parseInt(poolCount, 10) || 1, actionDie, pool.replacing);
-    const result = rollPool(count, poolSides, pool.successOn, actionDie ? dieSides(actionDie) : undefined, cryptoDie);
-    present(result, 0, count);
+    const result = rollPool(count, poolSides, poolSuccessOn, actionDie ? dieSides(actionDie) : undefined, cryptoDie);
+    present(poolModes && mode ? { ...result, mode } : result, 0, count);
+    setMode(null);
   }
 
   function present(result: RollResult, min: number, max: number) {
@@ -119,7 +129,7 @@ export function DiceBar({
   };
 
   return (
-    <section className={inline ? 'dice-bar dice-bar--inline' : `dice-bar panel${compact ? ' dice-bar--compact' : ''}`} aria-label={t('dice.bar')}>
+    <section className={inline ? 'dice-bar dice-bar--inline' : `dice-bar panel${compact ? ' dice-bar--compact' : ''}${pool ? ' dice-bar--pool' : ''}`} aria-label={t('dice.bar')}>
       {lead}
       {/* Compact: systems with a dice pool roll the pool, the single dice stay on the dice tab. */}
       {!(compact && pool) && (
@@ -131,8 +141,8 @@ export function DiceBar({
           ))}
         </div>
       )}
-      {advantageDie && (
-        <div className="row dice-bar__mode" role="group" aria-label={t('dice.modeGroup', { die: localizeDie(advantageDie, i18n.language) })}>
+      {(advantageDie || poolModes) && (
+        <div className="row dice-bar__mode" role="group" aria-label={advantageDie ? t('dice.modeGroup', { die: localizeDie(advantageDie, i18n.language) }) : t('dice.poolModeGroup')}>
           {(['advantage', 'disadvantage'] as const).map((m) => (
             <button
               key={m}
@@ -186,11 +196,17 @@ export function DiceBar({
               </select>
             </>
           )}
-          <button type="submit" className="button" title={t('dice.successOn', { value: pool.successOn })}>
+          <button type="submit" className="button" title={t('dice.successOn', { value: poolSuccessOn })}>
             {t('dice.rollPool')}
           </button>
-          <span className="muted small dice-bar__success-on">{t('dice.successOn', { value: pool.successOn })}</span>
+          <span className="muted small dice-bar__success-on">{t('dice.successOn', { value: poolSuccessOn })}</span>
         </form>
+      )}
+      {pool && (pickedStyle || pickedSkill) && (
+        <p className="small dice-bar__pick" aria-live="polite">
+          <strong>{[pickedStyle?.label, pickedSkill?.label].filter(Boolean).join(' + ')}</strong>
+          {pickedSkill && pickedSkill.level > 0 && ` · ${t('dice.spread', { count: pickedSkill.level })}`}
+        </p>
       )}
       {!compact && (
         <form
@@ -267,6 +283,7 @@ export function DiceBar({
           )}
         </div>
       )}
+      {(inline || compact) && profile?.dice.howTo && <DiceHowTo howTo={profile.dice.howTo} compact={compact} />}
       {generators && (
         <button type="button" className="button" onClick={() => useUi.getState().setGeneratorTab('loot')}>
           <Icon name="sparkles" /> {t('generators.open')}

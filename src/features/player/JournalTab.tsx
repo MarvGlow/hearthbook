@@ -10,7 +10,7 @@ import { setJournal, setSessionDate } from './playerRepo';
 /** SP5: quests (open, ticked off) and one diary text per evening, newest first. */
 export function JournalTab() {
   return (
-    <div className="stack player__stack">
+    <div className="stack player__stack player__columns">
       <Quests />
       <Diary />
     </div>

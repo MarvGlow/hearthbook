@@ -231,6 +231,24 @@ export interface TimelineEvent {
   updatedAt: string;
 }
 
+/** A long-term undertaking between journeys; tests add to `progress` until `target` is reached. */
+export interface PartyProject {
+  id: Id;
+  name: string;
+  progress: number;
+  /** 0: not fixed yet. */
+  target: number;
+  note: string;
+  done: boolean;
+}
+
+export interface PartyBase {
+  name: string;
+  text: string;
+  extensions: string;
+  projects: PartyProject[];
+}
+
 export interface Campaign {
   id: Id;
   name: string;
@@ -254,6 +272,10 @@ export interface Campaign {
   originId?: Id;
   /** Stage 5: current values of the profile's party resources (Wilderfeast: Harmonie), by key. */
   partyResources?: Record<string, number>;
+  /** Own maximum of a party resource, if the profile lets it change (Wilderfeast: Harmonie). */
+  partyResourceMax?: Record<string, number>;
+  /** Player campaigns: home and projects of the party (Wilderfeast: Bau). */
+  partyBase?: PartyBase;
   /** Stage 6 (ZG1): the campaign's own random tables. */
   tables?: RandomTable[];
   /** Stage 7 (KA1): the maps of the campaign. */
@@ -298,6 +320,14 @@ export interface HistoryItem {
   liveNoteId?: Id;
 }
 
+/** A condition someone has. Own ones have their name as key, `text` says what they do. */
+export interface ActiveCondition {
+  key: string;
+  level: number;
+  text?: string;
+  helpful?: boolean;
+}
+
 export type BlockValue =
   | { kind: 'values'; items: { key: string; label?: string; value: number | string }[] }
   | {
@@ -305,7 +335,7 @@ export type BlockValue =
       /** text (stage 5): description of a part while it is not broken. */
       items: { key: string; label?: string; current: number; max: number; text?: string; brokenText?: string }[];
     }
-  | { kind: 'conditions'; items: { key: string; level: number }[] }
+  | { kind: 'conditions'; items: ActiveCondition[] }
   | { kind: 'abilities'; items: { name: string; cost?: string; text: string }[] }
   | {
       kind: 'counters';
@@ -453,7 +483,7 @@ export interface Combatant {
   /** Turn model "free": has acted this round. */
   acted?: boolean;
   resources: CombatantResource[];
-  conditions: { key: string; level: number }[];
+  conditions: ActiveCondition[];
   /** Stage 5 (K6): profile values per combatant, e.g. { strides: 2 }. */
   extra?: Record<string, number>;
   /** Switches of the extra values that are on, e.g. ["terrain"]. */

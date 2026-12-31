@@ -5,14 +5,19 @@ import { applyTheme, DEFAULT_THEME, isTheme, type Theme } from '../theme/tokens'
 
 export const APP_SETTINGS_KEY = 'app';
 
+/** Width of player mode: by the window, always one column, or side by side also on smaller windows. */
+export const PLAYER_LAYOUTS = ['auto', 'narrow', 'wide'] as const;
+export type PlayerLayout = (typeof PLAYER_LAYOUTS)[number];
+
 export interface AppSettings {
   language: Language;
   theme: Theme;
   /** S8/G10: warn when a campaign's last backup is older than 7 days. */
   backupReminder: boolean;
+  playerLayout: PlayerLayout;
 }
 
-export const defaultSettings: AppSettings = { language: DEFAULT_LANGUAGE, theme: DEFAULT_THEME, backupReminder: true };
+export const defaultSettings: AppSettings = { language: DEFAULT_LANGUAGE, theme: DEFAULT_THEME, backupReminder: true, playerLayout: 'auto' };
 
 interface SettingsState extends AppSettings {
   loaded: boolean;
@@ -20,6 +25,7 @@ interface SettingsState extends AppSettings {
   setLanguage: (language: Language) => Promise<void>;
   setTheme: (theme: Theme) => Promise<void>;
   setBackupReminder: (on: boolean) => Promise<void>;
+  setPlayerLayout: (layout: PlayerLayout) => Promise<void>;
 }
 
 /** Keeps only known values, so a damaged or outdated record never breaks start-up. */
@@ -29,6 +35,7 @@ export function sanitizeSettings(raw: unknown): AppSettings {
     language: isLanguage(value.language) ? value.language : defaultSettings.language,
     theme: isTheme(value.theme) ? value.theme : defaultSettings.theme,
     backupReminder: typeof value.backupReminder === 'boolean' ? value.backupReminder : defaultSettings.backupReminder,
+    playerLayout: PLAYER_LAYOUTS.find((x) => x === value.playerLayout) ?? defaultSettings.playerLayout,
   };
 }
 
@@ -39,7 +46,7 @@ async function applyAll(settings: AppSettings): Promise<void> {
 }
 
 function current(state: AppSettings): AppSettings {
-  return { language: state.language, theme: state.theme, backupReminder: state.backupReminder };
+  return { language: state.language, theme: state.theme, backupReminder: state.backupReminder, playerLayout: state.playerLayout };
 }
 
 async function persist(settings: AppSettings): Promise<void> {
@@ -79,6 +86,12 @@ export const useSettings = create<SettingsState>()((set, get) => ({
   setBackupReminder: async (backupReminder) => {
     const next = { ...current(get()), backupReminder };
     set({ backupReminder });
+    await persist(next);
+  },
+
+  setPlayerLayout: async (playerLayout) => {
+    const next = { ...current(get()), playerLayout };
+    set({ playerLayout });
     await persist(next);
   },
 }));

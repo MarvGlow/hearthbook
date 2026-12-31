@@ -2,11 +2,12 @@ import { useTranslation } from 'react-i18next';
 import { ProfileIcon } from '../../../core/icons/Icon';
 import { formatModifier, isBlockEmpty, isBroken } from '../../../core/model/blocks';
 import type { BlockValue } from '../../../core/model/types';
+import { withOwnConditions } from '../../../core/profiles/effects';
 import type { BlockDef, ConditionDef } from '../../../core/profiles/types';
 import { useLocalize } from '../../../core/profiles/useLocalize';
 import { GlossaryText } from '../../glossary/GlossaryText';
 import { Clock } from './Clock';
-import { CommonAbilities } from './CommonAbilities';
+import { AbilityText, CommonAbilities } from './CommonAbilities';
 import { itemTitle } from './itemTitle';
 import './blocks.css';
 
@@ -18,10 +19,12 @@ interface Props {
   limit?: number;
   /** The heading above already names the block. */
   hideLabel?: boolean;
+  /** Abilities as separate cards (player mode). */
+  cards?: boolean;
 }
 
 /** Read-only display of a block for detail levels "card" and "compact". Empty blocks show nothing. */
-export function BlockView({ def, value, conditions, limit, hideLabel = false }: Props) {
+export function BlockView({ def, value, conditions, limit, hideLabel = false, cards = false }: Props) {
   const { t } = useTranslation();
   const lt = useLocalize();
   if (isBlockEmpty(value) && !def.common?.length) return null;
@@ -85,7 +88,7 @@ export function BlockView({ def, value, conditions, limit, hideLabel = false }: 
       );
     }
     case 'conditions': {
-      const defs = new Map(conditions.map((c) => [c.key, c]));
+      const defs = new Map(withOwnConditions(value.items, conditions).map((c) => [c.key, c]));
       return (
         <div className="row" aria-label={label}>
           {value.items.map((item) => {
@@ -105,19 +108,11 @@ export function BlockView({ def, value, conditions, limit, hideLabel = false }: 
       const shown = limit ? value.items.slice(0, limit) : value.items;
       const rest = value.items.length - shown.length;
       return (
-        <div className="block-view">
+        <div className={cards ? 'ability-cards' : 'block-view'}>
           {!hideLabel && <p className="label">{label}</p>}
-          <CommonAbilities def={def} own={value.items} />
+          <CommonAbilities def={def} own={value.items} cards={cards} />
           {shown.map((item, index) => (
-            <p key={index} className="block-view__ability">
-              <strong>{item.name}</strong>
-              {item.cost ? <span className="muted"> ({item.cost})</span> : null}
-              {item.text ? (
-                <>
-                  . <GlossaryText text={item.text} />
-                </>
-              ) : null}
-            </p>
+            <AbilityText key={index} name={item.name} cost={item.cost} text={item.text} card={cards} />
           ))}
           {rest > 0 && <p className="muted small">{t('blocks.moreItems', { count: rest })}</p>}
         </div>

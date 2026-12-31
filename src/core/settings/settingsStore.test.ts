@@ -38,6 +38,8 @@ describe('settings', () => {
 
   it('sanitizes missing values', () => {
     expect(sanitizeSettings(undefined)).toEqual(defaultSettings);
-    expect(sanitizeSettings({ theme: 'light' })).toEqual({ language: 'de', theme: 'light', backupReminder: true });
+    expect(sanitizeSettings({ theme: 'light' })).toEqual({ ...defaultSettings, theme: 'light' });
+    expect(sanitizeSettings({ playerLayout: 'wide' }).playerLayout).toBe('wide');
+    expect(sanitizeSettings({ playerLayout: 'huge' }).playerLayout).toBe('auto');
   });
 });

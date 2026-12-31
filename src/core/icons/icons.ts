@@ -7,7 +7,7 @@ import {
   Megaphone, Menu, MessageCircle, Minimize, Moon, Music, NotebookPen, Package, Pause, PawPrint, Pencil, PersonRunning, PersonWalking, Pin,
   Play, Plus, Rabbit, RefreshCw, Save, ScanEye, Search, Settings, Shield, ShieldOff, Shuffle, Skull, Snail, Sparkles, StickyNote, Stone, Sun,
   Sword, Swords, Tag, Tombstone, Tornado, Trash, Undo2, Unlink, Upload, UserRound, UserRoundStar, UsersRound, Utensils, WandSparkles,
-  Waypoints, Wind, X,
+  Waypoints, Wind, Wrench, X,
   type LucideIcon,
 } from 'lucide-react';
 import { Dizzy, PersonBolt, PersonDashed, Prone, Scared } from './ownIcons';
@@ -143,6 +143,7 @@ export const ICONS = {
   utensils: Utensils,
   wand: WandSparkles,
   wind: Wind,
+  wrench: Wrench,
 } satisfies Record<string, LucideIcon>;
 
 export type IconName = keyof typeof ICONS;

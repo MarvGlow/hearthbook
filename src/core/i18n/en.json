@@ -270,7 +270,13 @@
       "damage": "Damage and hit points",
       "target": "Attacks against you",
       "other": "Other"
-    }
+    },
+    "hindering": "Hindering",
+    "helpful": "Helpful",
+    "own": "Own condition …",
+    "ownName": "Name of the condition",
+    "ownText": "What does it do? (optional)",
+    "ownHelpful": "Helpful"
   },
   "blocks": {
     "foldEmpty": "empty",
@@ -278,7 +284,6 @@
     "hideEmpty": "Hide empty",
     "addValue": "Add value",
     "addResource": "Add resource",
-    "addConditionFree": "Condition",
     "addAbility": "Add ability",
     "addCounter": "Add counter",
     "label": "Label",
@@ -345,7 +350,14 @@
     "folderUnsupported": "This browser cannot open folders (e.g. iPad). Backups are downloaded.",
     "backupReminder": "Backup reminder",
     "backupReminderOn": "Remind me when the last backup is older than 7 days",
-    "close": "Close"
+    "close": "Close",
+    "playerLayout": "Player mode: layout",
+    "playerLayouts": {
+      "auto": "Automatic",
+      "narrow": "Narrow",
+      "wide": "Wide"
+    },
+    "playerLayoutHint": "Wide shows several columns side by side. Automatic goes by the width of the window."
   },
   "language": {
     "de": "Deutsch",
@@ -443,7 +455,16 @@
     "successes_one": "{{count}} success",
     "successes_other": "{{count}} successes",
     "successOn": "Success on {{value}}+",
-    "replacingDie": "{{die}} instead of one {{pool}}"
+    "replacingDie": "{{die}} instead of one {{pool}}",
+    "howTo": "How a test works",
+    "howToModifiers": "What changes the test",
+    "poolModeGroup": "Next test",
+    "spread_one": "spread +{{count}} after the roll",
+    "spread_other": "spread +{{count}} after the roll",
+    "skillBonus": "{{skill}} {{count}}: after the roll you spread +{{count}} over your dice.",
+    "skillNone": "{{skill}} 0: nothing to spread.",
+    "chooseStyle": "With which style?",
+    "readyHint": "Tap to get the dice ready."
   },
   "recap": {
     "noSession": "There is no session to recap yet.",
@@ -761,7 +782,6 @@
     "peopleEmpty": "No person yet. Add whom you meet and note your suspicions.",
     "known": "Handouts & more",
     "knownEmpty": "Places, clues and items show up here – from your game master's player package or added by you.",
-    "newNote": "+ Note",
     "suspicionPreview": "Suspicion: {{text}}",
     "archived_one": "Archived ({{count}})",
     "archived_other": "Archived ({{count}})",
@@ -769,7 +789,22 @@
     "suspicions": "My suspicions",
     "suspicionsPlaceholder": "What do you suspect? Whom do you trust? (@ links)",
     "archivedBanner": "This entry is archived and shows up in no list.",
-    "archiveMessage": "“{{name}}” disappears from your lists. You can restore it below under “Archived”."
+    "archiveMessage": "“{{name}}” disappears from your lists. You can restore it below under “Archived”.",
+    "newEntry": "New",
+    "newEntryHint": "New entry: person, place, creature …",
+    "newOther": "+ New",
+    "values": "Values of your character",
+    "enterAmount": "{{name}}: {{value}}, enter an amount",
+    "enterAmountHint": "Tap to enter an amount",
+    "extraSlot": "this turn only",
+    "nextTurn": "Next turn: +{{count}} {{label}}",
+    "nextTurnCancel": "Take back: {{text}}",
+    "useCard": "Use",
+    "useCardOn": "Use on: {{name}}",
+    "cardUsed": "{{name}} used",
+    "cardUnavailable": "Your turn has not enough left for this, or you have already used it this turn.",
+    "nothingToRestore": "Nothing is damaged right now.",
+    "pickHint": "Tap style and skill: the right dice are then ready below."
   },
   "encounter2014": {
     "adjusted": "{{xp}} adjusted XP",
@@ -824,7 +859,27 @@
   "party": {
     "resources": "Party resources",
     "less": "Lower {{label}}",
-    "more": "Raise {{label}}"
+    "more": "Raise {{label}}",
+    "max": "{{label}}: maximum",
+    "maxLess": "Lower the maximum of {{label}}",
+    "maxMore": "Raise the maximum of {{label}}",
+    "membersEmpty": "Nobody here yet. Add who plays with you to have names and tools at hand.",
+    "baseText": "Description",
+    "extensions": "Development & extensions",
+    "extensionsHint": "What is built already, what is planned?",
+    "projects": "Projects",
+    "newProject": "New project",
+    "projectPlaceholder": "e.g. mend the kitchen roof",
+    "projectName": "Name of the project",
+    "done": "Done",
+    "removeProject": "Remove project: {{name}}",
+    "targetReached": "Target reached.",
+    "addProgress": "Progress for {{name}}",
+    "progressPlaceholder": "Progress",
+    "projectNote": "Note on {{name}}",
+    "projectNotePlaceholder": "What is it about, who helps? (@ links)",
+    "projectsDone_one": "{{count}} done",
+    "projectsDone_other": "{{count}} done"
   },
   "generators": {
     "title": "Generators & tables",

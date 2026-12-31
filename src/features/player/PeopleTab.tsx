@@ -19,7 +19,8 @@ export function PeopleTab() {
   const lt = useLocalize();
   const { campaign, profile, entries, byId } = useCampaign();
   const openEntry = useUi((s) => s.openEntry);
-  const [creating, setCreating] = useState<string | null>(null);
+  const setNewEntryOpen = useUi((s) => s.setNewEntryOpen);
+  const [creating, setCreating] = useState(false);
   const [showArchived, setShowArchived] = useState(false);
   const archived = entries.filter((e) => e.archived).sort((a, b) => a.name.localeCompare(b.name, i18n.language));
   const visible = entries
@@ -47,13 +48,13 @@ export function PeopleTab() {
   };
 
   return (
-    <div className="stack player__stack">
+    <div className="stack player__stack player__columns">
       <section className="panel stack" aria-labelledby="people-title">
         <div className="player__section-head">
           <h2 id="people-title" className="label">
             {t('player.tab.people')}
           </h2>
-          <button type="button" className="button button--primary" onClick={() => setCreating(PERSON)}>
+          <button type="button" className="button button--primary" onClick={() => setCreating(true)}>
             {t('player.newPerson')}
           </button>
         </div>
@@ -66,8 +67,8 @@ export function PeopleTab() {
           <h2 id="known-title" className="label">
             {t('player.known')}
           </h2>
-          <button type="button" className="button" onClick={() => setCreating('note')}>
-            {t('player.newNote')}
+          <button type="button" className="button" onClick={() => setNewEntryOpen(true)}>
+            {t('player.newOther')}
           </button>
         </div>
         {otherGroups.length === 0 && <p className="empty-hint">{t('player.knownEmpty')}</p>}
@@ -97,17 +98,16 @@ export function PeopleTab() {
       )}
 
       <PromptDialog
-        open={creating !== null}
-        title={creating === PERSON ? t('player.newPerson') : t('player.newNote')}
+        open={creating}
+        title={t('player.newPerson')}
         label={t('entries.name')}
         initial=""
         confirmLabel={t('common.create')}
         cancelLabel={t('common.cancel')}
-        onCancel={() => setCreating(null)}
+        onCancel={() => setCreating(false)}
         onConfirm={async (name) => {
-          const type = creating ?? PERSON;
-          setCreating(null);
-          const entry = await createEntry(campaign.id, profile, { type, name });
+          setCreating(false);
+          const entry = await createEntry(campaign.id, profile, { type: PERSON, name });
           openEntry(entry.id);
         }}
       />

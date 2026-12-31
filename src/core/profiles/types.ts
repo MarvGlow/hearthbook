@@ -15,6 +15,8 @@ export interface BlockItemDef {
 }
 
 export interface BlockDef {
+  /** Values that also show under "Spielen" in player mode, as a section that folds. */
+  inPlay?: boolean;
   key: string;
   kind: BlockKind;
   label: LocalizedText;
@@ -78,6 +80,8 @@ export interface ConditionDef {
   label: LocalizedText;
   short: LocalizedText;
   maxLevel?: number;
+  /** Good for whoever has it; such conditions form their own group. */
+  helpful?: boolean;
   /** Name from src/core/icons/icons.ts. */
   icon?: string;
   /** Short reminders of what the condition does, shown bundled by area. Text only, nothing is calculated (X3). */
@@ -105,6 +109,25 @@ export interface ActionCardDef {
   cost?: string;
   /** Name from src/core/icons/icons.ts. */
   icon?: string;
+  use?: ActionUseDef;
+}
+
+/** What a card does when it is used in the own turn: bookkeeping only, nothing is rolled or decided. */
+export interface ActionUseDef {
+  /** Markers of the action tracker it takes, by key of `actionEconomy`. */
+  slots?: Record<string, number>;
+  /** Extra markers in the next turn, for that turn only (Wilderfeast: Vorbereiten). */
+  nextTurn?: Record<string, number>;
+  /** Gives points back to an item of a resources block (Wilderfeast: Reparieren). */
+  restore?: { block: string; amount: number };
+  /** Condition of the profile the character then has (D&D: Ausweichen). */
+  condition?: string;
+}
+
+/** How a test works in this system, in own words; shown next to the dice. */
+export interface DiceHowToDef {
+  steps: { title: LocalizedText; text: LocalizedText }[];
+  modifiers: { title: LocalizedText; text: LocalizedText }[];
 }
 
 export interface PoolDiceDef {
@@ -113,6 +136,13 @@ export interface PoolDiceDef {
   successOn: number;
   /** Stage 5: action dice that take the place of one pool die (Wilderfeast: going wild with a W20). */
   replacing?: string[];
+  /** Success with advantage / disadvantage; both have to be there. */
+  advantageOn?: number;
+  disadvantageOn?: number;
+  /** Values block of the character that gives the number of pool dice (styles) … */
+  countBlock?: string;
+  /** … and the one whose value is spread over the dice after the roll (skills). */
+  bonusBlock?: string;
 }
 
 /** W3: roll the die twice and keep the higher (advantage) or lower (disadvantage) result. */
@@ -206,6 +236,39 @@ export interface ProfileCalendar {
   phases?: { key: string; name: LocalizedText }[];
 }
 
+export interface PartyResourceDef {
+  key: string;
+  label: LocalizedText;
+  max: number;
+  start?: number;
+  /** The maximum differs between campaigns and can be changed there. */
+  maxEditable?: boolean;
+  /** What raises and lowers it. */
+  short?: LocalizedText;
+  /** Reminder shown while it is at 0. */
+  atZero?: LocalizedText;
+}
+
+export interface PartyBaseDef {
+  tab: LocalizedText;
+  members: LocalizedText;
+  addMember: LocalizedText;
+  /** Resources block of the player character whose items are shown in the overview. */
+  toolBlock: string;
+  toolLabel: LocalizedText;
+  base: LocalizedText;
+  baseHint: LocalizedText;
+  projectHint: LocalizedText;
+  targetLabel: LocalizedText;
+  /** Reminder of what can be done between journeys. */
+  downtime: {
+    label: LocalizedText;
+    start: LocalizedText[];
+    optionsLabel: LocalizedText;
+    options: { label: LocalizedText; cost: string; text: LocalizedText }[];
+  };
+}
+
 export interface SystemProfile {
   id: string;
   name: string;
@@ -221,11 +284,13 @@ export interface SystemProfile {
   actionEconomy?: { key: string; label: LocalizedText; count?: number }[];
   /** valueKey: item key of a values block the order comes from (turn model "fixed"). */
   turnModel: { kind: 'initiative' | 'free' | 'fixed'; valueKey?: string; label: LocalizedText };
-  dice: { quick: string[]; formulaSyntax: 'standard'; pool?: PoolDiceDef; advantage?: AdvantageDef };
+  dice: { quick: string[]; formulaSyntax: 'standard'; pool?: PoolDiceDef; advantage?: AdvantageDef; howTo?: DiceHowToDef };
   ruleLinks: RuleLinkDef[];
   helpers?: string[];
   /** Stage 5: resources the whole party shares (Wilderfeast: Harmonie), kept at the campaign. */
-  partyResources?: { key: string; label: LocalizedText; max: number; start?: number }[];
+  partyResources?: PartyResourceDef[];
+  /** Home, projects and a short overview of the party in player mode (Wilderfeast: Rudel and Bau). */
+  partyBase?: PartyBaseDef;
   /** Stage 5: extra values and targets in the combat tracker. */
   combat?: CombatRulesDef;
   /** Stage 6: random tables and the generators that roll on them. */

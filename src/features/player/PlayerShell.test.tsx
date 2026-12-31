@@ -76,11 +76,76 @@ describe('player mode', () => {
 
     // SP4: an action card shows its short info and a search link.
     await userEvent.click(screen.getByRole('button', { name: 'Ausweichen' }));
-    expect(screen.getByText('Angriffe gegen dich mit Nachteil bis zu deinem nächsten Zug.')).toBeInTheDocument();
+    const card = document.getElementById('action-card-info')!;
+    expect(card).toHaveTextContent('Angriffe gegen dich mit Nachteil bis zu deinem nächsten Zug.');
     expect(screen.getByRole('link', { name: /Im Regelwerk suchen/ })).toHaveAttribute(
       'href',
       'https://www.dndbeyond.com/search?q=Dodge',
     );
+    // Using it ticks off the action and switches the condition on.
+    await userEvent.click(within(card).getByRole('button', { name: 'Einsetzen' }));
+    expect(action).toHaveAttribute('aria-pressed', 'true');
+    expect(await screen.findByRole('button', { name: 'Ausweichend beenden' })).toBeInTheDocument();
+    expect(within(card).getByRole('button', { name: 'Einsetzen' })).toBeDisabled();
+  });
+
+  it('gets the dice ready from style and skill, repairs the tool and knows the pack (Wilderfeast)', async () => {
+    const wild = getProfile('wilderfeast');
+    const campaign = await createCampaign({ name: 'Rudel', profileId: 'wilderfeast', role: 'player' });
+    const id = await createCharacter(campaign.id, wild, 'Nuri');
+    await updateEntry(id, {
+      blocks: {
+        stamina: { kind: 'resources', items: [{ key: 'stamina', current: 10, max: 10 }] },
+        tools: { kind: 'resources', items: [{ key: 't1', label: 'Nudelholz', current: 3, max: 5 }] },
+        styles: { kind: 'values', items: [{ key: 'tricky', value: 2 }] },
+        skills: { kind: 'values', items: [{ key: 'craft', value: 1 }] },
+        techniques: { kind: 'abilities', items: [{ name: 'Flicken', text: 'Lege eine Probe auf Trickreiches Handwerk ab.' }] },
+      },
+    });
+    act(() => useUi.getState().openCampaign(campaign.id));
+    render(<App notice={false} />);
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Kurzinfo zu Trickreiches Handwerk' }));
+    await userEvent.click(within(screen.getByRole('dialog', { name: 'Trickreich + Handwerk' })).getByRole('button', { name: /Trickreich: 2 W6/ }));
+    const dice = screen.getByRole('region', { name: 'Würfel' });
+    expect(within(dice).getByLabelText('Anzahl W6')).toHaveValue(2);
+    expect(dice).toHaveTextContent('nach dem Wurf +1 verteilen');
+    await userEvent.click(within(dice).getByRole('button', { name: 'Nachteil' }));
+    expect(dice).toHaveTextContent('Erfolg ab 6');
+    await userEvent.click(within(dice).getByRole('button', { name: 'So geht eine Probe' }));
+    await userEvent.click(within(screen.getByRole('dialog', { name: 'So geht eine Probe' })).getByRole('button', { name: 'Schließen' }));
+
+    await userEvent.click(screen.getByRole('button', { name: 'Reparieren' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Einsetzen: Nudelholz' }));
+    expect(await screen.findByText('4 / 5')).toBeInTheDocument();
+    expect(within(screen.getByRole('group', { name: 'Dein Zug' })).getAllByText('frei')).toHaveLength(1);
+
+    const nav = screen.getByRole('navigation', { name: 'Spielermodus' });
+    await userEvent.click(within(nav).getByRole('button', { name: 'Rudel' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Weiderer' }));
+    await userEvent.type(screen.getByLabelText('Werkzeug'), 'Schöpfkelle');
+    await userEvent.type(screen.getByLabelText('Spieler'), 'Kim');
+    await userEvent.type(screen.getAllByLabelText('Name')[0]!, 'Oda{Enter}');
+    expect(await screen.findByRole('button', { name: /Oda\s*Kim\s*Schöpfkelle/ })).toBeInTheDocument();
+    await userEvent.type(screen.getByLabelText('Neues Projekt'), 'Dach flicken');
+    await userEvent.type(screen.getAllByLabelText('Zielwert (ZA)')[0]!, '10{Enter}');
+    await userEvent.type(await screen.findByLabelText('Fortschritt für Dach flicken'), '4{Enter}');
+    expect(await screen.findByText('4 / 10')).toBeInTheDocument();
+  });
+
+  it('creates any kind of entry from the navigation', async () => {
+    const { campaign } = await seed();
+    act(() => useUi.getState().openCampaign(campaign.id));
+    render(<App notice={false} />);
+    await userEvent.click(await screen.findByRole('button', { name: 'Neu' }));
+    const dialog = await screen.findByRole('dialog');
+    await userEvent.click(within(dialog).getByRole('radio', { name: 'Ort' }));
+    await userEvent.type(within(dialog).getByLabelText('Kurzbeschreibung'), 'Riecht nach Salz');
+    await userEvent.type(within(dialog).getByLabelText('Name'), 'Alter Hafen{Enter}');
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+    expect(await screen.findByDisplayValue('Alter Hafen')).toBeInTheDocument();
+    expect(await screen.findByText('Riecht nach Salz')).toBeInTheDocument();
+    expect((await db.entries.toArray()).find((e) => e.name === 'Alter Hafen')?.type).toBe('place');
   });
 
   it('asks which character to play when there is none yet', async () => {

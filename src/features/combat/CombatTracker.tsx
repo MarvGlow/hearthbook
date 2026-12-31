@@ -11,6 +11,7 @@ import { toastWithUndo } from '../../core/ui/toast';
 import { useCampaign, type KnownEntry } from '../campaign/CampaignContext';
 import { DraftInput } from '../entries/blocks/DraftInput';
 import { EntryCompact } from '../entries/EntryView';
+import { withOwnConditions } from '../../core/profiles/effects';
 import { ConditionPicker } from '../conditions/ConditionPicker';
 import { EntryPicker } from '../sessions/EntryPicker';
 import { statTexts } from '../table/quickStats';
@@ -320,7 +321,7 @@ function CombatantRow({ combatant: c, combat, turnLabel, isActive, isSelected, o
   const hunters = combat.combatants.filter((x) => x.targetId === c.id);
   const broken = c.resources.filter((r) => r.part && isBroken(r)).map((r) => t('combat.partBroken', { label: r.label }));
   const ratio = main && main.max > 0 ? main.current / main.max : 1;
-  const defs = new Map((profile?.lists.conditions ?? []).map((d) => [d.key, d]));
+  const defs = new Map(withOwnConditions(c.conditions, profile?.lists.conditions ?? []).map((d) => [d.key, d]));
 
   const state = defeated ? (c.side === 'foe' ? t('combat.defeated') : t('combat.down')) : undefined;
 
@@ -432,6 +433,7 @@ function CombatantConditions({ combatant: c, onChange }: Pick<SelectedProps, 'co
           const def = defs.get(key);
           onChange((y) => setConditionLevel(y, c.id, key, level, def ? lt(def.label) : key, tr, def?.maxLevel));
         }}
+        onAdd={({ key, text, helpful }) => onChange((y) => setConditionLevel(y, c.id, key, 1, key, tr, undefined, { text, helpful }))}
       />
     </div>
   );

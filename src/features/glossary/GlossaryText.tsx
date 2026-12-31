@@ -3,9 +3,13 @@ import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { Icon } from '../../core/icons/Icon';
 import { create } from 'zustand';
+import { localizeDie } from '../../core/dice/dice';
 import { glossaryMatcher, glossaryTerms, ruleLinkUrl, type GlossarySegment, type ResolvedTerm } from '../../core/profiles/glossary';
+import { testMatcher, type TestRef, type TestSegment } from '../../core/profiles/poolTests';
 import type { SystemProfile } from '../../core/profiles/types';
 import { useOptionalCampaign } from '../campaign/CampaignContext';
+import { useUi } from '../../core/ui/store';
+import { useOwnPool } from '../dice/useOwnPool';
 import './glossary.css';
 
 /** Only one quick info is open at a time. */
@@ -30,22 +34,51 @@ function matcherFor(profile: SystemProfile, language: string): (text: string) =>
   return matcher;
 }
 
+const testMatchers = new WeakMap<SystemProfile, Map<string, ((text: string) => TestSegment[]) | undefined>>();
+
+function testMatcherFor(profile: SystemProfile, language: string, rules: boolean) {
+  let known = testMatchers.get(profile);
+  if (!known) {
+    known = new Map();
+    testMatchers.set(profile, known);
+  }
+  const key = `${language}:${rules}`;
+  if (!known.has(key)) known.set(key, testMatcher(profile, language, rules));
+  return known.get(key);
+}
+
 /**
  * R2: plain text in which the glossary terms of the profile are highlighted. Tapping a term
- * shows its short explanation and the search links of the profile (R3).
+ * shows its short explanation and the search links of the profile (R3). In player mode a test such as
+ * "Trickreiches Handwerk" shows the own character's values and gets the dice ready.
+ * `rules`: the text is a rule text, so a style or skill on its own counts as well.
  */
-export function GlossaryText({ text }: { text: string }) {
+export function GlossaryText({ text, rules = false }: { text: string; rules?: boolean }) {
   const { i18n } = useTranslation();
   const profile = useOptionalCampaign()?.profile;
+  const hasPool = useOwnPool() !== null;
   const segments = useMemo(
-    () => (profile && text ? matcherFor(profile, i18n.language)(text) : [{ kind: 'text' as const, value: text }]),
-    [profile, text, i18n.language],
+    () => {
+      if (!profile || !text) return [{ kind: 'text' as const, value: text }];
+      const tests = hasPool ? testMatcherFor(profile, i18n.language, rules)?.(text) : undefined;
+      const terms = matcherFor(profile, i18n.language);
+      return (tests ?? [{ kind: 'text' as const, value: text }]).flatMap((s): (GlossarySegment | TestSegment)[] =>
+        s.kind === 'text' ? terms(s.value) : [s],
+      );
+    },
+    [profile, text, i18n.language, hasPool, rules],
   );
   if (!profile) return <>{text}</>;
   return (
     <>
       {segments.map((segment, index) =>
-        segment.kind === 'text' ? segment.value : <GlossaryTerm key={index} text={segment.value} term={segment.term} profile={profile} />,
+        segment.kind === 'text' ? (
+          segment.value
+        ) : segment.kind === 'test' ? (
+          <TestTerm key={index} text={segment.value} test={segment.ref} />
+        ) : (
+          <GlossaryTerm key={index} text={segment.value} term={segment.term} profile={profile} />
+        ),
       )}
     </>
   );
@@ -53,22 +86,114 @@ export function GlossaryText({ text }: { text: string }) {
 
 function GlossaryTerm({ text, term, profile }: { text: string; term: ResolvedTerm; profile: SystemProfile }) {
   const { t } = useTranslation();
+  return (
+    <TermButton text={text} title={term.term} color={term.color}>
+        <>
+          {term.short && <p className="small">{term.short}</p>}
+          {profile.ruleLinks.length > 0 && (
+            <div className="row">
+              {profile.ruleLinks.map((link) => (
+                <a
+                  key={link.urlTemplate}
+                  className="button button--small"
+                  href={ruleLinkUrl(link, term.termIn(link.language ?? 'de'))}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {profile.ruleLinks.length > 1 ? t('glossary.searchAt', { label: link.label }) : t('glossary.search')} <Icon name="external" />
+                </a>
+              ))}
+            </div>
+          )}
+        </>
+    </TermButton>
+  );
+}
+
+/** A test named in a text: how many dice the own character rolls for it, and a button that gets them ready. */
+function TestTerm({ text, test }: { text: string; test: TestRef }) {
+  const { t, i18n } = useTranslation();
+  const profile = useOptionalCampaign()?.profile;
+  const values = useOwnPool();
+  const pickPool = useUi((s) => s.pickPool);
+  const closeTerm = useOpenTerm((s) => s.setOpenId);
+  const pool = profile?.dice.pool;
+  if (!pool || !values) return text;
+  const die = localizeDie(pool.poolDie, i18n.language);
+  const skill = values.skills.find((x) => x.key === test.skill);
+  const styles = test.style ? values.styles.filter((x) => x.key === test.style) : values.styles;
+  const ready = (style: string, count: number) => {
+    pickPool({ style, ...(test.skill ? { skill: test.skill } : {}) }, count);
+    const ui = useUi.getState();
+    // The dice are below the character; from everywhere else go to the dice.
+    if (ui.playerTab !== 'character' || ui.entryId) ui.setPlayerTab('dice');
+  };
+  return (
+    <TermButton text={text} title={[test.style && styles[0]?.label, skill?.label].filter(Boolean).join(' + ')} color="style">
+        <>
+          {skill && (
+            <p className="small">
+              {skill.level > 0 ? t('dice.skillBonus', { skill: skill.label, count: skill.level }) : t('dice.skillNone', { skill: skill.label })}
+            </p>
+          )}
+          {!test.style && <p className="small">{t('dice.chooseStyle')}</p>}
+          <div className="row">
+            {styles.map((style) => (
+              <button
+                key={style.key}
+                type="button"
+                className="button button--small"
+                disabled={style.level === 0}
+                onClick={() => {
+                  ready(style.key, style.level);
+                  closeTerm(null);
+                }}
+              >
+                <Icon name="dice" /> {style.label}: {style.level} {die}
+              </button>
+            ))}
+          </div>
+          <p className="muted small">{t('dice.readyHint')}</p>
+        </>
+    </TermButton>
+  );
+}
+
+/** Marked word that opens a small popover with a title and `children`. */
+function TermButton({
+  text,
+  title,
+  color,
+  children,
+}: {
+  text: string;
+  title: string;
+  color: string;
+  children: ReactNode;
+}) {
+  const { t } = useTranslation();
   const id = useId();
   const openId = useOpenTerm((s) => s.openId);
   const setOpenId = useOpenTerm((s) => s.setOpenId);
   const button = useRef<HTMLButtonElement>(null);
   const open = openId === id;
+  const onClose = (returnFocus: boolean) => {
+    setOpenId(null);
+    if (returnFocus) button.current?.focus();
+  };
 
   return (
     <>
       <button
         ref={button}
         type="button"
-        className={`glossary-term glossary-term--${term.color}`}
+        className={`glossary-term glossary-term--${color}`}
         aria-expanded={open}
         aria-controls={open ? `${id}-pop` : undefined}
         aria-label={t('glossary.open', { term: text })}
         onClick={(event) => {
+          // Inside a label or a summary the tap must not do anything else.
+          event.preventDefault();
           event.stopPropagation();
           setOpenId(open ? null : id);
         }}
@@ -76,16 +201,9 @@ function GlossaryTerm({ text, term, profile }: { text: string; term: ResolvedTer
         {text}
       </button>
       {open && (
-        <GlossaryPopover
-          id={`${id}-pop`}
-          term={term}
-          profile={profile}
-          anchor={button}
-          onClose={(returnFocus) => {
-            setOpenId(null);
-            if (returnFocus) button.current?.focus();
-          }}
-        />
+        <GlossaryPopover id={`${id}-pop`} title={title} color={color} anchor={button} onClose={onClose}>
+          {children}
+        </GlossaryPopover>
       )}
     </>
   );
@@ -93,15 +211,16 @@ function GlossaryTerm({ text, term, profile }: { text: string; term: ResolvedTer
 
 interface PopoverProps {
   id: string;
-  term: ResolvedTerm;
-  profile: SystemProfile;
+  title: string;
+  color: string;
   anchor: React.RefObject<HTMLButtonElement | null>;
   onClose: (returnFocus: boolean) => void;
+  children: ReactNode;
 }
 
 const POPOVER_WIDTH = 300;
 
-function GlossaryPopover({ id, term, profile, anchor, onClose }: PopoverProps) {
+function GlossaryPopover({ id, title, color, anchor, onClose, children }: PopoverProps) {
   const { t } = useTranslation();
   const ref = useRef<HTMLDivElement>(null);
   const [position, setPosition] = useState<{ top: number; left: number } | null>(null);
@@ -148,30 +267,18 @@ function GlossaryPopover({ id, term, profile, anchor, onClose }: PopoverProps) {
     };
   }, [anchor]);
 
-  const links: ReactNode = profile.ruleLinks.map((link) => (
-    <a
-      key={link.urlTemplate}
-      className="button button--small"
-      href={ruleLinkUrl(link, term.termIn(link.language ?? 'de'))}
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      {profile.ruleLinks.length > 1 ? t('glossary.searchAt', { label: link.label }) : t('glossary.search')} <Icon name="external" />
-    </a>
-  ));
-
   return createPortal(
     <div
       ref={ref}
       id={id}
       role="dialog"
-      aria-label={term.term}
+      aria-label={title}
       className="glossary-pop panel"
       style={position ? { top: position.top, left: position.left } : { visibility: 'hidden', top: 0, left: 0 }}
       onClick={(event) => event.stopPropagation()}
     >
       <div className="glossary-pop__head">
-        <strong className={`glossary-pop__term glossary-term--${term.color}`}>{term.term}</strong>
+        <strong className={`glossary-pop__term glossary-term--${color}`}>{title}</strong>
         <button
           type="button"
           className="button button--small button--ghost"
@@ -182,8 +289,7 @@ function GlossaryPopover({ id, term, profile, anchor, onClose }: PopoverProps) {
           <Icon name="close" />
         </button>
       </div>
-      {term.short && <p className="small">{term.short}</p>}
-      {profile.ruleLinks.length > 0 && <div className="row">{links}</div>}
+      {children}
     </div>,
     document.body,
   );

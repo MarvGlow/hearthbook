@@ -164,3 +164,30 @@
 .effects__item--bad .effects__mark {
   color: var(--color-critical);
 }
+
+.condition-tiles__title {
+  margin: 0 0 var(--space-1);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.condition-tile--helpful .condition-tile__icon {
+  color: var(--color-good);
+}
+
+.condition-tile--helpful[aria-pressed='true'] .condition-tile__icon {
+  color: inherit;
+}
+
+.condition-chip--helpful {
+  border-color: var(--color-good);
+}
+
+.condition-own > summary {
+  min-height: var(--touch-min);
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  cursor: pointer;
+}

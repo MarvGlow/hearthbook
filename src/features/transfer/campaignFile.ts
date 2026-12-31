@@ -11,6 +11,7 @@ import { fromCampaignRecord, toCampaignRecord } from '../campaigns/campaignRepo'
 import { fromRecord, toRecord } from '../entries/entryRepo';
 import { emptyRecap } from '../sessions/sessionRepo';
 import { ensureLibrary, libraryIdFor } from '../library/libraryRepo';
+import { normalizePartyBase, remapPartyBase } from '../party/partyBase';
 import { normalizeBoard, remapBoard } from '../../core/board/board';
 import { mapMedia, normalizeMaps, remapMaps } from '../../core/maps/maps';
 import { isGameDate, normalizeCalendar } from '../../core/calendar/calendar';
@@ -254,6 +255,7 @@ export async function importCampaignFile(file: CampaignFile, mode: ImportMode = 
       ...(campaign.maps ? { maps: remapMaps(normalizeMaps(campaign.maps), remapped.map) } : {}),
       ...(campaign.board ? { board: remapBoard(normalizeBoard(campaign.board), remapped.map) } : {}),
       ...(campaign.events ? { events: remapEvents(normalizeEvents(campaign.events), remapped.map) } : {}),
+      ...(campaign.partyBase ? { partyBase: remapPartyBase(normalizePartyBase(campaign.partyBase), remapped.map) } : {}),
       openThreads: (campaign.openThreads ?? []).map((th) =>
         th.createdInSession ? { ...th, createdInSession: sessionId(th.createdInSession) } : th,
       ),
@@ -284,6 +286,7 @@ export async function importCampaignFile(file: CampaignFile, mode: ImportMode = 
         ...(campaign.calendar ? { calendar: normalizeCalendar(campaign.calendar) } : {}),
         ...(campaign.events ? { events: normalizeEvents(campaign.events) } : {}),
         ...(campaign.tables ? { tables: normalizeTables(campaign.tables) } : {}),
+        ...(campaign.partyBase ? { partyBase: normalizePartyBase(campaign.partyBase) } : {}),
         openThreads: campaign.openThreads ?? [],
         settings: campaign.settings ?? { libraryIds: [] },
         lastOpenedAt: campaign.lastOpenedAt,

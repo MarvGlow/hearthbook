@@ -5,7 +5,7 @@ import { newId } from '../../../core/model/ids';
 import type { BlockValue } from '../../../core/model/types';
 import type { BlockDef, ConditionDef } from '../../../core/profiles/types';
 import { useLocalize } from '../../../core/profiles/useLocalize';
-import { ConditionChips, ConditionPicker } from '../../conditions/ConditionPicker';
+import { ConditionPicker } from '../../conditions/ConditionPicker';
 import { Clock } from './Clock';
 import { CommonAbilities } from './CommonAbilities';
 import { DraftInput, DraftTextarea } from './DraftInput';
@@ -343,7 +343,6 @@ function ConditionsEditor({
   onChange: (value: BlockValue) => void;
 }) {
   const { t } = useTranslation();
-  const [free, setFree] = useState('');
   const setLevel = (key: string, level: number) => {
     const rest = value.items.filter((i) => i.key !== key);
     if (level <= 0) onChange({ ...value, items: rest });
@@ -354,33 +353,12 @@ function ConditionsEditor({
   return (
     <>
       {value.items.length === 0 && <span className="muted small">{t('blocks.empty')}</span>}
-      {conditions.length > 0 ? (
-        <ConditionPicker active={value.items} conditions={conditions} onSet={setLevel} />
-      ) : (
-        <>
-          <ConditionChips active={value.items} conditions={conditions} onSet={setLevel} />
-          <form
-            className="block__row"
-            onSubmit={(event) => {
-              event.preventDefault();
-              const key = free.trim();
-              if (key && !value.items.some((i) => i.key === key)) setLevel(key, 1);
-              setFree('');
-            }}
-          >
-            <input
-              className="input"
-              value={free}
-              aria-label={t('blocks.addConditionFree')}
-              placeholder={t('blocks.addConditionFree')}
-              onChange={(event) => setFree(event.target.value)}
-            />
-            <button type="submit" className="button button--small">
-              {t('common.add')}
-            </button>
-          </form>
-        </>
-      )}
+      <ConditionPicker
+        active={value.items}
+        conditions={conditions}
+        onSet={setLevel}
+        onAdd={(own) => onChange({ ...value, items: [...value.items.filter((i) => i.key !== own.key), own] })}
+      />
     </>
   );
 }

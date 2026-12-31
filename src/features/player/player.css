@@ -1,8 +1,8 @@
-/* Player mode (SP7, docs/STYLE.md "Spielermodus"): one column of at most ~620 px, large touch targets,
-   navigation at the bottom. The same layout on a laptop and on an iPad. */
+/* Player mode (SP7, docs/STYLE.md "Spielermodus"): navigation at the top, large touch targets.
+   One column of at most ~620 px, or side by side (.player--wide) on laptops and tablets held sideways. */
 .player {
   --player-width: 620px;
-  --player-nav-height: 64px;
+  --player-nav-height: 60px;
   display: flex;
   flex-direction: column;
   gap: var(--gap-panel);
@@ -12,8 +12,10 @@
   margin: 0 auto;
   padding: var(--gap-panel);
   padding-top: max(var(--gap-panel), env(safe-area-inset-top));
-  /* Room for the navigation at the bottom. */
-  padding-bottom: calc(var(--player-nav-height) + 2 * var(--gap-panel) + env(safe-area-inset-bottom));
+}
+
+.player--wide {
+  --player-width: 1500px;
 }
 
 .player__header {
@@ -64,37 +66,77 @@
   min-width: 0;
 }
 
-/* Navigation at the bottom: always in reach of the thumb. */
+/* Navigation at the top: stays there while the page scrolls. */
 .player__nav {
-  position: fixed;
-  left: 50%;
-  bottom: 0;
+  position: sticky;
+  top: 0;
   z-index: 10;
-  transform: translateX(-50%);
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
+  container-type: inline-size;
+  display: flex;
+  align-items: stretch;
   gap: var(--space-2);
-  width: min(100%, calc(var(--player-width) + 2 * var(--gap-panel)));
+  margin: 0 calc(-1 * var(--gap-panel));
   padding: var(--space-2) var(--gap-panel);
-  padding-bottom: max(var(--space-2), env(safe-area-inset-bottom));
+  padding-top: max(var(--space-2), env(safe-area-inset-top));
   background: var(--color-bg);
-  box-shadow: 0 -6px 20px rgb(0 0 0 / 0.25);
+  box-shadow: 0 8px 16px -10px rgb(0 0 0 / 0.45);
 }
 
-/* Icon above the name. */
-.player__nav > .player__nav-button {
-  flex-direction: column;
+.player__tabs {
+  display: flex;
+  flex: 1;
+  min-width: 0;
   gap: 2px;
-  padding: 4px var(--space-1);
-  min-height: 56px;
-  font-size: 13px;
-  font-weight: 600;
+  padding: 3px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-panel);
+  background: var(--color-panel);
 }
 
-.player__nav-button .icon {
-  width: 22px;
-  height: 22px;
+.player__tab {
+  display: flex;
+  flex: 1 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--touch-min);
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-button);
+  background: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.player__tab:hover {
+  background: var(--color-raised);
+  color: var(--color-text);
+}
+
+.player__tab[aria-current='page'] {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.player__tab .icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+}
+
+.player__new {
+  flex: none;
+}
+
+/* A map or the board over the whole window: only the navigation stays, above it. */
+.player:has(.map-workspace--max) > :not(.player__nav, .player__main) {
+  display: none;
 }
 
 /* "Spielen" and "Bogen" */
@@ -104,9 +146,61 @@
   gap: var(--space-2);
 }
 
-/* The dice stay in reach right above the navigation. */
-.player__stack > .dice-bar--compact {
-  bottom: calc(var(--player-nav-height) + max(var(--space-2), env(safe-area-inset-bottom)));
+/* Side by side: status | turn, cards and values | abilities. */
+.play-grid,
+.play-grid__column,
+.player__column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-panel);
+  min-width: 0;
+}
+
+.player--wide .play-grid {
+  display: grid;
+  grid-template: 'status turn' auto 'status abilities' 1fr / minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+}
+
+.play-grid__status {
+  grid-area: status;
+}
+
+.play-grid__turn {
+  grid-area: turn;
+}
+
+.play-grid__abilities {
+  grid-area: abilities;
+}
+
+@media (min-width: 1240px) {
+  .player--wide .play-grid:has(> .play-grid__abilities) {
+    grid-template: 'status turn abilities' auto / minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.player--wide .player__columns,
+.player--wide .player-sheet__columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--gap-panel);
+}
+
+.player--wide .player-sheet__columns {
+  gap: var(--space-6);
+}
+
+/* Text and forms stay readable on wide windows. */
+.player--wide .player__reading {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.player--wide .player__views {
+  width: min(100%, 460px);
 }
 
 /* Sections of the sheet: a line between them, so closed ones read as a list. */
@@ -130,25 +224,80 @@
   font-weight: 600;
 }
 
-/* Resources (SP2) */
+/* Resources (SP2): one tile each, the most important one over the full width. */
+.resource-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: var(--space-2);
+}
+
 .resource {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-button);
+  background: var(--color-raised);
 }
 
-.resource__head {
+.resource--large,
+.resource:has(.resource__text, .block__broken) {
+  grid-column: 1 / -1;
+}
+
+.resource__name {
+  font-weight: 600;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.resource__control {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
 }
 
+.resource__step {
+  flex: none;
+  min-width: var(--touch-min);
+  min-height: var(--touch-min);
+  padding: 0;
+  font-size: 22px;
+  background: var(--color-panel);
+}
+
 .resource__value {
-  font-size: 26px;
+  font-size: 22px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
   color: var(--color-heading);
+}
+
+.resource--large .resource__value {
+  font-size: 32px;
+}
+
+.resource__value--button {
+  flex: 1;
+  min-height: var(--touch-min);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-button);
+  background: none;
+  cursor: pointer;
+}
+
+.resource__value--button:hover {
+  background: var(--color-panel);
+}
+
+.resource__text {
+  margin: 0;
+  white-space: pre-wrap;
 }
 
 .resource__bar {
@@ -177,7 +326,15 @@
 }
 
 .resource__amount {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: var(--space-2);
+}
+
+.resource__amount > .input {
+  flex: 1 1 5em;
+  min-width: 0;
 }
 
 .resource__amount-input {
@@ -187,7 +344,7 @@
 /* Action tracker (SP3) */
 .turn {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
   gap: var(--space-2);
 }
 
@@ -213,6 +370,171 @@
   border-color: var(--color-line-strong);
   color: var(--color-text-muted);
   text-decoration: line-through;
+}
+
+.turn__slot--extra:not(.turn__slot--used) {
+  outline: 2px dashed var(--color-accent-text);
+  outline-offset: 2px;
+}
+
+.turn__next {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding-left: var(--space-3);
+  border-left: 3px solid var(--color-accent);
+}
+
+/* Values to look up or to pick for the dice pool */
+.value-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 6px;
+}
+
+.value-tiles--wide {
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+
+.value-tile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-width: 0;
+  min-height: 36px;
+  padding: 4px var(--space-2);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-button);
+  background: var(--color-raised);
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+}
+
+.value-tile__name {
+  min-width: 0;
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+
+.value-tile > strong {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.value-tile--pick {
+  min-height: var(--touch-min);
+  border-color: var(--color-line-strong);
+  cursor: pointer;
+}
+
+.value-tile--pick:hover:not(:disabled) {
+  border-color: var(--color-accent-text);
+}
+
+.value-tile--none {
+  color: var(--color-text-muted);
+  cursor: default;
+}
+
+.value-tile--none:not(:disabled) {
+  cursor: pointer;
+}
+
+.value-tile--pick[aria-pressed='true'] {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+/* Party tab */
+.party-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  align-items: end;
+  gap: var(--space-2);
+}
+
+.project {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-button);
+  background: var(--color-raised);
+}
+
+.project__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.project__name {
+  flex: 1 1 160px;
+  width: auto;
+  min-width: 0;
+  font-weight: 600;
+}
+
+.project__progress {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.project__progress > .resource__bar {
+  flex: 1;
+}
+
+.project__reached {
+  margin: 0;
+  color: var(--color-good);
+}
+
+.project__target {
+  margin-left: auto;
+}
+
+.downtime > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--touch-min);
+  cursor: pointer;
+}
+
+.downtime[open] .downtime__chevron {
+  transform: rotate(90deg);
+}
+
+.downtime > summary,
+.project > * {
+  margin-block: 0;
+}
+
+.downtime ul {
+  margin: var(--space-2) 0 var(--space-3);
+  padding-left: 1.3em;
+}
+
+.downtime__options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: var(--space-2) 0 0;
+}
+
+.downtime__options dt {
+  font-weight: 600;
+}
+
+.downtime__options dd {
+  margin: 2px 0 0;
 }
 
 .turn__state {
@@ -336,15 +658,26 @@
   .player__title h1 {
     font-size: 20px;
   }
+}
 
-  /* Up to six buttons: each as wide as its word needs. */
-  .player__nav {
-    grid-auto-columns: auto;
-    gap: var(--space-1);
+/* Icon above the name, so all tabs fit; if they still do not, the row scrolls. */
+@container (max-width: 800px) {
+  .player__tab {
+    flex-direction: column;
+    gap: 1px;
+    min-height: 48px;
+    padding: 2px 3px;
+    font-size: 11px;
   }
 
-  .player__nav > .player__nav-button {
-    padding: 4px 2px;
-    font-size: 12px;
+  .player__new {
+    flex-direction: column;
+    gap: 1px;
+    padding: 2px var(--space-2);
+    font-size: 11px;
+  }
+
+  .player__new .icon {
+    margin: 0;
   }
 }

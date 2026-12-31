@@ -1,6 +1,6 @@
 import { blockValueFor } from '../../core/model/blocks';
 import { newId, nowIso } from '../../core/model/ids';
-import type { Combat, Combatant, CombatantResource, CombatSummary, Entry, Id } from '../../core/model/types';
+import type { ActiveCondition, Combat, Combatant, CombatantResource, CombatSummary, Entry, Id } from '../../core/model/types';
 import { getTemplate } from '../../core/profiles/registry';
 import type { CombatExtraDef, LocalizedText, SystemProfile } from '../../core/profiles/types';
 import { isBroken } from '../../core/model/blocks';
@@ -85,7 +85,7 @@ export function buildCombatant(
       }
     } else if (value.kind === 'conditions') {
       for (const item of value.items) {
-        if (!conditions.some((c) => c.key === item.key)) conditions.push({ key: item.key, level: item.level || 1 });
+        if (!conditions.some((c) => c.key === item.key)) conditions.push({ ...item, level: item.level || 1 });
       }
     }
   }
@@ -381,6 +381,8 @@ export function setConditionLevel(
   label: string,
   t: Translate,
   maxLevel?: number,
+  /** Text of an own condition. */
+  own?: Pick<ActiveCondition, 'text' | 'helpful'>,
 ): Combat {
   const combatant = combat.combatants.find((c) => c.id === id);
   if (!combatant) return combat;
@@ -392,7 +394,7 @@ export function setConditionLevel(
       ? combatant.conditions.filter((c) => c.key !== key)
       : existing
         ? combatant.conditions.map((c) => (c.key === key ? { ...c, level: target } : c))
-        : [...combatant.conditions, { key, level: target }];
+        : [...combatant.conditions, { ...own, key, level: target }];
   const next = update(combat, id, (c) => ({ ...c, conditions }));
   const text =
     target === 0

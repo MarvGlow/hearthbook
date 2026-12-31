@@ -284,7 +284,8 @@ div.pin-editor__entry {
 }
 
 .map-workspace--max.map-workspace--view {
-  padding-bottom: calc(84px + env(safe-area-inset-bottom));
+  /* The navigation stays above it (player.css). */
+  padding-top: calc(var(--player-nav-height) + 2 * var(--gap-panel) + env(safe-area-inset-top));
 }
 
 /* The dice bar wraps into two rows here. */

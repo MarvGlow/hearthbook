@@ -12,8 +12,8 @@ export type SidebarTab = 'world' | 'archive' | 'library';
 /** Left side in "Vorbereiten": the world (entries), the session plan, the maps, the relation board, the music or the timeline. */
 export type PrepareView = 'world' | 'session' | 'maps' | 'board' | 'music' | 'timeline';
 
-/** Player mode (SP7): the views of the navigation at the bottom. */
-export const PLAYER_TABS = ['character', 'journal', 'people', 'board', 'maps', 'dice'] as const;
+/** Player mode (SP7): the views of the navigation at the top; `party` and `maps` only where there is something to show. */
+export const PLAYER_TABS = ['character', 'party', 'journal', 'people', 'board', 'maps', 'dice'] as const;
 export type PlayerTab = (typeof PLAYER_TABS)[number];
 /** The two sides of the own character: what the turn needs, and the whole sheet to fill in. */
 export const CHARACTER_VIEWS = ['play', 'sheet'] as const;
@@ -22,6 +22,12 @@ export type CharacterView = (typeof CHARACTER_VIEWS)[number];
 /** Stage 6: tabs of the dialog "Generatoren & Tabellen". */
 export const GENERATOR_TABS = ['loot', 'npc', 'tables'] as const;
 export type GeneratorTab = (typeof GENERATOR_TABS)[number];
+
+/** Keys of the chosen values, e.g. style and skill in Wilderfeast. */
+export interface PoolPick {
+  style?: string;
+  skill?: string;
+}
 
 const HISTORY_LIMIT = 50;
 export const RECENT_LIMIT = 12;
@@ -99,6 +105,12 @@ interface UiState {
   combatantFocusId: Id | null;
   focusCombatant: (id: Id | null) => void;
 
+  /** Number of dice in the pool as typed, and the style and skill it was filled from (player mode). */
+  poolCount: string;
+  poolPick: PoolPick;
+  setPoolCount: (count: string) => void;
+  pickPool: (pick: PoolPick, count?: number) => void;
+
   /** Last dice rolls, newest first (W5). */
   rolls: RollResult[];
   addRoll: (result: RollResult) => void;
@@ -160,6 +172,8 @@ const campaignReset = {
   combatantId: null,
   combatantHidden: false,
   combatantFocusId: null,
+  poolCount: '3',
+  poolPick: {},
   rolls: [],
   entryId: null,
   back: [],
@@ -236,6 +250,12 @@ export const useUi = create<UiState>()((set, get) => ({
   hideCombatant: () => set({ combatantHidden: true, combatantFocusId: null }),
   combatantFocusId: null,
   focusCombatant: (combatantFocusId) => set({ combatantFocusId }),
+
+  poolCount: '3',
+  poolPick: {},
+  // A number typed by hand no longer belongs to the chosen style.
+  setPoolCount: (poolCount) => set({ poolCount, poolPick: {} }),
+  pickPool: (poolPick, count) => set({ poolPick, ...(count === undefined ? {} : { poolCount: String(count) }) }),
 
   rolls: [],
   addRoll: (result) => set({ rolls: [result, ...get().rolls].slice(0, DICE_HISTORY_LIMIT) }),

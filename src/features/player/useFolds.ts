@@ -16,10 +16,10 @@ function read(characterId: Id): Record<string, boolean> {
 
 /**
  * Which sections of a character sheet are open; remembered on this device. Sections nobody has touched
- * are open if they had content when the sheet came up, so nothing closes while someone empties a field.
+ * are open (except `closedKeys`) if they had content when the sheet came up, so nothing closes while someone empties a field.
  */
-export function useFolds(characterId: Id, emptyKeys: readonly string[]) {
-  const [startedEmpty] = useState(() => new Set(emptyKeys));
+export function useFolds(characterId: Id, emptyKeys: readonly string[], closedKeys: readonly string[] = []) {
+  const [startedEmpty] = useState(() => new Set([...emptyKeys, ...closedKeys]));
   const [chosen, setChosen] = useState(() => read(characterId));
   const save = (next: Record<string, boolean>) => {
     setChosen(next);
