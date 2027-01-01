@@ -58,6 +58,8 @@ Diese Begriffe werden überall gleich verwendet: in der Oberfläche (Deutsch), i
 | Ereignis | `TimelineEvent` | Selbst eingetragener Punkt der Zeitleiste, z. B. Vorgeschichte oder Geplantes. |
 | Zeitrechnung | `CampaignCalendar` | Wie eine Kampagne Zeit zählt: eigene Monate, echter Kalender oder Reisen und Jahreszeiten. |
 | Spieldatum | `GameDate` | Datum in der Spielwelt. Das Datum des Spielabends heißt nur „Datum“. |
-| Reise / Phase | `journey` / `phase` | Zeiteinheiten ohne Tagesdatum, bei Wilderfeast Pfad, Jagd, Festmahl und Auszeit. |
+| Reise / Phase | `journey` / `phase` | Zeiteinheiten ohne Tagesdatum, bei Wilderfeast Pfad, Jagd, Festmahl und Freizeit. |
+| Rudel / Bau | `party` / `PartyBase` | Wilderfeast: die Gruppe und ihre Unterkunft. Andere Systeme können eigene Namen im Profil haben. |
+| Projekt | `PartyProject` | Längeres Vorhaben zwischen den Reisen mit Fortschritt und Zielwert (ZA). |
 | Zufallstabelle | `RandomTable` | Liste von Ergebnissen mit Gewicht oder Würfelbereich; aus dem Profil oder selbst angelegt. |
 | Generator | `Generator` | Würfelt über eine oder mehrere Zufallstabellen ein Ergebnis zusammen, z. B. Beute (Loot-Generator) oder einen NSC (NPC-Generator). |

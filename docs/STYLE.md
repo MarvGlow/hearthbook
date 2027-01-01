@@ -55,7 +55,7 @@ Dunkles Design ist Standard, helles Design wählbar. Werte für Dunkel (aus dem 
 
 ### Zustände
 
-- Aktive Zustände als Chips mit Stufe und ✕. „Zustände wählen“ klappt alle Zustände des Systems als Kacheln auf; antippen schaltet an und aus, die Kacheln bleiben offen.
+- Aktive Zustände als Chips mit Stufe und ✕. „Zustände wählen“ klappt alle Zustände des Systems als Kacheln auf; antippen schaltet an und aus, die Kacheln bleiben offen. Belastende und hilfreiche Zustände stehen getrennt; hilfreiche haben einen grünen Rahmen. „Eigener Zustand …“ nimmt Namen und Wirkung auf.
 - Darunter „Auswirkungen“, gebündelt: Würfe, Aktionen, Bewegung, Schaden und Trefferpunkte, Angriffe gegen dich, Sonstiges. Gleiche Texte erscheinen einmal mit allen Quellen.
 
 ## Bildschirmaufbau
@@ -136,12 +136,16 @@ Sechs nummerierte Abschnitte: links Rückblick, Änderungen an der Welt, Ereigni
 
 ### Spielermodus
 
-Eine Spalte (max. ca. 620 px breit), große Flächen, Navigation unten (Charakter, Tagebuch, Personen, Netz, Karten falls vorhanden, Würfel).
+Große Flächen, Navigation **oben** (Charakter, Rudel falls das System eines hat, Tagebuch, Personen, Netz, Karten falls vorhanden, Würfel). Sie bleibt beim Scrollen stehen; rechts daneben legt „+ Neu“ jede Art von Eintrag an.
 
-- Der Charakter hat zwei Ansichten: **Spielen** (Ressourcen, Schnellwerte, Zustände, Aktions-Tracker, Handlungskarten, eigene Angriffe und Fähigkeiten zum Lesen) und **Bogen** (alles zum Ausfüllen).
+- **Aufteilung** (Einstellung des Geräts): Schmal ist eine Spalte (max. ca. 620 px). Breit stellt Zustand, Zug und Werte, Fähigkeiten nebeneinander (zwei Spalten, ab 1240 px drei). Automatisch wird ab 900 px breit.
+- Ressourcen sind Kacheln mit − Wert +. Bei der Haupt-Ressource steht das Betragsfeld immer da, bei den anderen öffnet es ein Tipp auf den Wert.
+- Fähigkeiten stehen je Art in einem eigenen Feld, jede als eigene Karte. Werte zum Nachsehen (Stile, Fertigkeiten, Attribute) lassen sich einklappen; lange Listen sind anfangs zu.
+
+- Der Charakter hat zwei Ansichten: **Spielen** (Ressourcen, Schnellwerte, Zustände, Aktions-Tracker, Handlungskarten, Werte, eigene Angriffe und Fähigkeiten zum Lesen) und **Bogen** (alles zum Ausfüllen).
 - Im Bogen lässt sich jeder Abschnitt einklappen. Leere sind anfangs zu und tragen das Wort „leer“; das Gerät merkt sich, was offen ist.
 - Solange die Haupt-Ressource kein Maximum hat, steht oben „Maximum eintragen“ statt der Knöpfe.
-- Unter dem Charakter bleibt eine schmale Würfelleiste stehen. Auf dem Handy zeigt sie nur Würfel und Ergebnis; Vorteil, Formeln und Verlauf stehen im Reiter „Würfel“.
+- Unter dem Charakter bleibt eine schmale Würfelleiste stehen. Das Fragezeichen erklärt, wie eine Probe geht. Formeln und Verlauf stehen im Reiter „Würfel“.
 
 ## Detailstufen
 
@@ -154,7 +158,7 @@ Eine Spalte (max. ca. 620 px breit), große Flächen, Navigation unten (Charakte
 ## Bedienregeln
 
 1. **Am Tisch höchstens zwei Klicks** für häufige Handlungen.
-2. **Direktes Bearbeiten**: Text sieht aus wie Text, zeigt beim Überfahren/Fokus einen Rahmen, speichert automatisch.
+2. **Direktes Bearbeiten**: Textfelder sind an Rahmen und Hintergrund erkennbar, mindestens zwei Zeilen hoch, wachsen mit dem Text und speichern automatisch.
 3. **Kein Speichern-Knopf**, aber sichtbarer Hinweis „Gespeichert ✓ hh:mm“.
 4. **Rückfragen nur bei Folgen**: Archivieren zeigt, wo ein Eintrag verwendet wird; endgültiges Löschen braucht Bestätigung.
    Am Tisch wird nie nachgefragt: Kampf beenden, Kämpfer entfernen und Notiz löschen wirken sofort und bieten 10 Sekunden lang **„Rückgängig“** an.

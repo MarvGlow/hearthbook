@@ -1,12 +1,13 @@
 import { db } from '../../core/db/database';
 import { blockValueFor } from '../../core/model/blocks';
-import type { BlockValue, Id } from '../../core/model/types';
-import { getTemplate } from '../../core/profiles/registry';
-import type { BlockDef, SystemProfile } from '../../core/profiles/types';
+import type { BlockValue, Entry, Id } from '../../core/model/types';
+import { getBlockDef, getTemplate } from '../../core/profiles/registry';
+import type { ActionUseDef, BlockDef, SystemProfile } from '../../core/profiles/types';
 import { updateCampaign } from '../campaigns/campaignRepo';
 import { createEntry, updateEntry } from '../entries/entryRepo';
 import { mutateSession } from '../sessions/sessionRepo';
 import type { KnownEntry } from '../campaign/CampaignContext';
+import { readTurn, type TurnState } from './turn';
 
 /** SP1: the character a player campaign is about. */
 export function setCharacter(campaignId: Id, characterId: Id): Promise<void> {
@@ -70,6 +71,35 @@ export function changeCharacterResource(entry: KnownEntry, def: BlockDef, itemKe
   return updateEntry(entry.id, { blocks: { [def.key]: value } });
 }
 
+/** Items of a resources block that are below their maximum (Wilderfeast: tools to repair, broken ones too). */
+export function repairable(entry: KnownEntry, profile: SystemProfile | undefined, blockKey: string): { key: string; label: string }[] {
+  const def = getBlockDef(getTemplate(profile, entry.type), blockKey);
+  const value = def && blockValueFor(entry.blocks, def);
+  if (value?.kind !== 'resources') return [];
+  return value.items.filter((i) => i.current < i.max).map((i) => ({ key: i.key, label: i.label ?? '' }));
+}
+
+/** What an action card does to the own character: gives points back and switches a condition on. */
+export function applyCardToCharacter(
+  entry: KnownEntry,
+  profile: SystemProfile | undefined,
+  use: ActionUseDef,
+  itemKey?: string,
+): Promise<void> {
+  const template = getTemplate(profile, entry.type);
+  const blocks: Entry['blocks'] = {};
+  const restore = use.restore && getBlockDef(template, use.restore.block);
+  if (use.restore && restore && itemKey) {
+    blocks[restore.key] = adjustResource(blockValueFor(entry.blocks, restore), itemKey, use.restore.amount);
+  }
+  const conditions = use.condition ? template?.blocks.find((b) => b.kind === 'conditions') : undefined;
+  const active = conditions && blockValueFor(entry.blocks, conditions);
+  if (use.condition && conditions && active?.kind === 'conditions' && !active.items.some((i) => i.key === use.condition)) {
+    blocks[conditions.key] = { ...active, items: [...active.items, { key: use.condition, level: 1 }] };
+  }
+  return Object.keys(blocks).length > 0 ? updateEntry(entry.id, { blocks }) : Promise.resolve();
+}
+
 /** SP5: the diary text of one evening (a session of the player campaign). */
 export function setJournal(sessionId: Id, journal: string): Promise<void> {
   return mutateSession(sessionId, (s) => {
@@ -88,11 +118,10 @@ export function setSessionDate(sessionId: Id, date: string): Promise<void> {
 
 const turnKey = (campaignId: Id) => `turn:${campaignId}`;
 
-export async function loadTurn(campaignId: Id): Promise<string[]> {
-  const record = await db.settings.get(turnKey(campaignId));
-  return Array.isArray(record?.value) ? (record.value as string[]) : [];
+export async function loadTurn(campaignId: Id): Promise<TurnState> {
+  return readTurn((await db.settings.get(turnKey(campaignId)))?.value);
 }
 
-export async function saveTurn(campaignId: Id, used: string[]): Promise<void> {
-  await db.settings.put({ key: turnKey(campaignId), value: used });
+export async function saveTurn(campaignId: Id, turn: TurnState): Promise<void> {
+  await db.settings.put({ key: turnKey(campaignId), value: turn });
 }

@@ -4,10 +4,19 @@ import { Icon, ProfileIcon } from '../../core/icons/Icon';
 import { ruleLinkUrl } from '../../core/profiles/glossary';
 import { localize } from '../../core/profiles/registry';
 import { useLocalize } from '../../core/profiles/useLocalize';
-import { useCampaign } from '../campaign/CampaignContext';
+import type { ActionCardDef } from '../../core/profiles/types';
+import { toast } from '../../core/ui/toast';
+import { useCampaign, type KnownEntry } from '../campaign/CampaignContext';
+import { GlossaryText } from '../glossary/GlossaryText';
+import { applyCardToCharacter, repairable } from './playerRepo';
+import { playCard } from './turn';
+import type { Turn } from './useTurn';
 
-/** SP4: standard actions from the profile; tapping one shows its short info and the search links. */
-export function ActionCards() {
+/**
+ * SP4: standard actions from the profile; tapping one shows its short info and the search links.
+ * "Einsetzen" ticks off what the card costs and notes what it brings.
+ */
+export function ActionCards({ character, turn }: { character: KnownEntry; turn: Turn }) {
   const { t } = useTranslation();
   const lt = useLocalize();
   const { profile } = useCampaign();
@@ -41,7 +50,10 @@ export function ActionCards() {
             <strong>{lt(open.label)}</strong>
             {open.cost && <span className="chip action-card__cost">{open.cost}</span>}
           </p>
-          <p>{lt(open.short)}</p>
+          <p>
+            <GlossaryText text={lt(open.short)} rules />
+          </p>
+          <UseCard card={open} character={character} turn={turn} />
           {profile.ruleLinks.length > 0 && (
             <div className="row">
               {profile.ruleLinks.map((link) => (
@@ -62,5 +74,41 @@ export function ActionCards() {
         <p className="muted small">{t('player.actionCardsHint')}</p>
       )}
     </section>
+  );
+}
+
+function UseCard({ card, character, turn }: { card: ActionCardDef; character: KnownEntry; turn: Turn }) {
+  const { t } = useTranslation();
+  const lt = useLocalize();
+  const { profile } = useCampaign();
+  const use = card.use;
+  if (!use) return null;
+  const next = playCard(turn.state, turn.slots, use);
+  // One button per damaged tool: which one is repaired is up to the player.
+  const targets = use.restore ? repairable(character, profile, use.restore.block) : [undefined];
+  const name = lt(card.label);
+  if (targets.length === 0) return <p className="muted small">{t('player.nothingToRestore')}</p>;
+  return (
+    <>
+      <div className="row">
+        {targets.map((target) => (
+          <button
+            key={target?.key ?? 'use'}
+            type="button"
+            className="button button--primary"
+            disabled={!next}
+            onClick={() => {
+              if (!next) return;
+              turn.update(next);
+              void applyCardToCharacter(character, profile, use, target?.key);
+              toast(t('player.cardUsed', { name }));
+            }}
+          >
+            <Icon name="check" /> {target?.label ? t('player.useCardOn', { name: target.label }) : t('player.useCard')}
+          </button>
+        ))}
+      </div>
+      {!next && <p className="muted small">{t('player.cardUnavailable')}</p>}
+    </>
   );
 }

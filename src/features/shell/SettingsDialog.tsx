@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { getRootHandle, pickDirectory, requestAccess, saveRootHandle, supportsFolderAccess } from '../../core/fs/folderAccess';
 import { useTranslation } from 'react-i18next';
 import { LANGUAGES } from '../../core/i18n';
-import { useSettings } from '../../core/settings/settingsStore';
+import { PLAYER_LAYOUTS, useSettings } from '../../core/settings/settingsStore';
 import { THEMES } from '../../core/theme/tokens';
 
 interface Props {
@@ -21,6 +21,8 @@ export function SettingsDialog({ open, onClose }: Props) {
   const setTheme = useSettings((s) => s.setTheme);
   const backupReminder = useSettings((s) => s.backupReminder);
   const setBackupReminder = useSettings((s) => s.setBackupReminder);
+  const playerLayout = useSettings((s) => s.playerLayout);
+  const setPlayerLayout = useSettings((s) => s.setPlayerLayout);
   const [rootName, setRootName] = useState<string | undefined>();
   const canUseFolders = supportsFolderAccess();
 
@@ -72,6 +74,23 @@ export function SettingsDialog({ open, onClose }: Props) {
             <span>{t(themeLabelKey[th])}</span>
           </label>
         ))}
+      </fieldset>
+
+      <fieldset className="settings__group">
+        <legend className="label">{t('settings.playerLayout')}</legend>
+        {PLAYER_LAYOUTS.map((layout) => (
+          <label key={layout} className="choice">
+            <input
+              type="radio"
+              name="playerLayout"
+              value={layout}
+              checked={playerLayout === layout}
+              onChange={() => void setPlayerLayout(layout)}
+            />
+            <span>{t(`settings.playerLayouts.${layout}`)}</span>
+          </label>
+        ))}
+        <p className="muted small settings__hint">{t('settings.playerLayoutHint')}</p>
       </fieldset>
 
       <fieldset className="settings__group settings__group--column">

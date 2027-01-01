@@ -1,3 +1,4 @@
+import type { ActiveCondition } from '../model/types';
 import { EFFECT_AREAS, type ConditionDef, type ConditionEffectDef, type EffectArea, type LocalizedText } from './types';
 
 export interface BundledEffect {
@@ -10,6 +11,29 @@ export interface BundledEffect {
 export interface EffectGroup {
   area: EffectArea;
   effects: BundledEffect[];
+}
+
+/**
+ * The conditions of the profile plus the own ones someone has (a name and maybe a text), so both
+ * are shown the same way.
+ */
+export function withOwnConditions(active: readonly ActiveCondition[], conditions: ConditionDef[]): ConditionDef[] {
+  const known = new Set(conditions.map((c) => c.key));
+  const own = active.filter((a) => !known.has(a.key));
+  if (own.length === 0) return conditions;
+  return [
+    ...conditions,
+    ...own.map(
+      ({ key, text, helpful }): ConditionDef => ({
+        key,
+        label: key,
+        short: text ?? '',
+        icon: helpful ? 'sparkles' : 'info',
+        ...(helpful ? { helpful } : {}),
+        effects: text ? [{ area: 'other', tone: helpful ? 'good' : 'bad', text }] : [],
+      }),
+    ),
+  ];
 }
 
 /**

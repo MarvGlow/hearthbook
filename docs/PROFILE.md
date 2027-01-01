@@ -116,7 +116,7 @@ interface PoolDiceDef { poolDie: string; actionDice: string[]; successOn: number
 ### Ergänzungen in Stufe 10
 
 - **`calendar`** (Z2): Voreinstellung der Zeitrechnung mit `kind` (`months`, `gregorian`, `journeys`), `startYear` und bei Reisen `phases`. Fehlt es, gilt `months` ohne Monate; die Kampagne richtet sie selbst ein. Sobald eine Kampagne ihre Zeitrechnung ändert, gilt nur noch die eigene.
-- Cthulhu: `gregorian` ab 1925. Wilderfeast: `journeys` mit Pfad, Jagd, Festmahl und Auszeit (nur Namen). Die vier Jahreszeiten kommen aus der App, nicht aus dem Profil.
+- Cthulhu: `gregorian` ab 1925. Wilderfeast: `journeys` mit Pfad, Jagd, Festmahl und Freizeit (nur Namen). Die vier Jahreszeiten kommen aus der App, nicht aus dem Profil.
 
 ## Beispiel: D&D 5e (2024) – gekürzt
 
@@ -240,6 +240,16 @@ Die Kurztexte oben sind eigene Formulierungen. Vor dem Ausliefern gegen das SRD 
 - **Call of Cthulhu:** Fertigkeiten in Prozent; Ressourcen TP, Stabilität, Magiepunkte, Glück; Zugmodell `fixed` nach GE; Typ „Hinweis“ mit Status gefunden/offen; Fortschrittsuhren.
 - **Wilderfeast:** Styles (Stufen), Skills (Boni), Traits mit Kosten (z. B. „1 Erfolg“, „passiv“); Teile als wiederholbare Ressourcen mit Text „wenn gebrochen“; Werkzeug als Teil bei Wildern; Zustände mit Stufen (Wounded 1–3, Frightened n); Gruppenressource Harmonie; Zugmodell `free`; Abstand 0–4 Strides; Würfelpool aus W6 nach Style plus Aktionswürfel W8 oder W20, Erfolg ab 5. Details mit dem Nutzer und seinem Material abstimmen.
 - **Eigenes:** nur Grundtypen, Werte und Ressourcen frei benennbar, Würfel W20/W6, Zugmodell `initiative`.
+
+### Ergänzungen nach der Testphase (Spielermodus)
+
+- **`dice.howTo`:** Erklärung einer Probe in eigenen Worten: `steps` und `modifiers`, je mit `title` und `text`. Ohne Angabe fehlt der Knopf.
+- **`pool.advantageOn` / `disadvantageOn`:** Erfolgsschwelle mit Vorteil und Nachteil. **`pool.countBlock` / `bonusBlock`:** Werte-Bausteine, aus denen sich der Pool füllt (Wilderfeast: Stile geben die Anzahl W6, Fertigkeiten die Punkte zum Verteilen). Nennt ein Text beides, z. B. „Trickreiches Handwerk“, wird es im Spielermodus antippbar; in Regeltexten (Fähigkeiten, Handlungskarten) auch einzeln.
+- **`BlockDef.inPlay`:** Werte-Baustein, der auch unter „Spielen“ steht.
+- **`ActionCardDef.use`:** was „Einsetzen“ vermerkt: `slots` (verbrauchte Marker), `nextTurn` (zusätzliche Marker nur im nächsten Zug), `restore` (Punkte einer Ressource zurück), `condition` (Zustand einschalten).
+- **`ConditionDef.helpful`:** hilfreicher Zustand, eigene Gruppe.
+- **`partyResources`:** zusätzlich `short`, `atZero` (Hinweis bei 0) und `maxEditable`.
+- **`partyBase`:** schaltet den Reiter für Gruppe, Unterkunft und Projekte frei (Wilderfeast: Rudel, Bau, Freizeit).
 
 ### Icons und Auswirkungen
 

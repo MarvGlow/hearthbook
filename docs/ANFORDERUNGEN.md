@@ -155,7 +155,12 @@ Jede Anforderung hat eine ID, eine Priorität und die Ausbaustufe, in der sie ge
 | SP4 | Handlungskarten mit Kurzinfo in eigenen Worten und Such-Link | Muss | 4 |
 | SP5 | Tagebuch, Personen mit eigenen Vermutungen, Quests, Inventar | Muss | 4 |
 | SP6 | Würfel | Muss | 4 |
-| SP7 | Responsiv: eine Spalte, große Flächen, Navigation unten | Muss | 4 |
+| SP7 | Responsiv: eine Spalte oder nebeneinander (Einstellung), große Flächen, Navigation oben | Muss | 4 |
+| SP8 | Probe erklärt; Stil und Fertigkeit füllen den Würfelpool, auch aus Texten heraus | Soll | 4 |
+| SP9 | Handlungskarten einsetzen: Aktionen abhaken, vierte Aktion durch Vorbereiten, Reparieren | Soll | 4 |
+| SP10 | Jede Art von Eintrag während des Spiels anlegen | Muss | 4 |
+| SP11 | Hilfreiche und eigene Zustände | Soll | 4 |
+| SP12 | Wilderfeast: Rudel, Bau und Projekte auf einen Blick | Soll | 4 |
 
 ## 13. Systemprofile und Helfer
 

@@ -7,7 +7,7 @@ import { useCampaign } from './CampaignContext';
 
 /**
  * G8: Ctrl+K search, Ctrl+N new entry, Ctrl+S save campaign file, Alt+←/→ back/forward.
- * Player mode has no search and no new-entry dialog: there only Ctrl+S and Alt+←/→ apply.
+ * Player mode has no search.
  */
 export function useCampaignShortcuts(mode: 'gm' | 'player' = 'gm'): void {
   const { t } = useTranslation();
@@ -21,7 +21,7 @@ export function useCampaignShortcuts(mode: 'gm' | 'player' = 'gm'): void {
       if (mode === 'gm' && mod && !event.altKey && key === 'k') {
         event.preventDefault();
         ui.setSearchOpen(true);
-      } else if (mode === 'gm' && mod && !event.altKey && key === 'n') {
+      } else if (mod && !event.altKey && key === 'n') {
         // Edge/Chrome keep Ctrl+N for a new window in some setups; inside the installed app it reaches us.
         event.preventDefault();
         ui.setNewEntryOpen(true);

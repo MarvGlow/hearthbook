@@ -1,7 +1,7 @@
 {
   "id": "wilderfeast",
   "name": "Wilderfeast",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "formatVersion": 1,
   "icon": "utensils",
   "license": {
@@ -61,7 +61,7 @@
         },
         {
           "key": "styles",
-          "kind": "values",
+          "kind": "values", "inPlay": true,
           "label": {"de": "Stile", "en": "Styles"},
           "items": [
             {"key": "mighty", "label": {"de": "Mächtig", "en": "Mighty"}, "format": "modifier"},
@@ -72,7 +72,7 @@
         },
         {
           "key": "skills",
-          "kind": "values",
+          "kind": "values", "inPlay": true,
           "label": {"de": "Fertigkeiten", "en": "Skills"},
           "items": [
             {"key": "assurance", "label": {"de": "Bekräftigung", "en": "Assurance"}, "format": "modifier"},
@@ -302,6 +302,8 @@
     {"type": "note", "label": {"de": "Notiz", "en": "Note"}, "cardFields": [], "compact": [], "full": [], "blocks": []}
   ],
   "glossary": [
+    {"key": "advantage", "term": {"de": "Vorteil", "en": "Advantage"}, "short": {"de": "Bei dieser Probe zählt jeder Stilwürfel schon ab 4 als Erfolg. Vorteil und Nachteil heben sich auf, egal wie viele es sind.", "en": "On this test every style die counts as a success from 4 up. Advantage and disadvantage cancel out, no matter how many there are."}, "color": "neutral"},
+    {"key": "disadvantage", "term": {"de": "Nachteil", "en": "Disadvantage"}, "short": {"de": "Bei dieser Probe zählt ein Stilwürfel erst ab 6 als Erfolg. Vorteil und Nachteil heben sich auf, egal wie viele es sind.", "en": "On this test a style die only counts as a success from 6 up. Advantage and disadvantage cancel out, no matter how many there are."}, "color": "neutral"},
     {
       "key": "stride",
       "term": {"de": "Schritt", "en": "Stride"},
@@ -324,8 +326,8 @@
       "key": "harmony",
       "term": {"de": "Harmonie", "en": "Harmony"},
       "short": {
-        "de": "Gemeinsame Ressource des Rudels, höchstens 3. Sinkt bei misslungenem Wild-Werden und beim Helfen, steigt bei einer gemeinsamen Mahlzeit.",
-        "en": "The pack's shared resource, at most 3. Drops when going wild fails and when helping, rises when sharing a meal."
+        "de": "Gemeinsame Ressource des Rudels. Sinkt, wenn jemand wild wird und scheitert oder wenn eine Probe trotz deiner Hilfe misslingt; steigt um 1, wenn ihr euch bei einer Mahlzeit näherkommt.",
+        "en": "The pack's shared resource. Drops when someone goes wild and fails, or when a test fails despite your help; rises by 1 when you bond over a meal."
       },
       "color": "neutral"
     },
@@ -456,7 +458,7 @@
         ]
       },
       {
-        "key": "hidden",
+        "key": "hidden", "helpful": true,
         "icon": "hat",
         "label": {"de": "Versteckt", "en": "Hidden"},
         "short": {
@@ -471,7 +473,7 @@
         ]
       },
       {
-        "key": "rested",
+        "key": "rested", "helpful": true,
         "icon": "battery-full",
         "label": {"de": "Ausgeruht", "en": "Rested"},
         "short": {
@@ -498,6 +500,29 @@
           {"area": "actions", "tone": "bad", "fromLevel": 2, "text": {"de": "Keine Kondition mehr ausgeben", "en": "Can't spend stamina"}},
           {"area": "damage", "tone": "bad", "fromLevel": 3, "text": {"de": "Wer weitermacht, stirbt beim nächsten Schaden", "en": "Pushing on means the next damage kills you"}}
         ]
+      },
+      {
+        "key": "braced",
+        "icon": "shield",
+        "helpful": true,
+        "label": {"de": "Verteidigend", "en": "Braced"},
+        "short": {"de": "Du halbierst jeden Schaden bis zum Beginn deines nächsten Zuges.", "en": "You halve all damage until the start of your next turn."},
+        "effects": [
+          {"area": "damage", "tone": "good", "text": {"de": "Schaden halbiert (aufgerundet)", "en": "Damage halved (rounded up)"}},
+          {"area": "other", "text": {"de": "Endet zu Beginn deines nächsten Zuges", "en": "Ends at the start of your next turn"}}
+        ]
+      },
+      {
+        "key": "recovering",
+        "icon": "heart-handshake",
+        "label": {"de": "Genesend", "en": "Recovering"},
+        "short": {"de": "Ein Wesen in der Obhut des Rudels erholt sich. Jede Mahlzeit, die seine Kondition ganz auffüllt, beendet 1 Stufe.", "en": "A creature in the care of the pack is healing. Every meal that fully restores its stamina ends 1 level."},
+        "maxLevel": 6,
+        "effects": [
+          {"area": "damage", "text": {"de": "Kondition steigt nur durch Nahrung", "en": "Stamina only rises through food"}},
+          {"area": "other", "text": {"de": "Andere Zustände wirken nicht", "en": "Other conditions have no effect"}},
+          {"area": "other", "text": {"de": "Volle Kondition durch Nahrung beendet 1 Stufe", "en": "Full stamina through food ends 1 level"}}
+        ]
       }
     ],
     "actions": [
@@ -514,22 +539,23 @@
         "key": "brace", "icon": "shield",
         "label": {"de": "Verteidigen", "en": "Brace"},
         "short": {"de": "Bis zu deinem nächsten Zug halbierst du jeden Schaden (aufgerundet).", "en": "Until your next turn, halve all damage you take (rounded up)."},
-        "cost": "2"
+        "cost": "2", "use": {"slots": {"action": 2}, "condition": "braced"}
       },
       {
         "key": "eat", "icon": "utensils",
         "label": {"de": "Essen", "en": "Eat"},
         "short": {"de": "Einen Snack aus der Speisekammer essen.", "en": "Eat a snack from your pantry."},
-        "cost": "1"
+        "cost": "1", "use": {"slots": {"action": 1}}
       },
       {
         "key": "improvise", "icon": "lightbulb",
         "label": {"de": "Improvisieren", "en": "Improvise"},
         "short": {
-          "de": "Etwas tun, das keine andere Option abdeckt; die Spielleitung legt Kosten und Probe fest.",
-          "en": "Do something no other option covers; the GM sets cost and test."
+          "de": "Etwas tun, das keine andere Option abdeckt: Sag, was du erreichen willst und wie, dann legst du eine Probe ab.",
+          "en": "Do something no other option covers: say what you want and how, then make a test."
         },
-        "cost": "variabel"
+        "cost": "1",
+        "use": {"slots": {"action": 1}}
       },
       {
         "key": "move", "icon": "person-running",
@@ -538,7 +564,7 @@
           "de": "Einen Schritt näher an das Monster oder weiter weg – oder dich einem Rudelmitglied auf 0 Schritten anschließen. Oder das Terrain wechseln: Dann sind es mindestens 2 Schritte.",
           "en": "One stride closer to or farther from the monster – or gather up with a packmate at 0 strides. Or change terrain: then it is at least 2 strides."
         },
-        "cost": "1"
+        "cost": "1", "use": {"slots": {"action": 1}}
       },
       {
         "key": "prepare", "icon": "hourglass",
@@ -547,22 +573,30 @@
           "de": "Eine zusätzliche Aktion zu Beginn deines nächsten Zuges; einmal pro Zug.",
           "en": "One extra action at the start of your next turn; once per turn."
         },
-        "cost": "1"
+        "cost": "1",
+        "use": {"slots": {"action": 1}, "nextTurn": {"action": 1}}
+      },
+      {
+        "key": "repair", "icon": "wrench",
+        "label": {"de": "Reparieren", "en": "Repair"},
+        "short": {"de": "Dein Werkzeug bekommt 1 Beständigkeit zurück. Monster können das nicht.", "en": "Your tool regains 1 durability. Monsters can't do this."},
+        "cost": "2",
+        "use": {"slots": {"action": 2}, "restore": {"block": "tools", "amount": 1}}
       },
       {
         "key": "taunt", "icon": "megaphone",
         "label": {"de": "Provozieren", "en": "Taunt"},
         "short": {"de": "Innerhalb eines Schritts wirst du zum Ziel des Monsters.", "en": "Within 1 stride you become the monster's target."},
-        "cost": "1"
+        "cost": "1", "use": {"slots": {"action": 1}}
       },
       {
         "key": "help", "icon": "hand-helping",
         "label": {"de": "Helfen", "en": "Help"},
         "short": {
-          "de": "Im Zug eines anderen: beschreibe, wie eine Eigenschaft hilft, gib 1 Harmonie aus und gib Vorteil auf seine Probe.",
-          "en": "On a packmate's turn: describe how a trait helps, spend 1 Harmony and give advantage on their test."
+          "de": "Im Zug eines anderen: beschreibe, wie eine Eigenschaft hilft, und gib Vorteil auf seine Probe. Scheitert sie, verliert das Rudel 1 Harmonie (und noch 1, wenn er dabei wild geworden ist).",
+          "en": "On a packmate's turn: describe how a trait helps and give advantage on their test. If it fails, the pack loses 1 Harmony (and 1 more if they went wild)."
         },
-        "cost": "1 Harmonie"
+        "cost": "0"
       },
       {
         "key": "useTrait", "icon": "sparkles",
@@ -579,8 +613,24 @@
   "turnModel": {"kind": "free", "label": {"de": "Hat gehandelt", "en": "Has acted"}},
   "dice": {
     "quick": ["W6", "W8", "W20"],
+    "howTo": {
+      "steps": [
+        {"title": {"de": "Stil und Fertigkeit", "en": "Style and skill"}, "text": {"de": "Du beschreibst, was du tust. Danach legt die Spielleitung Stil und Fertigkeit fest.", "en": "You describe what you do. The GM then picks style and skill."}},
+        {"title": {"de": "Würfel nehmen", "en": "Take dice"}, "text": {"de": "So viele W6 wie deine Stufe im Stil.", "en": "As many d6 as your level in the style."}},
+        {"title": {"de": "Aktionswürfel wählen", "en": "Choose the action die"}, "text": {"de": "Konzentrieren: ein W8 kommt dazu. Wild werden: Eine Eigenschaft hilft dir, ein W20 ersetzt einen W6.", "en": "Focus up: add a d8. Go wild: a trait helps you, a d20 replaces one d6."}},
+        {"title": {"de": "Würfeln und verteilen", "en": "Roll and spread"}, "text": {"de": "Für jede Stufe der Fertigkeit legst du +1 auf einen beliebigen Würfel, auch auf den Aktionswürfel. Du darfst sie aufteilen.", "en": "For every level of the skill put +1 on any die, the action die included. You may split them."}},
+        {"title": {"de": "Erfolge zählen", "en": "Count successes"}, "text": {"de": "Jeder W6 mit 5 oder mehr ist ein Erfolg, der Aktionswürfel zählt nicht. Ein Erfolg reicht. Weitere gibst du für Eigenschaften aus, z. B. Schneid.", "en": "Every d6 showing 5 or more is a success, the action die does not count. One is enough. Spend further ones on traits, e.g. Grit."}},
+        {"title": {"de": "Wie gut?", "en": "How well?"}, "text": {"de": "Das zeigt der Aktionswürfel [A]: bis 4 mit Abstrichen, 5 bis 7 wie gewollt, ab 8 besonders gut.", "en": "The action die [A] tells: up to 4 with a catch, 5 to 7 as intended, 8 and up especially well."}}
+      ],
+      "modifiers": [
+        {"title": {"de": "Vorteil", "en": "Advantage"}, "text": {"de": "Erfolg schon ab 4.", "en": "Success from 4 up."}},
+        {"title": {"de": "Nachteil", "en": "Disadvantage"}, "text": {"de": "Erfolg erst ab 6. Beides zusammen hebt sich auf.", "en": "Success only from 6 up. Both together cancel out."}},
+        {"title": {"de": "Hilfe", "en": "Help"}, "text": {"de": "Ein Rudelmitglied kann dir Vorteil geben. Scheitert die Probe, sinkt die Harmonie um 1.", "en": "A packmate can give you advantage. If the test fails, Harmony drops by 1."}},
+        {"title": {"de": "Wild und gescheitert", "en": "Wild and failed"}, "text": {"de": "Die Harmonie sinkt um 1.", "en": "Harmony drops by 1."}}
+      ]
+    },
     "formulaSyntax": "standard",
-    "pool": {"poolDie": "W6", "actionDice": ["W8", "W20"], "successOn": 5, "replacing": ["W20"]}
+    "pool": {"poolDie": "W6", "actionDice": ["W8", "W20"], "successOn": 5, "replacing": ["W20"], "advantageOn": 4, "disadvantageOn": 6, "countBlock": "styles", "bonusBlock": "skills"}
   },
   "calendar": {
     "kind": "journeys",
@@ -589,12 +639,58 @@
       {"key": "path", "name": {"de": "Pfad", "en": "Trail"}},
       {"key": "hunt", "name": {"de": "Jagd", "en": "Hunt"}},
       {"key": "feast", "name": {"de": "Festmahl", "en": "Feast"}},
-      {"key": "downtime", "name": {"de": "Auszeit", "en": "Downtime"}}
+      {"key": "downtime", "name": {"de": "Freizeit", "en": "Downtime"}}
     ]
   },
   "ruleLinks": [],
   "helpers": ["feast-wilderfeast"],
-  "partyResources": [{"key": "harmony", "label": {"de": "Harmonie", "en": "Harmony"}, "max": 3}],
+  "partyResources": [
+    {
+      "key": "harmony",
+      "label": {"de": "Harmonie", "en": "Harmony"},
+      "max": 3,
+      "maxEditable": true,
+      "short": {
+        "de": "Sinkt um 1, wenn jemand wild wird und scheitert oder wenn eine Probe trotz Hilfe misslingt. Steigt um 1, wenn ihr euch bei einer Mahlzeit näherkommt (einmal je Gericht). Fällt sie auf 0, passiert noch nichts: Erst wer bei 0 einen weiteren Verlust auslöst, wird Uneinig.",
+        "en": "Drops by 1 when someone goes wild and fails, or when a test fails despite help. Rises by 1 when you bond over a meal (once per dish). Nothing happens yet at 0: only whoever causes another loss at 0 becomes Discordant."
+      },
+      "atZero": {
+        "de": "Wer jetzt einen weiteren Verlust auslöst, wird Uneinig: Nachteil auf alle Proben, bis die Harmonie wieder über 0 steigt.",
+        "en": "Whoever causes another loss now becomes Discordant: disadvantage on all tests until Harmony rises above 0."
+      }
+    }
+  ],
+  "partyBase": {
+    "tab": {"de": "Rudel", "en": "Pack"},
+    "members": {"de": "Dein Rudel", "en": "Your pack"},
+    "addMember": {"de": "Weiderer", "en": "Wilder"},
+    "toolBlock": "tools",
+    "toolLabel": {"de": "Werkzeug", "en": "Tool"},
+    "base": {"de": "Bau", "en": "Den"},
+    "baseHint": {"de": "Wo liegt euer Bau, wie sieht er aus, wer lebt dort?", "en": "Where is your den, what does it look like, who lives there?"},
+    "projectHint": {
+      "de": "Jede Probe zählt ihr [A] zum Fortschritt dazu, bis der Zielwert (ZA) erreicht ist. Richtwert: 10 ist ein kurzes, 50 ein langes Vorhaben.",
+      "en": "Every test adds its [A] to the progress until the target number (TN) is reached. As a guide: 10 is a short project, 50 a long one."
+    },
+    "targetLabel": {"de": "Zielwert (ZA)", "en": "Target number (TN)"},
+    "downtime": {
+      "label": {"de": "Freizeit: was geht?", "en": "Downtime: what can we do?"},
+      "start": [
+        {"de": "Kondition und Beständigkeit des Werkzeugs ganz auffüllen.", "en": "Restore all stamina and all durability of your tool."},
+        {"de": "1 Stufe Verletzt und alle anderen Zustände enden, nur Uneinig bleibt.", "en": "End 1 level of Wounded and all other conditions, only Discordant stays."},
+        {"de": "Vom Grundnahrungsmittel der Heimat so viele Portionen wie die maximale Harmonie, vom Gewürz eine.", "en": "Servings of your hometown staple equal to maximum Harmony, one of your spice."}
+      ],
+      "optionsLabel": {"de": "Danach 2 Aktionen pro Zug", "en": "Then 2 actions per turn"},
+      "options": [
+        {"label": {"de": "Kochen", "en": "Cook"}, "cost": "0", "text": {"de": "So viele Gerichte, wie du magst.", "en": "As many dishes as you like."}},
+        {"label": {"de": "Helfen", "en": "Help"}, "cost": "0", "text": {"de": "Ein Genesendes Wesen mit einem Gericht füttern.", "en": "Feed a dish to a Recovering creature."}},
+        {"label": {"de": "Erholen", "en": "Recover"}, "cost": "1", "text": {"de": "Eine weitere Stufe Verletzt endet.", "en": "End one more level of Wounded."}},
+        {"label": {"de": "Vorräte auffüllen", "en": "Restock"}, "cost": "1", "text": {"de": "Noch einmal Grundnahrungsmittel und Gewürz wie zu Beginn.", "en": "Staple and spice again, as at the start."}},
+        {"label": {"de": "Üben", "en": "Train"}, "cost": "1", "text": {"de": "Eine Trainingseinheit für eine Technik, einmal je Freizeit.", "en": "One training session for a technique, once per downtime."}},
+        {"label": {"de": "An einem Projekt arbeiten", "en": "Work on a project"}, "cost": "1", "text": {"de": "Eine Probe ablegen und ihr [A] zum Fortschritt zählen.", "en": "Make a test and add its [A] to the progress."}}
+      ]
+    }
+  },
   "combat": {
     "extras": [
       {

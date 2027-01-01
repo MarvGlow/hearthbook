@@ -218,24 +218,91 @@
   max-width: none;
 }
 
-/* On a phone the row holds the dice and the number; a pool puts its result below.
-   Advantage and formulas are on the dice tab. */
+/* On a phone the dice have a row of their own; advantage, the result and the help share the other one. */
 @media (max-width: 600px) {
   .dice-bar--compact.panel {
     flex-wrap: wrap;
   }
 
-  .dice-bar--compact.panel .dice-bar__mode,
-  .dice-bar--compact.panel .dice-bar__quick ~ .dice-bar__result .small {
-    display: none;
+  .dice-bar--compact.panel:not(.dice-bar--pool) .dice-bar__quick {
+    flex-basis: 100%;
   }
-
-  .dice-bar--compact.panel .dice-bar__result {
-    flex-basis: 44px;
-    justify-content: center;
-  }
-
   .dice-bar--compact.panel .dice-bar__pool .select {
-    width: 7.5em;
+    width: 7em;
+  }
+}
+
+/* A pool has more to set: it may take a second row. */
+.dice-bar--compact.dice-bar--pool.panel {
+  flex-wrap: wrap;
+}
+
+.dice-bar--compact.panel .dice-bar__how-to {
+  flex: none;
+  min-width: var(--touch-min);
+}
+
+.how-to:focus {
+  outline: none;
+}
+
+.dice-bar.panel.dice-bar--compact > .dice-bar__how-to > .icon {
+  display: inline-block;
+  margin: 0;
+}
+
+.dice-bar__pick {
+  margin: 0;
+}
+
+.how-to {
+  margin: 0;
+  padding-left: 1.4em;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.how-to p,
+.how-to__modifiers,
+.how-to__modifiers dd {
+  margin: 0;
+}
+
+.how-to__modifiers {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.how-to__modifiers > div {
+  padding: var(--space-2) var(--space-3);
+  border-left: 3px solid var(--color-accent);
+  background: var(--color-raised);
+  border-radius: var(--radius-button);
+}
+
+.how-to__modifiers dt {
+  font-weight: 600;
+}
+
+/* On a phone: advantage, result and help in one row, the pool below. */
+@media (max-width: 600px) {
+  .dice-bar--compact.dice-bar--pool.panel > .dice-bar__result {
+    order: 1;
+  }
+
+  .dice-bar--compact.dice-bar--pool > .dice-bar__how-to {
+    order: 2;
+  }
+
+  .dice-bar--compact.dice-bar--pool > .dice-bar__pool {
+    order: 3;
+    flex-basis: 100%;
+  }
+
+  .dice-bar--compact.dice-bar--pool > .dice-bar__pick {
+    order: 4;
+    flex-basis: 100%;
   }
 }

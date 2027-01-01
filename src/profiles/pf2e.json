@@ -1,7 +1,7 @@
 {
   "id": "pf2e",
   "name": "Pathfinder 2e",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "formatVersion": 1,
   "icon": "world",
   "license": {
@@ -130,7 +130,7 @@
         },
         {
           "key": "abilities",
-          "kind": "values",
+          "kind": "values", "inPlay": true,
           "label": {"de": "Attributsmodifikatoren", "en": "Attribute Modifiers"},
           "items": [
             {"key": "str", "label": {"de": "Stärke", "en": "Strength"}, "short": {"de": "STÄ", "en": "STR"}, "format": "modifier"},
@@ -143,7 +143,7 @@
         },
         {
           "key": "skills",
-          "kind": "values",
+          "kind": "values", "inPlay": true,
           "label": {"de": "Fertigkeiten", "en": "Skills"},
           "items": [
             {
@@ -249,7 +249,7 @@
         {"key": "strikes", "kind": "abilities", "label": {"de": "Angriffe", "en": "Strikes"}, "addLabel": {"de": "Angriff hinzufügen", "en": "Add strike"}},
         {
           "key": "spellcasting",
-          "kind": "values",
+          "kind": "values", "inPlay": true,
           "label": {"de": "Zauberwirken", "en": "Spellcasting"},
           "items": [
             {"key": "tradition", "label": {"de": "Tradition", "en": "Tradition"}, "format": "text"},
@@ -446,6 +446,8 @@
     {"type": "note", "label": {"de": "Notiz", "en": "Note"}, "cardFields": [], "compact": [], "full": [], "blocks": []}
   ],
   "glossary": [
+    {"key": "advantage", "term": {"de": "Vorteil", "en": "Advantage"}, "short": {"de": "Gibt es in Pathfinder nicht. Hier helfen Boni auf den Wurf; ein Glückseffekt lässt dich zweimal würfeln, das bessere Ergebnis zählt.", "en": "Does not exist in Pathfinder. Bonuses to the roll help here; a fortune effect lets you roll twice and use the better result."}, "color": "neutral"},
+    {"key": "disadvantage", "term": {"de": "Nachteil", "en": "Disadvantage"}, "short": {"de": "Gibt es in Pathfinder nicht. Hier schaden Mali auf den Wurf; ein Unglückseffekt lässt dich zweimal würfeln, das schlechtere Ergebnis zählt.", "en": "Does not exist in Pathfinder. Penalties to the roll hurt here; a misfortune effect makes you roll twice and use the worse result."}, "color": "neutral"},
     {
       "key": "multipleAttackPenalty",
       "term": {"de": "Mehrfachangriffsmalus", "en": "Multiple Attack Penalty"},
@@ -547,7 +549,7 @@
         ]
       },
       {
-        "key": "concealed",
+        "key": "concealed", "helpful": true,
         "icon": "cloud-fog",
         "label": {"de": "Verborgen", "en": "Concealed"},
         "short": {
@@ -736,7 +738,7 @@
         ]
       },
       {
-        "key": "hidden",
+        "key": "hidden", "helpful": true,
         "icon": "hat",
         "label": {"de": "Versteckt", "en": "Hidden"},
         "short": {
@@ -761,7 +763,7 @@
         ]
       },
       {
-        "key": "invisible",
+        "key": "invisible", "helpful": true,
         "icon": "person-dashed",
         "label": {"de": "Unsichtbar", "en": "Invisible"},
         "short": {
@@ -838,7 +840,7 @@
         ]
       },
       {
-        "key": "quickened",
+        "key": "quickened", "helpful": true,
         "icon": "rabbit",
         "label": {"de": "Beschleunigt", "en": "Quickened"},
         "short": {
@@ -932,7 +934,7 @@
         ]
       },
       {
-        "key": "undetected",
+        "key": "undetected", "helpful": true,
         "icon": "eye-dashed",
         "label": {"de": "Unentdeckt", "en": "Undetected"},
         "short": {
@@ -955,11 +957,76 @@
         "effects": [
           {"area": "damage", "tone": "bad", "text": {"de": "Der nächste Sterbend-Wert steigt um diesen Wert", "en": "Your next dying value rises by this value"}}
         ]
+      },
+      {
+        "key": "blessed",
+        "icon": "hand-helping",
+        "helpful": true,
+        "label": {"de": "Gesegnet", "en": "Blessed"},
+        "short": {"de": "Zauber Segen: Statusbonus +1 auf Angriffswürfe.", "en": "Bless spell: +1 status bonus to attack rolls."},
+        "effects": [
+          {"area": "rolls", "tone": "good", "text": {"de": "Angriffswürfe: Statusbonus +1", "en": "Attack rolls: +1 status bonus"}}
+        ]
+      },
+      {
+        "key": "heroism",
+        "icon": "sparkles",
+        "helpful": true,
+        "label": {"de": "Heldenmut", "en": "Heroism"},
+        "short": {"de": "Statusbonus auf Angriffe, Wahrnehmung, Rettungs- und Fertigkeitswürfe. Stufe 1 ab Zaubergrad 3, Stufe 2 ab 6, Stufe 3 ab 9.", "en": "Status bonus to attacks, Perception, saves and skill checks. Level 1 from spell rank 3, level 2 from 6, level 3 from 9."},
+        "maxLevel": 3,
+        "effects": [
+          {"area": "rolls", "tone": "good", "text": {"de": "Angriffe, Wahrnehmung, Rettungs- und Fertigkeitswürfe: Statusbonus +1 je Stufe", "en": "Attacks, Perception, saves and skill checks: +1 status bonus per level"}}
+        ]
+      },
+      {
+        "key": "courageousAnthem",
+        "icon": "music",
+        "helpful": true,
+        "label": {"de": "Mutmachende Hymne", "en": "Courageous Anthem"},
+        "short": {"de": "Statusbonus +1 auf Angriff, Schaden und Rettungswürfe gegen Furcht.", "en": "+1 status bonus to attacks, damage and saves against fear."},
+        "effects": [
+          {"area": "rolls", "tone": "good", "text": {"de": "Angriffswürfe, Rettungswürfe gegen Furcht: Statusbonus +1", "en": "Attack rolls, saves against fear: +1 status bonus"}},
+          {"area": "damage", "tone": "good", "text": {"de": "Eigener Schaden: Statusbonus +1", "en": "Your damage: +1 status bonus"}}
+        ]
+      },
+      {
+        "key": "raging",
+        "icon": "angry",
+        "helpful": true,
+        "label": {"de": "Im Kampfrausch", "en": "Raging"},
+        "short": {"de": "Mehr Nahkampfschaden und temporäre TP, dafür keine Aktionen mit Konzentration.", "en": "More melee damage and temporary HP, but no concentrate actions."},
+        "effects": [
+          {"area": "damage", "tone": "good", "text": {"de": "Nahkampf: +2 Schaden, mit agilen Waffen +1", "en": "Melee: +2 damage, +1 with agile weapons"}},
+          {"area": "damage", "tone": "good", "text": {"de": "Zu Beginn temporäre TP: Stufe + KON-Modifikator", "en": "Temporary HP at the start: level + Constitution modifier"}},
+          {"area": "actions", "tone": "bad", "text": {"de": "Keine Aktionen mit Konzentration, außer Suchen und Kampfrausch-Aktionen", "en": "No concentrate actions except Seek and rage actions"}}
+        ]
+      },
+      {
+        "key": "shieldRaised",
+        "icon": "shield",
+        "helpful": true,
+        "label": {"de": "Schild erhoben", "en": "Shield raised"},
+        "short": {"de": "Situationsbonus des Schilds auf die RK bis zu deinem nächsten Zug.", "en": "The shield's circumstance bonus to AC until your next turn."},
+        "effects": [
+          {"area": "target", "tone": "good", "text": {"de": "RK: Situationsbonus des Schilds, meist +2", "en": "AC: the shield's circumstance bonus, usually +2"}},
+          {"area": "other", "text": {"de": "Endet zu Beginn deines nächsten Zuges", "en": "Ends at the start of your next turn"}}
+        ]
+      },
+      {
+        "key": "inCover",
+        "icon": "wall",
+        "helpful": true,
+        "label": {"de": "In Deckung", "en": "In cover"},
+        "short": {"de": "Normale Deckung: Situationsbonus +2 auf die RK.", "en": "Standard cover: +2 circumstance bonus to AC."},
+        "effects": [
+          {"area": "target", "tone": "good", "text": {"de": "RK: Situationsbonus +2", "en": "AC: +2 circumstance bonus"}}
+        ]
       }
     ],
     "actions": [
       {
-        "key": "strike", "icon": "sword",
+        "key": "strike", "use": {"slots": {"action": 1}}, "icon": "sword",
         "label": {"de": "Angriff (Strike)", "en": "Strike"},
         "short": {
           "de": "Ein Angriff mit Waffe oder waffenlosem Schlag; jeder weitere Angriff im Zug hat einen Mehrfachangriffsmalus.",
@@ -968,43 +1035,43 @@
         "cost": "◆"
       },
       {
-        "key": "stride", "icon": "person-running",
+        "key": "stride", "use": {"slots": {"action": 1}}, "icon": "person-running",
         "label": {"de": "Schreiten", "en": "Stride"},
         "short": {"de": "Bis zu deiner Bewegungsrate gehen.", "en": "Move up to your Speed."},
         "cost": "◆"
       },
       {
-        "key": "step", "icon": "person-walking",
+        "key": "step", "use": {"slots": {"action": 1}}, "icon": "person-walking",
         "label": {"de": "Schritt", "en": "Step"},
         "short": {"de": "1,5 m bewegen, ohne Reaktionen auszulösen.", "en": "Move 5 feet without triggering reactions."},
         "cost": "◆"
       },
       {
-        "key": "interact", "icon": "hand",
+        "key": "interact", "use": {"slots": {"action": 1}}, "icon": "hand",
         "label": {"de": "Interagieren", "en": "Interact"},
         "short": {"de": "Einen Gegenstand greifen, ziehen, öffnen oder benutzen.", "en": "Grab, draw, open or use an object."},
         "cost": "◆"
       },
       {
-        "key": "seek", "icon": "search",
+        "key": "seek", "use": {"slots": {"action": 1}}, "icon": "search",
         "label": {"de": "Suchen", "en": "Seek"},
         "short": {"de": "Wahrnehmung, um Verstecktes oder Unentdecktes zu finden.", "en": "Perception to find hidden or undetected things."},
         "cost": "◆"
       },
       {
-        "key": "raiseShield", "icon": "shield",
+        "key": "raiseShield", "use": {"slots": {"action": 1}, "condition": "shieldRaised"}, "icon": "shield",
         "label": {"de": "Schild heben", "en": "Raise a Shield"},
         "short": {"de": "Bonus des Schilds auf die RK bis zum nächsten Zug.", "en": "Add the shield's bonus to AC until your next turn."},
         "cost": "◆"
       },
       {
-        "key": "takeCover", "icon": "wall",
+        "key": "takeCover", "use": {"slots": {"action": 1}, "condition": "inCover"}, "icon": "wall",
         "label": {"de": "In Deckung gehen", "en": "Take Cover"},
         "short": {"de": "Bessere Deckung, solange du dich nicht bewegst.", "en": "Improve your cover while you stay put."},
         "cost": "◆"
       },
       {
-        "key": "escape", "icon": "unlink",
+        "key": "escape", "use": {"slots": {"action": 1}}, "icon": "unlink",
         "label": {"de": "Entkommen", "en": "Escape"},
         "short": {
           "de": "Sich aus Gepackt, Festgehalten oder Bewegungsunfähig befreien.",
@@ -1013,13 +1080,13 @@
         "cost": "◆"
       },
       {
-        "key": "demoralize", "icon": "angry",
+        "key": "demoralize", "use": {"slots": {"action": 1}}, "icon": "angry",
         "label": {"de": "Demoralisieren", "en": "Demoralize"},
         "short": {"de": "Einschüchtern gegen den Willen-SG; Erfolg macht verängstigt.", "en": "Intimidation against Will DC; success frightens."},
         "cost": "◆"
       },
       {
-        "key": "recallKnowledge", "icon": "journal",
+        "key": "recallKnowledge", "use": {"slots": {"action": 1}}, "icon": "journal",
         "label": {"de": "Wissen abrufen", "en": "Recall Knowledge"},
         "short": {
           "de": "Mit einer passenden Fertigkeit etwas über ein Wesen oder Thema wissen.",
@@ -1028,19 +1095,19 @@
         "cost": "◆"
       },
       {
-        "key": "grapple", "icon": "hand-grab",
+        "key": "grapple", "use": {"slots": {"action": 1}}, "icon": "hand-grab",
         "label": {"de": "Packen", "en": "Grapple"},
         "short": {"de": "Athletik gegen Zähigkeit; Erfolg macht gepackt.", "en": "Athletics against Fortitude; success grabs."},
         "cost": "◆"
       },
       {
-        "key": "trip", "icon": "footprints",
+        "key": "trip", "use": {"slots": {"action": 1}}, "icon": "footprints",
         "label": {"de": "Zu Fall bringen", "en": "Trip"},
         "short": {"de": "Athletik gegen Reflex; Erfolg macht liegend.", "en": "Athletics against Reflex; success knocks prone."},
         "cost": "◆"
       },
       {
-        "key": "hide", "icon": "hat",
+        "key": "hide", "use": {"slots": {"action": 1}}, "icon": "hat",
         "label": {"de": "Verstecken", "en": "Hide"},
         "short": {
           "de": "Heimlichkeit gegen Wahrnehmung, wenn du Deckung oder Verborgenheit hast.",
@@ -1049,13 +1116,13 @@
         "cost": "◆"
       },
       {
-        "key": "aid", "icon": "hand-helping",
+        "key": "aid", "use": {"slots": {"reaction": 1}}, "icon": "hand-helping",
         "label": {"de": "Helfen", "en": "Aid"},
         "short": {"de": "Bereitet vor, einem Verbündeten bei einem Wurf zu helfen.", "en": "Help an ally with a check you prepared for."},
         "cost": "⟲"
       },
       {
-        "key": "ready", "icon": "hourglass",
+        "key": "ready", "use": {"slots": {"action": 2}}, "icon": "hourglass",
         "label": {"de": "Bereithalten", "en": "Ready"},
         "short": {
           "de": "Eine Aktion für einen Auslöser vorbereiten; sie kostet dann deine Reaktion.",
@@ -1064,7 +1131,7 @@
         "cost": "◆◆"
       },
       {
-        "key": "dropProne", "icon": "prone",
+        "key": "dropProne", "use": {"slots": {"action": 1}}, "icon": "prone",
         "label": {"de": "Hinlegen", "en": "Drop Prone"},
         "short": {"de": "Sich zu Boden fallen lassen.", "en": "Fall prone."},
         "cost": "◆"
@@ -1088,7 +1155,20 @@
     {"key": "reaction", "label": {"de": "Reaktion", "en": "Reaction"}}
   ],
   "turnModel": {"kind": "initiative", "label": {"de": "Initiative", "en": "Initiative"}},
-  "dice": {"quick": ["W20", "W12", "W10", "W8", "W6", "W4"], "formulaSyntax": "standard"},
+  "dice": {"quick": ["W20", "W12", "W10", "W8", "W6", "W4"], "howTo": {
+      "steps": [
+        {"title": {"de": "Würfeln", "en": "Roll"}, "text": {"de": "Ein W20 plus dein Modifikator, dazu alle Boni und Mali.", "en": "A d20 plus your modifier and all bonuses and penalties."}},
+        {"title": {"de": "Vergleichen", "en": "Compare"}, "text": {"de": "Mit dem Schwierigkeitsgrad (SG), beim Angriff mit der Rüstungsklasse (RK).", "en": "Against the difficulty class (DC), attacks against the armor class (AC)."}},
+        {"title": {"de": "Vier Ergebnisse", "en": "Four results"}, "text": {"de": "Gleich hoch oder höher: Erfolg. 10 oder mehr darüber: kritischer Erfolg. Darunter: Fehlschlag. 10 oder mehr darunter: kritischer Fehlschlag.", "en": "Equal or higher: success. By 10 or more: critical success. Lower: failure. Lower by 10 or more: critical failure."}},
+        {"title": {"de": "20 und 1", "en": "20 and 1"}, "text": {"de": "Eine gewürfelte 20 verbessert das Ergebnis um eine Stufe, eine 1 verschlechtert es um eine.", "en": "A rolled 20 improves the result by one step, a 1 makes it one step worse."}}
+      ],
+      "modifiers": [
+        {"title": {"de": "Boni und Mali", "en": "Bonuses and penalties"}, "text": {"de": "Von jeder Art (Status, Situation, Gegenstand) zählt nur der höchste Bonus und der schlechteste Malus.", "en": "Of each type (status, circumstance, item) only the highest bonus and the worst penalty count."}},
+        {"title": {"de": "Mehrere Angriffe", "en": "Several attacks"}, "text": {"de": "Der zweite Angriff im Zug hat −5, jeder weitere −10. Mit agilen Waffen sind es −4 und −8.", "en": "The second attack in a turn takes −5, every further one −10. With agile weapons −4 and −8."}},
+        {"title": {"de": "Vorteil und Nachteil", "en": "Advantage and disadvantage"}, "text": {"de": "Gibt es hier nicht. Ähnlich sind Glücks- und Unglückseffekte: zweimal würfeln, das bessere oder das schlechtere Ergebnis zählt.", "en": "Do not exist here. Fortune and misfortune effects are similar: roll twice and use the better or the worse result."}}
+      ]
+    },
+    "formulaSyntax": "standard"},
   "ruleLinks": [{"label": "Archives of Nethys", "urlTemplate": "https://2e.aonprd.com/Search.aspx?q={term}", "language": "en"}],
   "helpers": ["encounter-pf2e"],
   "combat": {"rowStats": ["ac"]}

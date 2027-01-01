@@ -1,7 +1,7 @@
 {
   "id": "dnd-2024",
   "name": "D&D 5e (2024)",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "formatVersion": 1,
   "icon": "sword",
   "license": {
@@ -130,7 +130,7 @@
         },
         {
           "key": "abilities",
-          "kind": "values",
+          "kind": "values", "inPlay": true,
           "label": {"de": "Attribute", "en": "Abilities"},
           "items": [
             {
@@ -179,7 +179,7 @@
         },
         {
           "key": "saves",
-          "kind": "values",
+          "kind": "values", "inPlay": true,
           "label": {"de": "Rettungswürfe", "en": "Saving Throws"},
           "items": [
             {
@@ -228,7 +228,7 @@
         },
         {
           "key": "skills",
-          "kind": "values",
+          "kind": "values", "inPlay": true,
           "label": {"de": "Fertigkeiten", "en": "Skills"},
           "items": [
             {
@@ -345,7 +345,7 @@
         {"key": "attacks", "kind": "abilities", "label": {"de": "Angriffe", "en": "Attacks"}, "addLabel": {"de": "Angriff hinzufügen", "en": "Add attack"}},
         {
           "key": "spellcasting",
-          "kind": "values",
+          "kind": "values", "inPlay": true,
           "label": {"de": "Zauberwirken", "en": "Spellcasting"},
           "items": [
             {"key": "spellAbility", "label": {"de": "Zauberattribut", "en": "Spellcasting Ability"}, "format": "text"},
@@ -779,7 +779,7 @@
         ]
       },
       {
-        "key": "invisible",
+        "key": "invisible", "helpful": true,
         "icon": "person-dashed",
         "label": {"de": "Unsichtbar", "en": "Invisible"},
         "short": {
@@ -912,26 +912,116 @@
           {"area": "target", "tone": "bad", "text": {"de": "Treffer aus höchstens 1,5 m sind kritisch", "en": "Hits from within 5 feet are critical"}},
           {"area": "other", "tone": "bad", "text": {"de": "Fällt hin, lässt alles fallen und nimmt nichts wahr", "en": "Falls prone, drops everything and is unaware"}}
         ]
+      },
+      {
+        "key": "blessed",
+        "icon": "sun",
+        "helpful": true,
+        "label": {"de": "Gesegnet", "en": "Blessed"},
+        "short": {"de": "Zauber Segnen: +1W4 auf Angriffs- und Rettungswürfe.", "en": "Bless spell: +1d4 on attack rolls and saving throws."},
+        "effects": [
+          {"area": "rolls", "tone": "good", "text": {"de": "Angriffs- und Rettungswürfe: +1W4", "en": "Attack rolls and saving throws: +1d4"}}
+        ]
+      },
+      {
+        "key": "hasted",
+        "icon": "rabbit",
+        "helpful": true,
+        "label": {"de": "Unter Hast", "en": "Hasted"},
+        "short": {"de": "Zauber Hast: doppelte Bewegungsrate, RK +2 und eine zusätzliche Aktion mit engen Grenzen.", "en": "Haste spell: double speed, AC +2 and one extra, limited action."},
+        "effects": [
+          {"area": "actions", "tone": "good", "text": {"de": "Eine zusätzliche Aktion: ein Angriff, Spurt, Rückzug, Verstecken oder ein Gegenstand", "en": "One extra action: one attack, Dash, Disengage, Hide or an item"}},
+          {"area": "movement", "tone": "good", "text": {"de": "Bewegungsrate verdoppelt", "en": "Speed doubled"}},
+          {"area": "target", "tone": "good", "text": {"de": "RK +2", "en": "AC +2"}},
+          {"area": "rolls", "tone": "good", "text": {"de": "Geschicklichkeitsrettungswürfe: Vorteil", "en": "Dexterity saving throws: advantage"}},
+          {"area": "other", "tone": "bad", "text": {"de": "Danach bis zum Ende deines nächsten Zuges kampfunfähig, Bewegungsrate 0", "en": "Afterwards incapacitated with speed 0 until the end of your next turn"}}
+        ]
+      },
+      {
+        "key": "raging",
+        "icon": "flame",
+        "helpful": true,
+        "label": {"de": "Im Kampfrausch", "en": "Raging"},
+        "short": {"de": "Vorteil bei Stärkewürfen, mehr Nahkampfschaden und Resistenz gegen Waffenschaden; keine Zauber.", "en": "Advantage on Strength rolls, more melee damage and resistance to weapon damage; no spells."},
+        "effects": [
+          {"area": "rolls", "tone": "good", "text": {"de": "Stärkewürfe und Stärkerettungswürfe: Vorteil", "en": "Strength checks and saving throws: advantage"}},
+          {"area": "damage", "tone": "good", "text": {"de": "Resistenz gegen Hieb-, Stich- und Wuchtschaden", "en": "Resistance to bludgeoning, piercing and slashing damage"}},
+          {"area": "damage", "tone": "good", "text": {"de": "Bonusschaden bei Angriffen mit Stärke", "en": "Bonus damage on attacks using Strength"}},
+          {"area": "actions", "tone": "bad", "text": {"de": "Keine Zauber, keine Konzentration", "en": "No spells, no concentration"}}
+        ]
+      },
+      {
+        "key": "shieldOfFaith",
+        "icon": "shield",
+        "helpful": true,
+        "label": {"de": "Schild des Glaubens", "en": "Shield of Faith"},
+        "short": {"de": "RK +2, solange der Zauber wirkt.", "en": "AC +2 while the spell lasts."},
+        "effects": [
+          {"area": "target", "tone": "good", "text": {"de": "RK +2", "en": "AC +2"}}
+        ]
+      },
+      {
+        "key": "guided",
+        "icon": "hand-helping",
+        "helpful": true,
+        "label": {"de": "Göttliche Führung", "en": "Guidance"},
+        "short": {"de": "+1W4 auf Attributswürfe mit einer gewählten Fertigkeit.", "en": "+1d4 on ability checks with one chosen skill."},
+        "effects": [
+          {"area": "rolls", "tone": "good", "text": {"de": "Attributswürfe mit der gewählten Fertigkeit: +1W4", "en": "Ability checks with the chosen skill: +1d4"}}
+        ]
+      },
+      {
+        "key": "inspiredByBard",
+        "icon": "music",
+        "helpful": true,
+        "label": {"de": "Bardische Inspiration", "en": "Bardic Inspiration"},
+        "short": {"de": "Nach einer misslungenen W20-Prüfung den Inspirationswürfel dazuzählen, einmal.", "en": "After a failed d20 test add the inspiration die, once."},
+        "effects": [
+          {"area": "rolls", "tone": "good", "text": {"de": "Eine misslungene W20-Prüfung: Inspirationswürfel dazu", "en": "One failed d20 test: add the inspiration die"}}
+        ]
+      },
+      {
+        "key": "dodging",
+        "icon": "wind",
+        "helpful": true,
+        "label": {"de": "Ausweichend", "en": "Dodging"},
+        "short": {"de": "Bis zu deinem nächsten Zug: Angriffe gegen dich mit Nachteil.", "en": "Until your next turn: attacks against you have disadvantage."},
+        "effects": [
+          {"area": "target", "tone": "good", "text": {"de": "Nachteil für Angreifer, die du siehst", "en": "Attackers you can see have disadvantage"}},
+          {"area": "rolls", "tone": "good", "text": {"de": "Geschicklichkeitsrettungswürfe: Vorteil", "en": "Dexterity saving throws: advantage"}},
+          {"area": "other", "text": {"de": "Endet zu Beginn deines nächsten Zuges", "en": "Ends at the start of your next turn"}}
+        ]
+      },
+      {
+        "key": "concentrating",
+        "icon": "brain",
+        "helpful": true,
+        "label": {"de": "Konzentriert", "en": "Concentrating"},
+        "short": {"de": "Du hältst einen Zauber aufrecht. Bei Schaden: Konstitutionsrettungswurf.", "en": "You keep a spell going. On damage: Constitution saving throw."},
+        "effects": [
+          {"area": "other", "tone": "good", "text": {"de": "Ein Zauber wirkt weiter", "en": "A spell stays active"}},
+          {"area": "damage", "text": {"de": "Bei Schaden Konstitutionsrettungswurf: SG 10 oder halber Schaden, der höhere Wert", "en": "On damage Constitution saving throw: DC 10 or half the damage, whichever is higher"}}
+        ]
       }
     ],
     "actions": [
       {
-        "key": "attack", "icon": "sword",
+        "key": "attack", "use": {"slots": {"action": 1}}, "icon": "sword",
         "label": {"de": "Angriff", "en": "Attack"},
         "short": {"de": "Einen Waffenangriff oder waffenlosen Schlag ausführen.", "en": "Make a weapon attack or an unarmed strike."}
       },
       {
-        "key": "dash", "icon": "person-running",
+        "key": "dash", "use": {"slots": {"action": 1}}, "icon": "person-running",
         "label": {"de": "Spurt", "en": "Dash"},
         "short": {"de": "Zusätzliche Bewegung in Höhe deiner Geschwindigkeit.", "en": "Gain extra movement equal to your speed."}
       },
       {
-        "key": "disengage", "icon": "undo",
+        "key": "disengage", "use": {"slots": {"action": 1}}, "icon": "undo",
         "label": {"de": "Rückzug", "en": "Disengage"},
         "short": {"de": "Bewegen, ohne Gelegenheitsangriffe auszulösen.", "en": "Move without provoking opportunity attacks."}
       },
       {
-        "key": "dodge", "icon": "wind",
+        "key": "dodge", "use": {"slots": {"action": 1}, "condition": "dodging"}, "icon": "wind",
         "label": {"de": "Ausweichen", "en": "Dodge"},
         "short": {
           "de": "Angriffe gegen dich mit Nachteil bis zu deinem nächsten Zug.",
@@ -939,41 +1029,41 @@
         }
       },
       {
-        "key": "help", "icon": "hand-helping",
+        "key": "help", "use": {"slots": {"action": 1}}, "icon": "hand-helping",
         "label": {"de": "Helfen", "en": "Help"},
         "short": {"de": "Einem Verbündeten Vorteil verschaffen.", "en": "Give an ally advantage."}
       },
       {
-        "key": "hide", "icon": "hat",
+        "key": "hide", "use": {"slots": {"action": 1}}, "icon": "hat",
         "label": {"de": "Verstecken", "en": "Hide"},
         "short": {"de": "Heimlichkeit würfeln, um unbemerkt zu bleiben.", "en": "Roll Stealth to stay unnoticed."}
       },
       {
-        "key": "influence", "icon": "message",
+        "key": "influence", "use": {"slots": {"action": 1}}, "icon": "message",
         "label": {"de": "Beeinflussen", "en": "Influence"},
         "short": {"de": "Eine Kreatur durch Worte zu etwas bewegen.", "en": "Talk a creature into something."}
       },
       {
-        "key": "magic", "icon": "wand",
+        "key": "magic", "use": {"slots": {"action": 1}}, "icon": "wand",
         "label": {"de": "Magie", "en": "Magic"},
         "short": {"de": "Zauber wirken oder magischen Gegenstand einsetzen.", "en": "Cast a spell or use a magic item."}
       },
       {
-        "key": "ready", "icon": "hourglass",
+        "key": "ready", "use": {"slots": {"action": 1}}, "icon": "hourglass",
         "label": {"de": "Bereithalten", "en": "Ready"},
         "short": {"de": "Eine Aktion für einen Auslöser aufheben.", "en": "Hold an action for a trigger."}
       },
       {
-        "key": "search", "icon": "search",
+        "key": "search", "use": {"slots": {"action": 1}}, "icon": "search",
         "label": {"de": "Suchen", "en": "Search"},
         "short": {"de": "Mit Weisheit etwas aufspüren.", "en": "Use Wisdom to find something."}
       },
       {
-        "key": "study", "icon": "journal",
+        "key": "study", "use": {"slots": {"action": 1}}, "icon": "journal",
         "label": {"de": "Studieren", "en": "Study"},
         "short": {"de": "Mit Intelligenz untersuchen oder Wissen abrufen.", "en": "Use Intelligence to examine or recall."}
       },
-      {"key": "utilize", "icon": "hand", "label": {"de": "Verwenden", "en": "Utilize"}, "short": {"de": "Einen Gegenstand benutzen.", "en": "Use an object."}}
+      {"key": "utilize", "use": {"slots": {"action": 1}}, "icon": "hand", "label": {"de": "Verwenden", "en": "Utilize"}, "short": {"de": "Einen Gegenstand benutzen.", "en": "Use an object."}}
     ]
   },
   "actionEconomy": [
@@ -983,7 +1073,20 @@
     {"key": "move", "label": {"de": "Bewegung", "en": "Movement"}}
   ],
   "turnModel": {"kind": "initiative", "label": {"de": "Initiative", "en": "Initiative"}},
-  "dice": {"quick": ["W20", "W12", "W10", "W8", "W6", "W4"], "formulaSyntax": "standard", "advantage": {"die": "W20"}},
+  "dice": {"quick": ["W20", "W12", "W10", "W8", "W6", "W4"], "howTo": {
+      "steps": [
+        {"title": {"de": "Würfeln", "en": "Roll"}, "text": {"de": "Ein W20 plus dein Attributsmodifikator. Bist du geübt, kommt der Übungsbonus dazu.", "en": "A d20 plus your ability modifier. If you are proficient, add your proficiency bonus."}},
+        {"title": {"de": "Vergleichen", "en": "Compare"}, "text": {"de": "Bei Attributs- und Rettungswürfen mit dem Schwierigkeitsgrad (SG), beim Angriff mit der Rüstungsklasse (RK).", "en": "Ability checks and saving throws against the difficulty class (DC), attacks against the armor class (AC)."}},
+        {"title": {"de": "Erfolg", "en": "Success"}, "text": {"de": "Gleich hoch oder höher ist geschafft.", "en": "Equal or higher succeeds."}},
+        {"title": {"de": "20 und 1 beim Angriff", "en": "20 and 1 on attacks"}, "text": {"de": "Eine gewürfelte 20 trifft immer und ist ein kritischer Treffer, eine 1 verfehlt immer.", "en": "A rolled 20 always hits and is a critical hit, a 1 always misses."}}
+      ],
+      "modifiers": [
+        {"title": {"de": "Vorteil", "en": "Advantage"}, "text": {"de": "Zwei W20 würfeln, der höhere zählt.", "en": "Roll two d20, the higher counts."}},
+        {"title": {"de": "Nachteil", "en": "Disadvantage"}, "text": {"de": "Zwei W20 würfeln, der niedrigere zählt. Beides zusammen hebt sich auf, egal wie viele Quellen es gibt.", "en": "Roll two d20, the lower counts. Both together cancel out, however many sources there are."}},
+        {"title": {"de": "Zusatzwürfel", "en": "Extra dice"}, "text": {"de": "Zum Beispiel durch Segnen: einfach zum Ergebnis zählen.", "en": "From Bless, for example: just add them to the result."}}
+      ]
+    },
+    "formulaSyntax": "standard", "advantage": {"die": "W20"}},
   "ruleLinks": [{"label": "D&D Beyond", "urlTemplate": "https://www.dndbeyond.com/search?q={term}", "language": "en"}],
   "helpers": ["encounter-dnd2024"],
   "combat": {"rowStats": ["ac"]}

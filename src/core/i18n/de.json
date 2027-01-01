@@ -270,7 +270,13 @@
       "damage": "Schaden und Trefferpunkte",
       "target": "Angriffe gegen dich",
       "other": "Sonstiges"
-    }
+    },
+    "hindering": "Belastend",
+    "helpful": "Hilfreich",
+    "own": "Eigener Zustand …",
+    "ownName": "Name des Zustands",
+    "ownText": "Was bewirkt er? (optional)",
+    "ownHelpful": "Hilfreich"
   },
   "blocks": {
     "foldEmpty": "leer",
@@ -278,7 +284,6 @@
     "hideEmpty": "Leere ausblenden",
     "addValue": "Wert hinzufügen",
     "addResource": "Ressource hinzufügen",
-    "addConditionFree": "Zustand",
     "addAbility": "Fähigkeit hinzufügen",
     "addCounter": "Zähler hinzufügen",
     "label": "Bezeichnung",
@@ -345,7 +350,14 @@
     "folderUnsupported": "Dieser Browser kann keine Ordner öffnen (z. B. iPad). Sicherungen werden heruntergeladen.",
     "backupReminder": "Erinnerung an Sicherungen",
     "backupReminderOn": "Erinnern, wenn die letzte Sicherung älter als 7 Tage ist",
-    "close": "Schließen"
+    "close": "Schließen",
+    "playerLayout": "Spieler-Modus: Aufteilung",
+    "playerLayouts": {
+      "auto": "Automatisch",
+      "narrow": "Schmal",
+      "wide": "Breit"
+    },
+    "playerLayoutHint": "Breit zeigt mehrere Spalten nebeneinander. Automatisch richtet sich nach der Fensterbreite."
   },
   "language": {
     "de": "Deutsch",
@@ -443,7 +455,16 @@
     "successes_one": "{{count}} Erfolg",
     "successes_other": "{{count}} Erfolge",
     "successOn": "Erfolg ab {{value}}",
-    "replacingDie": "{{die}} statt eines {{pool}}"
+    "replacingDie": "{{die}} statt eines {{pool}}",
+    "howTo": "So geht eine Probe",
+    "howToModifiers": "Was die Probe verändert",
+    "poolModeGroup": "Nächste Probe",
+    "spread_one": "nach dem Wurf +{{count}} verteilen",
+    "spread_other": "nach dem Wurf +{{count}} verteilen",
+    "skillBonus": "{{skill}} {{count}}: Nach dem Wurf verteilst du +{{count}} auf deine Würfel.",
+    "skillNone": "{{skill}} 0: nichts zu verteilen.",
+    "chooseStyle": "Mit welchem Stil?",
+    "readyHint": "Antippen legt die Würfel bereit."
   },
   "recap": {
     "noSession": "Es gibt noch keine Sitzung zum Nachbereiten.",
@@ -761,7 +782,6 @@
     "peopleEmpty": "Noch keine Person. Leg an, wen ihr trefft, und notiere deine Vermutungen.",
     "known": "Handouts & Weiteres",
     "knownEmpty": "Hier erscheinen Orte, Hinweise und Gegenstände – aus dem Spieler-Paket deines Meisters oder von dir angelegt.",
-    "newNote": "+ Notiz",
     "suspicionPreview": "Vermutung: {{text}}",
     "archived_one": "Archiviert ({{count}})",
     "archived_other": "Archiviert ({{count}})",
@@ -769,7 +789,22 @@
     "suspicions": "Meine Vermutungen",
     "suspicionsPlaceholder": "Was vermutest du? Wem traust du? (@ verknüpft)",
     "archivedBanner": "Dieser Eintrag ist archiviert und erscheint in keiner Liste.",
-    "archiveMessage": "„{{name}}“ verschwindet aus deinen Listen. Unten unter „Archiviert“ kannst du ihn wiederherstellen."
+    "archiveMessage": "„{{name}}“ verschwindet aus deinen Listen. Unten unter „Archiviert“ kannst du ihn wiederherstellen.",
+    "newEntry": "Neu",
+    "newEntryHint": "Neuer Eintrag: Person, Ort, Monster …",
+    "newOther": "+ Neu",
+    "values": "Werte deines Charakters",
+    "enterAmount": "{{name}}: {{value}}, Betrag eingeben",
+    "enterAmountHint": "Antippen, um einen Betrag einzugeben",
+    "extraSlot": "nur dieser Zug",
+    "nextTurn": "Nächster Zug: +{{count}} {{label}}",
+    "nextTurnCancel": "Zurücknehmen: {{text}}",
+    "useCard": "Einsetzen",
+    "useCardOn": "Einsetzen: {{name}}",
+    "cardUsed": "{{name}} eingesetzt",
+    "cardUnavailable": "Dafür reicht dein Zug nicht mehr, oder du hast es in diesem Zug schon eingesetzt.",
+    "nothingToRestore": "Gerade ist nichts beschädigt.",
+    "pickHint": "Stil und Fertigkeit antippen: Unten liegen dann die richtigen Würfel bereit."
   },
   "encounter2014": {
     "adjusted": "{{xp}} angepasste EP",
@@ -824,7 +859,27 @@
   "party": {
     "resources": "Gruppenressourcen",
     "less": "{{label}} senken",
-    "more": "{{label}} erhöhen"
+    "more": "{{label}} erhöhen",
+    "max": "{{label}}: Maximum",
+    "maxLess": "Maximum von {{label}} senken",
+    "maxMore": "Maximum von {{label}} erhöhen",
+    "membersEmpty": "Noch niemand eingetragen. Leg an, wer mit dir spielt, dann hast du Namen und Werkzeug schnell zur Hand.",
+    "baseText": "Beschreibung",
+    "extensions": "Entwicklungsstand & Erweiterungen",
+    "extensionsHint": "Was ist schon ausgebaut, was ist geplant?",
+    "projects": "Projekte",
+    "newProject": "Neues Projekt",
+    "projectPlaceholder": "z. B. Dach der Küche flicken",
+    "projectName": "Name des Projekts",
+    "done": "Fertig",
+    "removeProject": "Projekt entfernen: {{name}}",
+    "targetReached": "Zielwert erreicht.",
+    "addProgress": "Fortschritt für {{name}}",
+    "progressPlaceholder": "Fortschritt",
+    "projectNote": "Notiz zu {{name}}",
+    "projectNotePlaceholder": "Worum geht es, wer hilft mit? (@ verknüpft)",
+    "projectsDone_one": "{{count}} fertig",
+    "projectsDone_other": "{{count}} fertig"
   },
   "generators": {
     "title": "Generatoren & Tabellen",

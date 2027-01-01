@@ -32,7 +32,7 @@ export function PlayerEntryView({ entry }: { entry: KnownEntry }) {
   const setBlock = (key: string, value: BlockValue) => void updateEntry(entry.id, { blocks: { [key]: value } });
 
   return (
-    <article className="panel stack player-entry" aria-labelledby="player-entry-name">
+    <article className="panel stack player-entry player__reading" aria-labelledby="player-entry-name">
       <div className="row">
         <button type="button" className="button" onClick={() => (back.length > 0 ? goBack() : closeEntry())}>
           <Icon name="back" /> {t('player.back')}

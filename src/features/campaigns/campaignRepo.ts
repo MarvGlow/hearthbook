@@ -79,6 +79,18 @@ export function backupOverdue(campaign: Pick<CampaignRecord, 'lastBackupAt' | 'c
   return days > BACKUP_WARNING_DAYS;
 }
 
+/** The maximum of a party resource in this campaign; a higher value than that comes down with it. */
+export async function setPartyResourceMax(id: Id, key: string, max: number): Promise<void> {
+  const record = await db.campaigns.get(id);
+  if (!record) return;
+  const next = Math.max(1, Math.round(max));
+  const value = record.partyResources?.[key];
+  await updateCampaign(id, {
+    partyResourceMax: { ...record.partyResourceMax, [key]: next },
+    ...(value !== undefined && value > next ? { partyResources: { ...record.partyResources, [key]: next } } : {}),
+  });
+}
+
 /** Stage 5: sets a party resource (e.g. Harmonie) between 0 and its maximum. */
 export async function setPartyResource(id: Id, key: string, value: number, max: number): Promise<void> {
   const record = await db.campaigns.get(id);

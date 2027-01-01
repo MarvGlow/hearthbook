@@ -21,6 +21,8 @@ interface Props {
   label: string;
   placeholder: string;
   multiline?: boolean;
+  /** A field without line breaks that still starts with two lines and grows with its text. */
+  grow?: boolean;
   /** Entry being edited; it is not offered as a link to itself. */
   selfId?: string;
   /** Enter in a one-line field (when no suggestion is taken). */
@@ -43,6 +45,7 @@ export function MentionInput({
   label,
   placeholder,
   multiline = true,
+  grow = false,
   selfId,
   onEnter,
   onEscape,
@@ -85,7 +88,7 @@ export function MentionInput({
   useLayoutEffect(() => {
     const el = area.current;
     if (!el) return;
-    if (multiline) {
+    if (multiline || grow) {
       el.style.height = 'auto';
       el.style.height = `${el.scrollHeight + 2}px`;
     }
@@ -94,7 +97,7 @@ export function MentionInput({
       el.setSelectionRange(pendingCaret.current, pendingCaret.current);
       pendingCaret.current = null;
     }
-  }, [draft, multiline]);
+  }, [draft, multiline, grow]);
 
   useImperativeHandle(handle, () => ({
     focus: () => area.current?.focus(),
@@ -207,7 +210,7 @@ export function MentionInput({
         ref={area}
         className="editable__input"
         value={draft}
-        rows={multiline ? 3 : 1}
+        rows={multiline ? 3 : grow ? 2 : 1}
         aria-label={label}
         placeholder={placeholder}
         role="combobox"

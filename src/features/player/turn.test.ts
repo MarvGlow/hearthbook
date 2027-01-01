@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { getProfile } from '../../core/profiles/registry';
 import type { SystemProfile } from '../../core/profiles/types';
 import { adjustResource } from './playerRepo';
-import { endTurn, knownUsed, toggleSlot, turnSlots } from './turn';
+import { emptyTurn, endTurn, knownUsed, playCard, readTurn, toggleSlot, turnSlots, type TurnState } from './turn';
+
+const cardUse = (profile: SystemProfile, key: string) => (profile.lists.actions ?? []).find((a) => a.key === key)!.use!;
 
 describe('action tracker (SP3)', () => {
   it('takes the markers from the profile', () => {
@@ -32,7 +34,34 @@ describe('action tracker (SP3)', () => {
     expect(used).toEqual(['action:0', 'move:0']);
     used = toggleSlot(used, 'action:0');
     expect(used).toEqual(['move:0']);
-    expect(endTurn()).toEqual([]);
+    expect(endTurn({ ...emptyTurn(), used })).toEqual(emptyTurn());
+  });
+
+  it('gives a fourth action for exactly one turn after Vorbereiten', () => {
+    const profile = getProfile('wilderfeast')!;
+    const use = cardUse(profile, 'prepare');
+    const actions = (turn: TurnState) => turnSlots(profile, turn.extra).length;
+    const prepared = playCard(emptyTurn(), turnSlots(profile), use)!;
+    expect(prepared).toEqual({ used: ['action:0'], extra: {}, next: { action: 1 } });
+    // Once per turn.
+    expect(playCard(prepared, turnSlots(profile), use)).toBeNull();
+    const next = endTurn(prepared);
+    expect(actions(next)).toBe(4);
+    expect(turnSlots(profile, next.extra).at(-1)).toMatchObject({ id: 'action:3', extra: true });
+    expect(actions(endTurn(next))).toBe(3);
+  });
+
+  it('needs enough free markers for a card', () => {
+    const profile = getProfile('wilderfeast')!;
+    const use = cardUse(profile, 'repair');
+    expect(playCard({ ...emptyTurn(), used: ['action:0', 'action:1'] }, turnSlots(profile), use)).toBeNull();
+    expect(playCard({ ...emptyTurn(), used: ['action:1'] }, turnSlots(profile), use)?.used).toEqual(['action:1', 'action:0', 'action:2']);
+  });
+
+  it('reads turns stored by earlier versions', () => {
+    expect(readTurn(['action:0'])).toEqual({ ...emptyTurn(), used: ['action:0'] });
+    expect(readTurn(undefined)).toEqual(emptyTurn());
+    expect(readTurn({ used: ['a'], extra: { action: 1, x: 'y' }, next: null })).toEqual({ used: ['a'], extra: { action: 1 }, next: {} });
   });
 
   it('drops markers the profile does not have', () => {

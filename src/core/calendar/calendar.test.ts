@@ -74,7 +74,7 @@ describe('journeys (Wilderfeast)', () => {
   it('goes through the phases, then to the next journey', () => {
     expect(formatDate(wild, hunt, de)).toBe('Winter, Jahr 2 · Reise 3 · Jagd');
     const feast = nextDate(wild, hunt);
-    expect(formatDate(wild, nextDate(wild, feast), de)).toBe('Winter, Jahr 2 · Reise 3 · Auszeit');
+    expect(formatDate(wild, nextDate(wild, feast), de)).toBe('Winter, Jahr 2 · Reise 3 · Freizeit');
     expect(formatDate(wild, nextDate(wild, nextDate(wild, feast)), de)).toBe('Winter, Jahr 2 · Reise 4 · Pfad');
     expect(formatRange(wild, hunt, feast, de)).toBe('Winter, Jahr 2 · Reise 3 · Jagd – Festmahl');
   });
